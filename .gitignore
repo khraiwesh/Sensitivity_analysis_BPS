@@ -1,0 +1,9 @@
+# Python venv
+backend/venv/
+
+# Node modules
+frontend/node_modules/
+
+# General OS junk
+.DS_Store
+Thumbs.db

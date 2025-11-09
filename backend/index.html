@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BPMN Simulation Tool</title>
+    <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+    <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        function ProsimosSimulator() {
+            const [bpmnFile, setBpmnFile] = useState(null);
+            const [jsonFile, setJsonFile] = useState(null);
+            const [maxValue, setMaxValue] = useState(null);
+            const [loading, setLoading] = useState(false);
+            const [error, setError] = useState(null);
+
+            const handleBpmnChange = (e) => {
+                setBpmnFile(e.target.files[0]);
+                setError(null);
+            };
+
+            const handleJsonChange = (e) => {
+                setJsonFile(e.target.files[0]);
+                setError(null);
+            };
+
+            const handleSubmit = async () => {
+                if (!bpmnFile || !jsonFile) {
+                    setError('Please upload both BPMN and JSON files');
+                    return;
+                }
+
+                setLoading(true);
+                setError(null);
+                setMaxValue(null);
+
+                const formData = new FormData();
+                formData.append('bpmn', bpmnFile);
+                formData.append('json', jsonFile);
+
+                try {
+                    const response = await fetch('http://localhost:5000/simulate', {
+                        method: 'POST',
+                        body: formData,
+                    });
+
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.error || 'Simulation failed');
+                    }
+
+                    const data = await response.json();
+                    setMaxValue(data.max_cycle_time);
+                } catch (err) {
+                    setError(err.message);
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-8">
+                    <div className="max-w-2xl mx-auto">
+                        <div className="bg-white rounded-lg shadow-xl p-8">
+                            <h1 className="text-3xl font-bold text-gray-800 mb-2">
+                                BPMN Simulation
+                            </h1>
+                            <p className="text-gray-600 mb-8">
+                                Upload your BPMN and JSON files to run a simulation
+                            </p>
+
+                            <div className="space-y-6">
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                        BPMN File
+                                    </label>
+                                    <div className="flex items-center gap-3">
+                                        <label className="flex-1 flex items-center justify-center px-4 py-3 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-indigo-500 transition-colors">
+                                            <span className="text-sm text-gray-600">
+                                                {bpmnFile ? bpmnFile.name : 'Choose BPMN file (.bpmn or .xml)'}
+                                            </span>
+                                            <input
+                                                type="file"
+                                                accept=".bpmn,.xml"
+                                                onChange={handleBpmnChange}
+                                                className="hidden"
+                                            />
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                        JSON Configuration
+                                    </label>
+                                    <div className="flex items-center gap-3">
+                                        <label className="flex-1 flex items-center justify-center px-4 py-3 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-indigo-500 transition-colors">
+                                            <span className="text-sm text-gray-600">
+                                                {jsonFile ? jsonFile.name : 'Choose JSON file'}
+                                            </span>
+                                            <input
+                                                type="file"
+                                                accept=".json"
+                                                onChange={handleJsonChange}
+                                                className="hidden"
+                                            />
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <button
+                                    onClick={handleSubmit}
+                                    disabled={loading || !bpmnFile || !jsonFile}
+                                    className="w-full bg-indigo-600 text-white py-3 px-6 rounded-lg font-medium hover:bg-indigo-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+                                >
+                                    {loading ? (
+                                        <>
+                                            <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                                            Running Simulation...
+                                        </>
+                                    ) : (
+                                        'Run Simulation'
+                                    )}
+                                </button>
+
+                                {error && (
+                                    <div className="bg-red-50 border border-red-200 rounded-lg p-4">
+                                        <p className="text-red-800 text-sm font-medium">Error:</p>
+                                        <p className="text-red-700 text-sm">{error}</p>
+                                    </div>
+                                )}
+
+                                {maxValue !== null && (
+                                    <div className="bg-green-50 border border-green-200 rounded-lg p-6">
+                                        <h2 className="text-lg font-semibold text-green-900 mb-2">
+                                            ✓ Simulation Complete
+                                        </h2>
+                                        <p className="text-gray-700">
+                                            Maximum Cycle Time:{' '}
+                                            <span className="font-mono font-bold text-2xl text-green-700 block mt-2">
+                                                {maxValue.toFixed(2)}
+                                            </span>
+                                        </p>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+
+                        <div className="mt-6 bg-white rounded-lg shadow p-6">
+                            <h3 className="font-semibold text-gray-800 mb-3">Instructions:</h3>
+                            <ol className="list-decimal list-inside space-y-2 text-sm text-gray-600">
+                                <li>Make sure the backend is running (python app.py)</li>
+                                <li>Upload your BPMN file (.bpmn or .xml format)</li>
+                                <li>Upload your JSON configuration file</li>
+                                <li>Click "Run Simulation" to process</li>
+                                <li>View the maximum cycle time result</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<ProsimosSimulator />, document.getElementById('root'));
+    </script>
+</body>
+</html>
