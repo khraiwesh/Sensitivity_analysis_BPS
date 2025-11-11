@@ -1,6 +1,98 @@
+from typing import Dict, Any
+import json
 from prosimos.simulation_engine import run_simulation
 
-def run_process_simulation(bpmn_path: str, json_path: str) -> dict:
+from src.extract_parameters.extract_parameters import extract_parameters
+
+def run_process_simulation(
+    *,
+    bpmn_path: str,
+    json_path: str,
+    is_sobol: bool,
+    is_groups: bool,
+    is_gateway: bool,
+    is_arrival_distribution: bool,
+    is_arrival_calendar: bool,
+    is_tasks_resources: bool,
+    is_resource_calendars: bool,
+    is_resource_numbers: bool,
+) -> Dict[str, Any]:
+    """
+    Run the base process simulation and (optionally) sensitivity analysis configuration.
+
+    Parameters
+    ----------
+    bpmn_path : str
+    json_path : str
+    is_sobol : bool
+        True -> Sobol (global), False -> Morris (local)
+    is_groups : bool
+        True  -> Between groups (>= 2 dimensions must be selected)
+        False -> Within group  (exactly 1 dimension must be selected)
+    is_gateway, is_arrival_distribution, is_arrival_calendar,
+    is_tasks_resources, is_resource_calendars, is_resource_numbers : bool
+        Toggles for which parameter dimensions are included in the SA scope.
+
+    Returns
+    -------
+    dict
+        {
+          "status": "success",
+          "max_cycle_time": float
+        }
+    """
+
+    # --- Build SA context from flags
+    dims_map = {
+        "is_gateway": is_gateway,
+        "is_arrival_distribution": is_arrival_distribution,
+        "is_arrival_calendar": is_arrival_calendar,
+        "is_tasks_resources": is_tasks_resources,
+        "is_resource_calendars": is_resource_calendars,
+        "is_resource_numbers": is_resource_numbers,
+    }
+    selected_dimensions = [k for k, v in dims_map.items() if v]
+
+    # --- Backend-side validation (mirrors the frontend rules)
+    if is_groups:
+        if len(selected_dimensions) < 2:
+            raise ValueError(
+                "For 'Between groups' (is_groups=True), select at least two dimensions."
+            )
+    else:
+        if len(selected_dimensions) != 1:
+            raise ValueError(
+                "For 'Within group' (is_groups=False), select exactly one dimension."
+            )
+        
+    # -------------------------------------------------------------------------
+    # 1) LOAD JSON CONFIG
+    # -------------------------------------------------------------------------
+    with open(json_path, "r") as f:
+        config = json.load(f)
+
+    # -------------------------------------------------------------------------
+    # 2) EXTRACT PARAMETER TABLES
+    # -------------------------------------------------------------------------
+    parameter_tables = extract_parameters(
+        config,
+        is_gateway=is_gateway,
+        is_arrival_distribution=is_arrival_distribution,
+        is_arrival_calendar=is_arrival_calendar,
+        is_tasks_resources=is_tasks_resources,
+        is_resource_calendars=is_resource_calendars,
+        is_resource_numbers=is_resource_numbers,
+    )
+
+    # Example: access gateway parameters if needed later
+    print(parameter_tables.get("gateways"))
+
+    # (Later we will do sampling here)
+    # -------------------------------------------------------------------------
+
+    # -------------------------------------------------------------------------
+    # 3) RUN BASE PROCESS SIMULATION (Prosimos)
+    # -------------------------------------------------------------------------
     START_ISO = "2023-01-01T00:00:00+02:00"
 
     result = run_simulation(

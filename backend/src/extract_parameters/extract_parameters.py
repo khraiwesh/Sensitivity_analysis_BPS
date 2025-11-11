@@ -1,0 +1,52 @@
+# src/simulation/parameters/extract_parameters.py
+from typing import Dict, Any
+import pandas as pd
+
+from src.extract_parameters.extract_gateway import extract_gateway
+
+def extract_parameters(
+    config: Dict[str, Any],
+    *,
+    is_gateway: bool,
+    is_arrival_distribution: bool,
+    is_arrival_calendar: bool,
+    is_tasks_resources: bool,
+    is_resource_calendars: bool,
+    is_resource_numbers: bool,
+) -> Dict[str, pd.DataFrame]:
+    """
+    Extract selected parameter DataFrames based on active sensitivity flags.
+
+    Returns a dictionary of DataFrames:
+    {
+        "gateways": df_gateways_raw (if enabled),
+        ...
+    }
+    Only enabled dimensions are extracted.
+    """
+
+    parameter_tables = {}
+
+    # ---- Gateways ----
+    if is_gateway:
+        parameter_tables["gateways"] = extract_gateway(config)
+
+    '''
+    # ---- Other dimensions will be added later step-by-step ----
+    if is_arrival_distribution:
+        # placeholder for next implementation
+        parameter_tables["arrival_distribution"] = pd.DataFrame()
+
+    if is_arrival_calendar:
+        parameter_tables["arrival_calendar"] = pd.DataFrame()
+
+    if is_tasks_resources:
+        parameter_tables["tasks_resources"] = pd.DataFrame()
+
+    if is_resource_calendars:
+        parameter_tables["resource_calendars"] = pd.DataFrame()
+
+    if is_resource_numbers:
+        parameter_tables["resource_numbers"] = pd.DataFrame()'''
+
+    return parameter_tables

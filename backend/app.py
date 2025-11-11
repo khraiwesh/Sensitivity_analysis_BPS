@@ -45,8 +45,9 @@ def simulate():
         result = run_process_simulation(
             bpmn_path=bpmn_path,
             json_path=json_path,
-            #is_sobol=is_sobol,
-            #**flags
+            is_sobol=is_sobol,
+            is_groups=is_groups,
+            **flags
         )
 
         return jsonify(result), 200
