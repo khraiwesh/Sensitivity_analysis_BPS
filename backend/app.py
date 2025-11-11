@@ -9,12 +9,46 @@ from src.simulation.simulation_runner import run_process_simulation
 app = Flask(__name__)
 CORS(app)
 
+def to_bool(v):
+    """Coerce incoming form values ('true'/'false'/bool/None) to bool."""
+    if isinstance(v, bool):
+        return v
+    return str(v).strip().lower() in {"1", "true", "yes", "on"}
+
+def get_flag(form, key, default=True):
+    """Read a boolean analysis flag, defaulting to True if not present."""
+    return to_bool(form.get(key, default))
+
 @app.route("/simulate", methods=["POST"])
 def simulate():
     bpmn_path = json_path = None
     try:
+        # 1) Extract uploaded files (BPMN + JSON)
         bpmn_path, json_path = extract_uploaded_files(request)
-        result = run_process_simulation(bpmn_path, json_path)
+
+        # 2) Read analysis method + flags (sent by the frontend as booleans)
+        # Frontend sends: is_sobol (true/false). If false -> Morris.
+        is_sobol = to_bool(request.form.get("is_sobol", True))
+        # Frontend sends: is_groups (true/false). If false -> within groups.
+        is_groups = to_bool(request.form.get("is_groups", True))
+
+        flags = {
+            "is_gateway":             get_flag(request.form, "is_gateway", True),
+            "is_arrival_distribution":get_flag(request.form, "is_arrival_distribution", True),
+            "is_arrival_calendar":    get_flag(request.form, "is_arrival_calendar", True),
+            "is_tasks_resources":     get_flag(request.form, "is_tasks_resources", True),
+            "is_resource_calendars":  get_flag(request.form, "is_resource_calendars", True),
+            "is_resource_numbers":    get_flag(request.form, "is_resource_numbers", True),
+        }
+
+        # 3) Run simulation (extend your runner to accept these)
+        result = run_process_simulation(
+            bpmn_path=bpmn_path,
+            json_path=json_path,
+            #is_sobol=is_sobol,
+            #**flags
+        )
+
         return jsonify(result), 200
 
     except Exception as e:
