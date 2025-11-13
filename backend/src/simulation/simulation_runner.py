@@ -85,7 +85,8 @@ def run_process_simulation(
     )
 
     # Example: access gateway parameters if needed later
-    print(parameter_tables.get("gateways"))
+    #print(parameter_tables.get("gateways"))
+    #print(parameter_tables.get("tasks_resources"))
 
     # (Later we will do sampling here)
     # -------------------------------------------------------------------------

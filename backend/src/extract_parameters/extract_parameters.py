@@ -2,7 +2,8 @@
 from typing import Dict, Any
 import pandas as pd
 
-from src.extract_parameters.extract_gateway import extract_gateway
+from src.extract_parameters.extract_gateways import extract_gateways
+from src.extract_parameters.extract_tasks_resources import extract_tasks_resources
 
 def extract_parameters(
     config: Dict[str, Any],
@@ -29,7 +30,11 @@ def extract_parameters(
 
     # ---- Gateways ----
     if is_gateway:
-        parameter_tables["gateways"] = extract_gateway(config)
+        parameter_tables["gateways"] = extract_gateways(config)
+
+    
+    if is_tasks_resources:
+        parameter_tables["tasks_resources"] = extract_tasks_resources(config)
 
     '''
     # ---- Other dimensions will be added later step-by-step ----
@@ -40,8 +45,6 @@ def extract_parameters(
     if is_arrival_calendar:
         parameter_tables["arrival_calendar"] = pd.DataFrame()
 
-    if is_tasks_resources:
-        parameter_tables["tasks_resources"] = pd.DataFrame()
 
     if is_resource_calendars:
         parameter_tables["resource_calendars"] = pd.DataFrame()

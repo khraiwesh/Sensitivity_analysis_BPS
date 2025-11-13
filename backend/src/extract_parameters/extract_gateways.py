@@ -2,7 +2,7 @@
 from typing import Any, Dict, List
 import pandas as pd
 
-def extract_gateway(data: Dict[str, Any]) -> pd.DataFrame:
+def extract_gateways(data: Dict[str, Any]) -> pd.DataFrame:
     """
     Extract gateway branching probabilities from the parsed config dict.
 
