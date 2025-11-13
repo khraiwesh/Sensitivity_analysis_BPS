@@ -8,6 +8,7 @@ from src.extract_parameters.build_base_calendar import build_calendar_with_neigh
 from src.extract_parameters.extract_arrival_calendar import extract_arrival_calendar
 from src.extract_parameters.extract_resource_calendars import extract_resource_calendars
 from src.extract_parameters.compute_peel_order_arrival_calendar import compute_peel_order_arrival_calendar
+from src.extract_parameters.compute_peel_order_resource_calendars import compute_peel_order_resource_calendars
 
 def extract_parameters(
     config: Dict[str, Any],
@@ -49,8 +50,13 @@ def extract_parameters(
         )
 
     if is_resource_calendars:
-        parameter_tables["resource_calendars"] = extract_resource_calendars(config,parameter_tables["base_calendar"])
-
+        parameter_tables["resource_calendars"] = compute_peel_order_resource_calendars(
+            resource_calendars=extract_resource_calendars(config,parameter_tables["base_calendar"]),
+            arrival_calendar=parameter_tables["arrival_calendar"],
+            base_calendar=parameter_tables["base_calendar"],
+            seed=None,
+        )
+    
     '''
     # ---- Other dimensions will be added later step-by-step ----
 
