@@ -7,7 +7,6 @@ from src.extract_parameters.extract_tasks_resources import extract_tasks_resourc
 from src.extract_parameters.build_base_calendar import build_calendar_with_neighbors
 from src.extract_parameters.extract_arrival_calendar import extract_arrival_calendar
 from src.extract_parameters.extract_resource_calendars import extract_resource_calendars
-from src.extract_parameters.compute_peel_order_arrival_calendar import compute_peel_order_arrival_calendar
 from src.extract_parameters.compute_peel_order_resource_calendars import compute_peel_order_resource_calendars
 
 def extract_parameters(
@@ -43,9 +42,9 @@ def extract_parameters(
 
     if is_arrival_calendar or is_resource_calendars:
         parameter_tables["base_calendar"] = build_calendar_with_neighbors()
-        parameter_tables["arrival_calendar"] = compute_peel_order_arrival_calendar(
+        parameter_tables["arrival_calendar"] = extract_arrival_calendar(
+            config,
             base_calendar=parameter_tables["base_calendar"],
-            arrival_calendar=extract_arrival_calendar(config,parameter_tables["base_calendar"]),
             seed=None,  # or some int for reproducible randomness
         )
 
@@ -56,6 +55,9 @@ def extract_parameters(
             base_calendar=parameter_tables["base_calendar"],
             seed=None,
         )
+
+    parameter_tables["arrival_calendar"].to_csv("arrival_calendar.csv", index=False)
+    parameter_tables["base_calendar"].to_csv("base_calendar.csv", index=False)
     
     '''
     # ---- Other dimensions will be added later step-by-step ----
