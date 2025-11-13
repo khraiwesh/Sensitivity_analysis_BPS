@@ -3,7 +3,7 @@ from typing import Dict, Any, List
 
 def extract_arrival_calendar(
     data: Dict[str, Any],
-    df_base_calendar: pd.DataFrame,
+    base_calendar: pd.DataFrame,
 ) -> pd.DataFrame | None:
     """
     Extract arrival-time calendar slots based on 'arrival_time_calendar'
@@ -43,11 +43,11 @@ def extract_arrival_calendar(
 
         for d in _days_between(day_from, day_to):
             mask = (
-                (df_base_calendar["day"] == d) &
-                (df_base_calendar["beginTime"] >= p["beginTime"]) &
-                (df_base_calendar["endTime"] <= p["endTime"])
+                (base_calendar["day"] == d) &
+                (base_calendar["beginTime"] >= p["beginTime"]) &
+                (base_calendar["endTime"] <= p["endTime"])
             )
-            slots.extend(df_base_calendar.loc[mask, "slot_id"].tolist())
+            slots.extend(base_calendar.loc[mask, "slot_id"].tolist())
 
     # Unique + sorted slots
     slots = sorted(set(slots))

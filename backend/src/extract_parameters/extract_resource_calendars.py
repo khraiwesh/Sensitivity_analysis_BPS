@@ -8,7 +8,7 @@ DAY_ORDER = ["MONDAY", "TUESDAY", "WEDNESDAY",
 
 def extract_resource_calendars(
     data: Dict[str, Any],
-    df_base_calendar: pd.DataFrame,
+    base_calendar: pd.DataFrame,
 ) -> pd.DataFrame | None:
     """
     Extract resource calendar assignments and expand them to slot IDs.
@@ -69,7 +69,7 @@ def extract_resource_calendars(
     if df.empty:
         return df
 
-    # --- Build calendar_name -> slot_ids map from df_base_calendar ---
+    # --- Build calendar_name -> slot_ids map from base_calendar ---
     calendar_slots_map: Dict[str, List[int]] = {}
 
     for cal in data.get("resource_calendars", []):
@@ -84,11 +84,11 @@ def extract_resource_calendars(
 
             for d in days:
                 mask = (
-                    (df_base_calendar["day"].eq(d)) &
-                    (df_base_calendar["beginTime"].ge(p["beginTime"])) &
-                    (df_base_calendar["endTime"].le(p["endTime"]))
+                    (base_calendar["day"].eq(d)) &
+                    (base_calendar["beginTime"].ge(p["beginTime"])) &
+                    (base_calendar["endTime"].le(p["endTime"]))
                 )
-                slots.extend(df_base_calendar.loc[mask, "slot_id"].tolist())
+                slots.extend(base_calendar.loc[mask, "slot_id"].tolist())
 
         calendar_slots_map[cal["name"]] = sorted(set(slots))
 
