@@ -5,6 +5,7 @@ import pandas as pd
 from src.extract_parameters.extract_gateways import extract_gateways
 from src.extract_parameters.extract_tasks_resources import extract_tasks_resources
 from src.extract_parameters.build_base_calendar import build_calendar_with_neighbors
+from src.extract_parameters.extract_arrival_calendar import extract_arrival_calendar
 
 def extract_parameters(
     config: Dict[str, Any],
@@ -39,19 +40,25 @@ def extract_parameters(
 
     if is_arrival_calendar or is_resource_calendars:
         base_calendar = build_calendar_with_neighbors()
+        parameter_tables["arrival_calendar"] = extract_arrival_calendar(config,base_calendar)
+
+    print(parameter_tables["arrival_calendar"])
 
     '''
     # ---- Other dimensions will be added later step-by-step ----
-    if is_arrival_distribution:
-        # placeholder for next implementation
-        parameter_tables["arrival_distribution"] = pd.DataFrame()
 
+    
     if is_arrival_calendar:
         parameter_tables["arrival_calendar"] = pd.DataFrame()
 
 
     if is_resource_calendars:
         parameter_tables["resource_calendars"] = pd.DataFrame()
+
+    if is_arrival_distribution:
+        # placeholder for next implementation
+        parameter_tables["arrival_distribution"] = pd.DataFrame()
+
 
     if is_resource_numbers:
         parameter_tables["resource_numbers"] = pd.DataFrame()'''
