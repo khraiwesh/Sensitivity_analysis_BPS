@@ -153,13 +153,13 @@ Close Notepad
 
 Step 8: Install Dependencies
 Make sure you see (venv) in your command prompt, then run:
-cmdpython -m pip install --upgrade pip
+python -m pip install --upgrade pip
 Wait for it to finish, then:
-cmdpip install -r requirements.txt
+pip install -r requirements.txt
 ⏳ This will take 5-10 minutes. You'll see lots of text scrolling. Wait until you see the command prompt again.
 
 Step 9: Start the Backend
-cmdpython app.py
+python app.py
 ```
 
 You should see:

@@ -1,3 +1,4 @@
 flask>=3.0.0
 flask-cors>=4.0.0
+SALib>=1.4.7
 git+https://github.com/AutomatedProcessImprovement/prosimos.git

@@ -87,6 +87,8 @@ def run_process_simulation(
 
     merged_parameters = run_sampling(
         parameter_tables,
+        is_sobol=is_sobol,
+        is_groups=is_groups,
         is_gateway=is_gateway,
         is_arrival_distribution=is_arrival_distribution,
         is_arrival_calendar=is_arrival_calendar,
