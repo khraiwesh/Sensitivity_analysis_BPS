@@ -8,6 +8,7 @@ from src.extract_parameters.build_base_calendar import build_calendar_with_neigh
 from src.extract_parameters.extract_arrival_calendar import extract_arrival_calendar
 from src.extract_parameters.extract_resource_calendars import extract_resource_calendars
 from src.extract_parameters.extract_arrival_distribution import extract_arrival_distribution
+from src.extract_parameters.extract_resource_numbers import extract_resource_numbers
 
 def extract_parameters(
     config: Dict[str, Any],
@@ -59,7 +60,10 @@ def extract_parameters(
     if is_arrival_distribution:
         parameter_tables["arrival_distribution"] = extract_arrival_distribution(config)
 
-    print(parameter_tables["arrival_distribution"])
+    if is_resource_numbers:
+        parameter_tables["resource_numbers"] = extract_resource_numbers(config)
+
+    print(parameter_tables["resource_numbers"])
     
     '''
     df = parameter_tables.get("resource_calendars")
@@ -68,8 +72,6 @@ def extract_parameters(
         print("Saved resource_calendars.csv")
     else:
         print("No resource_calendars table found or it is empty.")
-
-    if is_resource_numbers:
-        parameter_tables["resource_numbers"] = pd.DataFrame()'''
+    '''
 
     return parameter_tables
