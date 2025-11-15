@@ -4,6 +4,7 @@ import numpy as np
 
 from src.sampling.merge_parameter_tables import merge_parameter_tables
 from src.sampling.sobol_sampling import sobol_sampling
+from src.sampling.morris_sampling import morris_sampling
 
 def run_sampling(
     parameter_tables: Dict[str, Any],
@@ -51,6 +52,7 @@ def run_sampling(
         is_resource_numbers=is_resource_numbers,
     )
 
+    # 2) Perform sampling
     if is_sobol:
         samples, problem = sobol_sampling(
             merged_parameters,
@@ -58,16 +60,18 @@ def run_sampling(
             calc_second_order=False,
             #seed=180,
         )
-    else:
-        samples = "hey"
-        problem = "heyhey"
-        print(samples)
-        print(problem)
+    else: # !is_sobol = morris
+        samples, problem = morris_sampling(
+                merged_parameters,
+                n_trajectories=60,
+                num_levels=6,
+                local_optimization=True,
+                optimal_trajectories=20,
+                #seed=42,
+            )
 
-    np.savetxt("samples.csv", samples, delimiter=",")
+    #np.savetxt("samples.csv", samples, delimiter=",")
+    #print(problem)
 
-    # 2) TODO: plug in your actual sampling here, e.g.:
-    # samples = run_sobol_or_morris(df_parameters, ...)
-    # return samples
 
     return merged_parameters
