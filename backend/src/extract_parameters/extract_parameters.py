@@ -7,6 +7,7 @@ from src.extract_parameters.extract_tasks_resources import extract_tasks_resourc
 from src.extract_parameters.build_base_calendar import build_calendar_with_neighbors
 from src.extract_parameters.extract_arrival_calendar import extract_arrival_calendar
 from src.extract_parameters.extract_resource_calendars import extract_resource_calendars
+from src.extract_parameters.extract_arrival_distribution import extract_arrival_distribution
 
 def extract_parameters(
     config: Dict[str, Any],
@@ -54,21 +55,19 @@ def extract_parameters(
             base_calendar=parameter_tables["base_calendar"],
             seed=None,
         )
+
+    if is_arrival_distribution:
+        parameter_tables["arrival_distribution"] = extract_arrival_distribution(config)
+
+    print(parameter_tables["arrival_distribution"])
     
     '''
-    # ---- Other dimensions will be added later step-by-step ----
-
     df = parameter_tables.get("resource_calendars")
     if df is not None and not df.empty:
         df.to_csv("resource_calendars.csv", index=False)
         print("Saved resource_calendars.csv")
     else:
         print("No resource_calendars table found or it is empty.")
-
-    if is_arrival_distribution:
-        # placeholder for next implementation
-        parameter_tables["arrival_distribution"] = pd.DataFrame()
-
 
     if is_resource_numbers:
         parameter_tables["resource_numbers"] = pd.DataFrame()'''
