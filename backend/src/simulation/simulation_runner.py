@@ -3,6 +3,7 @@ import json
 from prosimos.simulation_engine import run_simulation
 
 from src.extract_parameters.extract_parameters import extract_parameters
+from src.sampling.run_sampling import run_sampling
 
 def run_process_simulation(
     *,
@@ -76,6 +77,16 @@ def run_process_simulation(
     # -------------------------------------------------------------------------
     parameter_tables = extract_parameters(
         config,
+        is_gateway=is_gateway,
+        is_arrival_distribution=is_arrival_distribution,
+        is_arrival_calendar=is_arrival_calendar,
+        is_tasks_resources=is_tasks_resources,
+        is_resource_calendars=is_resource_calendars,
+        is_resource_numbers=is_resource_numbers,
+    )
+
+    merged_parameters = run_sampling(
+        parameter_tables,
         is_gateway=is_gateway,
         is_arrival_distribution=is_arrival_distribution,
         is_arrival_calendar=is_arrival_calendar,
