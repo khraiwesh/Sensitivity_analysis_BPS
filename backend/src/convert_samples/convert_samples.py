@@ -60,7 +60,7 @@ def convert_samples(
     # 1) Gateways
     # ------------------------------------------------------------
     if is_gateway:
-        gw_samples, gw_names = convert_gateways( # to be changed to results
+        gw_samples, gw_names, gw_probabilities = convert_gateways( # to be changed to results
             samples=samples,
             merged_parameters=merged_parameters,
             gateways=parameter_tables["gateways"],
@@ -68,6 +68,7 @@ def convert_samples(
         # results["gateways"] = (gw_samples, gw_names)
         print(gw_samples)
         print(gw_names)
+        print(gw_probabilities)
 
     # ------------------------------------------------------------
     # 2) (Future) Arrival distribution

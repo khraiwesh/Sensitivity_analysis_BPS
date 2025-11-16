@@ -1,7 +1,8 @@
 import numpy as np
 import pandas as pd
 from scipy.stats import gamma
-from typing import Tuple, List
+from typing import Tuple, List, Sequence
+from collections import defaultdict
 
 def convert_gateways(
     samples: np.ndarray,
@@ -32,14 +33,14 @@ def convert_gateways(
         gateways=gateways,
     )
 
-    # ---- Step 2: (future use) Additional transformations -----------
-    # e.g. Dirichlet normalization per gateway
-    # e.g. mapping back to merged_parameters order
-    # e.g. constraints or corrections
-    #
-    # For now, this is intentionally left empty.
+    # ---- Step 2: Normalize Gamma values so that each branch will sum up to 1.
+    gw_probabilities = normalize_within_gateways(
+        gw_samples_inverse=gw_samples_inverse,
+        gw_names=gw_names,
+        gateways=gateways,
+    )
 
-    return gw_samples_inverse, gw_names
+    return gw_samples_inverse, gw_names, gw_probabilities
 
 
 def uniforms_to_dirichlet_gamma_gateways(
@@ -132,4 +133,64 @@ def uniforms_to_dirichlet_gamma_gateways(
     return gw_samples_inverse, gw_names
 
 
+def normalize_within_gateways(
+    gw_samples_inverse: np.ndarray,
+    gw_names: Sequence[str],
+    gateways: pd.DataFrame,
+    eps_sum: float = 1e-12
+) -> np.ndarray:
+    """
+    Normalize Gamma-sampled gateway branch values so that, for every sample,
+    each gateway's outgoing branches sum to 1.
 
+    Columns belonging to the same gateway_id (from gateways) are grouped
+    and normalized together. If a gateway's total weight is extremely small,
+    the function falls back to a uniform distribution over its branches.
+
+    Parameters
+    ----------
+    gw_samples_inverse : ndarray
+        Gamma-sampled values (n_samples × n_gateway_parameters).
+    gw_names : sequence of str
+        Column names aligned with gw_samples_inverse.
+    gateways : DataFrame
+        Must contain 'name' and 'gateway_id'.
+    eps_sum : float
+        Threshold for detecting near-zero totals.
+
+    Returns
+    -------
+    ndarray
+        Normalized probabilities with the same shape as gw_samples_inverse.
+    """
+
+    # Map names -> gateway_id aligned to gw_names (not gateways order)
+    name_to_gid = gateways.set_index("name")["gateway_id"]
+    gids_aligned = name_to_gid.reindex(gw_names)
+
+    if gids_aligned.isna().any():
+        missing = gids_aligned[gids_aligned.isna()].index.tolist()
+        raise KeyError(f"Missing gateway_id for names: {missing}")
+
+    gids = gids_aligned.to_numpy(dtype=object)
+
+    # Build column groups by gateway_id (preserve encounter order)
+    groups = defaultdict(list)
+    for j, gid in enumerate(gids):
+        groups[gid].append(j)
+
+    # Normalize per group, per sample
+    gw_probabilities = np.empty_like(gw_samples_inverse, dtype=float)
+    for gid, cols in groups.items():
+        block = gw_samples_inverse[:, cols]              # (M, K_gw)
+        sums = block.sum(axis=1, keepdims=True)          # (M, 1)
+        safe = np.where(sums > eps_sum, sums, 1.0)
+        normed = block / safe
+        # Fallback to uniform if a row sum is ~0
+        need_uniform = (sums <= eps_sum).ravel()
+        if np.any(need_uniform):
+            K = len(cols)
+            normed[need_uniform, :] = 1.0 / K
+        gw_probabilities[:, cols] = normed
+
+    return gw_probabilities
