@@ -8,7 +8,7 @@ def convert_gateways(
     samples: np.ndarray,
     merged_parameters: pd.DataFrame,
     gateways: pd.DataFrame,
-):
+) -> pd.DataFrame:
     """
     Expandable wrapper for gateway-related transformations.
 

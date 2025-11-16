@@ -1,4 +1,5 @@
 from src.convert_samples.convert_gateways import convert_gateways
+from src.convert_samples.convert_tasks_resources import convert_tasks_resources
 import pandas as pd
 import numpy as np
 
@@ -67,6 +68,16 @@ def convert_samples(
         )
 
     # ------------------------------------------------------------
+    # 2) Task-resource distributions
+    # ------------------------------------------------------------
+    if is_tasks_resources:
+        converted_samples["tasks_resources"] = convert_tasks_resources(
+            samples=samples,
+            merged_parameters=merged_parameters,
+            tasks_resources=parameter_tables["tasks_resources"],
+        )
+
+    # ------------------------------------------------------------
     # 2) (Future) Arrival distribution
     # ------------------------------------------------------------
     # if "arrival_distribution" in parameter_tables:
@@ -78,11 +89,7 @@ def convert_samples(
     # if "resource_numbers" in parameter_tables:
     #     results["resource_numbers"] = convert_resource_numbers(...)
 
-    # ------------------------------------------------------------
-    # 4) (Future) Task-resource distributions
-    # ------------------------------------------------------------
-    # if "tasks_resources" in parameter_tables:
-    #     results["tasks_resources"] = convert_tasks_resources(...)
+
 
     # ------------------------------------------------------------
     # 5) (Future) Calendars & peel-order logic
