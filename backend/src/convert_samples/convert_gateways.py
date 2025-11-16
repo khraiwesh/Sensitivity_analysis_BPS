@@ -1,0 +1,135 @@
+import numpy as np
+import pandas as pd
+from scipy.stats import gamma
+from typing import Tuple, List
+
+def convert_gateways(
+    samples: np.ndarray,
+    merged_parameters: pd.DataFrame,
+    gateways: pd.DataFrame,
+):
+    """
+    Expandable wrapper for gateway-related transformations.
+
+    Currently:
+        - Calls uniforms_to_dirichlet_gamma_gateways() only.
+
+    Later phases:
+        - Add Dirichlet normalization
+        - Add grouping-by-gateway
+        - Add any domain-specific post-processing
+
+    Returns
+    -------
+    gw_samples_inverse : np.ndarray
+    gw_names : list[str]
+    """
+    
+    # ---- Step 1: Inverse-CDF Gamma transform -----------------------
+    gw_samples_inverse, gw_names = uniforms_to_dirichlet_gamma_gateways(
+        samples=samples,
+        merged_parameters=merged_parameters,
+        gateways=gateways,
+    )
+
+    # ---- Step 2: (future use) Additional transformations -----------
+    # e.g. Dirichlet normalization per gateway
+    # e.g. mapping back to merged_parameters order
+    # e.g. constraints or corrections
+    #
+    # For now, this is intentionally left empty.
+
+    return gw_samples_inverse, gw_names
+
+
+def uniforms_to_dirichlet_gamma_gateways(
+    samples: np.ndarray,
+    merged_parameters: pd.DataFrame,
+    gateways: pd.DataFrame,
+    *,
+    c: float = 20.0,
+    eps_alpha: float = 1e-12,
+    validate: bool = True,
+) -> Tuple[np.ndarray, List[str]]:
+    """
+    Convert uniform samples samples[:, gateway_columns] into Gamma-distributed
+    samples using Gateway base probabilities from gateways.
+
+    Parameters
+    ----------
+    samples : np.ndarray
+        Full SALib sample matrix (rows = samples, cols = parameters).
+    merged_parameters : pd.DataFrame
+        Parameter table containing 'name' and 'type'; used to identify gateway columns.
+    gateways : pd.DataFrame
+        Gateway parameter table containing:
+            - name : str
+            - value : float   (base probability)
+    c : float, optional
+        Concentration multiplier for alpha = c * base_prob (default 20.0).
+    eps_alpha : float, optional
+        Minimum allowed shape parameter (default 1e-12).
+    validate : bool, optional
+        If True, automatically clips U values to (0,1) if out of bounds.
+
+    Returns
+    -------
+    gw_samples_inverse : np.ndarray
+        Gamma-transformed samples, shape = (n_samples, n_gateway_parameters).
+    gw_names : List[str]
+        Gateway names corresponding to the columns of gw_samples_inverse.
+
+    Raises
+    ------
+    KeyError
+        If a gateway in merged_parameters lacks a matching base probability.
+    """
+
+    # -------------------------------------------
+    # 1. Select gateway parameters
+    # -------------------------------------------
+    is_gw = (merged_parameters["type"].astype(str) == "gateway").to_numpy()
+    gw_col_idx = np.flatnonzero(is_gw)
+
+    gw_names = merged_parameters.loc[gw_col_idx, "name"].astype(str).tolist()
+
+    # Extract only the gateway columns
+    gw_samples = samples[:, gw_col_idx]
+
+    # -------------------------------------------
+    # 2. Validate U in (0,1)
+    # -------------------------------------------
+    if validate and (np.any(gw_samples <= 0.0) or np.any(gw_samples >= 1.0)):
+        eps = np.finfo(float).eps
+        gw_samples = np.clip(gw_samples, eps, 1.0 - eps)
+
+    # -------------------------------------------
+    # 3. Align base probabilities
+    # -------------------------------------------
+    base_series = gateways.set_index("name")["value"].astype(float)
+    base_aligned = base_series.reindex(gw_names)
+
+    # Check for missing base prob entries
+    if base_aligned.isna().any():
+        missing = base_aligned[base_aligned.isna()].index.tolist()
+        raise KeyError(f"Missing base values for gateway names: {missing}")
+
+    base_probs = base_aligned.to_numpy(float)
+
+    # -------------------------------------------
+    # 4. Compute alpha (shape parameter)
+    # -------------------------------------------
+    alphas = np.maximum(base_probs * c, eps_alpha)
+
+    # -------------------------------------------
+    # 5. Gamma inverse CDF for each uniform sample
+    # -------------------------------------------
+    gw_samples_inverse = gamma.ppf(gw_samples, a=alphas, scale=1.0)
+
+    # Replace inf/NaN with small positive value
+    gw_samples_inverse = np.where(np.isfinite(gw_samples_inverse), gw_samples_inverse, eps_alpha)
+
+    return gw_samples_inverse, gw_names
+
+
+

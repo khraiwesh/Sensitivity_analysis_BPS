@@ -78,5 +78,4 @@ def run_sampling(
     #np.savetxt("samples.csv", samples, delimiter=",")
     #print(problem)
 
-
-    return merged_parameters
+    return merged_parameters, problem, samples

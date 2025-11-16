@@ -4,6 +4,7 @@ from prosimos.simulation_engine import run_simulation
 
 from src.extract_parameters.extract_parameters import extract_parameters
 from src.sampling.run_sampling import run_sampling
+from src.convert_samples.convert_samples import convert_samples
 
 def run_process_simulation(
     *,
@@ -90,7 +91,7 @@ def run_process_simulation(
         is_resource_numbers=is_resource_numbers,
     )
 
-    merged_parameters = run_sampling(
+    merged_parameters, problem, samples = run_sampling(
         parameter_tables,
         is_sobol=is_sobol,
         is_groups=is_groups,
@@ -106,6 +107,25 @@ def run_process_simulation(
         is_resource_calendars=is_resource_calendars,
         is_resource_numbers=is_resource_numbers,
     )
+
+    print(samples)
+    print(merged_parameters)
+    print(parameter_tables["gateways"])
+
+    converted_samples = convert_samples(
+        samples=samples,
+        merged_parameters=merged_parameters,
+        parameter_tables=parameter_tables,
+        is_gateway=is_gateway,
+        is_arrival_distribution=is_arrival_distribution,
+        is_arrival_calendar=is_arrival_calendar,
+        is_tasks_resources=is_tasks_resources,
+        is_resource_calendars=is_resource_calendars,
+        is_resource_numbers=is_resource_numbers
+    )
+
+    print(converted_samples)
+
 
     # Example: access gateway parameters if needed later
     #print(parameter_tables.get("gateways"))
