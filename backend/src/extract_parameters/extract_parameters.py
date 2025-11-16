@@ -19,6 +19,7 @@ def extract_parameters(
     is_tasks_resources: bool,
     is_resource_calendars: bool,
     is_resource_numbers: bool,
+    seed: int | None = None,
 ) -> Dict[str, pd.DataFrame]:
     """
     Extract selected parameter DataFrames based on active sensitivity flags.
@@ -46,7 +47,7 @@ def extract_parameters(
         parameter_tables["arrival_calendar"] = extract_arrival_calendar(
             config,
             base_calendar=parameter_tables["base_calendar"],
-            seed=None,  # or some int for reproducible randomness
+            seed=seed,
         )
 
     if is_resource_calendars:
@@ -54,7 +55,7 @@ def extract_parameters(
             config,
             arrival_calendar=parameter_tables["arrival_calendar"],
             base_calendar=parameter_tables["base_calendar"],
-            seed=None,
+            seed=seed,
         )
 
     if is_arrival_distribution:

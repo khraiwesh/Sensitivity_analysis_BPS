@@ -89,6 +89,7 @@ def run_process_simulation(
         is_tasks_resources=is_tasks_resources,
         is_resource_calendars=is_resource_calendars,
         is_resource_numbers=is_resource_numbers,
+        seed=seed
     )
 
     merged_parameters, problem, samples = run_sampling(
@@ -120,7 +121,7 @@ def run_process_simulation(
         is_resource_numbers=is_resource_numbers
     )
 
-    print(converted_samples)
+    #print(converted_samples)
 
 
     # Example: access gateway parameters if needed later

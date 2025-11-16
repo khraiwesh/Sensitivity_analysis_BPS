@@ -40,6 +40,7 @@ def convert_gateways(
         gateways=gateways,
     )
 
+    # ---- Step 3: build long-format DataFrame for downstream analysis/export.
     gateways_converted = build_gateways_converted_df(
         gateways=gateways,
         gw_probabilities=gw_probabilities
