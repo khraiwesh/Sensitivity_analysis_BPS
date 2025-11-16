@@ -17,6 +17,11 @@ def run_process_simulation(
     is_tasks_resources: bool,
     is_resource_calendars: bool,
     is_resource_numbers: bool,
+    n_samples: int | None = None,
+    calc_second_order: bool = False,
+    n_trajectories: int | None = None,
+    num_levels: int | None = None,
+    seed: int | None = None,
 ) -> Dict[str, Any]:
     """
     Run the base process simulation and (optionally) sensitivity analysis configuration.
@@ -89,6 +94,11 @@ def run_process_simulation(
         parameter_tables,
         is_sobol=is_sobol,
         is_groups=is_groups,
+        n_samples=n_samples,
+        calc_second_order=calc_second_order,
+        n_trajectories=n_trajectories,
+        num_levels=num_levels,
+        seed=seed,
         is_gateway=is_gateway,
         is_arrival_distribution=is_arrival_distribution,
         is_arrival_calendar=is_arrival_calendar,

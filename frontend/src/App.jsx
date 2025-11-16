@@ -15,6 +15,7 @@ export default function App() {
   // false -> Within group  (need exactly 1 tile)
   const [is_groups, setIsGroups] = useState(true);
 
+  // Dimension flags
   const [flags, setFlags] = useState({
     is_gateway: true,
     is_arrival_distribution: true,
@@ -23,6 +24,19 @@ export default function App() {
     is_resource_calendars: true,
     is_resource_numbers: true,
   });
+
+  // --- Sensitivity Analysis Parameters ---
+
+  // Sobol
+  const [nOfSamples, setNOfSamples] = useState("256"); // n_samples
+  const [calcSecondOrder, setCalcSecondOrder] = useState(false); // calc_second_order
+
+  // Morris
+  const [nOfTrajectories, setNOfTrajectories] = useState("30"); // n_trajectories
+  const [nOfLevels, setNOfLevels] = useState("6"); // num_levels
+
+  // Seed (optional, default None)
+  const [seed, setSeed] = useState(""); // seed
 
   const pickBPMN = (e) => setBpmnFile(e.target.files?.[0] ?? null);
   const pickJSON = (e) => setJsonFile(e.target.files?.[0] ?? null);
@@ -66,12 +80,22 @@ export default function App() {
         return setAllFlags(prev, true);
       } else {
         // Within group: force exactly 1 (keep first selected or default one)
-        const firstTrue = Object.entries(prev).find(([_, v]) => v)?.[0] ?? "is_gateway";
+        const firstTrue =
+          Object.entries(prev).find(([_, v]) => v)?.[0] ?? "is_gateway";
         const next = setAllFlags(prev, false);
         next[firstTrue] = true;
         return next;
       }
     });
+  };
+
+  // helper: parse + validate integer > 1
+  const parseIntGreaterThanOne = (value, fieldLabel) => {
+    const n = Number(value);
+    if (!Number.isInteger(n) || n <= 1) {
+      throw new Error(`${fieldLabel} must be an integer greater than 1.`);
+    }
+    return n;
   };
 
   const handleSubmit = async () => {
@@ -85,6 +109,37 @@ export default function App() {
           ? "Please select at least two dimensions for ‘Between groups’."
           : "Please select exactly one dimension for ‘Within group’."
       );
+      return;
+    }
+
+    // --- Validate sensitivity parameters ---
+    let nSamples = null;
+    let nTraj = null;
+    let nLevels = null;
+    let seedInt = null;
+
+    try {
+      if (analysisType === "Sobol") {
+        nSamples = parseIntGreaterThanOne(
+          nOfSamples,
+          "Number of Samples (Sobol)"
+        );
+      } else {
+        nTraj = parseIntGreaterThanOne(
+          nOfTrajectories,
+          "Number of Trajectories (Morris)"
+        );
+        nLevels = parseIntGreaterThanOne(
+          nOfLevels,
+          "Number of Levels (Morris)"
+        );
+      }
+
+      if (seed.trim() !== "") {
+        seedInt = parseIntGreaterThanOne(seed, "Seed");
+      }
+    } catch (e) {
+      setError(e.message || "Invalid sensitivity analysis parameters.");
       return;
     }
 
@@ -102,6 +157,23 @@ export default function App() {
     Object.entries(flags).forEach(([key, value]) => {
       formData.append(key, value ? "true" : "false");
     });
+
+    // Sensitivity-analysis-specific parameters
+    if (analysisType === "Sobol") {
+      formData.append("n_samples", String(nSamples));
+      formData.append(
+        "calc_second_order",
+        calcSecondOrder ? "true" : "false"
+      );
+    } else {
+      formData.append("n_trajectories", String(nTraj));
+      formData.append("num_levels", String(nLevels));
+    }
+
+    // Optional seed
+    if (seedInt !== null) {
+      formData.append("seed", String(seedInt));
+    }
 
     try {
       const resp = await fetch("http://localhost:5000/simulate", {
@@ -131,7 +203,8 @@ export default function App() {
         <div className="bg-white/90 backdrop-blur rounded-2xl shadow-xl p-8">
           <h1 className="text-3xl font-bold text-gray-900">BPMN Simulation</h1>
           <p className="text-gray-600 mt-1 mb-8">
-            Upload your BPMN and JSON files, choose sensitivity options, and run a simulation.
+            Upload your BPMN and JSON files, choose sensitivity options, and
+            run a simulation.
           </p>
 
           <div className="space-y-6">
@@ -142,12 +215,17 @@ export default function App() {
               </label>
               <label className="flex items-center justify-between gap-4 px-4 py-3 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-indigo-500 transition">
                 <span className="text-sm text-gray-600 truncate">
-                  {bpmnFile ? bpmnFile.name : "Choose BPMN (.bpmn / .xml)"}
+                  {bpmnFile ? bpmnFile.name : "Choose BPMN (.bpmn )"}
                 </span>
                 <span className="text-xs px-2 py-1 rounded bg-gray-100 text-gray-700">
                   Browse
                 </span>
-                <input type="file" accept=".bpmn,.xml" onChange={pickBPMN} className="hidden" />
+                <input
+                  type="file"
+                  accept=".bpmn"
+                  onChange={pickBPMN}
+                  className="hidden"
+                />
               </label>
             </div>
 
@@ -163,7 +241,12 @@ export default function App() {
                 <span className="text-xs px-2 py-1 rounded bg-gray-100 text-gray-700">
                   Browse
                 </span>
-                <input type="file" accept=".json" onChange={pickJSON} className="hidden" />
+                <input
+                  type="file"
+                  accept=".json"
+                  onChange={pickJSON}
+                  className="hidden"
+                />
               </label>
             </div>
 
@@ -181,11 +264,125 @@ export default function App() {
                 <option value="Morris">Morris (Local)</option>
               </select>
               <p className="mt-2 text-xs text-gray-500">
-                If you select <span className="font-medium">Sobol</span>, the frontend sends <code>is_sobol = true</code>, otherwise <code>false</code>.
+                If you select{" "}
+                <span className="font-medium">Sobol</span>, the frontend sends{" "}
+                <code>is_sobol = true</code>, otherwise <code>false</code>.
               </p>
             </div>
 
-            {/* Group Scope Selector */}
+            {/* Sensitivity Analysis Parameters */}
+            <div>
+              <h3 className="block text-sm font-medium text-gray-700 mb-2">
+                Sensitivity Analysis Parameters
+              </h3>
+
+              {analysisType === "Sobol" ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+                  {/* Number of Samples */}
+                  <div>
+                    <label className="block text-xs font-medium text-gray-700 mb-1">
+                      Number of Samples (default 256)
+                    </label>
+                    <input
+                      type="number"
+                      min={2}
+                      step={1}
+                      value={nOfSamples}
+                      onChange={(e) => setNOfSamples(e.target.value)}
+                      className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    />
+                  </div>
+
+                  {/* Second Order Calculation as toggle */}
+                  <button
+                    type="button"
+                    onClick={() => setCalcSecondOrder((v) => !v)}
+                    className={[
+                      "w-full text-left rounded-xl border px-4 py-3 text-sm transition flex items-center justify-between",
+                      calcSecondOrder
+                        ? "border-emerald-300 bg-emerald-50"
+                        : "border-gray-300 bg-white hover:border-gray-400",
+                    ].join(" ")}
+                    aria-pressed={calcSecondOrder}
+                  >
+                    <div>
+                      <p className="font-medium text-gray-900">
+                        Second Order Calculation
+                      </p>
+                      <p className="text-xs text-gray-500">
+                        Calculate second order interaction
+                      </p>
+                    </div>
+                    <span
+                      className={[
+                        "inline-flex h-6 w-10 items-center rounded-full transition",
+                        calcSecondOrder ? "bg-emerald-500" : "bg-gray-300",
+                      ].join(" ")}
+                    >
+                      <span
+                        className={[
+                          "h-5 w-5 rounded-full bg-white shadow transform transition",
+                          calcSecondOrder ? "translate-x-5" : "translate-x-1",
+                        ].join(" ")}
+                      />
+                    </span>
+                  </button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Number of Trajectories */}
+                  <div>
+                    <label className="block text-xs font-medium text-gray-700 mb-1">
+                      Number of Trajectories (default 30)
+                    </label>
+                    <input
+                      type="number"
+                      min={2}
+                      step={1}
+                      value={nOfTrajectories}
+                      onChange={(e) => setNOfTrajectories(e.target.value)}
+                      className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    />
+                  </div>
+                  {/* Number of Levels */}
+                  <div>
+                    <label className="block text-xs font-medium text-gray-700 mb-1">
+                      Number of Levels (default 6)
+                    </label>
+                    <input
+                      type="number"
+                      min={4}
+                      step={1}
+                      value={nOfLevels}
+                      onChange={(e) => setNOfLevels(e.target.value)}
+                      className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Seed for reproducible results */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Seed for reproducible results
+              </label>
+              <input
+                type="number"
+                min={2}
+                step={1}
+                value={seed}
+                onChange={(e) => setSeed(e.target.value)}
+                placeholder="Optional. Leave empty for no fixed seed."
+                className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+              <p className="mt-1 text-xs text-gray-500">
+                If provided, the seed must be an integer greater than 1. Leave
+                empty for non-deterministic runs.
+              </p>
+            </div>
+
+            {/* Analysis Scope */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Analysis Scope
@@ -304,11 +501,15 @@ export default function App() {
             {/* Result */}
             {maxValue !== null && (
               <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-5">
-                <p className="text-emerald-900 font-semibold">✓ Simulation Complete</p>
+                <p className="text-emerald-900 font-semibold">
+                  ✓ Simulation Complete
+                </p>
                 <p className="text-gray-800 mt-1">
                   Maximum Cycle Time:
                   <span className="block mt-2 font-mono text-2xl font-bold text-emerald-700">
-                    {Number.isFinite(maxValue) ? maxValue.toFixed(2) : String(maxValue)}
+                    {Number.isFinite(maxValue)
+                      ? maxValue.toFixed(2)
+                      : String(maxValue)}
                   </span>
                 </p>
               </div>
@@ -322,7 +523,11 @@ export default function App() {
           <ol className="list-decimal list-inside space-y-1 text-sm text-gray-600">
             <li>Start the backend (e.g., <code>python app.py</code>).</li>
             <li>Upload BPMN (.bpmn/.xml) and JSON configuration files.</li>
-            <li>Select <em>Sensitivity Analysis</em> method and <em>Analysis Scope</em>.</li>
+            <li>
+              Select <em>Sensitivity Analysis</em> method and{" "}
+              <em>Analysis Scope</em>.
+            </li>
+            <li>Configure sensitivity analysis parameters (and seed).</li>
             <li>Pick the dimensions (tiles) according to the scope rule.</li>
             <li>Click “Run Simulation”.</li>
             <li>See the result above.</li>

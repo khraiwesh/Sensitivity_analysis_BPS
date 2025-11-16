@@ -17,6 +17,11 @@ def run_sampling(
     is_tasks_resources: bool,
     is_resource_calendars: bool,
     is_resource_numbers: bool,
+    n_samples: int | None = None,
+    calc_second_order: bool = False,
+    n_trajectories: int | None = None,
+    num_levels: int | None = None,
+    seed: int | None = None,
 ) -> pd.DataFrame:
     """
     Orchestrate the sampling preparation step.
@@ -56,18 +61,18 @@ def run_sampling(
     if is_sobol:
         samples, problem = sobol_sampling(
             merged_parameters,
-            n_samples=128,
-            calc_second_order=False,
-            #seed=180,
+            n_samples=n_samples,
+            calc_second_order=calc_second_order,
+            seed=seed,
         )
     else: # !is_sobol = morris
         samples, problem = morris_sampling(
                 merged_parameters,
-                n_trajectories=60,
-                num_levels=6,
+                n_trajectories=n_trajectories*2,
+                num_levels=num_levels,
                 local_optimization=True,
-                optimal_trajectories=20,
-                #seed=42,
+                optimal_trajectories=n_trajectories,
+                seed=seed,
             )
 
     #np.savetxt("samples.csv", samples, delimiter=",")
