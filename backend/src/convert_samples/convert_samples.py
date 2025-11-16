@@ -54,21 +54,17 @@ def convert_samples(
         }
     """
 
-    results = {}
+    converted_samples = {}
 
     # ------------------------------------------------------------
     # 1) Gateways
     # ------------------------------------------------------------
     if is_gateway:
-        gw_samples, gw_names, gw_probabilities = convert_gateways( # to be changed to results
+        converted_samples["gateways"] = convert_gateways(
             samples=samples,
             merged_parameters=merged_parameters,
             gateways=parameter_tables["gateways"],
         )
-        # results["gateways"] = (gw_samples, gw_names)
-        print(gw_samples)
-        print(gw_names)
-        print(gw_probabilities)
 
     # ------------------------------------------------------------
     # 2) (Future) Arrival distribution
@@ -94,4 +90,4 @@ def convert_samples(
     # if "resource_calendars" in parameter_tables:
     #     results["resource_calendars"] = convert_resource_calendars(...)
 
-    return results
+    return converted_samples

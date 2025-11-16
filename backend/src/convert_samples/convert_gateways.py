@@ -40,7 +40,12 @@ def convert_gateways(
         gateways=gateways,
     )
 
-    return gw_samples_inverse, gw_names, gw_probabilities
+    gateways_converted = build_gateways_converted_df(
+        gateways=gateways,
+        gw_probabilities=gw_probabilities
+    )
+
+    return gateways_converted
 
 
 def uniforms_to_dirichlet_gamma_gateways(
@@ -194,3 +199,39 @@ def normalize_within_gateways(
         gw_probabilities[:, cols] = normed
 
     return gw_probabilities
+
+
+def build_gateways_converted_df(
+    gateways: pd.DataFrame,
+    gw_probabilities: np.ndarray
+) -> pd.DataFrame:
+    """
+    Construct a long-format DataFrame of gateway branch probabilities.
+
+    Produces rows of:
+        name, sample, probability
+
+    Parameters
+    ----------
+    gateways : DataFrame
+        Must contain a column 'name' with one row per gateway parameter
+        (aligned with the columns of `gw_probabilities`).
+    gw_probabilities : ndarray
+        Array of shape (n_samples, n_gateway_parameters)
+        containing normalized probabilities.
+
+    Returns
+    -------
+    DataFrame
+        Long-format table suitable for export or analysis.
+    """
+    n_samples, n_params = gw_probabilities.shape
+
+    gateways_converted = pd.DataFrame({
+        "name": np.tile(gateways["name"].to_numpy(), n_samples),
+        "sample": np.repeat(np.arange(n_samples), n_params),
+        "probability": gw_probabilities.ravel(),
+    })
+
+    return gateways_converted
+

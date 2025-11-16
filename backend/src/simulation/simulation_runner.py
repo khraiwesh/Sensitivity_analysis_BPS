@@ -108,10 +108,6 @@ def run_process_simulation(
         is_resource_numbers=is_resource_numbers,
     )
 
-    print(samples)
-    print(merged_parameters)
-    print(parameter_tables["gateways"])
-
     converted_samples = convert_samples(
         samples=samples,
         merged_parameters=merged_parameters,
