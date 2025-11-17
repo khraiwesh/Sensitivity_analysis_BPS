@@ -1,6 +1,7 @@
 from src.convert_samples.convert_gateways import convert_gateways
 from src.convert_samples.convert_tasks_resources import convert_tasks_resources
 from src.convert_samples.convert_arrival_calendar import convert_arrival_calendar
+from src.convert_samples.convert_resource_calendars import convert_resource_calendars
 import pandas as pd
 import numpy as np
 
@@ -86,6 +87,16 @@ def convert_samples(
             samples=samples,
             merged_parameters=merged_parameters,
             arrival_calendar=parameter_tables["arrival_calendar"],
+        )
+
+    # ------------------------------------------------------------
+    # 4) Resource calendars
+    # ------------------------------------------------------------
+    if is_resource_calendars:
+        converted_samples["resource_calendars"] = convert_resource_calendars(
+            samples=samples,
+            merged_parameters=merged_parameters,
+            resource_calendars=parameter_tables["resource_calendars"],
         )
 
     print(converted_samples)

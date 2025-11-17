@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 from decimal import Decimal, ROUND_HALF_UP
-from typing import Tuple, List, Sequence
+from typing import Tuple, Sequence
 
 def convert_arrival_calendar(
     samples: np.ndarray,
@@ -66,7 +66,7 @@ def uniforms_to_hours_arrival_calendar(
     merged_parameters: pd.DataFrame,
     arrival_calendar: pd.DataFrame,
     validate: bool = True,
-) -> Tuple[np.ndarray, List[str], np.ndarray, np.ndarray]:
+) -> Tuple[np.ndarray, Sequence[str]]:
     """
     Convert uniform samples for arrival calendars into scaled working-hour values.
 
@@ -89,14 +89,17 @@ def uniforms_to_hours_arrival_calendar(
     validate : bool, optional
         If True, clip ac_samples into (0,1) if needed.
 
-    Returns
-    -------
-    ac_samples : ndarray
-        (M x D_ac) raw arrival uniforms.
-    ac_names : list of str
-        Names aligned with arrival-calendar columns.
+    Variables 
+    -----------
     ac_pct : ndarray
         (M x D_ac) percentages in [0.05, 1.0].
+    ac_samples : ndarray
+        (M x D_ac) raw arrival uniforms.
+
+    Returns
+    -------
+    ac_names : list of str
+        Names aligned with arrival-calendar columns.
     ac_samples_inverse : ndarray
         (M x D_ac) integer working hours after scaling and rounding.
     """
@@ -128,9 +131,10 @@ def uniforms_to_hours_arrival_calendar(
     ac_pct = 0.05 + 0.95 * (ac_samples - umin) / denom             # (M x D_ac)
     ac_pct = np.where((umax > umin), ac_pct, 1.0)            # if flat column -> 100%
 
-    # Scale by base hours per column and round half-up
+    # scale by base ac_hours and round; enforce minimum 1
     ac_hours = ac_pct * base_hours[np.newaxis, :]               # (M x D_ac)
     ac_samples_inverse = _round_half_up(ac_hours).astype(int)
+    ac_samples_inverse = np.maximum(ac_samples_inverse, 1)
 
     return ac_samples_inverse, ac_names
 
