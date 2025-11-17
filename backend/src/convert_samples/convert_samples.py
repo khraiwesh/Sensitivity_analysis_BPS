@@ -2,6 +2,7 @@ from src.convert_samples.convert_gateways import convert_gateways
 from src.convert_samples.convert_tasks_resources import convert_tasks_resources
 from src.convert_samples.convert_arrival_calendar import convert_arrival_calendar
 from src.convert_samples.convert_resource_calendars import convert_resource_calendars
+from src.convert_samples.convert_arrival_distribution import convert_arrival_distribution
 import pandas as pd
 import numpy as np
 
@@ -99,7 +100,17 @@ def convert_samples(
             resource_calendars=parameter_tables["resource_calendars"],
         )
 
-    print(converted_samples)
+    # ------------------------------------------------------------
+    # 5) Arrival distribution
+    # ------------------------------------------------------------
+    if is_arrival_distribution:
+        converted_samples["arrival_distribution"] = convert_arrival_distribution(
+            samples=samples,
+            merged_parameters=merged_parameters,
+            arrival_distribution=parameter_tables["arrival_distribution"],
+        )
+
+    print(converted_samples["arrival_distribution"])
 
     # ------------------------------------------------------------
     # 2) (Future) Arrival distribution
