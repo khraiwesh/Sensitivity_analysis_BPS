@@ -3,6 +3,7 @@ from src.convert_samples.convert_tasks_resources import convert_tasks_resources
 from src.convert_samples.convert_arrival_calendar import convert_arrival_calendar
 from src.convert_samples.convert_resource_calendars import convert_resource_calendars
 from src.convert_samples.convert_arrival_distribution import convert_arrival_distribution
+from src.convert_samples.convert_resource_numbers import convert_resource_numbers
 import pandas as pd
 import numpy as np
 
@@ -110,26 +111,15 @@ def convert_samples(
             arrival_distribution=parameter_tables["arrival_distribution"],
         )
 
-    print(converted_samples["arrival_distribution"])
+    # ------------------------------------------------------------
+    # 6) Resource numbers
+    # ------------------------------------------------------------
+    if is_resource_numbers:
+        converted_samples["resource_numbers"] = convert_resource_numbers(
+            samples=samples,
+            merged_parameters=merged_parameters,
+        )
 
-    # ------------------------------------------------------------
-    # 2) (Future) Arrival distribution
-    # ------------------------------------------------------------
-    # if "arrival_distribution" in parameter_tables:
-    #     results["arrival_distribution"] = convert_arrival_distribution(...)
-
-    # ------------------------------------------------------------
-    # 3) (Future) Resource numbers
-    # ------------------------------------------------------------
-    # if "resource_numbers" in parameter_tables:
-    #     results["resource_numbers"] = convert_resource_numbers(...)
-
-
-
-    # ------------------------------------------------------------
-    # 5) (Future) Calendars & peel-order logic
-    # ------------------------------------------------------------
-    # if "resource_calendars" in parameter_tables:
-    #     results["resource_calendars"] = convert_resource_calendars(...)
+    print(converted_samples["resource_numbers"])
 
     return converted_samples
