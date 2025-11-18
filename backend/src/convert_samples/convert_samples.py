@@ -120,6 +120,4 @@ def convert_samples(
             merged_parameters=merged_parameters,
         )
 
-    print(converted_samples["resource_numbers"])
-
     return converted_samples

@@ -1,10 +1,12 @@
 from typing import Dict, Any
 import json
 from prosimos.simulation_engine import run_simulation
+import json
 
 from src.extract_parameters.extract_parameters import extract_parameters
 from src.sampling.run_sampling import run_sampling
 from src.convert_samples.convert_samples import convert_samples
+from src.convert_samples.write_converted_samples import apply_sampled_values
 
 def run_process_simulation(
     *,
@@ -122,6 +124,35 @@ def run_process_simulation(
     )
 
     #print(converted_samples)
+
+    new_json = apply_sampled_values(
+        data=config,
+        # Feature toggles (default: enabled)
+        is_gateway=is_gateway,
+        is_tasks_resources=is_tasks_resources,
+        is_arrival_calendar=is_arrival_calendar,
+        is_resource_calendars=is_resource_calendars,
+        is_arrival_distribution=is_arrival_distribution,
+        is_resource_numbers=is_resource_numbers,
+
+        # Input DataFrames (optional)
+        gateways=parameter_tables.get("gateways"),
+        gateways_converted=converted_samples.get("gateways"),
+        tasks_resources=parameter_tables.get("tasks_resources"),
+        tasks_resources_converted=converted_samples.get("tasks_resources"),
+        base_calendar=parameter_tables.get("base_calendar"),
+        arrival_calendar_converted=converted_samples.get("arrival_calendar"),
+        resource_calendars=parameter_tables.get("resource_calendars"),
+        resource_calendars_converted=converted_samples.get("resource_calendars"),
+        arrival_distribution_converted=converted_samples.get("arrival_distribution"),
+        resource_numbers=parameter_tables.get("resource_numbers"),
+        resource_numbers_converted=converted_samples.get("resource_numbers"),
+    )
+
+    def save_json(new_json: dict, path: str = "simulation_output.json") -> None:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(new_json, f, ensure_ascii=False, indent=2)
+    save_json(new_json, "output_sample_0.json")
 
 
     # Example: access gateway parameters if needed later
