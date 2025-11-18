@@ -151,7 +151,8 @@ def run_process_simulation(
     run_simulation(
     is_sobol=is_sobol,
     problem=problem,
-    bpmn_path=bpmn_path,)
+    bpmn_path=bpmn_path,
+    )
 
 
     # Example: access gateway parameters if needed later
