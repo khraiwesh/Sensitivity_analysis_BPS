@@ -9,5 +9,7 @@ frontend/node_modules/
 Thumbs.db
 
 # samples
-backend/samples_sobol/
-backend/samples_morris
+backend/samples/
+
+# simulation results
+backend/simulation_results

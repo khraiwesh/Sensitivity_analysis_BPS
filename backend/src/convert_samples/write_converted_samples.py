@@ -38,8 +38,8 @@ def write_all_samples_to_json_files(
     resource_numbers_converted: Optional[pd.DataFrame],
     sobol_chunk_size: int,
     morris_chunk_size: int,
-    sobol_folder: str = "samples_sobol",
-    morris_folder: str = "samples_morris",
+    sobol_folder: str = "samples/sobol",
+    morris_folder: str = "samples/morris",
 ) -> List[str]:
     """
     Drive parallel application of sampled parameters and write each chunk of
@@ -142,9 +142,9 @@ def write_all_samples_to_json_files(
 
         # Choose folder and filename based on method
         if is_sobol:
-            out_name = f"simod_samples_sobol_{lo:05d}_{hi:05d}.json"
+            out_name = f"samples_sobol_{lo:05d}_{hi:05d}.json"
         else:
-            out_name = f"simod_samples_morris_{lo:05d}_{hi:05d}.json"
+            out_name = f"samples_morris_{lo:05d}_{hi:05d}.json"
 
         out_path = os.path.join(folder, out_name)
 

@@ -3,8 +3,8 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 
 # Import from the src/simulation package
-from src.simulation.file_handler import extract_uploaded_files, cleanup_files
-from src.simulation.simulation_runner import run_process_simulation
+from src.run_pipeline.upload_file_handler import extract_uploaded_files, cleanup_files
+from src.run_pipeline.run_pipeline import run_process_simulation
 
 app = Flask(__name__)
 CORS(app)

@@ -1,12 +1,12 @@
 from typing import Dict, Any
 import json
-from prosimos.simulation_engine import run_simulation
+from prosimos.simulation_engine import run_simulation as _run_simulation
 
 from src.extract_parameters.extract_parameters import extract_parameters
 from src.sampling.run_sampling import run_sampling
 from src.convert_samples.convert_samples import convert_samples
-from src.convert_samples.write_converted_samples import apply_sampled_values
 from src.convert_samples.write_converted_samples import write_all_samples_to_json_files
+from src.simulation.run_simulation import run_simulation
 
 def run_process_simulation(
     *,
@@ -146,7 +146,13 @@ def run_process_simulation(
         resource_numbers_converted=converted_samples.get("resource_numbers"),
         sobol_chunk_size=n_samples,
         morris_chunk_size=n_trajectories,
-)
+    )
+    
+    run_simulation(
+    is_sobol=is_sobol,
+    problem=problem,
+    bpmn_path=bpmn_path,)
+
 
     # Example: access gateway parameters if needed later
     #print(parameter_tables.get("gateways"))
@@ -160,7 +166,7 @@ def run_process_simulation(
     # -------------------------------------------------------------------------
     START_ISO = "2023-01-01T00:00:00+02:00"
 
-    result = run_simulation(
+    result = _run_simulation(
         bpmn_path=bpmn_path,
         json_path=json_path,
         total_cases=100,
