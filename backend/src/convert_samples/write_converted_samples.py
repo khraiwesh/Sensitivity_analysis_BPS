@@ -1,7 +1,283 @@
 import numpy as np
 import pandas as pd
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional, Tuple
 import copy
+import os
+import gc
+import json
+import math
+import shutil
+from functools import partial
+from contextlib import contextmanager
+import joblib
+from joblib import Parallel, delayed
+from tqdm import tqdm
+
+
+def write_all_samples_to_json_files(
+    data: dict,
+    samples: np.ndarray,
+    *,
+    is_sobol: bool,
+    is_gateway: bool = True,
+    is_tasks_resources: bool = True,
+    is_arrival_calendar: bool = True,
+    is_resource_calendars: bool = True,
+    is_arrival_distribution: bool = True,
+    is_resource_numbers: bool = True,
+    gateways: Optional[pd.DataFrame],
+    gateways_converted: Optional[pd.DataFrame],
+    tasks_resources: Optional[pd.DataFrame],
+    tasks_resources_converted: Optional[pd.DataFrame],
+    base_calendar: Optional[pd.DataFrame],
+    arrival_calendar_converted: Optional[pd.DataFrame],
+    resource_calendars_converted: Optional[pd.DataFrame],
+    resource_calendars: Optional[pd.DataFrame],
+    arrival_distribution_converted: Optional[pd.DataFrame],
+    resource_numbers: Optional[pd.DataFrame],
+    resource_numbers_converted: Optional[pd.DataFrame],
+    sobol_chunk_size: int,
+    morris_chunk_size: int,
+    sobol_folder: str = "samples_sobol",
+    morris_folder: str = "samples_morris",
+) -> List[str]:
+    """
+    Drive parallel application of sampled parameters and write each chunk of
+    updated JSON simulations to disk.
+
+    Parameters
+    ----------
+    data : dict
+        Base JSON configuration (parsed from your original JSON).
+    samples : np.ndarray
+        Global sample matrix (M x D) from Sobol or Morris.
+    is_sobol : bool
+        If True, writes to `sobol_folder` and uses `sobol_chunk_size`.
+        If False, writes to `morris_folder` and uses `morris_chunk_size`.
+    *_converted : DataFrame, optional
+        Final long-format parameter tables filtered by sample
+        (gateways, tasks_resources, calendars, arrival_dist, resource_numbers).
+
+    Returns
+    -------
+    List[str]
+        List of paths to the JSON files written to disk.
+    """
+    n_samples = samples.shape[0]
+    CHUNK_SIZE = sobol_chunk_size if is_sobol else morris_chunk_size
+    total_chunks = math.ceil(n_samples / CHUNK_SIZE)
+
+    files_written: List[str] = []
+
+    # Determine which folder to clean based on sampling method
+    folder = sobol_folder if is_sobol else morris_folder
+
+    # Clean and recreate only that folder
+    if os.path.exists(folder):
+        shutil.rmtree(folder)
+    os.makedirs(folder, exist_ok=True)
+
+    # Global progress bar over chunks
+    global_pbar = tqdm(
+        total=total_chunks,
+        desc="Chunks",
+        position=0,
+        leave=True,
+        dynamic_ncols=True,
+    )
+
+    for chunk_idx in range(total_chunks):
+        lo = chunk_idx * CHUNK_SIZE
+        hi = min(n_samples, (chunk_idx + 1) * CHUNK_SIZE) - 1
+        if lo > hi:
+            break
+
+        samples_this_chunk = range(lo, hi + 1)
+
+        # Filter only the *_final dataframes for this chunk
+        gateways_chunk = filter_df_to_chunks(gateways_converted, lo, hi)
+        tasks_resources_chunk = filter_df_to_chunks(tasks_resources_converted, lo, hi)
+        arrival_calendar_chunk = filter_df_to_chunks(arrival_calendar_converted, lo, hi)
+        resource_calendars_chunk = filter_df_to_chunks(resource_calendars_converted, lo, hi)
+        arrival_distribution_chunk = filter_df_to_chunks(arrival_distribution_converted, lo, hi)
+        resource_numbers_chunk = filter_df_to_chunks(resource_numbers_converted, lo, hi)
+
+        # Pre-bind constants for this chunk only
+        apply_bound_chunk = partial(
+            apply_one_core,
+            data=data,
+            is_gateway=is_gateway,
+            is_tasks_resources=is_tasks_resources,
+            is_arrival_calendar=is_arrival_calendar,
+            is_resource_calendars=is_resource_calendars,
+            is_arrival_distribution=is_arrival_distribution,
+            is_resource_numbers=is_resource_numbers,
+            gateways=gateways,
+            gateways_converted=gateways_chunk,
+            tasks_resources=tasks_resources,
+            tasks_resources_converted=tasks_resources_chunk,
+            base_calendar=base_calendar,
+            arrival_calendar_converted=arrival_calendar_chunk,
+            resource_calendars=resource_calendars,
+            resource_calendars_converted=resource_calendars_chunk,
+            arrival_distribution_converted=arrival_distribution_chunk,
+            resource_numbers=resource_numbers,
+            resource_numbers_converted=resource_numbers_chunk,
+        )
+
+        # Inner per-chunk bar
+        desc = f"Chunk {chunk_idx + 1}/{total_chunks} [{lo}-{hi}]"
+        with joblib_tqdm(total=len(samples_this_chunk), desc=desc, position=1, leave=False):
+            pairs = Parallel(
+                n_jobs=-2,
+                backend="loky",
+                prefer="processes",
+                batch_size=CHUNK_SIZE,
+                verbose=0,
+            )(delayed(apply_bound_chunk)(s) for s in samples_this_chunk)
+
+        # Write just this chunk to disk
+        chunk_dict = {k: v for k, v in pairs}
+        safe_chunk = {k: make_json_safe(v) for k, v in chunk_dict.items()}
+
+        # Choose folder and filename based on method
+        if is_sobol:
+            out_name = f"simod_samples_sobol_{lo:05d}_{hi:05d}.json"
+        else:
+            out_name = f"simod_samples_morris_{lo:05d}_{hi:05d}.json"
+
+        out_path = os.path.join(folder, out_name)
+
+        with open(out_path, "w", encoding="utf-8") as f:
+            json.dump(safe_chunk, f, ensure_ascii=False, indent=2)
+
+        files_written.append(out_path)
+
+        # Free memory before next chunk
+        del pairs, chunk_dict, safe_chunk
+        gc.collect()
+
+        # Advance global progress
+        global_pbar.update(1)
+
+    global_pbar.close()
+    print(f"✅ Wrote {len(files_written)} JSON files.")
+    if files_written:
+        print("First/last files:", files_written[0], "…", files_written[-1])
+
+    return None
+
+
+@contextmanager
+def joblib_tqdm(total: int, desc: str, position: int = 1, leave: bool = False):
+    """
+    Context manager that connects a single tqdm progress bar to joblib's
+    BatchCompletionCallBack, without using tqdm_joblib.
+    """
+
+    pbar = tqdm(total=total, desc=desc, position=position, leave=leave, dynamic_ncols=True)
+    old_callback = joblib.parallel.BatchCompletionCallBack
+
+    class TqdmBatchCompletionCallback(old_callback):
+        def __call__(self, *args, **kwargs):
+            try:
+                # One callback per finished batch; advance by batch_size
+                pbar.update(self.batch_size)
+            finally:
+                return super().__call__(*args, **kwargs)
+
+    joblib.parallel.BatchCompletionCallBack = TqdmBatchCompletionCallback
+    try:
+        yield pbar
+    finally:
+        joblib.parallel.BatchCompletionCallBack = old_callback
+        pbar.close()
+
+
+def apply_one_core(
+    sample: int,
+    *,
+    data: dict,
+    is_gateway: bool = True,
+    is_tasks_resources: bool = True,
+    is_arrival_calendar: bool = True,
+    is_resource_calendars: bool = True,
+    is_arrival_distribution: bool = True,
+    is_resource_numbers: bool = True,
+    gateways: Optional[pd.DataFrame],
+    gateways_converted: Optional[pd.DataFrame],
+    tasks_resources: Optional[pd.DataFrame],
+    tasks_resources_converted: Optional[pd.DataFrame],
+    base_calendar: Optional[pd.DataFrame],
+    arrival_calendar_converted: Optional[pd.DataFrame],
+    resource_calendars: Optional[pd.DataFrame],
+    resource_calendars_converted: Optional[pd.DataFrame],
+    arrival_distribution_converted: Optional[pd.DataFrame],
+    resource_numbers: Optional[pd.DataFrame],
+    resource_numbers_converted: Optional[pd.DataFrame],
+) -> Tuple[int, dict]:
+    """
+    Apply a single sample index to the base JSON structure and return
+    (sample_index, updated_json_dict).
+    """
+    return sample, apply_sampled_values(
+        data=data,
+        is_gateway=is_gateway,
+        is_tasks_resources=is_tasks_resources,
+        is_arrival_calendar=is_arrival_calendar,
+        is_resource_calendars=is_resource_calendars,
+        is_arrival_distribution=is_arrival_distribution,
+        is_resource_numbers=is_resource_numbers,
+        gateways=gateways,
+        gateways_converted=gateways_converted,
+        tasks_resources=tasks_resources,
+        tasks_resources_converted=tasks_resources_converted,
+        base_calendar=base_calendar,
+        arrival_calendar_converted=arrival_calendar_converted,
+        resource_calendars=resource_calendars,
+        resource_calendars_converted=resource_calendars_converted,
+        arrival_distribution_converted=arrival_distribution_converted,
+        resource_numbers=resource_numbers,
+        resource_numbers_converted=resource_numbers_converted,
+        sample=sample,
+    )
+
+
+def make_json_safe(obj):
+    """
+    Recursively convert NumPy scalars/arrays into plain Python types
+    so json.dump will work without issues.
+    """
+    import numpy as np
+
+    if isinstance(obj, dict):
+        return {k: make_json_safe(v) for k, v in obj.items()}
+    elif isinstance(obj, (list, tuple)):
+        return [make_json_safe(v) for v in obj]
+    elif isinstance(obj, (np.integer,)):
+        return int(obj)
+    elif isinstance(obj, (np.floating,)):
+        return float(obj)
+    elif isinstance(obj, (np.bool_,)):
+        return bool(obj)
+    else:
+        return obj
+
+
+def filter_df_to_chunks(df: Optional[pd.DataFrame], lo: int, hi: int) -> Optional[pd.DataFrame]:
+    """
+    Filter a *_final DataFrame by the inclusive sample window [lo, hi].
+    Returns a copy or None.
+    """
+    if df is None:
+        return None
+    if getattr(df, "empty", True):
+        return df
+    if "sample" not in df.columns:
+        return df
+    return df.loc[(df["sample"] >= lo) & (df["sample"] <= hi)].copy()
+
+
 
 def slots_to_periods(
     slots: List[int],
@@ -74,7 +350,7 @@ def slots_to_periods(
 
 def apply_sampled_values(
     data: dict,
-
+    *,
     # Feature toggles (default: enabled)
     is_gateway: bool = True,
     is_tasks_resources: bool = True,
@@ -84,17 +360,17 @@ def apply_sampled_values(
     is_resource_numbers: bool = True,
 
     # Input converted DataFrames (optional)
-    gateways: pd.DataFrame | None = None,
-    gateways_converted: pd.DataFrame | None = None,
-    tasks_resources: pd.DataFrame | None = None,
-    tasks_resources_converted: pd.DataFrame | None = None,
-    base_calendar: pd.DataFrame | None = None,
-    arrival_calendar_converted: pd.DataFrame | None = None,
-    resource_calendars: pd.DataFrame | None = None,
-    resource_calendars_converted: pd.DataFrame | None = None,
-    arrival_distribution_converted: pd.DataFrame | None = None,
-    resource_numbers: pd.DataFrame | None = None,
-    resource_numbers_converted: pd.DataFrame | None = None,
+    gateways: Optional[pd.DataFrame],
+    gateways_converted: Optional[pd.DataFrame],
+    tasks_resources: Optional[pd.DataFrame],
+    tasks_resources_converted: Optional[pd.DataFrame],
+    base_calendar: Optional[pd.DataFrame],
+    arrival_calendar_converted: Optional[pd.DataFrame],
+    resource_calendars: Optional[pd.DataFrame],
+    resource_calendars_converted: Optional[pd.DataFrame],
+    arrival_distribution_converted: Optional[pd.DataFrame],
+    resource_numbers: Optional[pd.DataFrame],
+    resource_numbers_converted: Optional[pd.DataFrame],
 
     # Which sample index to apply
     sample: int = 0,

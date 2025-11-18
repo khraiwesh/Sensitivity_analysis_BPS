@@ -1,12 +1,12 @@
 from typing import Dict, Any
 import json
 from prosimos.simulation_engine import run_simulation
-import json
 
 from src.extract_parameters.extract_parameters import extract_parameters
 from src.sampling.run_sampling import run_sampling
 from src.convert_samples.convert_samples import convert_samples
 from src.convert_samples.write_converted_samples import apply_sampled_values
+from src.convert_samples.write_converted_samples import write_all_samples_to_json_files
 
 def run_process_simulation(
     *,
@@ -123,19 +123,16 @@ def run_process_simulation(
         is_resource_numbers=is_resource_numbers
     )
 
-    #print(converted_samples)
-
-    new_json = apply_sampled_values(
+    write_all_samples_to_json_files(
         data=config,
-        # Feature toggles (default: enabled)
+        samples=samples,
+        is_sobol=is_sobol,
         is_gateway=is_gateway,
-        is_tasks_resources=is_tasks_resources,
-        is_arrival_calendar=is_arrival_calendar,
-        is_resource_calendars=is_resource_calendars,
         is_arrival_distribution=is_arrival_distribution,
+        is_arrival_calendar=is_arrival_calendar,
+        is_tasks_resources=is_tasks_resources,
+        is_resource_calendars=is_resource_calendars,
         is_resource_numbers=is_resource_numbers,
-
-        # Input DataFrames (optional)
         gateways=parameter_tables.get("gateways"),
         gateways_converted=converted_samples.get("gateways"),
         tasks_resources=parameter_tables.get("tasks_resources"),
@@ -147,13 +144,9 @@ def run_process_simulation(
         arrival_distribution_converted=converted_samples.get("arrival_distribution"),
         resource_numbers=parameter_tables.get("resource_numbers"),
         resource_numbers_converted=converted_samples.get("resource_numbers"),
-    )
-
-    def save_json(new_json: dict, path: str = "simulation_output.json") -> None:
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(new_json, f, ensure_ascii=False, indent=2)
-    save_json(new_json, "output_sample_0.json")
-
+        sobol_chunk_size=n_samples,
+        morris_chunk_size=n_trajectories,
+)
 
     # Example: access gateway parameters if needed later
     #print(parameter_tables.get("gateways"))
