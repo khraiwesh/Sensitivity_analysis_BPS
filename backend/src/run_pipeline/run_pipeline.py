@@ -24,6 +24,8 @@ def run_process_simulation(
     calc_second_order: bool = False,
     n_trajectories: int | None = None,
     num_levels: int | None = None,
+    mc_runs: int,
+    cases_list: list[int],
     seed: int | None = None,
 ) -> Dict[str, Any]:
     """
@@ -152,6 +154,8 @@ def run_process_simulation(
     is_sobol=is_sobol,
     problem=problem,
     bpmn_path=bpmn_path,
+    mc_runs=mc_runs,
+    cases_list=cases_list,
     )
 
 
@@ -165,7 +169,7 @@ def run_process_simulation(
     # -------------------------------------------------------------------------
     # 3) RUN BASE PROCESS SIMULATION (Prosimos)
     # -------------------------------------------------------------------------
-    START_ISO = "2023-01-01T00:00:00+02:00"
+    START_ISO = "2026-02-18T00:00:00+02:00"
 
     result = _run_simulation(
         bpmn_path=bpmn_path,

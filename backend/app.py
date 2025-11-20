@@ -1,4 +1,5 @@
 import sys
+import json
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 
@@ -9,11 +10,13 @@ from src.run_pipeline.run_pipeline import run_process_simulation
 app = Flask(__name__)
 CORS(app)
 
+
 def to_bool(v):
     """Coerce incoming form values ('true'/'false'/bool/None) to bool."""
     if isinstance(v, bool):
         return v
     return str(v).strip().lower() in {"1", "true", "yes", "on"}
+
 
 def get_flag(form, key, default=True):
     """Read a boolean analysis flag, defaulting to True if not present."""
@@ -63,12 +66,12 @@ def simulate():
 
         # 3) Dimension flags
         flags = {
-            "is_gateway":             get_flag(request.form, "is_gateway", True),
-            "is_arrival_distribution":get_flag(request.form, "is_arrival_distribution", True),
-            "is_arrival_calendar":    get_flag(request.form, "is_arrival_calendar", True),
-            "is_tasks_resources":     get_flag(request.form, "is_tasks_resources", True),
-            "is_resource_calendars":  get_flag(request.form, "is_resource_calendars", True),
-            "is_resource_numbers":    get_flag(request.form, "is_resource_numbers", True),
+            "is_gateway":              get_flag(request.form, "is_gateway", True),
+            "is_arrival_distribution": get_flag(request.form, "is_arrival_distribution", True),
+            "is_arrival_calendar":     get_flag(request.form, "is_arrival_calendar", True),
+            "is_tasks_resources":      get_flag(request.form, "is_tasks_resources", True),
+            "is_resource_calendars":   get_flag(request.form, "is_resource_calendars", True),
+            "is_resource_numbers":     get_flag(request.form, "is_resource_numbers", True),
         }
 
         # 4) Sensitivity-analysis-specific parameters
@@ -80,8 +83,7 @@ def simulate():
         n_trajectories = None
         num_levels = None
 
-        # Read seed (optional)
-        # Frontend sends seed only if user fills it; we allow empty -> None
+        # Seed (optional)
         seed = None
 
         if is_sobol:
@@ -105,7 +107,7 @@ def simulate():
                 min_value=2,
                 allow_empty=False,
             )
-            # Morris: number of levels (default 6, >1)
+            # Morris: number of levels (default 6, >=4)
             num_levels = get_int_param(
                 request.form,
                 "num_levels",
@@ -125,7 +127,62 @@ def simulate():
                 allow_empty=True,
             )
 
-        # 5) Run simulation (extend your runner to accept these)
+        # 5) Common sensitivity parameters: cases_list and mc_runs
+        # Frontend sends case_counts as JSON string, e.g. "[100, 500, 3000]"
+        raw_cases = request.form.get("cases_list", "").strip()
+        if not raw_cases:
+            # If frontend somehow sends nothing, fall back to [100]
+            cases_list = [100]
+        else:
+            try:
+                tmp = json.loads(raw_cases)
+            except json.JSONDecodeError:
+                raise ValueError(
+                    "case_counts must be a JSON-encoded list of positive integers."
+                )
+
+            if not isinstance(tmp, list) or len(tmp) == 0:
+                raise ValueError(
+                    "case_counts must be a non-empty JSON list of positive integers."
+                )
+
+            cases_list = []
+            for v in tmp:
+                # Accept int or numeric string
+                if isinstance(v, str):
+                    try:
+                        v_int = int(v)
+                    except ValueError:
+                        raise ValueError(
+                            "case_counts must contain only positive integers."
+                        )
+                elif isinstance(v, (int, float)):
+                    v_int = int(v)
+                    if v_int != v:
+                        raise ValueError(
+                            "case_counts values must be integers (no decimals)."
+                        )
+                else:
+                    raise ValueError(
+                        "case_counts must contain only integers or numeric strings."
+                    )
+
+                if v_int <= 0:
+                    raise ValueError(
+                        "case_counts must contain only positive integers."
+                    )
+                cases_list.append(v_int)
+
+        # Number of Monte Carlo Runs (n_mc_runs / mc_runs)
+        mc_runs = get_int_param(
+            request.form,
+            "mc_runs",
+            default=1,
+            min_value=1,
+            allow_empty=False,
+        )
+
+        # 6) Run simulation (runner extended to accept mc_runs and cases_list)
         result = run_process_simulation(
             bpmn_path=bpmn_path,
             json_path=json_path,
@@ -136,6 +193,8 @@ def simulate():
             n_trajectories=n_trajectories,
             num_levels=num_levels,
             seed=seed,
+            mc_runs=mc_runs,
+            cases_list=cases_list,
             **flags,
         )
 

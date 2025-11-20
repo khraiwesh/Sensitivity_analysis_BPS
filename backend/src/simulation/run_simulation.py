@@ -15,13 +15,14 @@ import os
 
 
 def run_simulation(
-    is_sobol,
-    problem,
+    is_sobol: bool,
+    problem: Dict[str, Any],
     bpmn_path: str,
+    cases_list: list[int],
+    mc_runs: int,
     start_iso="2023-01-01T00:00:00+02:00",
-    cases_list=[100],
     disk_format="parquet",  # or "csv"
-    mc_runs=1,
+
 ):
     """
     Discover sample-chunk JSON files and run Prosimos simulations for all
@@ -78,7 +79,7 @@ def simulate_all_samples(
     base_out_dir: str | Path,
     problem: Dict[str, Any],
     chunk_files: Iterable[str | Path],
-    mc_runs: int = 1,
+    mc_runs: int,
     disk_format: str = "parquet",
 ) -> None:
     """

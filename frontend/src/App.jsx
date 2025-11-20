@@ -35,6 +35,12 @@ export default function App() {
   const [nOfTrajectories, setNOfTrajectories] = useState("30"); // n_trajectories
   const [nOfLevels, setNOfLevels] = useState("6"); // num_levels
 
+  // Common sensitivity parameters
+  // Number of cases (comma-separated integers: "100,200,3000")
+  const [caseCounts, setCaseCounts] = useState("100");
+  // Number of Monte Carlo Runs (single positive int)
+  const [nMcRuns, setNMcRuns] = useState("1");
+
   // Seed (optional, default None)
   const [seed, setSeed] = useState(""); // seed
 
@@ -117,8 +123,11 @@ export default function App() {
     let nTraj = null;
     let nLevels = null;
     let seedInt = null;
+    let caseList = null;
+    let nMcRunsInt = null;
 
     try {
+      // Sobol / Morris specific
       if (analysisType === "Sobol") {
         nSamples = parseIntGreaterThanOne(
           nOfSamples,
@@ -135,9 +144,39 @@ export default function App() {
         );
       }
 
+      // Seed (optional)
       if (seed.trim() !== "") {
         seedInt = parseIntGreaterThanOne(seed, "Seed");
       }
+
+      // --- Number of Cases: comma-separated list of positive integers ---
+      const rawCases = caseCounts.trim();
+      if (!rawCases) {
+        throw new Error("Number of Cases cannot be empty.");
+      }
+      const parts = rawCases.split(",").map((s) => s.trim()).filter(Boolean);
+      if (parts.length === 0) {
+        throw new Error(
+          "Number of Cases must contain at least one positive integer."
+        );
+      }
+      const parsedCases = parts.map((p) => {
+        const v = Number(p);
+        if (!Number.isInteger(v) || v <= 0) {
+          throw new Error(
+            "Number of Cases must be a comma-separated list of positive integers (e.g., 100,200,3000)."
+          );
+        }
+        return v;
+      });
+      caseList = parsedCases;
+
+      // --- Number of Monte Carlo Runs: single positive integer ---
+      const mc = Number(nMcRuns);
+      if (!Number.isInteger(mc) || mc <= 0) {
+        throw new Error("Number of Monte Carlo Runs must be a positive integer.");
+      }
+      nMcRunsInt = mc;
     } catch (e) {
       setError(e.message || "Invalid sensitivity analysis parameters.");
       return;
@@ -169,6 +208,12 @@ export default function App() {
       formData.append("n_trajectories", String(nTraj));
       formData.append("num_levels", String(nLevels));
     }
+
+    // Common parameters (both Sobol and Morris)
+    // Number of cases: send as JSON-encoded list
+    formData.append("cases_list", JSON.stringify(caseList));
+    // Number of Monte Carlo runs
+    formData.append("mc_runs", String(nMcRunsInt));
 
     // Optional seed
     if (seedInt !== null) {
@@ -360,6 +405,47 @@ export default function App() {
                   </div>
                 </div>
               )}
+
+              {/* Common sensitivity parameters (both Sobol & Morris) */}
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* Number of Cases */}
+                <div>
+                  <label className="block text-xs font-medium text-gray-700 mb-1">
+                    Number of Cases (comma-separated)
+                  </label>
+                  <input
+                    type="text"
+                    value={caseCounts}
+                    onChange={(e) => setCaseCounts(e.target.value)}
+                    placeholder="e.g. 100 or 100,500,3000"
+                    className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                  <p className="mt-1 text-xs text-gray-500">
+                    Enter one or more positive integers, separated by commas.
+                    Each value will be used as a separate simulation case size
+                    (e.g., 100, 500, 3000).
+                  </p>
+                </div>
+
+                {/* Number of Monte Carlo Runs */}
+                <div>
+                  <label className="block text-xs font-medium text-gray-700 mb-1">
+                    Number of Monte Carlo Runs
+                  </label>
+                  <input
+                    type="number"
+                    min={1}
+                    step={1}
+                    value={nMcRuns}
+                    onChange={(e) => setNMcRuns(e.target.value)}
+                    className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                  <p className="mt-1 text-xs text-gray-500">
+                    Positive integer. For each case size, simulations will be
+                    repeated this many times.
+                  </p>
+                </div>
+              </div>
             </div>
 
             {/* Seed for reproducible results */}
