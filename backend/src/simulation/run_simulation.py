@@ -675,7 +675,6 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int]) -> None:
             group_keys = ["sample_id", "task_name"]
             task_kpi_cols = [
                 "count",
-                "duration_min", "duration_max", "duration_avg", "duration_total",
                 "waiting_min", "waiting_max", "waiting_avg", "waiting_total",
                 "processing_min", "processing_max", "processing_avg", "processing_total",
                 "cycle_min", "cycle_max", "cycle_avg", "cycle_total",
