@@ -4,7 +4,6 @@ from typing import Dict, Any, Iterable, List
 from joblib import Parallel, delayed
 from pathlib import Path
 import pandas as pd
-import numpy as np
 import tempfile
 import shutil
 import json
@@ -12,6 +11,7 @@ import time
 import glob
 import gc
 import os
+import re
 
 
 def run_simulation(
@@ -70,6 +70,9 @@ def run_simulation(
             mc_runs=mc_runs,
             disk_format=disk_format,
         )
+
+    # --- 6) Merge and average out KPIs to single files ---
+    merge_parquet_chunks(is_sobol, cases_list)
 
 
 def simulate_all_samples(
@@ -490,3 +493,226 @@ def kpi_to_dict(kpi) -> dict:
         "count": getattr(kpi, "count", None),
     }
 
+
+def merge_parquet_chunks(is_sobol: bool, cases_list: list[int]) -> None:
+    """
+    Merge per-run chunk parquet/CSV files into averaged KPI tables
+    for each case folder.
+
+    - If is_sobol=True, reads from 'simulation_results/sobol'.
+      Otherwise from 'simulation_results/morris'.
+    - For each <root>/sim_results_<cases>_cases folder:
+        * Collects run_* subfolders.
+        * Concatenates process/tasks/resources/cases chunk files across runs.
+        * Averages KPIs across runs with the following rules:
+            - Cases:    group by (sample_id, case_id), mean(cycle_time_s)
+            - Process:  group by (sample_id, metric),
+                        mean of [min, max, avg, total, count]
+            - Resources:group by (sample_id, resource_name),
+                        mean of [tasks_allocated, available_time_s, utilization]
+            - Tasks:    group by task_name,
+                        mean of the long KPI list you specified.
+        * Writes the averaged DataFrames as parquet files into a
+          'run_avg' folder inside each case folder:
+            - cases_kpis.parquet
+            - process_kpis.parquet
+            - resources_kpis.parquet
+            - tasks_kpis.parquet
+        * If 'run_avg' already exists, it is deleted and recreated.
+    """
+
+    # ---------------- helpers ---------------- #
+
+    def _detect_ext(base: Path) -> str:
+        """Detect file extension ('parquet' or 'csv') in a run_* folder."""
+        if list(base.glob("process_chunk_*.parquet")):
+            return "parquet"
+        if list(base.glob("process_chunk_*.csv")):
+            return "csv"
+        # Default/fallback
+        return "parquet"
+
+    def _sorted_chunk_paths(base: Path, kind: str, ext: str) -> list[Path]:
+        """Return chunk file paths for a kind, sorted by chunk index."""
+        paths = list(base.glob(f"{kind}_chunk_*.{ext}"))
+
+        def idx(p: Path) -> int:
+            m = re.search(r"_chunk_(\d{5})\.", p.name)
+            return int(m.group(1)) if m else 10**9
+
+        return sorted(paths, key=idx)
+
+    def _read_one(path: Path, ext: str) -> pd.DataFrame:
+        if ext == "parquet":
+            return pd.read_parquet(path)
+        return pd.read_csv(path)
+
+    def _concat_kind(base: Path, kind: str, ext: str) -> pd.DataFrame:
+        files = _sorted_chunk_paths(base, kind, ext)
+        if not files:
+            return pd.DataFrame()
+        return pd.concat((_read_one(p, ext) for p in files), ignore_index=True)
+
+    # ---------------- root folder ---------------- #
+
+    root = Path("simulation_results/sobol") if is_sobol else Path("simulation_results/morris")
+
+    if not root.exists():
+        print(f"⚠️ Base folder does not exist: {root}")
+        return
+
+    # ---------------- per-case loop ---------------- #
+
+    for cases in cases_list:
+        folder = root / f"sim_results_{cases}_cases"
+        if not folder.exists():
+            print(f"⚠️ Missing case folder: {folder}")
+            continue
+
+        print(f"📂 Merging runs for {folder}")
+
+        # run_avg folder handling
+        run_avg_dir = folder / "run_avg"
+        if run_avg_dir.exists():
+            shutil.rmtree(run_avg_dir)
+        run_avg_dir.mkdir(parents=True, exist_ok=True)
+
+        # find run_* folders
+        run_dirs = sorted(
+            [d for d in folder.iterdir() if d.is_dir() and re.match(r"run_\d+$", d.name)],
+            key=lambda d: int(d.name.split("_")[1]),
+        )
+        if not run_dirs:
+            print(f"⚠️ No run_* folders found in {folder}")
+            continue
+
+        all_proc, all_tasks, all_res, all_cases = [], [], [], []
+
+        # -------- collect all runs -------- #
+        for rd in run_dirs:
+            run_idx = int(rd.name.split("_")[1])
+            ext = _detect_ext(rd)
+
+            proc = _concat_kind(rd, "process", ext)
+            if not proc.empty:
+                proc.insert(0, "run", run_idx)
+                all_proc.append(proc)
+
+            tsk = _concat_kind(rd, "tasks", ext)
+            if not tsk.empty:
+                tsk.insert(0, "run", run_idx)
+                all_tasks.append(tsk)
+
+            res = _concat_kind(rd, "resources", ext)
+            if not res.empty:
+                res.insert(0, "run", run_idx)
+                all_res.append(res)
+
+            cas = _concat_kind(rd, "cases", ext)
+            if not cas.empty:
+                cas.insert(0, "run", run_idx)
+                all_cases.append(cas)
+
+        if not any([all_proc, all_tasks, all_res, all_cases]):
+            print(f"⚠️ No data found in runs for {folder}")
+            continue
+
+        process_df = pd.concat(all_proc, ignore_index=True) if all_proc else pd.DataFrame()
+        tasks_df = pd.concat(all_tasks, ignore_index=True) if all_tasks else pd.DataFrame()
+        resources_df = pd.concat(all_res, ignore_index=True) if all_res else pd.DataFrame()
+        cases_df = pd.concat(all_cases, ignore_index=True) if all_cases else pd.DataFrame()
+
+        # -------- averaging -------- #
+
+        # df_cases: group by sample_id, case_id; average cycle_time_s
+        if not cases_df.empty:
+            if {"sample_id", "case_id", "cycle_time_s"} <= set(cases_df.columns):
+                cases_kpis = (
+                    cases_df
+                    .groupby(["sample_id", "case_id"], as_index=False)["cycle_time_s"]
+                    .mean()
+                )
+            else:
+                print(f"⚠️ cases_df missing required columns in {folder}, skipping cases_kpis")
+                cases_kpis = pd.DataFrame()
+        else:
+            cases_kpis = pd.DataFrame()
+
+        # df_process: group by sample_id, metric; average min, max, avg, total, count
+        if not process_df.empty:
+            proc_cols = ["min", "max", "avg", "total", "count"]
+            present_proc_cols = [c for c in proc_cols if c in process_df.columns]
+            if {"sample_id", "metric"} <= set(process_df.columns) and present_proc_cols:
+                process_kpis = (
+                    process_df
+                    .groupby(["sample_id", "metric"], as_index=False)[present_proc_cols]
+                    .mean()
+                )
+            else:
+                print(f"⚠️ process_df missing required columns in {folder}, skipping process_kpis")
+                process_kpis = pd.DataFrame()
+        else:
+            process_kpis = pd.DataFrame()
+
+        # df_resources: group by sample_id, resource_name; average tasks_allocated, available_time_s, utilization
+        if not resources_df.empty:
+            res_cols = ["tasks_allocated", "available_time_s", "utilization"]
+            present_res_cols = [c for c in res_cols if c in resources_df.columns]
+            if {"sample_id", "resource_name"} <= set(resources_df.columns) and present_res_cols:
+                resources_kpis = (
+                    resources_df
+                    .groupby(["sample_id", "resource_name"], as_index=False)[present_res_cols]
+                    .mean()
+                )
+            else:
+                print(f"⚠️ resources_df missing required columns in {folder}, skipping resources_kpis")
+                resources_kpis = pd.DataFrame()
+        else:
+            resources_kpis = pd.DataFrame()
+
+        # df_tasks: group by sample_id + task_name; average KPIs
+        if not tasks_df.empty:
+            group_keys = ["sample_id", "task_name"]
+            task_kpi_cols = [
+                "count",
+                "duration_min", "duration_max", "duration_avg", "duration_total",
+                "waiting_min", "waiting_max", "waiting_avg", "waiting_total",
+                "processing_min", "processing_max", "processing_avg", "processing_total",
+                "cycle_min", "cycle_max", "cycle_avg", "cycle_total",
+                "idle_min", "idle_max", "idle_avg", "idle_total",
+                "idle_cycle_min", "idle_cycle_max", "idle_cycle_avg", "idle_cycle_total",
+                "idle_proc_min", "idle_proc_max", "idle_proc_avg", "idle_proc_total",
+            ]
+
+            # keep only columns actually present
+            present_cols = [c for c in task_kpi_cols if c in tasks_df.columns]
+
+            if all(k in tasks_df.columns for k in group_keys) and present_cols:
+                tasks_kpis = (
+                    tasks_df
+                    .groupby(group_keys, as_index=False)[present_cols]
+                    .mean()
+                )
+            else:
+                print(f"⚠️ tasks_df missing required columns in {folder}, skipping tasks_kpis")
+                tasks_kpis = pd.DataFrame()
+        else:
+            tasks_kpis = pd.DataFrame()
+
+
+        # -------- write outputs to run_avg as parquet -------- #
+
+        if not cases_kpis.empty:
+            cases_kpis.to_parquet(run_avg_dir / "cases_kpis.parquet", index=False)
+        if not process_kpis.empty:
+            process_kpis.to_parquet(run_avg_dir / "process_kpis.parquet", index=False)
+        if not resources_kpis.empty:
+            resources_kpis.to_parquet(run_avg_dir / "resources_kpis.parquet", index=False)
+        if not tasks_kpis.empty:
+            tasks_kpis.to_parquet(run_avg_dir / "tasks_kpis.parquet", index=False)
+
+        print(
+            f"✅ Averaged KPIs for {cases} cases → {run_avg_dir} "
+            f"(cases:{len(cases_kpis)}, process:{len(process_kpis)}, "
+            f"resources:{len(resources_kpis)}, tasks:{len(tasks_kpis)})"
+        )
