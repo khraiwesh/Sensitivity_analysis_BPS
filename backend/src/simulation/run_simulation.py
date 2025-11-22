@@ -20,6 +20,7 @@ def run_simulation(
     bpmn_path: str,
     cases_list: list[int],
     mc_runs: int,
+    simulation_results_folder: str,
     start_iso="2023-01-01T00:00:00+02:00",
     disk_format="parquet",  # or "csv"
 
@@ -30,7 +31,10 @@ def run_simulation(
     """
 
     # --- 1) Find chunk JSON files ---
-    input_folder = "samples/sobol" if is_sobol else "samples/morris"
+    if is_sobol:
+        input_folder = os.path.join(simulation_results_folder, "samples", "sobol")
+    else:
+        input_folder = os.path.join(simulation_results_folder, "samples", "morris")
 
     chunk_files = sorted(glob.glob(os.path.join(input_folder, "*.json")))
     if not chunk_files:
@@ -40,17 +44,17 @@ def run_simulation(
     print("First/last:", chunk_files[0], "…", chunk_files[-1])
 
     # --- 2) Resolve paths for BPMN + OUT_DIR ---
-    output_folder = "simulation_results/sobol" if is_sobol else "simulation_results/morris"
+    if is_sobol:
+        output_folder = os.path.join(simulation_results_folder, "simulation_results", "sobol")
+        os.makedirs(output_folder, exist_ok=True)
+    else:
+        output_folder = os.path.join(simulation_results_folder, "simulation_results", "morris")
+        os.makedirs(output_folder, exist_ok=True)
 
     OUT_DIR = Path(output_folder)
     BPMN_PATH = Path(bpmn_path)
 
-    # --- 3) Clean and recreate OUT_DIR ---
-    if OUT_DIR.exists():
-        shutil.rmtree(OUT_DIR)
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-
-    # --- 4) Check problem dict sanity ---
+    # --- 3) Check problem dict sanity ---
     try:
         assert isinstance(problem, dict) and "num_vars" in problem and "names" in problem
     except Exception:
@@ -58,7 +62,7 @@ def run_simulation(
             "Please define `problem = {'num_vars': D, 'names': names, 'bounds': [[0,1]]*D, 'groups': groups}` before running."
         )
 
-    # --- 5) Run for each TOTAL_CASES ---
+    # --- 4) Run for each TOTAL_CASES ---
     for total_cases in cases_list:
         simulate_all_samples(
             total_cases=total_cases,
@@ -71,8 +75,17 @@ def run_simulation(
             disk_format=disk_format,
         )
 
-    # --- 6) Merge and average out KPIs to single files ---
-    merge_parquet_chunks(is_sobol, cases_list)
+    # --- 5) Merge and average out KPIs to single files and save to sensitivity analysis folder ---
+    if is_sobol:
+        sensitivity_analyis_input_folder = os.path.join(simulation_results_folder, "sensitivity_analysis_inputs", "sobol")
+        os.makedirs(sensitivity_analyis_input_folder, exist_ok=True)
+    else:
+        sensitivity_analyis_input_folder = os.path.join(simulation_results_folder, "sensitivity_analysis_inputs", "morris")
+        os.makedirs(sensitivity_analyis_input_folder, exist_ok=True)
+
+    SA_INPUT_DIR = Path(sensitivity_analyis_input_folder)
+
+    merge_parquet_chunks(is_sobol, cases_list, read_dir=OUT_DIR, write_dir=SA_INPUT_DIR)
 
 
 def simulate_all_samples(
@@ -494,14 +507,14 @@ def kpi_to_dict(kpi) -> dict:
     }
 
 
-def merge_parquet_chunks(is_sobol: bool, cases_list: list[int]) -> None:
+def merge_parquet_chunks(is_sobol: bool, cases_list: list[int], read_dir: str | Path, write_dir: str | Path) -> None:
     """
     Merge per-run chunk parquet/CSV files into averaged KPI tables
     for each case folder.
 
     - If is_sobol=True, reads from 'simulation_results/sobol'.
       Otherwise from 'simulation_results/morris'.
-    - For each <root>/sim_results_<cases>_cases folder:
+    - For each <read_dir>/sim_results_<cases>_cases folder:
         * Collects run_* subfolders.
         * Concatenates process/tasks/resources/cases chunk files across runs.
         * Averages KPIs across runs with the following rules:
@@ -553,37 +566,29 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int]) -> None:
             return pd.DataFrame()
         return pd.concat((_read_one(p, ext) for p in files), ignore_index=True)
 
-    # ---------------- root folder ---------------- #
-
-    root = Path("simulation_results/sobol") if is_sobol else Path("simulation_results/morris")
-
-    if not root.exists():
-        print(f"⚠️ Base folder does not exist: {root}")
-        return
-
     # ---------------- per-case loop ---------------- #
 
     for cases in cases_list:
-        folder = root / f"sim_results_{cases}_cases"
-        if not folder.exists():
-            print(f"⚠️ Missing case folder: {folder}")
+        read_folder = read_dir / f"sim_results_{cases}_cases"
+        if not read_folder.exists():
+            print(f"⚠️ Missing case folder: {read_folder}")
             continue
 
-        print(f"📂 Merging runs for {folder}")
+        print(f"📂 Merging runs for {read_folder}")
 
         # run_avg folder handling
-        run_avg_dir = folder / "run_avg"
-        if run_avg_dir.exists():
-            shutil.rmtree(run_avg_dir)
-        run_avg_dir.mkdir(parents=True, exist_ok=True)
+        write_folder = write_dir / "run_avg"
+        if write_folder.exists():
+            shutil.rmtree(write_folder)
+        write_folder.mkdir(parents=True, exist_ok=True)
 
-        # find run_* folders
+        # find run_* read_folders
         run_dirs = sorted(
-            [d for d in folder.iterdir() if d.is_dir() and re.match(r"run_\d+$", d.name)],
+            [d for d in read_folder.iterdir() if d.is_dir() and re.match(r"run_\d+$", d.name)],
             key=lambda d: int(d.name.split("_")[1]),
         )
         if not run_dirs:
-            print(f"⚠️ No run_* folders found in {folder}")
+            print(f"⚠️ No run_* read_folders found in {read_folder}")
             continue
 
         all_proc, all_tasks, all_res, all_cases = [], [], [], []
@@ -614,7 +619,7 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int]) -> None:
                 all_cases.append(cas)
 
         if not any([all_proc, all_tasks, all_res, all_cases]):
-            print(f"⚠️ No data found in runs for {folder}")
+            print(f"⚠️ No data found in runs for {read_folder}")
             continue
 
         process_df = pd.concat(all_proc, ignore_index=True) if all_proc else pd.DataFrame()
@@ -633,7 +638,7 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int]) -> None:
                     .mean()
                 )
             else:
-                print(f"⚠️ cases_df missing required columns in {folder}, skipping cases_kpis")
+                print(f"⚠️ cases_df missing required columns in {read_folder}, skipping cases_kpis")
                 cases_kpis = pd.DataFrame()
         else:
             cases_kpis = pd.DataFrame()
@@ -649,7 +654,7 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int]) -> None:
                     .mean()
                 )
             else:
-                print(f"⚠️ process_df missing required columns in {folder}, skipping process_kpis")
+                print(f"⚠️ process_df missing required columns in {read_folder}, skipping process_kpis")
                 process_kpis = pd.DataFrame()
         else:
             process_kpis = pd.DataFrame()
@@ -665,7 +670,7 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int]) -> None:
                     .mean()
                 )
             else:
-                print(f"⚠️ resources_df missing required columns in {folder}, skipping resources_kpis")
+                print(f"⚠️ resources_df missing required columns in {read_folder}, skipping resources_kpis")
                 resources_kpis = pd.DataFrame()
         else:
             resources_kpis = pd.DataFrame()
@@ -693,7 +698,7 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int]) -> None:
                     .mean()
                 )
             else:
-                print(f"⚠️ tasks_df missing required columns in {folder}, skipping tasks_kpis")
+                print(f"⚠️ tasks_df missing required columns in {read_folder}, skipping tasks_kpis")
                 tasks_kpis = pd.DataFrame()
         else:
             tasks_kpis = pd.DataFrame()
@@ -702,16 +707,16 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int]) -> None:
         # -------- write outputs to run_avg as parquet -------- #
 
         if not cases_kpis.empty:
-            cases_kpis.to_parquet(run_avg_dir / "cases_kpis.parquet", index=False)
+            cases_kpis.to_parquet(write_folder / "cases_kpis.parquet", index=False)
         if not process_kpis.empty:
-            process_kpis.to_parquet(run_avg_dir / "process_kpis.parquet", index=False)
+            process_kpis.to_parquet(write_folder / "process_kpis.parquet", index=False)
         if not resources_kpis.empty:
-            resources_kpis.to_parquet(run_avg_dir / "resources_kpis.parquet", index=False)
+            resources_kpis.to_parquet(write_folder / "resources_kpis.parquet", index=False)
         if not tasks_kpis.empty:
-            tasks_kpis.to_parquet(run_avg_dir / "tasks_kpis.parquet", index=False)
+            tasks_kpis.to_parquet(write_folder / "tasks_kpis.parquet", index=False)
 
         print(
-            f"✅ Averaged KPIs for {cases} cases → {run_avg_dir} "
+            f"✅ Averaged KPIs for {cases} cases → {write_folder} "
             f"(cases:{len(cases_kpis)}, process:{len(process_kpis)}, "
             f"resources:{len(resources_kpis)}, tasks:{len(tasks_kpis)})"
         )

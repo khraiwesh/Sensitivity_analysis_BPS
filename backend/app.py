@@ -1,7 +1,9 @@
 import sys
 import json
+from datetime import datetime
 from flask import Flask, request, jsonify
 from flask_cors import CORS
+import os
 
 # Import from the src/simulation package
 from src.run_pipeline.upload_file_handler import extract_uploaded_files, cleanup_files
@@ -182,6 +184,20 @@ def simulate():
             allow_empty=False,
         )
 
+        simulation_results_folder = request.form.get(
+            "simulation_results_folder", ""
+        ).strip()
+
+        # Prepend the 'output/' directory
+        if simulation_results_folder:
+            simulation_results_folder = os.path.join("output", simulation_results_folder)
+        else:
+            # If empty, assign automatic name inside output/
+            simulation_results_folder = os.path.join(
+                "output",
+                f"Simulation Results {datetime.now().strftime('%Y%m%d_%H%M%S')}"
+            )
+
         # 6) Run simulation (runner extended to accept mc_runs and cases_list)
         result = run_process_simulation(
             bpmn_path=bpmn_path,
@@ -195,6 +211,7 @@ def simulate():
             seed=seed,
             mc_runs=mc_runs,
             cases_list=cases_list,
+            simulation_results_folder=simulation_results_folder,
             **flags,
         )
 

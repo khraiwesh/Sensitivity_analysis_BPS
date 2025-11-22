@@ -44,6 +44,9 @@ export default function App() {
   // Seed (optional, default None)
   const [seed, setSeed] = useState(""); // seed
 
+  // NEW: Folder name to save results
+  const [resultsFolder, setResultsFolder] = useState("");
+
   const pickBPMN = (e) => setBpmnFile(e.target.files?.[0] ?? null);
   const pickJSON = (e) => setJsonFile(e.target.files?.[0] ?? null);
 
@@ -218,6 +221,11 @@ export default function App() {
     // Optional seed
     if (seedInt !== null) {
       formData.append("seed", String(seedInt));
+    }
+
+    // NEW: Optional results folder name
+    if (resultsFolder.trim() !== "") {
+      formData.append("simulation_results_folder", resultsFolder.trim());
     }
 
     try {
@@ -558,6 +566,24 @@ export default function App() {
                     : "Pick exactly one dimension for ‘Within group’."}
                 </div>
               )}
+            </div>
+
+            {/* Results folder input */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Results Folder Name
+              </label>
+              <input
+                type="text"
+                value={resultsFolder}
+                onChange={(e) => setResultsFolder(e.target.value)}
+                placeholder="Optional. e.g. experiment_01"
+                className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+              <p className="mt-1 text-xs text-gray-500">
+                If provided, the backend can use this as the folder name to
+                store sampling and simulation results.
+              </p>
             </div>
 
             {/* Submit */}

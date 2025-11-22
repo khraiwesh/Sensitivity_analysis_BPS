@@ -38,8 +38,7 @@ def write_all_samples_to_json_files(
     resource_numbers_converted: Optional[pd.DataFrame],
     sobol_chunk_size: int,
     morris_chunk_size: int,
-    sobol_folder: str = "samples/sobol",
-    morris_folder: str = "samples/morris",
+    simulation_results_folder: str,
 ) -> List[str]:
     """
     Drive parallel application of sampled parameters and write each chunk of
@@ -52,8 +51,8 @@ def write_all_samples_to_json_files(
     samples : np.ndarray
         Global sample matrix (M x D) from Sobol or Morris.
     is_sobol : bool
-        If True, writes to `sobol_folder` and uses `sobol_chunk_size`.
-        If False, writes to `morris_folder` and uses `morris_chunk_size`.
+        If True, writes to `sobol` and uses `sobol_chunk_size`.
+        If False, writes to `morris` and uses `morris_chunk_size`.
     *_converted : DataFrame, optional
         Final long-format parameter tables filtered by sample
         (gateways, tasks_resources, calendars, arrival_dist, resource_numbers).
@@ -63,19 +62,19 @@ def write_all_samples_to_json_files(
     List[str]
         List of paths to the JSON files written to disk.
     """
+    # Create SA-specific output folder inside results folder
+    if is_sobol:
+        folder = os.path.join(simulation_results_folder, "samples", "sobol")
+        os.makedirs(folder, exist_ok=True)
+    else:
+        folder = os.path.join(simulation_results_folder, "samples", "morris")
+        os.makedirs(folder, exist_ok=True)
+
     n_samples = samples.shape[0]
     CHUNK_SIZE = sobol_chunk_size if is_sobol else morris_chunk_size
     total_chunks = math.ceil(n_samples / CHUNK_SIZE)
 
     files_written: List[str] = []
-
-    # Determine which folder to clean based on sampling method
-    folder = sobol_folder if is_sobol else morris_folder
-
-    # Clean and recreate only that folder
-    if os.path.exists(folder):
-        shutil.rmtree(folder)
-    os.makedirs(folder, exist_ok=True)
 
     # Global progress bar over chunks
     global_pbar = tqdm(

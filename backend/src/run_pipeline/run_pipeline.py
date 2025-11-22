@@ -1,5 +1,6 @@
 from typing import Dict, Any
 import json
+import os
 from prosimos.simulation_engine import run_simulation as _run_simulation
 
 from src.extract_parameters.extract_parameters import extract_parameters
@@ -26,6 +27,7 @@ def run_process_simulation(
     num_levels: int | None = None,
     mc_runs: int,
     cases_list: list[int],
+    simulation_results_folder: str,
     seed: int | None = None,
 ) -> Dict[str, Any]:
     """
@@ -52,6 +54,15 @@ def run_process_simulation(
           "max_cycle_time": float
         }
     """
+
+    # --- Ensure results folder is unique and create it ---
+    if os.path.exists(simulation_results_folder):
+        # This will be caught in Flask and returned as {"error": "..."}
+        raise ValueError(
+            f"Results folder '{simulation_results_folder}' already exists. "
+            "Please choose a different name."
+        )
+    os.makedirs(simulation_results_folder, exist_ok=False)
 
     # --- Build SA context from flags
     dims_map = {
@@ -148,23 +159,17 @@ def run_process_simulation(
         resource_numbers_converted=converted_samples.get("resource_numbers"),
         sobol_chunk_size=n_samples,
         morris_chunk_size=n_trajectories,
+        simulation_results_folder=simulation_results_folder,
     )
     
     run_simulation(
-    is_sobol=is_sobol,
-    problem=problem,
-    bpmn_path=bpmn_path,
-    mc_runs=mc_runs,
-    cases_list=cases_list,
+        is_sobol=is_sobol,
+        problem=problem,
+        bpmn_path=bpmn_path,
+        mc_runs=mc_runs,
+        cases_list=cases_list,
+        simulation_results_folder=simulation_results_folder,
     )
-
-
-    # Example: access gateway parameters if needed later
-    #print(parameter_tables.get("gateways"))
-    #print(parameter_tables.get("tasks_resources"))
-
-    # (Later we will do sampling here)
-    # -------------------------------------------------------------------------
 
     # -------------------------------------------------------------------------
     # 3) RUN BASE PROCESS SIMULATION (Prosimos)

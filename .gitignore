@@ -8,8 +8,5 @@ frontend/node_modules/
 .DS_Store
 Thumbs.db
 
-# samples
-backend/samples/
-
-# simulation results
-backend/simulation_results
+# output files
+backend/output
