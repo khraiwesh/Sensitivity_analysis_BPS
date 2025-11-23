@@ -240,7 +240,7 @@ def get_latest_simulation_folder(base_dir="output"):
 
     candidates = [
         p for p in base.iterdir()
-        if p.is_dir() and p.name.startswith("Simulation Results")
+        if p.is_dir()
     ]
 
     if not candidates:
@@ -250,7 +250,6 @@ def get_latest_simulation_folder(base_dir="output"):
     candidates.sort(key=lambda p: p.stat().st_mtime, reverse=True)
     return candidates[0].name
 
-
 @app.route("/sensitivity-analysis", methods=["POST"])
 def sensitivity_analysis():
     try:
@@ -259,6 +258,7 @@ def sensitivity_analysis():
         run_folder = data.get("run_folder", "").strip()
         kpi = data.get("kpi", "").strip()
         stat_type = data.get("stat_type", "").strip()
+        output_folder = data.get("output_folder", "").strip()
 
         if not kpi:
             return jsonify({"error": "Missing parameter: kpi"}), 400
@@ -270,7 +270,7 @@ def sensitivity_analysis():
             run_folder = get_latest_simulation_folder()
             print("Auto-selected latest simulation folder:", run_folder)
 
-        # Build the folder path
+        # Build the input folder path
         base_output = Path("output")
         sa_dir = base_output / run_folder / "sensitivity_analysis_inputs"
 
@@ -320,12 +320,28 @@ def sensitivity_analysis():
         with open(config_files[0], "r") as f:
             sa_config = json.load(f)
 
+        # Build output path for sensitivity analysis outputs
+        is_sobol = sa_config["is_sobol"]
+        if is_sobol:
+            output_dir = base_output / run_folder / "sensitivity_analysis_outputs" / "sobol"
+        else:
+            output_dir = base_output / run_folder / "sensitivity_analysis_outputs" / "morris"
+
+        if output_folder:
+            output_folder = os.path.join(output_dir, output_folder)
+        else:
+            output_folder = os.path.join(
+                output_dir,
+                f"Simulation Results {datetime.now().strftime('%Y%m%d_%H%M%S')}"
+            )
+
         # Call your analysis runner
         result = run_sensitivity_analysis(
             kpi=kpi,
             stat_type=stat_type,
             process_kpis=process_kpis,
             sa_config=sa_config,
+            output_folder=output_folder,
         )
 
         return jsonify(result), 200

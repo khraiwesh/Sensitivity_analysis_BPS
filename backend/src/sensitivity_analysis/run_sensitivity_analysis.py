@@ -1,8 +1,11 @@
+from pathlib import Path
+import json
+import numpy as np
+import pandas as pd
+
 from src.sensitivity_analysis.read_sa_inputs import read_sa_inputs
 from src.sensitivity_analysis.run_sobol_analysis import run_sobol_analysis
 from src.sensitivity_analysis.run_morris_analysis import run_morris_analysis
-
-import pandas as pd
 
 
 def run_sensitivity_analysis(
@@ -10,9 +13,11 @@ def run_sensitivity_analysis(
     stat_type: str,
     process_kpis: pd.DataFrame,
     sa_config: dict,
+    output_folder: Path,
 ) -> dict:
     """
-    Run sensitivity analysis for a selected KPI and statistic.
+    Run sensitivity analysis for a selected KPI and statistic and
+    save the analysis results as JSON files in the given output folder.
 
     Parameters
     ----------
@@ -31,16 +36,38 @@ def run_sensitivity_analysis(
     sa_config : dict
         JSON configuration dictionary controlling sensitivity analysis.
 
+    output_folder : Path
+        Folder where the sensitivity analysis JSON files will be written.
+
     Returns
     -------
     dict
-        JSON-serializable dictionary containing:
+        JSON-serializable dictionary containing a summary:
         - "kpi": str
         - "stat_type": str
         - "n_samples": int
-        - "values": list of {"sample_id": int, stat_type: float}
-        - "sa_settings": dict with problem/is_sobol/... (without raw samples)
+        - "is_sobol": bool
+        - "output_folder": str
+        - "files_written": list[str]
     """
+
+    # Helper: recursively convert numpy types to JSON-serializable objects
+    def _to_serializable(obj):
+        if isinstance(obj, pd.DataFrame):
+            return obj.to_dict(orient="records")
+        if isinstance(obj, np.ndarray):
+            return obj.tolist()
+        if isinstance(obj, (np.floating, np.integer)):
+            return obj.item()
+        if isinstance(obj, dict):
+            return {k: _to_serializable(v) for k, v in obj.items()}
+        if isinstance(obj, (list, tuple)):
+            return [_to_serializable(v) for v in obj]
+        return obj
+        
+    # Ensure output folder exists
+    output_folder = Path(output_folder)
+    output_folder.mkdir(parents=True, exist_ok=True)
 
     # Step 1: filter KPI data and parse SA configuration
     df_output_metric, config_values = read_sa_inputs(
@@ -51,6 +78,7 @@ def run_sensitivity_analysis(
     )
 
     is_sobol = config_values["is_sobol"]
+    files_written = []
 
     if is_sobol:
         sobol_results_first_and_total_order, sobol_results_second_order = run_sobol_analysis(
@@ -59,9 +87,21 @@ def run_sensitivity_analysis(
             problem=config_values["problem"],
             calc_second_order=config_values["calc_second_order"],
             cases_list=config_values["cases_list"],
-            )
+        )
         print(sobol_results_first_and_total_order)
         print(sobol_results_second_order)
+
+        # Save Sobol results to JSON
+        sobol_first_total_path = output_folder / "sobol_first_and_total_order.json"
+        sobol_second_path = output_folder / "sobol_second_order.json"
+
+        with open(sobol_first_total_path, "w") as f:
+            json.dump(_to_serializable(sobol_results_first_and_total_order), f, indent=2)
+        with open(sobol_second_path, "w") as f:
+            json.dump(_to_serializable(sobol_results_second_order), f, indent=2)
+
+        files_written.extend([str(sobol_first_total_path), str(sobol_second_path)])
+
     else:
         morris_results_first_order = run_morris_analysis(
             stat_type=stat_type,
@@ -75,8 +115,19 @@ def run_sensitivity_analysis(
         )
         print(morris_results_first_order)
 
+        # Save Morris results to JSON
+        morris_path = output_folder / "morris_first_order.json"
+        with open(morris_path, "w") as f:
+            json.dump(_to_serializable(morris_results_first_order), f, indent=2)
 
-    # config_values contains: problem, is_sobol, calc_second_order,
-    # samples (np.ndarray), conf_level, num_levels, seed
+        files_written.append(str(morris_path))
 
-    return None
+    # Summary result back to the API caller
+    return {
+        "kpi": kpi,
+        "stat_type": stat_type,
+        "n_samples": int(len(df_output_metric)),
+        "is_sobol": bool(is_sobol),
+        "output_folder": str(output_folder),
+        "files_written": files_written,
+    }

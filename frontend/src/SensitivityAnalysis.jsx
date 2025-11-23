@@ -3,6 +3,7 @@ import { useState } from "react";
 export default function SensitivityAnalysis() {
   // User gives the simulation results folder name (optional)
   const [runFolderName, setRunFolderName] = useState("");
+  const [outputFolderName, setOutputFolderName] = useState("");
   const [kpi, setKpi] = useState("cycle_time");
   const [statType, setStatType] = useState("avg");
   const [loading, setLoading] = useState(false);
@@ -16,6 +17,8 @@ export default function SensitivityAnalysis() {
     const payload = {
       // Optional, backend uses latest Simulation Results if empty
       run_folder: runFolderName.trim(),
+      // Optional, backend can use default output folder if empty
+      output_folder: outputFolderName.trim(),
       kpi,
       stat_type: statType,
     };
@@ -40,6 +43,7 @@ export default function SensitivityAnalysis() {
       const data = await resp.json();
       setResult(data);
     } catch (e) {
+      // @ts-expect-error
       setError(e.message || "Something went wrong while running analysis.");
     } finally {
       setLoading(false);
@@ -69,6 +73,25 @@ export default function SensitivityAnalysis() {
           <strong>most recent</strong> simulation results folder and reads its{" "}
           <code className="font-mono">sensitivity_analysis_inputs</code>{" "}
           contents.
+        </p>
+      </div>
+
+      {/* Sensitivity Analysis Outputs folder name (optional) */}
+      <div>
+        <label className="block text-sm font-medium text-gray-700 mb-2">
+          Sensitivity Analysis Outputs Folder Name (optional)
+        </label>
+        <input
+          type="text"
+          value={outputFolderName}
+          onChange={(e) => setOutputFolderName(e.target.value)}
+          placeholder='e.g. "Sensitivity Analysis 20251123_171500" or leave empty for default'
+          className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        />
+        <p className="mt-1 text-xs text-gray-500">
+          Enter only the folder name the backend should use for writing
+          sensitivity analysis results. If left empty, the backend will use its
+          default naming scheme.
         </p>
       </div>
 
