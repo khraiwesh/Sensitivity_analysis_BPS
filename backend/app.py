@@ -203,6 +203,15 @@ def simulate():
                 f"Simulation Results {datetime.now().strftime('%Y%m%d_%H%M%S')}"
             )
 
+        # Abort if such folder already exists
+        if os.path.exists(simulation_results_folder):
+            return jsonify({
+                "error": (
+                    f'Simulation results folder "{simulation_results_folder}" already exists. '
+                    f'Please choose another name.'
+                )
+            }), 400
+
         # 6) Run simulation (runner extended to accept mc_runs and cases_list)
         result = run_process_simulation(
             bpmn_path=bpmn_path,
@@ -277,9 +286,39 @@ def sensitivity_analysis():
         if not sa_dir.exists():
             return jsonify({"error": f"sensitivity_analysis_inputs not found at {sa_dir}"}), 400
 
-        # Recursively gather all parquet + sa_config.json files
-        parquet_files = list(sa_dir.rglob("process_kpis_*.parquet"))
+        # Gather sa_config.json file
         config_files = list(sa_dir.rglob("sa_config.json"))
+
+        # Load sa_config.json
+        with open(config_files[0], "r") as f:
+            sa_config = json.load(f)
+
+        # Build output path for sensitivity analysis outputs
+        is_sobol = sa_config["is_sobol"]
+        if is_sobol:
+            output_dir = base_output / run_folder / "sensitivity_analysis_outputs" / "sobol"
+        else:
+            output_dir = base_output / run_folder / "sensitivity_analysis_outputs" / "morris"
+
+        if output_folder:
+            output_folder = os.path.join(output_dir, output_folder)
+        else:
+            output_folder = os.path.join(
+                output_dir,
+                f"Simulation Results {datetime.now().strftime('%Y%m%d_%H%M%S')}"
+            )
+
+        # Abort if such folder already exists
+        if os.path.exists(output_folder):
+            return jsonify({
+                "error": (
+                    f'Sensitivity analysis results folder "{output_folder}" already exists. '
+                    f'Please choose another name.'
+                )
+            }), 400
+        
+        # Recursively gather all parquet files
+        parquet_files = list(sa_dir.rglob("process_kpis_*.parquet"))
 
         if not parquet_files:
             return jsonify({"error": "No process_kpis_*.parquet found inside sensitivity_analysis_inputs"}), 400
@@ -315,25 +354,6 @@ def sensitivity_analysis():
 
         # Concat all process_kpis
         process_kpis = pd.concat(parquet_files_processed, ignore_index=True)
-
-        # Load sa_config.json
-        with open(config_files[0], "r") as f:
-            sa_config = json.load(f)
-
-        # Build output path for sensitivity analysis outputs
-        is_sobol = sa_config["is_sobol"]
-        if is_sobol:
-            output_dir = base_output / run_folder / "sensitivity_analysis_outputs" / "sobol"
-        else:
-            output_dir = base_output / run_folder / "sensitivity_analysis_outputs" / "morris"
-
-        if output_folder:
-            output_folder = os.path.join(output_dir, output_folder)
-        else:
-            output_folder = os.path.join(
-                output_dir,
-                f"Simulation Results {datetime.now().strftime('%Y%m%d_%H%M%S')}"
-            )
 
         # Call your analysis runner
         result = run_sensitivity_analysis(
