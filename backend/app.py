@@ -5,6 +5,8 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 import os
 import pandas as pd
+from pathlib import Path
+import re
 
 # Import from the src/simulation package
 from src.run_pipeline.upload_file_handler import extract_uploaded_files, cleanup_files
@@ -228,64 +230,104 @@ def simulate():
         cleanup_files(bpmn_path, json_path)
 
 
+def get_latest_simulation_folder(base_dir="output"):
+    """
+    Returns the latest folder in ./output named 'Simulation Results YYYYMMDD_HHMMSS'
+    """
+    base = Path(base_dir)
+    if not base.exists():
+        raise ValueError("Output directory does not exist.")
+
+    candidates = [
+        p for p in base.iterdir()
+        if p.is_dir() and p.name.startswith("Simulation Results")
+    ]
+
+    if not candidates:
+        raise ValueError("No simulation results folder found inside output/")
+
+    # Sort by modification time descending
+    candidates.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+    return candidates[0].name
+
+
 @app.route("/sensitivity-analysis", methods=["POST"])
 def sensitivity_analysis():
     try:
-        # 1) Get uploaded files
-        process_kpis_file = request.files.get("process_kpis")
-        sa_config_file = request.files.get("sa_config")
+        data = request.get_json(force=True)
 
-        if process_kpis_file is None:
-            return jsonify({"error": "Missing file: process_kpis"}), 400
-        if sa_config_file is None:
-            return jsonify({"error": "Missing file: sa_config"}), 400
-
-        # 2) Get form fields
-        kpi = request.form.get("kpi", "").strip()
-        stat_type = request.form.get("stat_type", "").strip()
+        run_folder = data.get("run_folder", "").strip()
+        kpi = data.get("kpi", "").strip()
+        stat_type = data.get("stat_type", "").strip()
 
         if not kpi:
             return jsonify({"error": "Missing parameter: kpi"}), 400
         if not stat_type:
             return jsonify({"error": "Missing parameter: stat_type"}), 400
 
-        # 3) Enforce exact filenames (as you wanted)
-        if process_kpis_file.filename != "process_kpis.parquet":
-            return (
-                jsonify(
-                    {
-                        "error": "process_kpis file must be named exactly 'process_kpis.parquet'"
-                    }
-                ),
-                400,
-            )
+        # If no folder given → choose latest simulation results automatically
+        if not run_folder:
+            run_folder = get_latest_simulation_folder()
+            print("Auto-selected latest simulation folder:", run_folder)
 
-        if sa_config_file.filename != "sa_config.json":
-            return (
-                jsonify(
-                    {
-                        "error": "sa_config file must be named exactly 'sa_config.json'"
-                    }
-                ),
-                400,
-            )
+        # Build the folder path
+        base_output = Path("output")
+        sa_dir = base_output / run_folder / "sensitivity_analysis_inputs"
 
-        # 4) Read Parquet into a DataFrame
-        #    Note: this assumes pyarrow or fastparquet is installed.
-        process_kpis_df = pd.read_parquet(process_kpis_file)
+        if not sa_dir.exists():
+            return jsonify({"error": f"sensitivity_analysis_inputs not found at {sa_dir}"}), 400
 
-        # 5) Read JSON config into a dict
-        sa_config = json.load(sa_config_file.stream)
+        # Recursively gather all parquet + sa_config.json files
+        parquet_files = list(sa_dir.rglob("process_kpis_*.parquet"))
+        config_files = list(sa_dir.rglob("sa_config.json"))
 
-        # 6) Call the sensitivity analysis runner
+        if not parquet_files:
+            return jsonify({"error": "No process_kpis_*.parquet found inside sensitivity_analysis_inputs"}), 400
+        if not config_files:
+            return jsonify({"error": "No sa_config.json found inside sensitivity_analysis_inputs"}), 400
+
+        parquet_files_processed = []
+
+        for pfile in parquet_files:
+            # Read parquet
+            df = pd.read_parquet(pfile)
+
+            # Drop 'count' if present
+            if "count" in df.columns:
+                df = df.drop(columns=["count"])
+
+            # Extract case number from filename
+            # Example filenames:
+            #   process_kpis_100_cases.parquet
+            #   process_kpis_3000_cases.parquet
+            # Regex: find a group of digits between underscores
+            match = re.search(r"process_kpis_(\d+)_cases", pfile.stem)
+            if not match:
+                raise ValueError(f"Could not extract num_cases from filename: {pfile.name}")
+
+            num_cases = int(match.group(1))
+
+            # Add the num_cases column
+            df["num_cases"] = num_cases
+
+            # Accumulate
+            parquet_files_processed.append(df)
+
+        # Concat all process_kpis
+        process_kpis = pd.concat(parquet_files_processed, ignore_index=True)
+
+        # Load sa_config.json
+        with open(config_files[0], "r") as f:
+            sa_config = json.load(f)
+
+        # Call your analysis runner
         result = run_sensitivity_analysis(
             kpi=kpi,
             stat_type=stat_type,
-            process_kpis=process_kpis_df,
+            process_kpis=process_kpis,
             sa_config=sa_config,
         )
 
-        # 7) Return whatever run_sensitivity_analysis produced
         return jsonify(result), 200
 
     except Exception as e:

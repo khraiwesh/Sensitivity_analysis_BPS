@@ -11,26 +11,36 @@ def read_sa_inputs(kpi, stat_type, process_kpis, sa_config):
     kpi : str
         KPI / metric name (e.g., "cycle_time").
     stat_type : str
-        One of: {"min", "max", "avg", "total"}
+        One of: {"min", "max", "avg", "total"}.
     process_kpis : pd.DataFrame
-        Dataframe containing KPI statistics per sample.
+        Dataframe containing KPI statistics per sample/case.
+        Must contain at least:
+            ["num_cases", "sample_id", "metric", "min", "max", "avg", "total"].
     sa_config : dict
         Sensitivity analysis configuration dictionary loaded from JSON.
 
     Returns
     -------
     df_output_metric : pd.DataFrame
-        Columns: ["sample_id", stat_type]
+        Columns: ["num_cases", "sample_id", stat_type]
 
     config_values : dict
-        Dictionary with parsed SA parameters:
-            - problem
-            - is_sobol
-            - calc_second_order
-            - samples (np.ndarray)
-            - conf_level
-            - num_levels
-            - seed
+        If is_sobol is True:
+            {
+                "problem": ...,
+                "is_sobol": True,
+                "calc_second_order": ...
+            }
+
+        If is_sobol is False:
+            {
+                "problem": ...,
+                "is_sobol": False,
+                "samples": np.ndarray,
+                "conf_level": ...,
+                "num_levels": ...,
+                "seed": ...
+            }
     """
 
     # ---------------------------
@@ -39,7 +49,7 @@ def read_sa_inputs(kpi, stat_type, process_kpis, sa_config):
     if not isinstance(process_kpis, pd.DataFrame):
         raise TypeError("process_kpis must be a pandas DataFrame")
 
-    required_cols = {"sample_id", "metric", "min", "max", "avg", "total"}
+    required_cols = {"num_cases", "sample_id", "metric", "min", "max", "avg", "total"}
     missing = required_cols - set(process_kpis.columns)
     if missing:
         raise ValueError(f"process_kpis DataFrame missing columns: {missing}")
@@ -51,9 +61,8 @@ def read_sa_inputs(kpi, stat_type, process_kpis, sa_config):
     if df_metric.empty:
         raise ValueError(f"No rows found for metric '{kpi}' in process_kpis DataFrame")
 
-    df_output_metric = df_metric[["sample_id", stat_type]].copy()
-
-    # 🔥 Reset index
+    # Exactly three columns in the end
+    df_output_metric = df_metric[["num_cases", "sample_id", stat_type]].copy()
     df_output_metric = df_output_metric.reset_index(drop=True)
 
     # ---------------------------
@@ -62,53 +71,75 @@ def read_sa_inputs(kpi, stat_type, process_kpis, sa_config):
     if not isinstance(sa_config, dict):
         raise TypeError("sa_config must be a dict loaded from JSON.")
 
-    # Mandatory keys — raise error if missing
-    required_config = [
-        "problem",
-        "is_sobol",
-        "calc_second_order",
-        "samples",
-        "conf_level",
-        "num_levels",
-        "seed"
-    ]
-
-    for key in required_config:
+    # We always need at least these two
+    base_required = ["problem", "is_sobol","cases_list"]
+    for key in base_required:
         if key not in sa_config:
             raise ValueError(f"sa_config missing required key: '{key}'")
 
-    # Extract config values
     problem = sa_config["problem"]
     is_sobol = bool(sa_config["is_sobol"])
-    calc_second_order = bool(sa_config["calc_second_order"])
-    conf_level = (sa_config["conf_level"])
-    num_levels = sa_config["num_levels"]
-    seed = sa_config["seed"]
+    cases_list = sa_config["cases_list"]
 
-    # Convert samples → numpy array
-    samples_raw = sa_config["samples"]
-    samples = np.array(samples_raw, dtype=float)
+    # Branch on is_sobol and build DIFFERENT config dicts
+    if is_sobol:
+        # ----- Sobol: only these keys are required and returned -----
+        required_config = [
+            "problem",
+            "is_sobol",
+            "cases_list",
+            "calc_second_order",
+        ]
+        for key in required_config:
+            if key not in sa_config:
+                raise ValueError(f"sa_config missing required key for Sobol: '{key}'")
 
+        calc_second_order = bool(sa_config["calc_second_order"])
+
+        config_values = {
+            "problem": problem,
+            "is_sobol": True,
+            "cases_list": cases_list,
+            "calc_second_order": calc_second_order,
+        }
+
+    else:
+        # ----- Non-Sobol (e.g. Morris): these keys are required and returned -----
+        required_config = [
+            "problem",
+            "is_sobol",
+            "cases_list",
+            "samples",
+            "conf_level",
+            "num_levels",
+            "seed",
+        ]
+        for key in required_config:
+            if key not in sa_config:
+                raise ValueError(f"sa_config missing required key for non-Sobol: '{key}'")
+
+        samples_raw = sa_config["samples"]
+        samples = np.array(samples_raw, dtype=float)
+
+        conf_level = sa_config["conf_level"]
+        num_levels = sa_config["num_levels"]
+        seed = sa_config["seed"]
+
+        config_values = {
+            "problem": problem,
+            "is_sobol": False,
+            "cases_list": cases_list,
+            "samples": samples,
+            "conf_level": conf_level,
+            "num_levels": num_levels,
+            "seed": seed,
+        }
+
+    # Debug print if you want
+    """
     print("\n=== SA Config Loaded ===")
-    print("problem:", problem)
-    print("is_sobol:", is_sobol)
-    print("calc_second_order:", calc_second_order)
-    print("conf_level:", conf_level)
-    print("num_levels:", num_levels)
-    print("seed:", seed)
-    print("samples:", samples)
-
-    # ---------------------------
-    # Return both outputs
-    # ---------------------------
-    config_values = {
-        "problem": problem,
-        "is_sobol": is_sobol,
-        "calc_second_order": calc_second_order,
-        "samples": samples,
-        "conf_level": conf_level,
-        "num_levels": num_levels,
-        "seed": seed
-    }
+    print(config_values)
+    print(df_output_metric)
+    """
 
     return df_output_metric, config_values

@@ -758,13 +758,13 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int], read_dir: str | 
         # -------- write outputs to run_avg as parquet -------- #
 
         if not cases_kpis.empty:
-            cases_kpis.to_parquet(write_folder / "cases_kpis.parquet", index=False)
+            cases_kpis.to_parquet(write_folder / f"cases_kpis_{cases}_cases.parquet", index=False)
         if not process_kpis.empty:
-            process_kpis.to_parquet(write_folder / "process_kpis.parquet", index=False)
+            process_kpis.to_parquet(write_folder / f"process_kpis_{cases}_cases.parquet", index=False)
         if not resources_kpis.empty:
-            resources_kpis.to_parquet(write_folder / "resources_kpis.parquet", index=False)
+            resources_kpis.to_parquet(write_folder / f"resources_kpis_{cases}_cases.parquet", index=False)
         if not tasks_kpis.empty:
-            tasks_kpis.to_parquet(write_folder / "tasks_kpis.parquet", index=False)
+            tasks_kpis.to_parquet(write_folder / f"tasks_kpis_{cases}_cases.parquet", index=False)
 
         print(
             f"✅ Averaged KPIs for {cases} cases → {write_folder} "
