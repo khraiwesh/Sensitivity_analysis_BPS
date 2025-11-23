@@ -628,7 +628,7 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int], read_dir: str | 
         print(f"📂 Merging runs for {read_folder}")
 
         # run_avg folder handling
-        write_folder = write_dir / "run_avg"
+        write_folder = write_dir / f"run_avg_{cases}_cases"
         if write_folder.exists():
             shutil.rmtree(write_folder)
         write_folder.mkdir(parents=True, exist_ok=True)
