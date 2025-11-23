@@ -4,6 +4,7 @@ from typing import Dict, Any, Iterable, List
 from joblib import Parallel, delayed
 from pathlib import Path
 import pandas as pd
+import numpy as np
 import tempfile
 import shutil
 import json
@@ -21,6 +22,10 @@ def run_simulation(
     cases_list: list[int],
     mc_runs: int,
     simulation_results_folder: str,
+    samples: list | None = None,
+    calc_second_order: bool | None = None,
+    num_levels: int | None = None,
+    seed: int | None = None,
     start_iso="2023-01-01T00:00:00+02:00",
     disk_format="parquet",  # or "csv"
 
@@ -86,6 +91,52 @@ def run_simulation(
     SA_INPUT_DIR = Path(sensitivity_analyis_input_folder)
 
     merge_parquet_chunks(is_sobol, cases_list, read_dir=OUT_DIR, write_dir=SA_INPUT_DIR)
+
+    # --- 6) Create and save sensitivity-analysis config dictionary ---
+    # Rule: If is_sobol -> samples, num_levels, seed, conf_level = None
+    #       If not sobol -> calc_second_order = None
+
+    def _make_json_safe(x):
+        """Convert numpy arrays, numpy ints, etc. into JSON serializable objects."""
+        if isinstance(x, np.ndarray):
+            return x.tolist()
+        if isinstance(x, (np.integer, np.floating)):
+            return float(x) if isinstance(x, np.floating) else int(x)
+        if isinstance(x, dict):
+            return {k: _make_json_safe(v) for k, v in x.items()}
+        if isinstance(x, (list, tuple)):
+            return [_make_json_safe(v) for v in x]
+        return x
+
+    if is_sobol:
+        sa_config = {
+            "is_sobol": is_sobol,
+            "cases_list": cases_list,
+            "problem": problem,
+            "calc_second_order": calc_second_order,
+            "samples": None,
+            "num_levels": None,
+            "seed": None,
+            "conf_level": None,
+        }
+    else:
+        sa_config = {
+            "is_sobol": is_sobol,
+            "cases_list": cases_list,
+            "problem": problem,
+            "calc_second_order": None,
+            "samples": _make_json_safe(samples),
+            "num_levels": num_levels,
+            "seed": seed,
+            "conf_level": 0.95,
+        }
+
+    # Save dictionary
+    sa_config_path = SA_INPUT_DIR / "sa_config.json"
+    with open(sa_config_path, "w") as f:
+        json.dump(sa_config, f, indent=2)
+
+    print(f"SA configuration saved to: {sa_config_path}")
 
 
 def simulate_all_samples(

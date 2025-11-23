@@ -169,6 +169,10 @@ def run_process_simulation(
         mc_runs=mc_runs,
         cases_list=cases_list,
         simulation_results_folder=simulation_results_folder,
+        samples=samples,
+        num_levels=num_levels,
+        calc_second_order=calc_second_order,
+        seed=seed,
     )
 
     # -------------------------------------------------------------------------
