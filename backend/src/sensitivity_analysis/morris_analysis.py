@@ -3,7 +3,7 @@ import pandas as pd
 from SALib.analyze import morris as morris_analyze
 
 
-def run_morris_analysis(
+def morris_analysis(
     stat_type: str,
     df_output_metric: pd.DataFrame,
     problem: dict,

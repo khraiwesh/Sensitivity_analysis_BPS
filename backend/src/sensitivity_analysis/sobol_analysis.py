@@ -3,7 +3,7 @@ import pandas as pd
 from SALib.analyze import sobol as sobol_analyze
 
 
-def run_sobol_analysis(
+def sobol_analysis(
     stat_type: str,
     df_output_metric: pd.DataFrame,
     problem: dict,
