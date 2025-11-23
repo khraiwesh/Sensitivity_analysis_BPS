@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 
 from src.sensitivity_analysis.read_sa_inputs import read_sa_inputs
-from src.sensitivity_analysis.run_sobol_analysis import run_sobol_analysis
-from src.sensitivity_analysis.run_morris_analysis import run_morris_analysis
+from src.sensitivity_analysis.sobol_analysis import sobol_analysis
+from src.sensitivity_analysis.morris_analysis import morris_analysis
 
 
 def run_sensitivity_analysis(
@@ -81,15 +81,13 @@ def run_sensitivity_analysis(
     files_written = []
 
     if is_sobol:
-        sobol_results_first_and_total_order, sobol_results_second_order = run_sobol_analysis(
+        sobol_results_first_and_total_order, sobol_results_second_order = sobol_analysis(
             stat_type=stat_type,
             df_output_metric=df_output_metric,
             problem=config_values["problem"],
             calc_second_order=config_values["calc_second_order"],
             cases_list=config_values["cases_list"],
         )
-        print(sobol_results_first_and_total_order)
-        print(sobol_results_second_order)
 
         # Save Sobol results to JSON
         sobol_first_total_path = output_folder / "sobol_first_and_total_order.json"
@@ -103,7 +101,7 @@ def run_sensitivity_analysis(
         files_written.extend([str(sobol_first_total_path), str(sobol_second_path)])
 
     else:
-        morris_results_first_order = run_morris_analysis(
+        morris_results_first_order = morris_analysis(
             stat_type=stat_type,
             df_output_metric=df_output_metric,
             problem=config_values["problem"],
@@ -113,7 +111,6 @@ def run_sensitivity_analysis(
             seed=config_values["seed"],
             cases_list=config_values["cases_list"],
         )
-        print(morris_results_first_order)
 
         # Save Morris results to JSON
         morris_path = output_folder / "morris_first_order.json"
