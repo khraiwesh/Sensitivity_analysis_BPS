@@ -4,10 +4,13 @@ from datetime import datetime
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import os
+import pandas as pd
 
 # Import from the src/simulation package
 from src.run_pipeline.upload_file_handler import extract_uploaded_files, cleanup_files
 from src.run_pipeline.run_pipeline import run_process_simulation
+from src.sensitivity_analysis.run_sensitivity_analysis import run_sensitivity_analysis
+
 
 app = Flask(__name__)
 CORS(app)
@@ -223,6 +226,70 @@ def simulate():
 
     finally:
         cleanup_files(bpmn_path, json_path)
+
+
+@app.route("/sensitivity-analysis", methods=["POST"])
+def sensitivity_analysis():
+    try:
+        # 1) Get uploaded files
+        process_kpis_file = request.files.get("process_kpis")
+        sa_config_file = request.files.get("sa_config")
+
+        if process_kpis_file is None:
+            return jsonify({"error": "Missing file: process_kpis"}), 400
+        if sa_config_file is None:
+            return jsonify({"error": "Missing file: sa_config"}), 400
+
+        # 2) Get form fields
+        kpi = request.form.get("kpi", "").strip()
+        stat_type = request.form.get("stat_type", "").strip()
+
+        if not kpi:
+            return jsonify({"error": "Missing parameter: kpi"}), 400
+        if not stat_type:
+            return jsonify({"error": "Missing parameter: stat_type"}), 400
+
+        # 3) Enforce exact filenames (as you wanted)
+        if process_kpis_file.filename != "process_kpis.parquet":
+            return (
+                jsonify(
+                    {
+                        "error": "process_kpis file must be named exactly 'process_kpis.parquet'"
+                    }
+                ),
+                400,
+            )
+
+        if sa_config_file.filename != "sa_config.json":
+            return (
+                jsonify(
+                    {
+                        "error": "sa_config file must be named exactly 'sa_config.json'"
+                    }
+                ),
+                400,
+            )
+
+        # 4) Read Parquet into a DataFrame
+        #    Note: this assumes pyarrow or fastparquet is installed.
+        process_kpis_df = pd.read_parquet(process_kpis_file)
+
+        # 5) Read JSON config into a dict
+        sa_config = json.load(sa_config_file.stream)
+
+        # 6) Call the sensitivity analysis runner
+        result = run_sensitivity_analysis(
+            kpi=kpi,
+            stat_type=stat_type,
+            process_kpis=process_kpis_df,
+            sa_config=sa_config,
+        )
+
+        # 7) Return whatever run_sensitivity_analysis produced
+        return jsonify(result), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 
 @app.route("/health")
