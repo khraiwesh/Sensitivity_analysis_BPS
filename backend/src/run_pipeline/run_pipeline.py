@@ -64,6 +64,43 @@ def run_process_simulation(
         )
     os.makedirs(simulation_results_folder, exist_ok=False)
 
+    def _safe(x):
+        """Make values JSON serializable."""
+        if isinstance(x, Path):
+            return str(x)
+        if isinstance(x, (np.integer, int)):
+            return int(x)
+        if isinstance(x, (np.floating, float)):
+            return float(x)
+        if isinstance(x, (list, tuple)):
+            return [_safe(v) for v in x]
+        if isinstance(x, dict):
+            return {k: _safe(v) for k, v in x.items()}
+        return x
+
+    user_config = {
+        "is_sobol": is_sobol,
+        "is_groups": is_groups,
+        "is_gateway": is_gateway,
+        "is_arrival_distribution": is_arrival_distribution,
+        "is_arrival_calendar": is_arrival_calendar,
+        "is_tasks_resources": is_tasks_resources,
+        "is_resource_calendars": is_resource_calendars,
+        "is_resource_numbers": is_resource_numbers,
+        "n_samples": n_samples,
+        "calc_second_order": calc_second_order,
+        "n_trajectories": n_trajectories,
+        "num_levels": num_levels,
+        "mc_runs": mc_runs,
+        "cases_list": cases_list,
+        "simulation_results_folder": simulation_results_folder,
+        "seed": seed,
+    }
+
+    with open(os.path.join(simulation_results_folder, "user_config.json"), "w") as f:
+        json.dump(user_config, f, indent=2)
+    print(f"Saved all configuration input to {simulation_results_folder}\\user_config.json")
+
     # --- Build SA context from flags
     dims_map = {
         "is_gateway": is_gateway,
