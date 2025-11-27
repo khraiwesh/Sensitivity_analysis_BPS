@@ -4,7 +4,8 @@ import pandas as pd
 
 def build_base_calendar() -> pd.DataFrame:
     """
-    Build a base calendar covering Monday–Sunday, 06:00–22:00 in 1-hour slots.
+    Build a base calendar covering Monday–Sunday, 00:00–24:00 in 1-hour slots.
+    For the final slot (23:00), endTime becomes "23:59:59.999000".
 
     Returns
     -------
@@ -20,9 +21,14 @@ def build_base_calendar() -> pd.DataFrame:
     slot_id = 1
 
     for day in day_order:
-        for hour in range(6, 22):  # 06:00 up to 22:00
+        for hour in range(0, 24):  # 00:00 to 23:00
             begin_time = f"{hour:02}:00:00"
-            end_time = f"{hour + 1:02}:00:00"
+
+            if hour == 23:
+                end_time = "23:59:59.999000"
+            else:
+                end_time = f"{hour + 1:02}:00:00"
+
             base_calendar.append({
                 "slot_id": slot_id,
                 "day": day,
