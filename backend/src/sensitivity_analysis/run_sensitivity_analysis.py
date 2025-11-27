@@ -69,6 +69,17 @@ def run_sensitivity_analysis(
     output_folder = Path(output_folder)
     output_folder.mkdir(parents=True, exist_ok=True)
 
+    # Dump minimal configuration into user_config.json
+    user_config = {
+        "kpi": kpi,
+        "stat_type": stat_type,
+    }
+
+    config_path = output_folder / "user_config.json"
+    with open(config_path, "w") as f:
+        json.dump(user_config, f, indent=2)
+    print(f"Sensitivity-analysis config saved to {user_config}")
+
     # Step 1: filter KPI data and parse SA configuration
     df_output_metric, config_values = read_sa_inputs(
         kpi=kpi,
