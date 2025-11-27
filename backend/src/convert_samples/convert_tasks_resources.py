@@ -173,10 +173,6 @@ def uniforms_to_distributions_task_resources(
             base = expon(loc=minimum, scale=scale)
             tr_samples_inverse[:, j] = trunc_ppf(ucol, base, p2, p3)
 
-        else:
-            # unknown -> pass-through
-            tr_samples_inverse[:, j] = ucol
-
     return tr_samples_inverse, tr_names
 
 
