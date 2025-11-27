@@ -33,6 +33,8 @@ def extract_parameters(
     """
 
     parameter_tables = {}
+    extract_tasks_resources_warning = None
+    extract_arrival_distribution_warning = None
 
     # ---- Gateways ----
     if is_gateway:
@@ -59,7 +61,7 @@ def extract_parameters(
         )
 
     if is_arrival_distribution:
-        parameter_tables["arrival_distribution"] = extract_arrival_distribution(config)
+        parameter_tables["arrival_distribution"], extract_arrival_distribution_warning = extract_arrival_distribution(config)
 
     if is_resource_numbers:
         parameter_tables["resource_numbers"] = extract_resource_numbers(config)
@@ -73,4 +75,4 @@ def extract_parameters(
         print("No resource_calendars table found or it is empty.")
     '''
 
-    return parameter_tables, extract_tasks_resources_warning
+    return parameter_tables, extract_tasks_resources_warning, extract_arrival_distribution_warning

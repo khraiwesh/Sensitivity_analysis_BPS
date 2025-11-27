@@ -6,7 +6,8 @@ import numpy as np
 from pathlib import Path
 
 from src.extract_parameters.extract_parameters import extract_parameters
-from src.extract_parameters.write_tasks_resources_warning_file import write_tasks_resources_warning_file
+from src.extract_parameters.write_distributions_warning_files import write_tasks_resources_warning_file
+from src.extract_parameters.write_distributions_warning_files import write_arrival_distribution_warning_file
 from src.sampling.run_sampling import run_sampling
 from src.convert_samples.convert_samples import convert_samples
 from src.convert_samples.write_converted_samples import write_all_samples_to_json_files
@@ -136,7 +137,7 @@ def run_process_simulation(
     # -------------------------------------------------------------------------
     # 2) EXTRACT PARAMETER TABLES
     # -------------------------------------------------------------------------
-    parameter_tables, extract_tasks_resources_warning = extract_parameters(
+    parameter_tables, extract_tasks_resources_warning, extract_arrival_distribution_warning = extract_parameters(
         config,
         is_gateway=is_gateway,
         is_arrival_distribution=is_arrival_distribution,
@@ -147,10 +148,14 @@ def run_process_simulation(
         seed=seed
     )
 
-    # Write tasks-resources warning to file (if any)
+    # Write tasks-resources and arrival-distribution warnings to files (if any)
     # -------------------------------------------------------------------------
-    warning_path = Path(simulation_results_folder) / "extract_tasks_resources_warning.txt"
-    write_tasks_resources_warning_file(extract_tasks_resources_warning, warning_path)
+    if extract_tasks_resources_warning:
+        warning_path_tr = Path(simulation_results_folder) / "extract_tasks_resources_warning.txt"
+        write_tasks_resources_warning_file(extract_tasks_resources_warning, warning_path_tr)
+    if extract_arrival_distribution_warning:
+        warning_path_ad = Path(simulation_results_folder) / "extract_arrival_distribution_warning.txt"
+        write_arrival_distribution_warning_file(extract_arrival_distribution_warning, warning_path_ad)
 
     merged_parameters, problem, samples = run_sampling(
         parameter_tables,

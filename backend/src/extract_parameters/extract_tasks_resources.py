@@ -1,7 +1,7 @@
 from typing import Any, Dict, List
 import pandas as pd
 
-def extract_tasks_resources(data: Dict[str, Any]) -> pd.DataFrame:
+def extract_tasks_resources(data: Dict[str, Any]) -> tuple[pd.DataFrame, dict]:
     """
     Extract task–resource distributions from parsed JSON config.
 

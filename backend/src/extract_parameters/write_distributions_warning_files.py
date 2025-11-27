@@ -1,8 +1,10 @@
 from pathlib import Path
+from typing import Optional, Dict, Any
+
 
 def write_tasks_resources_warning_file(
     warning_dict: dict,
-    output_path: Path
+    warning_path: Path
 ) -> None:
     """
     Creates a detailed warning file for task–resource parameter issues.
@@ -19,7 +21,7 @@ def write_tasks_resources_warning_file(
             ]
         }
 
-    output_path : Path
+    warning_path : Path
         Full path to the file to write (e.g. simulation_results_folder / "warnings_tasks_resources.txt")
     """
 
@@ -84,8 +86,59 @@ def write_tasks_resources_warning_file(
         )
 
     # Write file
-    output_path = Path(output_path)
-    with open(output_path, "w") as f:
+    warning_path = Path(warning_path)
+    with open(warning_path, "w") as f:
         f.write("\n".join(warning_lines) + "\n")
 
-    print(f"[extract_tasks_resources] Warning written to {output_path}\n")
+    print(f"[extract_tasks_resources] Warning written to {warning_path}\n")
+
+
+def write_arrival_distribution_warning_file(
+    warning: Optional[Dict[str, Any]],
+    warning_path: Path
+) -> None:
+    """
+    Writes a human-readable arrival-distribution warning file.
+
+    Parameters
+    ----------
+    warning : dict | None
+        The warning dictionary returned by extract_arrival_distribution().
+        If None, a generic "no warning" file is written.
+
+    warning_path : Path
+        File path where the text warning will be written.
+    """
+
+    dist_name = warning.get("distribution_name")
+    status = warning.get("status")
+    message = warning.get("message", "")
+
+    # Build text
+    header = (
+        "ARRIVAL DISTRIBUTION WARNING\n"
+        "----------------------------\n"
+    )
+
+    body_lines = [
+        f"Distribution name: {dist_name}",
+        f"Status:            {status}",
+        "",
+        f"{message}",
+        "",
+    ]
+
+    # If fixed distribution → include fixed value
+    if status == "fixed_value" and "fixed_value" in warning:
+        body_lines.append(
+            f"Fixed value:       {warning['fixed_value']}"
+        )
+
+    # Final text
+    text = header + "\n".join(body_lines) + "\n"
+
+    # Write to file
+    with open(warning_path, "w") as f:
+        f.write(text)
+
+    print(f"[arrival_distribution] Warning written to {warning_path}")
