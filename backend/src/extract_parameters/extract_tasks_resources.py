@@ -74,6 +74,26 @@ def extract_tasks_resources(data: Dict[str, Any]) -> pd.DataFrame:
 
     if df.empty:
         return df
+    
+    # --- Inform about fixed distributions before dropping them ---
+    total = len(df)
+    fixed_mask = df["distribution_name"] == "fix"
+    n_fixed = int(fixed_mask.sum())
+    pct_fixed = (n_fixed / total * 100.0) if total > 0 else 0.0
+
+    print(
+        f"\n[tasks_resources] {n_fixed}/{total} "
+        f"({pct_fixed:.1f}%) task–resource distributions are 'fix' "
+        f"and will be excluded from sensitivity analysis.\n"
+    )
+
+    extract_tasks_resources_warning =  {
+        "n_fixed": n_fixed,
+        "total": total,
+        "pct_fixed": pct_fixed,
+    }
+    # If you want this in the frontend, propagate `n_fixed` and `pct_fixed`
+    # via the API that calls this function.
 
     # remove fixed distributions — constant => not part of SA
     df = df[df["distribution_name"] != "fix"].reset_index(drop=True)
@@ -82,4 +102,4 @@ def extract_tasks_resources(data: Dict[str, Any]) -> pd.DataFrame:
     for col in ["parameter_1", "parameter_2", "parameter_3", "parameter_4"]:
         df[col] = pd.to_numeric(df[col], errors="coerce")
 
-    return df
+    return df, extract_tasks_resources_warning

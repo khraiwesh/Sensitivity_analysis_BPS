@@ -135,7 +135,7 @@ def run_process_simulation(
     # -------------------------------------------------------------------------
     # 2) EXTRACT PARAMETER TABLES
     # -------------------------------------------------------------------------
-    parameter_tables = extract_parameters(
+    parameter_tables, extract_tasks_resources_warning = extract_parameters(
         config,
         is_gateway=is_gateway,
         is_arrival_distribution=is_arrival_distribution,
@@ -145,6 +145,34 @@ def run_process_simulation(
         is_resource_numbers=is_resource_numbers,
         seed=seed
     )
+
+    # Write tasks-resources warning to file (if any)
+    # -------------------------------------------------------------------------
+    warning_path = os.path.join(simulation_results_folder, "extract_tasks_resources_warning.txt")
+
+    if extract_tasks_resources_warning:
+        n_fixed = extract_tasks_resources_warning.get("n_fixed", 0)
+        total = extract_tasks_resources_warning.get("total", 0)
+        pct_fixed = extract_tasks_resources_warning.get("pct_fixed", 0.0)
+
+        warning_text = (
+            "TASK–RESOURCE PARAMETER EXTRACTION WARNING\n"
+            "-----------------------------------------\n"
+            f"Total task–resource distributions: {total}\n"
+            f"Fixed distributions ignored:       {n_fixed}\n"
+            f"Percentage fixed:                  {pct_fixed:.2f}%\n\n"
+            "Note: Fixed ('fix') task–resource distributions are excluded "
+            "from sensitivity analysis because they contain no stochastic variability.\n"
+        )
+
+        with open(warning_path, "w") as f:
+            f.write(warning_text)
+
+        print(f"[extract_parameters] Warning written to {warning_path}")
+    else:
+        # Still create an empty file for transparency (optional)
+        with open(warning_path, "w") as f:
+            f.write("No task–resource warnings.\n")
 
     merged_parameters, problem, samples = run_sampling(
         parameter_tables,

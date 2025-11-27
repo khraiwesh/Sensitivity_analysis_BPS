@@ -40,7 +40,7 @@ def extract_parameters(
 
     
     if is_tasks_resources:
-        parameter_tables["tasks_resources"] = extract_tasks_resources(config)
+        parameter_tables["tasks_resources"], extract_tasks_resources_warning = extract_tasks_resources(config)
 
     if is_arrival_calendar or is_resource_calendars:
         parameter_tables["base_calendar"] = build_calendar_with_neighbors()
@@ -73,4 +73,4 @@ def extract_parameters(
         print("No resource_calendars table found or it is empty.")
     '''
 
-    return parameter_tables
+    return parameter_tables, extract_tasks_resources_warning
