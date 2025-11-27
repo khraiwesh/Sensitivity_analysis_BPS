@@ -193,21 +193,24 @@ def simulate():
             "simulation_results_folder", ""
         ).strip()
 
-        # Prepend the 'output/' directory
+        # Base directory for simulation + sensitivity analysis
+        base_output = os.path.join("output", "simulation_and_sensitivity_analysis_outputs")
+
+        # If user gives a name, prepend the base path
         if simulation_results_folder:
-            simulation_results_folder = os.path.join("output", simulation_results_folder)
+            simulation_results_folder = os.path.join(base_output, simulation_results_folder)
         else:
-            # If empty, assign automatic name inside output/
+            # Auto-generate if user didn't provide a name
             simulation_results_folder = os.path.join(
-                "output",
-                f"Simulation Results {datetime.now().strftime('%Y%m%d_%H%M%S')}"
+                base_output,
+                f"Simulation and Sensitivity Analysis Results {datetime.now().strftime('%Y%m%d_%H%M%S')}"
             )
 
         # Abort if such folder already exists
         if os.path.exists(simulation_results_folder):
             return jsonify({
                 "error": (
-                    f'Simulation results folder "{simulation_results_folder}" already exists. '
+                    f'Simulation and sensitivity analysis results folder "{simulation_results_folder}" already exists. '
                     f'Please choose another name.'
                 )
             }), 400
@@ -239,9 +242,9 @@ def simulate():
         cleanup_files(bpmn_path, json_path)
 
 
-def get_latest_simulation_folder(base_dir="output"):
+def get_latest_simulation_folder(base_dir="output/simulation_and_sensitivity_analysis_outputs"):
     """
-    Returns the latest folder in ./output named 'Simulation Results YYYYMMDD_HHMMSS'
+    Returns the latest folder in ./output/simulation_and_sensitivity_analysis_outputs
     """
     base = Path(base_dir)
     if not base.exists():
@@ -280,7 +283,7 @@ def sensitivity_analysis():
             print("Auto-selected latest simulation folder:", run_folder)
 
         # Build the input folder path
-        base_output = Path("output")
+        base_output = Path("output/simulation_and_sensitivity_analysis_outputs")
         sa_dir = base_output / run_folder / "sensitivity_analysis_inputs"
 
         if not sa_dir.exists():
@@ -305,7 +308,7 @@ def sensitivity_analysis():
         else:
             output_folder = os.path.join(
                 output_dir,
-                f"Simulation Results {datetime.now().strftime('%Y%m%d_%H%M%S')}"
+                f"Sensitivity Analysis Results {datetime.now().strftime('%Y%m%d_%H%M%S')}"
             )
 
         # Abort if such folder already exists
