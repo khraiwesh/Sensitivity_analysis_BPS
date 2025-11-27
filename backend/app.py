@@ -8,10 +8,10 @@ import pandas as pd
 from pathlib import Path
 import re
 
-# Import from the src/simulation package
 from src.run_pipeline.upload_file_handler import extract_uploaded_files, cleanup_files
 from src.run_pipeline.run_pipeline import run_process_simulation
 from src.sensitivity_analysis.run_sensitivity_analysis import run_sensitivity_analysis
+from src.simod.run_simod import run_simod
 
 
 app = Flask(__name__)
@@ -361,6 +361,54 @@ def sensitivity_analysis():
             stat_type=stat_type,
             process_kpis=process_kpis,
             sa_config=sa_config,
+            output_folder=output_folder,
+        )
+
+        return jsonify(result), 200
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    
+
+@app.route("/simod", methods=["POST"])
+def simod():
+    """
+    Handle SIMOD model discovery requests.
+    Expects three uploaded files:
+      - train_csv  (CSV)
+      - test_csv   (CSV)
+      - config_yml (YAML)
+
+    Saves them under:
+      output/simod_outputs/SIMOD YYYYMMDD_HHMMSS/
+    and passes their paths + output folder to run_simod().
+    """
+    try:
+        train_file = request.files.get("train_csv")
+        test_file = request.files.get("test_csv")
+        config_file = request.files.get("config_yml")
+
+        if not train_file or not train_file.filename:
+            return jsonify({"error": "Missing train_csv file."}), 400
+        if not test_file or not test_file.filename:
+            return jsonify({"error": "Missing test_csv file."}), 400
+        if not config_file or not config_file.filename:
+            return jsonify({"error": "Missing config_yml file."}), 400
+
+        # Build output folder name, but don't create it here
+        base_output = Path("output") / "simod_outputs"
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        output_folder = base_output / f"SIMOD {timestamp}"
+
+        output_folder = Path(output_folder)
+        if output_folder.exists():
+            raise ValueError(f'Output folder "{output_folder}" already exists.')
+
+        # Pass raw files + folder target into run_simod
+        result = run_simod(
+            train_file=train_file,
+            test_file=test_file,
+            config_file=config_file,
             output_folder=output_folder,
         )
 
