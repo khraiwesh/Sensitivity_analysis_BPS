@@ -31,7 +31,16 @@ def extract_tasks_resources(data: Dict[str, Any]) -> pd.DataFrame:
         ["name", "type", "task_id", "resource_id",
          "distribution_name", "parameter_1", "parameter_2",
          "parameter_3", "parameter_4"]
-        One row per resource distribution. Filters out 'fix' distributions.
+        One row per resource distribution. Filters out all distributions except gamma, norm, lognorm, expon and uniform.
+    Warning dict example:
+        {
+            "total": 42,
+            "distributions": [
+                {"name": "fix", "count": 10, "pct": 23.8},
+                {"name": "triang", "count": 5, "pct": 11.9},
+                {"name": "exponnorm", "count": 2, "pct": 4.8}
+            ]
+        }
     """
     columns = [
         "name", "type", "task_id", "resource_id",
@@ -73,30 +82,44 @@ def extract_tasks_resources(data: Dict[str, Any]) -> pd.DataFrame:
     df = pd.DataFrame(rows, columns=columns)
 
     if df.empty:
-        return df
-    
-    # --- Inform about fixed distributions before dropping them ---
+        return df, {"total": 0, "distributions": []}
+
+    # --- Inform about not allowed distributions before dropping them ---
     total = len(df)
-    fixed_mask = df["distribution_name"] == "fix"
-    n_fixed = int(fixed_mask.sum())
-    pct_fixed = (n_fixed / total * 100.0) if total > 0 else 0.0
 
-    print(
-        f"\n[tasks_resources] {n_fixed}/{total} "
-        f"({pct_fixed:.1f}%) task–resource distributions are 'fix' "
-        f"and will be excluded from sensitivity analysis.\n"
-    )
+    # Allowed SA distributions
+    allowed = {"gamma", "norm", "expon", "lognorm", "uniform"}
 
-    extract_tasks_resources_warning =  {
-        "n_fixed": n_fixed,
+    # Count only distributions *not* in allowed like fix or triang
+    unsupported_dist_counts = df.loc[
+        ~df["distribution_name"].isin(allowed),
+        "distribution_name"
+    ].value_counts()
+
+    unsupported_dist_list = []
+
+    for dist_name, count in unsupported_dist_counts.items():
+        pct = (count / total * 100.0) if total > 0 else 0.0
+        unsupported_dist_list.append({
+            "name": str(dist_name),
+            "count": int(count),
+            "pct": pct,
+        })
+
+    # --- Backend warnings ---
+    print("\n[tasks_resources] Fixed/Unsupported distributions found BEFORE filtering:")
+    for entry in unsupported_dist_list:
+        print(f"  - {entry['name']}: {entry['count']}/{total} ({entry['pct']:.1f}%)\n")
+
+    # Unified warning structure
+    extract_tasks_resources_warning = {
         "total": total,
-        "pct_fixed": pct_fixed,
+        "distributions": unsupported_dist_list,
     }
-    # If you want this in the frontend, propagate `n_fixed` and `pct_fixed`
-    # via the API that calls this function.
 
     # remove fixed distributions — constant => not part of SA
-    df = df[df["distribution_name"] != "fix"].reset_index(drop=True)
+    # remove unsupported distributions such as triang. 
+    df = df[df["distribution_name"].isin(allowed)].reset_index(drop=True)
 
     # convert parameters to numbers
     for col in ["parameter_1", "parameter_2", "parameter_3", "parameter_4"]:

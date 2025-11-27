@@ -6,6 +6,7 @@ import numpy as np
 from pathlib import Path
 
 from src.extract_parameters.extract_parameters import extract_parameters
+from src.extract_parameters.write_tasks_resources_warning_file import write_tasks_resources_warning_file
 from src.sampling.run_sampling import run_sampling
 from src.convert_samples.convert_samples import convert_samples
 from src.convert_samples.write_converted_samples import write_all_samples_to_json_files
@@ -148,31 +149,8 @@ def run_process_simulation(
 
     # Write tasks-resources warning to file (if any)
     # -------------------------------------------------------------------------
-    warning_path = os.path.join(simulation_results_folder, "extract_tasks_resources_warning.txt")
-
-    if extract_tasks_resources_warning:
-        n_fixed = extract_tasks_resources_warning.get("n_fixed", 0)
-        total = extract_tasks_resources_warning.get("total", 0)
-        pct_fixed = extract_tasks_resources_warning.get("pct_fixed", 0.0)
-
-        warning_text = (
-            "TASK–RESOURCE PARAMETER EXTRACTION WARNING\n"
-            "-----------------------------------------\n"
-            f"Total task–resource distributions: {total}\n"
-            f"Fixed distributions ignored:       {n_fixed}\n"
-            f"Percentage fixed:                  {pct_fixed:.2f}%\n\n"
-            "Note: Fixed ('fix') task–resource distributions are excluded "
-            "from sensitivity analysis because they contain no stochastic variability.\n"
-        )
-
-        with open(warning_path, "w") as f:
-            f.write(warning_text)
-
-        print(f"[extract_parameters] Warning written to {warning_path}")
-    else:
-        # Still create an empty file for transparency (optional)
-        with open(warning_path, "w") as f:
-            f.write("No task–resource warnings.\n")
+    warning_path = Path(simulation_results_folder) / "extract_tasks_resources_warning.txt"
+    write_tasks_resources_warning_file(extract_tasks_resources_warning, warning_path)
 
     merged_parameters, problem, samples = run_sampling(
         parameter_tables,
