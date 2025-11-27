@@ -36,10 +36,7 @@ def run_simulation(
     """
 
     # --- 1) Find chunk JSON files ---
-    if is_sobol:
-        input_folder = os.path.join(simulation_results_folder, "samples", "sobol")
-    else:
-        input_folder = os.path.join(simulation_results_folder, "samples", "morris")
+    input_folder = os.path.join(simulation_results_folder, "samples")
 
     chunk_files = sorted(glob.glob(os.path.join(input_folder, "*.json")))
     if not chunk_files:
@@ -49,12 +46,8 @@ def run_simulation(
     print("First/last:", chunk_files[0], "…", chunk_files[-1])
 
     # --- 2) Resolve paths for BPMN + OUT_DIR ---
-    if is_sobol:
-        output_folder = os.path.join(simulation_results_folder, "simulation_results", "sobol")
-        os.makedirs(output_folder, exist_ok=True)
-    else:
-        output_folder = os.path.join(simulation_results_folder, "simulation_results", "morris")
-        os.makedirs(output_folder, exist_ok=True)
+    output_folder = os.path.join(simulation_results_folder, "simulation_results")
+    os.makedirs(output_folder, exist_ok=True)
 
     OUT_DIR = Path(output_folder)
     BPMN_PATH = Path(bpmn_path)
@@ -81,12 +74,8 @@ def run_simulation(
         )
 
     # --- 5) Merge and average out KPIs to single files and save to sensitivity analysis folder ---
-    if is_sobol:
-        sensitivity_analyis_input_folder = os.path.join(simulation_results_folder, "sensitivity_analysis_inputs", "sobol")
-        os.makedirs(sensitivity_analyis_input_folder, exist_ok=True)
-    else:
-        sensitivity_analyis_input_folder = os.path.join(simulation_results_folder, "sensitivity_analysis_inputs", "morris")
-        os.makedirs(sensitivity_analyis_input_folder, exist_ok=True)
+    sensitivity_analyis_input_folder = os.path.join(simulation_results_folder, "sensitivity_analysis_inputs")
+    os.makedirs(sensitivity_analyis_input_folder, exist_ok=True)
 
     SA_INPUT_DIR = Path(sensitivity_analyis_input_folder)
 

@@ -63,12 +63,8 @@ def write_all_samples_to_json_files(
         List of paths to the JSON files written to disk.
     """
     # Create SA-specific output folder inside results folder
-    if is_sobol:
-        folder = os.path.join(simulation_results_folder, "samples", "sobol")
-        os.makedirs(folder, exist_ok=True)
-    else:
-        folder = os.path.join(simulation_results_folder, "samples", "morris")
-        os.makedirs(folder, exist_ok=True)
+    folder = os.path.join(simulation_results_folder, "samples")
+    os.makedirs(folder, exist_ok=True)
 
     n_samples = samples.shape[0]
     CHUNK_SIZE = sobol_chunk_size if is_sobol else morris_chunk_size

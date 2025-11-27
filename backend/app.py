@@ -297,11 +297,7 @@ def sensitivity_analysis():
             sa_config = json.load(f)
 
         # Build output path for sensitivity analysis outputs
-        is_sobol = sa_config["is_sobol"]
-        if is_sobol:
-            output_dir = base_output / run_folder / "sensitivity_analysis_outputs" / "sobol"
-        else:
-            output_dir = base_output / run_folder / "sensitivity_analysis_outputs" / "morris"
+        output_dir = base_output / run_folder / "sensitivity_analysis_outputs"
 
         if output_folder:
             output_folder = os.path.join(output_dir, output_folder)
