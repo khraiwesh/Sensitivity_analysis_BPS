@@ -1,7 +1,8 @@
-import numpy as np
-import pandas as pd
 from decimal import Decimal, ROUND_HALF_UP
 from typing import Tuple, Sequence
+import pandas as pd
+import numpy as np
+
 
 def convert_arrival_calendar(
     samples: np.ndarray,
