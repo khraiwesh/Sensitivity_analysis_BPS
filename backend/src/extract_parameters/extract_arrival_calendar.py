@@ -1,32 +1,47 @@
-import pandas as pd
 from typing import Dict, Any, List, Set
+import pandas as pd
 import numpy as np
+
 
 def extract_arrival_calendar(
     data: Dict[str, Any],
     base_calendar: pd.DataFrame,
     seed: int | None = None,
-) -> pd.DataFrame | None:
+) -> pd.DataFrame:
     """
-    Extract arrival-time calendar slots based on 'arrival_time_calendar'
-    in the configuration JSON.
+    Extract a single arrival-time calendar definition and compute its peel order.
 
-    Expected JSON structure:
-    ------------------------
-    data["arrival_time_calendar"] = [
-        {
-            "from": "MONDAY",
-            "to": "FRIDAY",      # optional, defaults to 'from'
-            "beginTime": "09:00:00",
-            "endTime": "17:00:00"
-        },
-        ...
-    ]
+    This function:
+      1. Reads `data["arrival_time_calendar"]`, which is expected to be a list
+         of period dictionaries with 'from', 'to' (optional), 'beginTime',
+         and 'endTime'.
+      2. Maps these periods onto slot IDs from `base_calendar`.
+      3. Builds a one-row DataFrame describing this arrival calendar with
+         columns:
+           - 'name'          : fixed identifier "ac_1",
+           - 'type'          : "arrival_calendar",
+           - 'slots'         : sorted, unique list of slot_ids,
+           - 'working_hours' : number of slots.
+      4. Calls `compute_peel_order_arrival_calendar` to add a 'peel_order'
+         column using the 24-phase peeling logic.
+
+    Parameters
+    ----------
+    data : Dict[str, Any]
+        JSON-like configuration containing an 'arrival_time_calendar' entry.
+    base_calendar : pd.DataFrame
+        Base calendar with columns ['slot_id', 'day', 'beginTime', 'endTime'].
+    seed : int | None, optional
+        Optional random seed passed through to the peeling logic for
+        reproducible peel orders.
 
     Returns
     -------
-    pd.DataFrame or None
-        Columns: ["name", "type", "slots", "working_hours"]
+    pd.DataFrame
+        Arrival calendar table with columns:
+        ['name', 'type', 'slots', 'working_hours', 'peel_order'].
+        If no slots are matched, 'slots' will be empty and
+        'working_hours' will be 0.
     """
 
     DAY_ORDER = ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY",
@@ -69,22 +84,26 @@ def extract_arrival_calendar(
 
     return df
 
+
 # --------------------------------
 # Neighbor map: base_calendar -> {slot_id: set(neighbor_slots)}
 # --------------------------------
 def build_neighbor_map(base_calendar: pd.DataFrame) -> Dict[int, Set[int]]:
     """
-    Build a neighbor map from the base calendar.
+    Build a slot-to-neighbors map from a base calendar with neighboring slots.
 
     Parameters
     ----------
     base_calendar : pd.DataFrame
-        Must have columns: 'slot_id', 'neighboring_slots' (list-like).
+        Calendar DataFrame that must contain:
+          - 'slot_id'           : unique slot identifier (int),
+          - 'neighboring_slots' : list-like of neighboring slot_ids.
 
     Returns
     -------
-    dict[int, set[int]]
-        Mapping slot_id -> set of neighboring slot_ids.
+    Dict[int, Set[int]]
+        Dictionary mapping each slot_id to a set of neighboring slot_ids.
+        Slots with no neighbors will map to an empty set.
     """
     nbr_map: Dict[int, Set[int]] = {}
     for r in base_calendar.itertuples(index=False):
@@ -103,25 +122,31 @@ def _peel_categories_24(
     seed: int | None = None,
 ) -> List[List[int]]:
     """
-    Performs a 24-phase graph peeling process that iteratively removes
-    all degree-0 nodes (Z₁–Z₁₂) and degree-1 nodes (C₁–C₁₂) from the subgraph
-    induced by `slots` using the neighbor map `nbr_map`.
+    Run a 24-phase peeling (Z₁–Z₁₂, C₁–C₁₂) on the subgraph induced by `slots`.
+
+    In each of 12 rounds r:
+      - Z_r removes all current degree-0 nodes from the subgraph.
+      - C_r removes all current degree-1 nodes and updates neighbor degrees.
+    The function records which nodes are removed at each phase. Nodes that
+    remain in the 2-core after the procedure are not included in the output.
 
     Parameters
     ----------
-    slots : list[int]
-        Node IDs (slot_ids) included in the induced subgraph.
-    nbr_map : dict[int, set[int]]
-        Global neighbor map slot_id -> neighbors.
-    seed : int | None
-        If given, makes the shuffling of nodes reproducible.
+    slots : List[int]
+        Slot IDs forming the node set of the induced subgraph.
+    nbr_map : Dict[int, Set[int]]
+        Global neighbor map slot_id -> neighboring slot_ids.
+    seed : int | None, optional
+        Random seed for shuffling node order within each category to make
+        the peeling order reproducible.
 
     Returns
     -------
-    list[list[int]]
-        A list of 24 lists [Z1, C1, ..., Z12, C12] capturing which nodes
-        were peeled at each stage. Node order within each group is randomized
-        (if `seed` is set). Nodes remaining in the 2-core are not included.
+    List[List[int]]
+        A list of length 24:
+        [Z1, C1, Z2, C2, ..., Z12, C12],
+        where each element is the list of node IDs peeled at that phase.
+        If `slots` is empty, returns 24 empty lists.
     """
     rng = np.random.default_rng(seed)
     S = set(int(x) for x in (slots or []))
@@ -176,25 +201,27 @@ def compute_peel_order_for_slots(
     seed: int | None = None,
 ) -> List[int]:
     """
-    Runs the 24-step peeling process (12 rounds of Zr–Cr) on the given subgraph
-    and returns a single flattened list of nodes in the exact removal order:
-    Z1, C1, Z2, C2, ..., Z12, C12.
+    Compute a flattened 24-phase peeling order for a set of slots.
 
-    Nodes remaining in the 2-core are excluded.
+    This function runs `_peel_categories_24` on the induced subgraph and
+    flattens the result into a single list in strict phase order:
+    Z1, C1, Z2, C2, ..., Z12, C12. Nodes that stay in the 2-core are not
+    part of the returned list.
 
     Parameters
     ----------
-    slots : list[int]
-        Slot IDs to include in the induced subgraph.
-    nbr_map : dict[int, set[int]]
-        Neighbor map slot_id -> neighbors.
-    seed : int | None
-        Random seed for reproducible order.
+    slots : List[int]
+        Slot IDs forming the node set of the induced subgraph.
+    nbr_map : Dict[int, Set[int]]
+        Neighbor map slot_id -> neighboring slot_ids.
+    seed : int | None, optional
+        Optional random seed for reproducible randomness inside the peeling.
 
     Returns
     -------
-    list[int]
-        Flattened peel order of all peeled nodes.
+    List[int]
+        Flattened peel order of all nodes removed during the 24 phases.
+        May be empty if no nodes can be peeled.
     """
     cats = _peel_categories_24(slots, nbr_map, seed=seed)
     out: List[int] = []
@@ -212,27 +239,34 @@ def compute_peel_order_arrival_calendar(
     seed: int | None = None,
 ) -> pd.DataFrame:
     """
-    Build neighbor map from base_calendar and compute peel_order
-    for each arrival calendar row in arrival_calendar (24-check logic).
+    Compute and attach peel orders for each arrival calendar in a table.
 
-    Adds a new column 'peel_order' to arrival_calendar and returns it.
-
-    Assumptions
-    -----------
-    - base_calendar has at least: 'slot_id', 'neighboring_slots'.
-    - arrival_calendar has a column 'slots' (list of slot_ids).
-    - Only runs if is_arrival_calendar or is_resource_calendars is True.
+    For every row in `arrival_calendar`, this function:
+      - reads the list of active 'slots',
+      - builds a neighbor map from `base_calendar`,
+      - runs the 24-phase peeling logic via `compute_peel_order_for_slots`,
+      - stores the resulting flattened peel order in a new 'peel_order'
+        column.
 
     Parameters
     ----------
     base_calendar : pd.DataFrame
+        Base calendar with at least:
+          - 'slot_id',
+          - 'neighboring_slots' (list-like).
     arrival_calendar : pd.DataFrame
-    seed : int | None
+        Arrival calendar table with at least a 'slots' column containing
+        lists of slot_ids for each calendar entry.
+    seed : int | None, optional
+        Optional random seed passed to the peeling logic for reproducible
+        peel orders across runs.
 
     Returns
     -------
     pd.DataFrame
-        arrival_calendar with an added 'peel_order' column.
+        Copy of `arrival_calendar` with an added 'peel_order' column
+        containing a list[int] per row that encodes the peel order for
+        the corresponding set of slots.
     """
     
     # Build neighbor map once
