@@ -1,11 +1,11 @@
-import sys
-import json
-from datetime import datetime
 from flask import Flask, request, jsonify
+from datetime import datetime
 from flask_cors import CORS
-import os
-import pandas as pd
 from pathlib import Path
+import pandas as pd
+import json
+import sys
+import os
 import re
 
 from src.run_pipeline.upload_file_handler import extract_uploaded_files, cleanup_files
@@ -60,6 +60,56 @@ def get_int_param(form, key, *, default=None, min_value=None, allow_empty=False)
 
 @app.route("/simulate", methods=["POST"])
 def simulate():
+    """
+    Handle process simulation + sensitivity-analysis setup.
+
+    This endpoint:
+      1. Receives a BPMN file and a JSON configuration file (multipart/form-data).
+      2. Reads analysis options from form fields (Sobol vs. Morris, flags for
+         parameter dimensions, sampling settings, Monte Carlo runs, case counts).
+      3. Builds a unique simulation results folder and passes all arguments to
+         `run_process_simulation`, which performs sampling, simulation, and
+         writes all outputs to disk.
+      4. Returns a JSON response with a summary of the simulation run.
+
+    Form fields
+    -----------
+    bpmn : file
+        Uploaded BPMN model.
+    json : file
+        Uploaded Prosimos JSON configuration.
+    is_sobol : bool-like, optional
+        "true"/"false" (default: true). If false, Morris is used.
+    is_groups : bool-like, optional
+        "true"/"false" (default: true). Controls grouped vs within-dimension SA.
+    is_gateway, is_arrival_distribution, is_arrival_calendar,
+    is_tasks_resources, is_resource_calendars, is_resource_numbers : bool-like
+        Flags indicating which parameter dimensions are included in the SA scope.
+    n_samples : int, optional
+        Sobol base sample size (if is_sobol=True).
+    calc_second_order : bool-like, optional
+        Whether to compute second-order Sobol indices.
+    n_trajectories : int, optional
+        Number of Morris trajectories (if is_sobol=False).
+    num_levels : int, optional
+        Number of levels in Morris design (if is_sobol=False).
+    seed : int, optional
+        Random seed for sampling.
+    cases_list : JSON str
+        JSON-encoded list of case volumes, e.g. "[100, 500, 3000]".
+    mc_runs : int, optional
+        Number of Monte Carlo runs per case volume (default: 1).
+    simulation_results_folder : str, optional
+        Custom folder name under
+        "output/simulation_and_sensitivity_analysis_outputs/".
+
+    Returns
+    -------
+    flask.Response
+        JSON with either:
+          - success summary returned by `run_process_simulation`, HTTP 200
+          - {"error": "..."} and HTTP 400/500 on failure.
+    """
     bpmn_path = json_path = None
     try:
         # 1) Extract uploaded files (BPMN + JSON)
@@ -244,7 +294,23 @@ def simulate():
 
 def get_latest_simulation_folder(base_dir="output/simulation_and_sensitivity_analysis_outputs"):
     """
-    Returns the latest folder in ./output/simulation_and_sensitivity_analysis_outputs
+    Find the most recently modified simulation results folder.
+
+    Parameters
+    ----------
+    base_dir : str, optional
+        Root directory containing simulation result subfolders.
+        Defaults to "output/simulation_and_sensitivity_analysis_outputs".
+
+    Returns
+    -------
+    str
+        Name of the latest (most recently modified) subfolder inside `base_dir`.
+
+    Raises
+    ------
+    ValueError
+        If `base_dir` does not exist or contains no subdirectories.
     """
     base = Path(base_dir)
     if not base.exists():
@@ -262,8 +328,39 @@ def get_latest_simulation_folder(base_dir="output/simulation_and_sensitivity_ana
     candidates.sort(key=lambda p: p.stat().st_mtime, reverse=True)
     return candidates[0].name
 
+
 @app.route("/sensitivity-analysis", methods=["POST"])
 def sensitivity_analysis():
+    """
+    Run Sobol or Morris sensitivity analysis on existing simulation results.
+
+    This endpoint:
+      1. Selects a simulation run folder (explicitly or via latest-folder lookup).
+      2. Loads the sensitivity-analysis configuration from `sa_config.json`.
+      3. Loads and concatenates `process_kpis_*.parquet` files for all case sizes.
+      4. Calls `run_sensitivity_analysis` with the requested KPI and statistic.
+      5. Writes the SA results to a new folder under
+         `<run_folder>/sensitivity_analysis_outputs/`.
+
+    JSON body
+    ---------
+    run_folder : str, optional
+        Name of the simulation folder under
+        "output/simulation_and_sensitivity_analysis_outputs".
+        If empty, the latest folder is auto-selected.
+    kpi : str
+        KPI/metric to analyze (e.g. "cycle_time").
+    stat_type : str
+        Statistic to analyze: one of {"min", "max", "avg", "total"}.
+    output_folder : str, optional
+        Custom name for the sensitivity-analysis output folder.
+
+    Returns
+    -------
+    flask.Response
+        JSON summary from `run_sensitivity_analysis` on success (HTTP 200),
+        or {"error": "..."} with HTTP 400/500 on failure.
+    """
     try:
         data = request.get_json(force=True)
 
@@ -373,14 +470,34 @@ def sensitivity_analysis():
 def simod():
     """
     Handle SIMOD model discovery requests.
-    Expects three uploaded files:
-      - train_csv  (CSV)
-      - test_csv   (CSV)
-      - config_yml (YAML)
 
-    Saves them under:
-      output/simod_outputs/SIMOD YYYYMMDD_HHMMSS/
-    and passes their paths + output folder to run_simod().
+    This endpoint expects three uploaded files (multipart/form-data),
+    saves them to a timestamped folder, and runs SIMOD:
+
+      - train_csv  (CSV): training event log
+      - test_csv   (CSV): test/validation event log
+      - config_yml (YAML): SIMOD configuration
+
+    Files are stored under:
+      output/simod_outputs/SIMOD YYYYMMDD_HHMMSS/inputs/
+    and SIMOD outputs are written to:
+      output/simod_outputs/SIMOD YYYYMMDD_HHMMSS/outputs/
+
+    Form fields
+    -----------
+    train_csv : file
+        Training event log in CSV format.
+    test_csv : file
+        Test event log in CSV format.
+    config_yml : file
+        SIMOD configuration in YAML format.
+
+    Returns
+    -------
+    flask.Response
+        JSON summary returned by `run_simod` (including input/output paths)
+        on success (HTTP 200), or {"error": "..."} with HTTP 400/500 on
+        missing files or runtime errors.
     """
     try:
         train_file = request.files.get("train_csv")
