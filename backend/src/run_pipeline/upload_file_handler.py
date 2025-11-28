@@ -1,12 +1,36 @@
-import tempfile
-import os
 from flask import Request
 from typing import Tuple
+import tempfile
+import os
+
 
 def extract_uploaded_files(request: Request) -> Tuple[str, str]:
     """
-    Extracts BPMN and JSON files from a POST request and saves them temporarily.
-    Returns: (path_to_bpmn_file, path_to_json_file)
+    Extract BPMN and JSON files from a Flask POST request and store
+    them as temporary files on disk.
+
+    The function expects two form-file fields:
+      - "bpmn": BPMN process model (.bpmn)
+      - "json": Prosimos configuration file (.json)
+
+    Each file is saved using NamedTemporaryFile (delete=False), and the
+    resulting file paths are returned so downstream functions can load them.
+
+    Parameters
+    ----------
+    request : Request
+        Flask request object containing uploaded files.
+
+    Returns
+    -------
+    Tuple[str, str]
+        (temp_bpmn_path, temp_json_path), both absolute file paths to the
+        saved temporary files.
+
+    Raises
+    ------
+    ValueError
+        If either of the expected files ("bpmn", "json") is missing.
     """
     if 'bpmn' not in request.files or 'json' not in request.files:
         raise ValueError("Both BPMN and JSON files must be provided")
@@ -24,7 +48,20 @@ def extract_uploaded_files(request: Request) -> Tuple[str, str]:
 
 
 def cleanup_files(*paths: str):
-    """Removes temporary files if they exist."""
+    """
+    Delete temporary files that were created during processing.
+
+    Parameters
+    ----------
+    *paths : str
+        One or more filesystem paths to remove. Non-existent paths
+        are ignored.
+
+    Notes
+    -----
+    This is typically used to clean up temporary BPMN/JSON files
+    created by `extract_uploaded_files`.
+    """
     for p in paths:
         if p and os.path.exists(p):
             os.unlink(p)
