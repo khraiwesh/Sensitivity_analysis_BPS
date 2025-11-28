@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
 
+
 def read_sa_inputs(kpi, stat_type, process_kpis, sa_config):
     """
     Filter the process_kpis DataFrame for the selected KPI/stat_type,
@@ -13,33 +14,48 @@ def read_sa_inputs(kpi, stat_type, process_kpis, sa_config):
     stat_type : str
         One of: {"min", "max", "avg", "total"}.
     process_kpis : pd.DataFrame
-        Dataframe containing KPI statistics per sample/case.
-        Must contain at least:
+        DataFrame containing KPI statistics per sample/case.
+        Must contain at least the columns:
             ["num_cases", "sample_id", "metric", "min", "max", "avg", "total"].
     sa_config : dict
         Sensitivity analysis configuration dictionary loaded from JSON.
+        Must always contain:
+            - "problem"   : SALib problem dict,
+            - "is_sobol"  : bool,
+            - "cases_list": list[int]
+        and then:
+            If is_sobol is True:
+                - "calc_second_order": bool
+            If is_sobol is False (e.g. Morris):
+                - "samples"   : 2D array-like,
+                - "conf_level": float,
+                - "num_levels": int,
+                - "seed"      : int
 
     Returns
     -------
     df_output_metric : pd.DataFrame
-        Columns: ["num_cases", "sample_id", stat_type]
+        Filtered KPI statistic with columns:
+            ["num_cases", "sample_id", stat_type]
 
     config_values : dict
         If is_sobol is True:
             {
-                "problem": ...,
+                "problem": dict,
                 "is_sobol": True,
-                "calc_second_order": ...
+                "cases_list": list[int],
+                "calc_second_order": bool,
             }
 
         If is_sobol is False:
             {
-                "problem": ...,
+                "problem": dict,
                 "is_sobol": False,
+                "cases_list": list[int],
                 "samples": np.ndarray,
-                "conf_level": ...,
-                "num_levels": ...,
-                "seed": ...
+                "conf_level": float,
+                "num_levels": int,
+                "seed": int,
             }
     """
 
@@ -71,8 +87,8 @@ def read_sa_inputs(kpi, stat_type, process_kpis, sa_config):
     if not isinstance(sa_config, dict):
         raise TypeError("sa_config must be a dict loaded from JSON.")
 
-    # We always need at least these two
-    base_required = ["problem", "is_sobol","cases_list"]
+    # We always need at least these
+    base_required = ["problem", "is_sobol", "cases_list"]
     for key in base_required:
         if key not in sa_config:
             raise ValueError(f"sa_config missing required key: '{key}'")
@@ -134,12 +150,5 @@ def read_sa_inputs(kpi, stat_type, process_kpis, sa_config):
             "num_levels": num_levels,
             "seed": seed,
         }
-
-    # Debug print if you want
-    """
-    print("\n=== SA Config Loaded ===")
-    print(config_values)
-    print(df_output_metric)
-    """
 
     return df_output_metric, config_values
