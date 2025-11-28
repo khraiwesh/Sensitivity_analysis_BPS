@@ -1,15 +1,31 @@
 import { useState } from "react";
 
+/**
+ * SensitivityAnalysis
+ * -------------------
+ * Frontend panel to:
+ *  - select which simulation run folder to use (or let the backend pick the latest),
+ *  - choose a target process KPI and statistic (min/max/avg/total),
+ *  - optionally define an output folder name for SA results,
+ *  - send a JSON request to the backend `/sensitivity-analysis` endpoint,
+ *  - and show a raw JSON summary of what was written (files, folders, etc.).
+ *
+ * This component does **not** visualize the indices; it just triggers the
+ * analysis and displays the backend response.
+ */
 export default function SensitivityAnalysis() {
-  // User gives the simulation results folder name (optional)
-  const [runFolderName, setRunFolderName] = useState("");
-  const [outputFolderName, setOutputFolderName] = useState("");
-  const [kpi, setKpi] = useState("cycle_time");
-  const [statType, setStatType] = useState("avg");
+  // User-configurable inputs
+  const [runFolderName, setRunFolderName] = useState("");   // simulation results folder (optional)
+  const [outputFolderName, setOutputFolderName] = useState(""); // SA output folder (optional)
+  const [kpi, setKpi] = useState("cycle_time");             // process KPI
+  const [statType, setStatType] = useState("avg");          // statistic type
+
+  // Request / UI state
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null);
 
+  // Trigger backend sensitivity analysis
   const handleRun = async () => {
     setError(null);
     setResult(null);
