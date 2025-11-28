@@ -1,6 +1,6 @@
+from SALib.analyze import sobol as sobol_analyze
 import numpy as np
 import pandas as pd
-from SALib.analyze import sobol as sobol_analyze
 
 
 def sobol_analysis(
@@ -11,31 +11,44 @@ def sobol_analysis(
     cases_list: list[int],
 ) -> tuple[pd.DataFrame, pd.DataFrame | None]:
     """
-    Run grouped Sobol sensitivity analysis for a given KPI/statistic.
+    Run (grouped) Sobol sensitivity analysis for a given KPI statistic
+    across multiple case sizes.
 
     Parameters
     ----------
     stat_type : str
-        Name of the statistic column in df_output_metric (e.g. "avg", "min", "max", "total").
+        Name of the statistic column in `df_output_metric`,
+        e.g. "avg", "min", "max", or "total".
     df_output_metric : pd.DataFrame
-        DataFrame with columns at least:
-            ["num_cases", "sample_id", stat_type]
-        and one row per (num_cases, sample_id) combination.
+        DataFrame containing the KPI values per sample and case size.
+        Must include at least:
+            ["num_cases", "sample_id", stat_type].
     problem : dict
-        SALib problem definition (with optional "groups" key).
+        SALib Sobol problem definition. Must define either:
+            - "num_vars" (int), or
+            - "names" (list of parameter names),
+        and may optionally include "groups" for grouped Sobol analysis.
     calc_second_order : bool
-        Whether to compute second-order Sobol indices (S2).
+        If True, compute second-order indices S2 and S2_conf in addition
+        to first-order (S1) and total-order (ST) indices.
     cases_list : list[int]
-        List of num_cases values to iterate over.
+        List of num_cases values (e.g. [50, 100, 200]) for which the
+        analysis is repeated. For each value, Y is taken from the rows
+        with that num_cases.
 
     Returns
     -------
     sobol_results_first_and_total_order : pd.DataFrame
-        Columns: ["group", "cases", "S1", "S1_conf", "ST", "ST_conf"]
-    sobol_results_second_order : pd.DataFrame | None
-        If calc_second_order is True and analysis succeeds:
-            Columns: ["group_i", "group_j", "S2", "S2_conf", "cases"]
-        Otherwise: None
+        First- and total-order Sobol indices aggregated for all cases.
+        Columns:
+            ["group", "cases", "S1", "S1_conf", "ST", "ST_conf"],
+        sorted by ["cases", "ST"] (descending ST within each cases).
+    sobol_results_second_order : pd.DataFrame or None
+        If `calc_second_order` is True and the analysis succeeds:
+            Columns:
+                ["group_i", "group_j", "S2", "S2_conf", "cases"],
+            with upper-triangular S2 pairs for each cases value.
+        If `calc_second_order` is False, returns None.
     """
 
     if stat_type not in df_output_metric.columns:
