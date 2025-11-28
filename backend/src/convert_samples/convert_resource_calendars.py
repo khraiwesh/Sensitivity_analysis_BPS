@@ -1,7 +1,8 @@
-import numpy as np
-import pandas as pd
 from decimal import Decimal, ROUND_HALF_UP
 from typing import Tuple, Sequence
+import pandas as pd
+import numpy as np
+
 
 def convert_resource_calendars(
     samples: np.ndarray,
@@ -13,28 +14,33 @@ def convert_resource_calendars(
     integer working-hour values and corresponding active time slots.
 
     This wrapper performs:
-      1. Inverse-transform: convert uniform SALib samples into working hours
-         using `uniforms_to_hours_resource_calendars`.
-      2. Expansion: build a long-format DataFrame assigning time slots according
-         to each calendar's peel_order via `build_resource_calendars_converted_df`.
+      1. Inverse transform: convert uniform sample columns associated with
+         resource calendars into working hours using
+         `uniforms_to_hours_resource_calendars`.
+      2. Expansion: build a long-format DataFrame assigning time slots
+         according to each calendar's `peel_order` via
+         `build_resource_calendars_converted_df`.
 
     Parameters
     ----------
-    samples : ndarray
-        Global Sobol/Morris sample matrix (M x D).
-    merged_parameters : DataFrame
-        Full parameter table containing at least ['name', 'type'].
-    resource_calendars : DataFrame
+    samples : np.ndarray
+        Global sample matrix of shape (n_samples, n_parameters), e.g. from
+        Sobol/Morris sampling.
+    merged_parameters : pd.DataFrame
+        Full parameter table containing at least ['name', 'type'], used to
+        identify which columns correspond to resource calendars.
+    resource_calendars : pd.DataFrame
         Resource calendar table containing at least:
-        ['name', 'working_hours', 'peel_order'].
+        ['name', 'working_hours', 'peel_order'], where 'working_hours' is the
+        base number of hours and 'peel_order' encodes the slot ordering.
 
     Returns
     -------
-    DataFrame
+    pd.DataFrame
         Long-format DataFrame with columns:
         ['name', 'sample', 'value', 'slots'],
-        where 'value' is the working-hour allocation and 'slots' are
-        the active time slots selected according to peel ordering.
+        where 'value' is the integer working-hour allocation and 'slots' is
+        the list of active time-slot IDs selected according to the peel order.
     """
 
     # ---- Step 1: map uniform samples to number of hours
@@ -56,7 +62,18 @@ def convert_resource_calendars(
 
 def _round_half_up(x: np.ndarray) -> np.ndarray:
     """
-    Vectorized 'round half up' to nearest integer.
+    Vectorized 'round half up' to the nearest integer.
+
+    Parameters
+    ----------
+    x : np.ndarray
+        Array of floating-point values to be rounded.
+
+    Returns
+    -------
+    np.ndarray
+        Array of integers with the same shape as `x`, where .5 values are
+        rounded away from zero (half up).
     """
     vfunc = np.vectorize(
         lambda v: int(Decimal(v).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
@@ -73,37 +90,43 @@ def uniforms_to_hours_resource_calendars(
     """
     Convert uniform samples for resource calendars into integer working-hour values.
 
-    For each resource_calendar parameter:
-      - Extract uniform samples from samples.
-      - Optionally clip into (0,1).
-      - Rescale column-wise to percentages in [5%, 100%].
-      - Multiply by base working rc_hours from resource_calendars.
-      - Round half-up and enforce a minimum of 1 hour.
+    For each parameter of type 'resource_calendar', this function:
+      - extracts the corresponding uniform samples from the global sample matrix,
+      - optionally clips them into the open interval (0, 1),
+      - rescales each column to percentages in [5%, 100%],
+      - multiplies by the base working hours from `resource_calendars`,
+      - applies half-up rounding and enforces a minimum of 1 hour.
 
     Parameters
     ----------
-    samples : ndarray
-        Global sample matrix (M x D).
-    merged_parameters : DataFrame
-        Parameter table with at least ['name', 'type'].
-    resource_calendars : DataFrame
-        Resource calendar table with at least ['name', 'working_hours'].
+    samples : np.ndarray
+        Global sample matrix of shape (n_samples, n_parameters).
+    merged_parameters : pd.DataFrame
+        Parameter table with at least ['name', 'type'], used to locate the
+        resource-calendar columns in `samples`.
+    resource_calendars : pd.DataFrame
+        Resource calendar definition table with at least
+        ['name', 'working_hours'], providing base hours per calendar.
     validate : bool, optional
-        If True, clips rc_samples into (0,1) where needed.
+        If True, clips the selected uniform samples into (0, 1) where needed.
 
     Variables
     ---------
-    rc_pct : ndarray
-        (M x D_rc) percentages in [0.05, 1.0].
-    rc_samples : ndarray
-        (M x D_rc) raw uniforms for resource calendars.
+    rc_pct : np.ndarray
+        Array of shape (n_samples, n_rc) with per-calendar percentages
+        in [0.05, 1.0] after column-wise scaling.
+    rc_samples : np.ndarray
+        Array of shape (n_samples, n_rc) with raw uniform samples for
+        resource calendars.
 
     Returns
     -------
-    rc_names : sequence of str
-        Names aligned with columns of rc_samples.
-    rc_samples_inverse : ndarray
-        (M x D_rc) integer working rc_hours (>= 1).
+    np.ndarray
+        Array of shape (n_samples, n_rc) with integer working hours
+        (>= 1) for each resource calendar.
+    Sequence[str]
+        Names of the resource calendar parameters, aligned with the
+        columns of the returned array.
     """
 
     # pick resource_calendar columns
@@ -148,24 +171,30 @@ def build_resource_calendars_converted_df(
     resource_calendars: pd.DataFrame,
 ) -> pd.DataFrame:
     """
-    Build a long-format DataFrame for resource calendars.
+    Build a long-format DataFrame for resource calendars, including slot allocation.
 
     Parameters
     ----------
-    rc_samples_inverse : ndarray
+    rc_samples_inverse : np.ndarray
         Array of shape (n_samples, n_calendars) with integer working hours
         per sample and resource calendar.
-    rc_names : sequence of str
-        Resource calendar names aligned with the columns of rc_samples_inverse.
-    resource_calendars : DataFrame
+    rc_names : Sequence[str]
+        Resource calendar names aligned with the columns of `rc_samples_inverse`.
+    resource_calendars : pd.DataFrame
         Original resource calendar table with at least:
-        ['name', 'peel_order', 'working_hours'].
+        ['name', 'peel_order', 'working_hours'], where 'peel_order' encodes
+        the ordered list of slots for each calendar.
 
     Returns
     -------
-    DataFrame
+    pd.DataFrame
         Long-form DataFrame with columns:
-        ['name', 'sample', 'value', 'slots'].
+        ['name', 'sample', 'value', 'slots'], where:
+          - 'name'   is the calendar name,
+          - 'sample' is the sample index (0-based),
+          - 'value'  is the integer working-hour allocation,
+          - 'slots'  is the sorted list of slot IDs chosen as the last
+                     `value` entries of the corresponding `peel_order`.
     """
     n_samples, n_cals = rc_samples_inverse.shape
     rc_names = np.asarray(rc_names)
