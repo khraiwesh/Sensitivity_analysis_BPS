@@ -1,10 +1,10 @@
-from pathlib import Path
-from typing import Dict, Any
-from werkzeug.utils import secure_filename
 from werkzeug.datastructures import FileStorage
+from werkzeug.utils import secure_filename
+from typing import Dict, Any
+from pathlib import Path
 
-from simod.event_log.event_log import EventLog
 from simod.settings.simod_settings import SimodSettings
+from simod.event_log.event_log import EventLog
 from simod.simod import Simod
 
 
@@ -15,13 +15,39 @@ def run_simod(
     output_folder: Path,
 ) -> Dict[str, Any]:
     """
-    Executes a full SIMOD run:
-    - creates output folder
-    - saves uploaded files into output_folder/inputs/
-    - loads SIMOD settings
-    - preprocesses event log
-    - runs SIMOD
-    - outputs written into output_folder/outputs/
+    Run a complete SIMOD discovery pipeline for uploaded event logs.
+
+    The function:
+      1. Creates an `output_folder` with `inputs/` and `outputs/` subfolders.
+      2. Saves the uploaded training log, test log, and configuration file
+         into `output_folder/inputs/`.
+      3. Loads SIMOD settings from the uploaded config file.
+      4. Builds and preprocesses the event log (train/test split as needed).
+      5. Executes SIMOD, writing all results into `output_folder/outputs/`.
+
+    Parameters
+    ----------
+    train_file : FileStorage
+        Uploaded training event log file (typically a CSV) from the request.
+    test_file : FileStorage
+        Uploaded test event log file (CSV) for model evaluation.
+    config_file : FileStorage
+        Uploaded SIMOD configuration file (YAML).
+    output_folder : Path
+        Target directory where inputs and outputs will be created.
+
+    Returns
+    -------
+    dict
+        Summary of the SIMOD run, including:
+        - "message" : str
+            Status message about the completed discovery.
+        - "output_folder" : str
+            Absolute or relative path to the main output folder.
+        - "inputs" : dict
+            Paths to the stored training log, test log, and config file.
+        - "simod_outputs_dir" : str
+            Path to the directory containing SIMOD-generated outputs.
     """
 
     # --- 1) Create output_folder ---
