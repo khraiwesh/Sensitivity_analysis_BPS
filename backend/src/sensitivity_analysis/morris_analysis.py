@@ -1,6 +1,6 @@
+from SALib.analyze import morris as morris_analyze
 import numpy as np
 import pandas as pd
-from SALib.analyze import morris as morris_analyze
 
 
 def morris_analysis(
@@ -14,35 +14,66 @@ def morris_analysis(
     cases_list: list[int],
 ) -> pd.DataFrame:
     """
-    Run Morris sensitivity analysis for a given KPI/statistic across multiple case sizes.
+    Run a Morris sensitivity analysis for a chosen KPI across multiple
+    case sizes and collect the results in a single table.
+
+    Behaviour
+    ---------
+    For each value in `cases_list`, the function:
+      - filters `df_output_metric` to rows with that `num_cases`,
+      - sorts by `sample_id` and extracts the column given by `stat_type`
+        as the response vector `Y`,
+      - calls `SALib.analyze.morris.analyze(...)` with the provided
+        `problem`, `samples` and analysis options,
+      - extracts Morris indices (mu, mu_star, mu_star_conf, sigma),
+      - appends one row per parameter/group to the results list.
+
+    Any case for which the data do not align with the design matrix
+    (e.g. missing rows, wrong length of Y) is skipped with a warning.
 
     Parameters
     ----------
     stat_type : str
-        Name of the statistic column in df_output_metric (e.g. "avg", "min", "max", "total").
+        Name of the KPI/statistic column in `df_output_metric`
+        (e.g. "avg", "min", "max", "total"). Must exist as a column.
     df_output_metric : pd.DataFrame
-        DataFrame with columns at least:
-            ["num_cases", "sample_id", stat_type]
-        and one row per (num_cases, sample_id) combination.
+        Simulation output table with at least:
+          - "num_cases" : int, scenario / case size identifier,
+          - "sample_id" : int, index matching the design matrix rows,
+          - `stat_type` : float, KPI value for each (num_cases, sample_id).
     problem : dict
-        SALib problem definition for Morris (must contain "num_vars" or "names").
+        SALib Morris problem definition; must contain either
+        "num_vars" or "names" to determine dimensionality.
     samples : np.ndarray
-        Design matrix X used for Morris analysis (previously U_var).
+        Morris design matrix X (U_var), shape (n_rows, n_vars), used
+        to generate the simulations that produced `df_output_metric`.
     conf_level : float
-        Confidence level for mu_star_conf (e.g. 0.95).
+        Confidence level passed to `morris_analyze.analyze` for
+        estimating `mu_star_conf` (e.g. 0.95).
     num_levels : int
-        Number of levels used in the Morris design (must match sampling).
+        Number of levels in the Morris design (must match the design
+        used to create `samples`).
     seed : int
-        Random seed for the Morris analysis.
+        Random seed for the Morris analysis (used internally by SALib).
     cases_list : list[int]
-        List of num_cases values to iterate over.
+        List of `num_cases` values for which the Morris analysis will
+        be computed and reported.
 
     Returns
     -------
     pd.DataFrame
-        Columns: ["name", "cases", "mu", "mu_star", "mu_star_conf", "sigma"],
-        sorted by ["cases", "mu_star"] descending.
-        If no results are computed, returns an empty DataFrame with those columns.
+        If at least one case is successfully analyzed, returns a DataFrame
+        with columns:
+          - "name"        : parameter or group name from the analysis,
+          - "cases"       : num_cases value for this analysis run,
+          - "mu"          : mean elementary effect (signed),
+          - "mu_star"     : mean absolute elementary effect,
+          - "mu_star_conf": confidence interval half-width for mu_star,
+          - "sigma"       : standard deviation of elementary effects.
+        Rows are sorted by ["cases", "mu_star"] (mu_star descending).
+
+        If no results can be computed for any case (e.g. all skipped),
+        returns an empty DataFrame with the same columns.
     """
 
     # Basic checks
