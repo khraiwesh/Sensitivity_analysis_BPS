@@ -4,13 +4,20 @@ import pandas as pd
 
 def build_base_calendar() -> pd.DataFrame:
     """
-    Build a base calendar covering Monday–Sunday, 00:00–24:00 in 1-hour slots.
-    For the final slot (23:00), endTime becomes "23:59:59.999000".
+    Construct a weekly base calendar with 1-hour slots from 00:00 to 24:00.
+
+    The calendar covers Monday through Sunday. For each day, 24 slots are
+    created:
+      - slot_id is a running integer starting at 1.
+      - beginTime goes from "HH:00:00" for HH = 00..23.
+      - endTime is "HH+1:00:00" except for the last slot (23:00–24:00),
+        which uses "23:59:59.999000" as the end time.
 
     Returns
     -------
     pd.DataFrame
-        Columns: ["slot_id", "day", "beginTime", "endTime"]
+        DataFrame with one row per slot and columns:
+        ['slot_id', 'day', 'beginTime', 'endTime'].
     """
     day_order: List[str] = [
         "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY",
@@ -43,10 +50,26 @@ def build_base_calendar() -> pd.DataFrame:
 
 def add_neighboring_slots(df_base_calendar: pd.DataFrame) -> pd.DataFrame:
     """
-    Given a base calendar, add neighboring slot IDs within the same day.
+    Annotate a base calendar with neighboring slot IDs within the same day.
 
-    Adds a column:
-        - "neighboring_slots": list[int] of previous/next slot_id in that day.
+    For each row (slot) in the input calendar, this function computes the
+    previous and next slot in the same day and stores them as a list of
+    integers in a new column 'neighboring_slots'. The first slot of the
+    day has only a next neighbor; the last slot has only a previous one.
+
+    Parameters
+    ----------
+    df_base_calendar : pd.DataFrame
+        Base calendar DataFrame with at least:
+        ['slot_id', 'day', 'beginTime', 'endTime'].
+
+    Returns
+    -------
+    pd.DataFrame
+        A copy of the input DataFrame, sorted by ['day', 'slot_id'], with
+        an additional column:
+          - 'neighboring_slots' : list[int] of neighboring slot_ids in
+            the same day.
     """
     # Ensure consistent ordering within each day
     df = df_base_calendar.sort_values(["day", "slot_id"]).reset_index(drop=True)
@@ -70,12 +93,20 @@ def add_neighboring_slots(df_base_calendar: pd.DataFrame) -> pd.DataFrame:
 
 def build_calendar_with_neighbors() -> pd.DataFrame:
     """
-    Build the base calendar (Mon–Sun, 06:00–22:00) and add neighboring slots.
+    Build a full weekly base calendar and annotate neighboring slots.
+
+    Internally:
+      1. Calls `build_base_calendar` to create a 7-day calendar
+         (Monday–Sunday) with 1-hour slots from 00:00 to 24:00.
+      2. Calls `add_neighboring_slots` to add a 'neighboring_slots'
+         list column.
+      3. Sorts the final result by 'slot_id'.
 
     Returns
     -------
     pd.DataFrame
-        Columns: ["slot_id", "day", "beginTime", "endTime", "neighboring_slots"]
+        Calendar DataFrame with columns:
+        ['slot_id', 'day', 'beginTime', 'endTime', 'neighboring_slots'].
     """
     df_base = build_base_calendar()
     df_full = add_neighboring_slots(df_base)
