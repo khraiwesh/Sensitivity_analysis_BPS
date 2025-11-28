@@ -2,6 +2,7 @@ from typing import Dict, Any
 import pandas as pd
 import numpy as np
 
+
 def merge_parameter_tables(
     parameter_tables: Dict[str, Any],
     *,
@@ -14,31 +15,65 @@ def merge_parameter_tables(
     is_resource_numbers: bool,
 ) -> pd.DataFrame:
     """
-    Merge individual parameter DataFrames (gateways, tasks_resources,
-    calendars, etc.) into a single df_parameters with columns:
-        ["name", "type", "groups"].
+    Merge all enabled parameter tables into a single parameter index table.
 
-    Each enabled parameter type is tagged with a 'groups' label indicating
-    where it came from.
+    For each active dimension (gateways, task–resources, calendars, etc.),
+    this function:
+      - selects the ["name", "type", ...] columns from the corresponding
+        parameter table in `parameter_tables`,
+      - assigns a "groups" label depending on `is_groups`,
+      - concatenates everything into one DataFrame `merged_parameters`.
+
+    Grouping behaviour
+    -------------------
+    If `is_groups` is True:
+        - All rows from the same dimension receive a shared group label:
+          "gateways", "tasks_resources", "arrival_calendar",
+          "resource_calendars", "arrival_distribution", "resource_numbers".
+
+    If `is_groups` is False:
+        - Gateway parameters are grouped by their `gateway_id`
+          (each gateway becomes its own group).
+        - All other dimensions receive NaN as "groups" (no grouping).
 
     Parameters
     ----------
     parameter_tables : dict
-        Expected keys (depending on flags):
-            - "gateways"
-            - "tasks_resources"
-            - "arrival_calendar"
-            - "resource_calendars"
-            - "arrival_distribution"
-            - "resource_numbers"
-    is_gateway, is_arrival_distribution, is_arrival_calendar,
-    is_tasks_resources, is_resource_calendars, is_resource_numbers : bool
-        Toggles indicating which tables are present / should be merged.
+        Dictionary of extracted parameter tables. Depending on which
+        flags are enabled, may contain:
+          - "gateways"            : gateway parameter table
+          - "tasks_resources"     : task–resource parameter table
+          - "arrival_calendar"    : arrival calendar table
+          - "resource_calendars"  : resource calendar table
+          - "arrival_distribution": arrival distribution table
+          - "resource_numbers"    : resource-number table
+    is_groups : bool
+        Selects between "between-groups" (True) and "within-group" (False)
+        grouping logic, as described above.
+    is_gateway : bool
+        If True, include gateway parameters from parameter_tables["gateways"].
+    is_arrival_distribution : bool
+        If True, include parameters from parameter_tables["arrival_distribution"].
+    is_arrival_calendar : bool
+        If True, include parameters from parameter_tables["arrival_calendar"].
+    is_tasks_resources : bool
+        If True, include parameters from parameter_tables["tasks_resources"].
+    is_resource_calendars : bool
+        If True, include parameters from parameter_tables["resource_calendars"].
+    is_resource_numbers : bool
+        If True, include parameters from parameter_tables["resource_numbers"].
 
     Returns
     -------
     pd.DataFrame
-        Columns: ["name", "type", "groups"]
+        Combined parameter table with a fixed row order:
+        gateways → tasks_resources → arrival_calendar →
+        resource_calendars → arrival_distribution → resource_numbers.
+
+        Columns:
+          - "name"   : parameter identifier (e.g. gw_1, tr_3, ac_1, ...)
+          - "type"   : parameter type (e.g. "gateway", "task_resource", ...)
+          - "groups" : grouping label used by the sensitivity analysis.
     """
 
     # ---- Gateways ----
