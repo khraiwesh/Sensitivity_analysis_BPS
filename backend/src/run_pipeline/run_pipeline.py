@@ -1,10 +1,10 @@
 from typing import Dict, Any
+from pathlib import Path
+import numpy as np
 import json
 import os
-from prosimos.simulation_engine import run_simulation as _run_simulation
-import numpy as np
-from pathlib import Path
 
+from prosimos.simulation_engine import run_simulation as _run_simulation
 from src.extract_parameters.extract_parameters import extract_parameters
 from src.extract_parameters.write_distributions_warning_files import write_tasks_resources_warning_file
 from src.extract_parameters.write_distributions_warning_files import write_arrival_distribution_warning_file
@@ -12,6 +12,7 @@ from src.sampling.run_sampling import run_sampling
 from src.convert_samples.convert_samples import convert_samples
 from src.convert_samples.write_converted_samples import write_all_samples_to_json_files
 from src.simulation.run_simulation import run_simulation
+
 
 def run_process_simulation(
     *,
@@ -35,28 +36,83 @@ def run_process_simulation(
     seed: int | None = None,
 ) -> Dict[str, Any]:
     """
-    Run the base process simulation and (optionally) sensitivity analysis configuration.
+    Orchestrate sampling, parameter conversion, JSON generation, and process simulation.
+
+    This high-level driver function performs the full pipeline:
+      1. Validates the sensitivity-analysis configuration (within / between groups).
+      2. Loads the base JSON configuration.
+      3. Extracts parameter tables from the JSON according to selected dimensions
+         (gateways, arrival distribution, arrival calendar, task–resources,
+          resource calendars, resource numbers).
+      4. Writes any extraction warnings (task–resources, arrival distribution)
+         to dedicated text files in the results folder.
+      5. Runs the sampling procedure (Sobol or Morris) and builds the SALib
+         `problem` definition and sample matrix.
+      6. Converts sampled uniforms into domain-specific values (probabilities,
+         distributions, calendars, counts).
+      7. Writes all sampled configurations to chunked JSON files for Prosimos.
+      8. Runs the Monte Carlo process simulation and the base Prosimos
+         simulation on the original BPMN/JSON.
+      9. Returns a small summary dict containing the maximum cycle time.
 
     Parameters
     ----------
     bpmn_path : str
+        Path to the BPMN model file used by Prosimos.
     json_path : str
+        Path to the base JSON configuration file for the process.
     is_sobol : bool
-        True -> Sobol (global), False -> Morris (local)
+        If True, use Sobol (global) sensitivity analysis; if False, use
+        Morris (local) sensitivity analysis.
     is_groups : bool
-        True  -> Between groups (>= 2 dimensions must be selected)
-        False -> Within group  (exactly 1 dimension must be selected)
-    is_gateway, is_arrival_distribution, is_arrival_calendar,
-    is_tasks_resources, is_resource_calendars, is_resource_numbers : bool
-        Toggles for which parameter dimensions are included in the SA scope.
+        If True, run a between-groups design (at least two dimensions
+        must be active). If False, run a within-group design (exactly
+        one dimension must be active).
+    is_gateway : bool
+        Include gateway branching probabilities in the sensitivity analysis.
+    is_arrival_distribution : bool
+        Include arrival time distribution parameters in the sensitivity analysis.
+    is_arrival_calendar : bool
+        Include arrival-time calendar parameters (global arrival slots) in SA.
+    is_tasks_resources : bool
+        Include task–resource distribution parameters in the analysis.
+    is_resource_calendars : bool
+        Include resource calendar parameters (per-resource schedules).
+    is_resource_numbers : bool
+        Include resource-number parameters (resource amounts).
+    n_samples : int or None, optional
+        Number of Sobol samples (for global SA). Ignored for Morris.
+    calc_second_order : bool, optional
+        If True, request second-order Sobol indices during sampling/analysis.
+    n_trajectories : int or None, optional
+        Number of trajectories for Morris (local) SA. Ignored for Sobol.
+    num_levels : int or None, optional
+        Number of levels for Morris sampling (e.g. 4, 6, 8). May also be
+        passed on to downstream SA routines.
+    mc_runs : int
+        Number of Monte Carlo runs per configuration in the Prosimos
+        simulation.
+    cases_list : list[int]
+        List of case counts to simulate (e.g. [100, 500, 1000]) for the
+        SA simulation part.
+    simulation_results_folder : str
+        Target directory where all outputs (user_config, warnings, sampled
+        JSON files, simulation outputs) will be written. Must not exist
+        beforehand.
+    seed : int or None, optional
+        Random seed used throughout sampling and peeling logic to make
+        results reproducible.
 
     Returns
     -------
-    dict
+    Dict[str, Any]
+        A summary dictionary with at least:
         {
-          "status": "success",
-          "max_cycle_time": float
+            "status": "success",
+            "max_cycle_time": float  # maximum cycle time from the base run
         }
+        If the results folder already exists or the SA configuration is
+        invalid, a ValueError is raised instead of returning.
     """
 
     # --- Ensure results folder is unique and create it ---
