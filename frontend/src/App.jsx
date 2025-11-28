@@ -4,7 +4,27 @@ import InstructionsPanel from "./InstructionsPanel";
 import SensitivityAnalysis from "./SensitivityAnalysis";
 import SimodModelDiscovery from "./SimodModelDiscovery";
 
+/**
+ * App Component (Main Entry Point)
+ * --------------------------------
+ * This component serves as the top-level layout and tab controller for the entire
+ * BPMN Simulation application. It provides:
+ *
+ * 1. A clean UI wrapper and centered content area.
+ * 2. A navigation bar with four main tabs:
+ *      - Instructions: General guidance for the user.
+ *      - SIMOD – Model Discovery: Upload logs & config files to run SIMOD.
+ *      - Sampling & Simulation: Upload BPMN/JSON, choose SA parameters, run simulations.
+ *      - Sensitivity Analysis: Load outputs and perform Sobol or Morris analysis.
+ *
+ * 3. A simple state machine using `activeTab` that switches which panel is rendered.
+ *
+ * No business logic is placed here—this component only handles layout and routing
+ * between the major functional panels.
+ */
+
 export default function App() {
+  // activeTab controls which component is rendered.
   const [activeTab, setActiveTab] = useState("instructions");
 
   return (
@@ -12,17 +32,19 @@ export default function App() {
       <div className="w-full max-w-4xl px-6">
         <div className="bg-white/90 backdrop-blur rounded-2xl shadow-xl p-10">
           
-          {/* Header */}
+          {/* ---------- Application Header ---------- */}
           <h1 className="text-3xl font-bold text-gray-900">BPMN Simulation</h1>
           <p className="text-gray-600 mt-1 mb-6">
             Discover models with SIMOD, upload your BPMN and JSON files,
             perform sampling, run simulations and sensitivity analysis.
           </p>
 
-          {/* Tabs */}
+          {/* ---------- Navigation Tabs ---------- */}
+          {/* These buttons only modify state; actual content switches below. */}
           <div className="border-b border-gray-200 mb-6">
             <nav className="-mb-px flex flex-wrap gap-2 text-sm font-medium">
 
+              {/* Instructions Tab */}
               <button
                 type="button"
                 onClick={() => setActiveTab("instructions")}
@@ -36,6 +58,7 @@ export default function App() {
                 Instructions
               </button>
 
+              {/* SIMOD Model Discovery Tab */}
               <button
                 type="button"
                 onClick={() => setActiveTab("simod")}
@@ -49,6 +72,7 @@ export default function App() {
                 SIMOD – Model Discovery
               </button>
 
+              {/* Sampling & Simulation Tab */}
               <button
                 type="button"
                 onClick={() => setActiveTab("sampling")}
@@ -62,6 +86,7 @@ export default function App() {
                 Sampling &amp; Simulation
               </button>
 
+              {/* Sensitivity Analysis Tab */}
               <button
                 type="button"
                 onClick={() => setActiveTab("sensitivity")}
@@ -78,7 +103,8 @@ export default function App() {
             </nav>
           </div>
 
-          {/* Tab content */}
+          {/* ---------- Render Active Panel ---------- */}
+          {/* Controlled by activeTab state; no logic here except conditional rendering */}
           <div>
             {activeTab === "instructions" && <InstructionsPanel />}
             {activeTab === "simod" && <SimodModelDiscovery />}
