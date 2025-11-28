@@ -9,29 +9,35 @@ def convert_arrival_calendar(
     arrival_calendar: pd.DataFrame,
 ) -> pd.DataFrame:
     """
-    Convert arrival calendar parameters from uniform samples into
-    integer working-hour values and corresponding slot allocations,
-    and return them in long-format.
+    Convert uniform arrival-calendar samples into discrete working-hour
+    values and corresponding time-slot allocations, and return them in
+    a long-format table.
 
     Parameters
     ----------
-    samples : ndarray
-        Global Sobol/Morris sample matrix (M x D).
-    merged_parameters : DataFrame
-        Full parameter table (df_parameters) with at least ['name', 'type'].
-    arrival_calendar : DataFrame
-        Arrival calendar table (df_arrival_calendar) with at least
-        ['name', 'peel_order', 'working_hours'].
-    validate : bool, optional
-        If True, clips uniforms into (0, 1) where needed.
+    samples : np.ndarray
+        Global sample matrix of shape (n_samples, n_parameters) containing
+        the uniform draws for all parameters (including arrival-calendar
+        parameters).
+    merged_parameters : pd.DataFrame
+        Full parameter definition table with at least ['name', 'type'],
+        used to identify which columns in `samples` correspond to
+        arrival-calendar parameters.
+    arrival_calendar : pd.DataFrame
+        Arrival calendar configuration with at least
+        ['name', 'peel_order', 'working_hours'], used to map working
+        hours to specific time slots.
 
     Returns
     -------
-    DataFrame
-        Long-format table with columns:
-        ['name', 'sample', 'value', 'slots'],
-        where 'value' is the working hours and 'slots' are the selected
-        time slots according to peel_order.
+    pd.DataFrame
+        Long-format DataFrame with columns
+        ['name', 'sample', 'value', 'slots'], where:
+        - 'name' is the arrival-calendar parameter name,
+        - 'sample' is the sample index,
+        - 'value' is the chosen working-hour value (integer),
+        - 'slots' is the list of allocated time-slot IDs derived from
+          'peel_order' and 'value'.
     """
 
     # ---- Step 1: map uniform samples to number of hours
@@ -68,40 +74,48 @@ def uniforms_to_hours_arrival_calendar(
     validate: bool = True,
 ) -> Tuple[np.ndarray, Sequence[str]]:
     """
-    Convert uniform samples for arrival calendars into scaled working-hour values.
+    Map uniform samples for arrival-calendar parameters to integer working hours.
 
-    For each arrival_calendar parameter:
-      - Extract uniform samples from samples.
-      - Optionally clip into (0,1) for numerical safety.
-      - Rescale per-parameter uniforms into percentages in [5%, 100%].
-      - Multiply by base working hours from arrival_calendar['working_hours'].
-      - Round results with half-up rounding to integer hours.
+    For each parameter of type "arrival_calendar", this function:
+      - selects the corresponding columns from the global sample matrix,
+      - optionally clips uniform samples into (0, 1) for numerical safety,
+      - normalizes them column-wise into a percentage range [5%, 100%],
+      - scales these percentages by the base working hours defined in
+        `arrival_calendar['working_hours']`,
+      - and applies half-up rounding to obtain integer working-hour values.
 
     Parameters
     ----------
-    samples : ndarray
-        Global sample matrix (M x D).
-    merged_parameters : DataFrame
-        Parameter table with at least ['name', 'type'].
-    arrival_calendar : DataFrame
-        Arrival calendar table with at least:
-        ['name', 'slots', 'working_hours'].
+    samples : np.ndarray
+        Global sample matrix of shape (n_samples, n_parameters) containing
+        uniform samples for all parameters.
+    merged_parameters : pd.DataFrame
+        Parameter definition table with at least ['name', 'type'], used to
+        identify which columns in `samples` belong to the arrival calendar.
+    arrival_calendar : pd.DataFrame
+        Arrival calendar configuration with at least
+        ['name', 'slots', 'working_hours'], providing the base working hours
+        per arrival-calendar parameter.
     validate : bool, optional
-        If True, clip ac_samples into (0,1) if needed.
+        If True, clips the selected uniform samples into (0, 1) where needed.
 
-    Variables 
-    -----------
-    ac_pct : ndarray
-        (M x D_ac) percentages in [0.05, 1.0].
-    ac_samples : ndarray
-        (M x D_ac) raw arrival uniforms.
+    Variables
+    --------
+    ac_pct : np.ndarray
+        Array of shape (n_samples, n_ac_params) with per-parameter
+        percentages in [0.05, 1.0].
+    ac_samples : np.ndarray
+        Array of shape (n_samples, n_ac_params) with the raw selected
+        arrival-calendar uniforms.
 
     Returns
     -------
-    ac_names : list of str
-        Names aligned with arrival-calendar columns.
-    ac_samples_inverse : ndarray
-        (M x D_ac) integer working hours after scaling and rounding.
+    ac_samples_inverse : np.ndarray
+        Integer working-hour values of shape (n_samples, n_ac_params) obtained
+        after scaling by base hours and half-up rounding (minimum of 1 hour).
+    ac_names : Sequence[str]
+        Names of the arrival-calendar parameters, aligned with the columns
+        of `ac_samples_inverse`.
     """
 
     # Pick arrival_calendar columns
@@ -145,24 +159,36 @@ def build_arrival_calendar_converted_df(
     arrival_calendar: pd.DataFrame,
 ) -> pd.DataFrame:
     """
-    Build a long-format DataFrame for arrival calendars.
+    Build a long-format arrival-calendar table including allocated time slots.
+
+    For each arrival-calendar parameter and each sample, this function creates
+    one row containing the corresponding working-hour value and the list of
+    allocated time slots. Time slots are selected according to the
+    `peel_order` defined in the original `arrival_calendar` table.
 
     Parameters
     ----------
-    ac_samples_inverse : ndarray
+    ac_samples_inverse : np.ndarray
         Array of shape (n_samples, n_calendars) with integer working hours
         per sample and arrival calendar.
-    ac_names : sequence of str
-        Arrival calendar names aligned with the columns of ac_samples_inverse.
-    arrival_calendar : DataFrame
-        Original arrival calendar table with at least:
-        ['name', 'peel_order', 'working_hours'].
+    ac_names : Sequence[str]
+        Names of the arrival-calendar parameters, aligned with the columns
+        of `ac_samples_inverse`.
+    arrival_calendar : pd.DataFrame
+        Original arrival calendar configuration with at least
+        ['name', 'peel_order', 'working_hours'], used to map working hours
+        to specific time-slot IDs.
 
     Returns
     -------
-    DataFrame
-        Long-form DataFrame with columns:
-        ['name', 'sample', 'value', 'slots'].
+    pd.DataFrame
+        Long-format DataFrame with columns:
+        - 'name'   : arrival-calendar name,
+        - 'sample' : sample index (0-based),
+        - 'value'  : integer working hours for that sample and calendar,
+        - 'slots'  : sorted list of selected time-slot IDs, derived from
+                     the last `value` entries of the corresponding
+                     `peel_order`.
     """
     n_samples, n_cals = ac_samples_inverse.shape
     ac_names = np.asarray(ac_names)
