@@ -1,55 +1,53 @@
-import pandas as pd
 from typing import Dict, Any, Tuple, Optional
+import pandas as pd
 
 
 def extract_arrival_distribution(
     data: Dict[str, Any]
 ) -> Tuple[pd.DataFrame, Optional[dict]]:
     """
-    Extract the arrival time distribution into a DataFrame and
-    filter out unsupported distributions.
+    Extract the arrival-time distribution from the config and prepare it for SA.
+
+    The function reads `data["arrival_time_distribution"]`, parses its
+    `distribution_name` and up to four parameters, and returns a one-row
+    DataFrame for supported distributions or an empty DataFrame plus a
+    warning dict otherwise.
 
     Behaviour
     ---------
     - Allowed distributions: {"gamma", "norm", "expon", "lognorm", "uniform"}
-        -> kept, returned in df, warning is None.
+        → kept as a single-row DataFrame, warning is None.
 
     - 'fix' distribution:
-        -> ignored for sensitivity analysis (cannot be perturbed),
-           df is empty, a warning dict is returned and a message is printed.
+        → excluded from sensitivity analysis (cannot be perturbed),
+          returns an empty DataFrame and a warning dict, and prints a message.
 
     - Any other distribution name:
-        -> treated as unsupported, df is empty, a warning dict is returned
-           and a message is printed.
+        → treated as unsupported, returns an empty DataFrame and a warning
+          dict, and prints a message.
+
+    Parameters
+    ----------
+    data : Dict[str, Any]
+        JSON-like configuration containing an 'arrival_time_distribution'
+        entry with fields:
+          - 'distribution_name'
+          - 'distribution_params' : list of {"value": ...} dicts.
 
     Returns
     -------
-    (df, extract_arrival_distribution_warning)
-
-    df : pd.DataFrame
-        If the distribution is allowed, contains one row with its parameters.
-        If unsupported or 'fix', df is EMPTY (0 rows, correct columns).
-
-    extract_arrival_distribution_warning : dict | None
-        Only returned when the distribution is NOT supported for SA
-        (including 'fix'). Otherwise None.
-
-        Example for 'fix':
-        {
-            "distribution_name": "fix",
-            "status": "fixed_value",
-            "action": "discarded",
-            "fixed_value": 0.0,
-            "message": "Arrival distribution is 'fix' with value 0.0 and was excluded because fixed values cannot be perturbed."
-        }
-
-        Example for unsupported:
-        {
-            "distribution_name": "triang",
-            "status": "unsupported",
-            "action": "discarded",
-            "message": "Arrival distribution 'triang' is not supported for sensitivity analysis and was ignored."
-        }
+    Tuple[pd.DataFrame, Optional[dict]]
+        df :
+            - For allowed distributions: one-row DataFrame with columns
+              ['name', 'type', 'distribution_name',
+               'parameter_1', 'parameter_2', 'parameter_3', 'parameter_4'].
+            - For 'fix', unsupported, or missing distributions: empty DataFrame
+              with the same columns.
+        extract_arrival_distribution_warning :
+            - None if the distribution is allowed and used for SA.
+            - A dict describing why the distribution was discarded otherwise
+              (e.g. fixed_value or unsupported), including a human-readable
+              'message' field.
     """
 
     allowed = {"gamma", "norm", "expon", "lognorm", "uniform"}
