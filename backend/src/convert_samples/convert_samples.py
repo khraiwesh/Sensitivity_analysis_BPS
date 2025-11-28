@@ -4,8 +4,10 @@ from src.convert_samples.convert_arrival_calendar import convert_arrival_calenda
 from src.convert_samples.convert_resource_calendars import convert_resource_calendars
 from src.convert_samples.convert_arrival_distribution import convert_arrival_distribution
 from src.convert_samples.convert_resource_numbers import convert_resource_numbers
+from typing import Dict
 import pandas as pd
 import numpy as np
+
 
 def convert_samples(
     *,
@@ -18,45 +20,78 @@ def convert_samples(
     is_tasks_resources: bool,
     is_resource_calendars: bool,
     is_resource_numbers: bool,
-):
+) -> Dict[str, pd.DataFrame]:
     """
-    High-level wrapper for applying all parameter-specific transformations.
+    Apply all enabled parameter-specific transformations to a uniform
+    sample matrix and return the converted results as a dictionary.
 
-    Currently:
-        - Calls convert_gateways() only.
+    Depending on the boolean flags, this function dispatches to the
+    corresponding converters:
+      - `convert_gateways`           (if is_gateway is True)
+      - `convert_tasks_resources`    (if is_tasks_resources is True)
+      - `convert_arrival_calendar`   (if is_arrival_calendar is True)
+      - `convert_resource_calendars` (if is_resource_calendars is True)
+      - `convert_arrival_distribution` (if is_arrival_distribution is True)
+      - `convert_resource_numbers`   (if is_resource_numbers is True)
 
-    Later:
-        - Add arrival distribution conversions
-        - Add task-resource distribution sampling
-        - Add resource calendar sampling
-        - Add resource number transformations
-        - Add arrival calendar peel-order logic
-        - etc.
+    Each converter uses `samples`, `merged_parameters`, and the relevant
+    sub-table from `parameter_tables` (where required) to transform
+    uniform samples into meaningful numeric quantities (e.g. probabilities,
+    working hours, counts), typically returned as long-format DataFrames.
 
     Parameters
     ----------
     samples : np.ndarray
-        The uniform sampling matrix (Sobol/Morris).
+        Uniform sampling matrix (e.g. Sobol/Morris) of shape
+        (n_samples, n_parameters).
     merged_parameters : pd.DataFrame
-        The final merged parameter table (df_parameters).
+        Final merged parameter definition table (df_parameters) containing
+        at least ['name', 'type'], used to locate parameter-specific columns
+        in `samples`.
     parameter_tables : dict
-        Dictionary of extracted parameter tables 
-        e.g. {
+        Dictionary of parameter-specific tables, e.g.
+        {
             "gateways": df_gateways,
             "arrival_distribution": df_arrival_dist,
+            "arrival_calendar": df_arrival_cal,
+            "resource_calendars": df_resource_cal,
+            "tasks_resources": df_tasks_resources,
             ...
         }
+        Only the tables required by the enabled flags need to be present.
+    is_gateway : bool
+        If True, convert gateway parameters via `convert_gateways` and
+        store the result under the key "gateways".
+    is_arrival_distribution : bool
+        If True, convert arrival-distribution parameters via
+        `convert_arrival_distribution` and store under "arrival_distribution".
+    is_arrival_calendar : bool
+        If True, convert arrival-calendar parameters via
+        `convert_arrival_calendar` and store under "arrival_calendar".
+    is_tasks_resources : bool
+        If True, convert task-resource distribution parameters via
+        `convert_tasks_resources` and store under "tasks_resources".
+    is_resource_calendars : bool
+        If True, convert resource-calendar parameters via
+        `convert_resource_calendars` and store under "resource_calendars".
+    is_resource_numbers : bool
+        If True, convert resource-number parameters via
+        `convert_resource_numbers` and store under "resource_numbers".
 
     Returns
     -------
-    results : dict
+    Dict[str, pd.DataFrame]
+        Dictionary mapping component names to their converted DataFrames,
+        e.g.
         {
-            "gateways": (gamma_samples, gateway_names),
-            # Later:
-            # "arrival_distribution": (...),
-            # "resource_numbers": (...),
-            ...
+            "gateways": df_gateways_converted,
+            "tasks_resources": df_tasks_resources_converted,
+            "arrival_calendar": df_arrival_calendar_converted,
+            "resource_calendars": df_resource_calendars_converted,
+            "arrival_distribution": df_arrival_dist_converted,
+            "resource_numbers": df_resource_numbers_converted,
         }
+        Only entries corresponding to flags set to True are included.
     """
 
     converted_samples = {}
