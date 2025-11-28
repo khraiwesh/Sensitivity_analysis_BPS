@@ -31,8 +31,55 @@ def run_simulation(
 
 ):
     """
-    Discover sample-chunk JSON files and run Prosimos simulations for all
-    TOTAL_CASES values in cases_list, using simulate_all_samples().
+    Run Prosimos simulations for all sampled JSON chunks and prepare
+    inputs for sensitivity analysis.
+
+    The function:
+      1. Discovers all sample chunk JSON files under
+         `<simulation_results_folder>/samples/`.
+      2. For each value in `cases_list`, simulates every sample (with
+         `mc_runs` Monte Carlo runs) and stores raw KPIs under
+         `simulation_results/`.
+      3. Merges per-run KPI chunks and computes averaged KPIs using
+         `merge_parquet_chunks`.
+      4. Builds and saves `sa_config.json` with the information needed
+         for Sobol or Morris sensitivity analysis.
+
+    Parameters
+    ----------
+    is_sobol : bool
+        If True, configure SA for Sobol (global) analysis; otherwise
+        for Morris (local) analysis.
+    problem : dict
+        SALib-style problem definition with at least "num_vars" and "names".
+    bpmn_path : str
+        Path to the BPMN model used in Prosimos simulations.
+    cases_list : list[int]
+        List of total case counts to simulate (e.g. [100, 500, 1000]).
+    mc_runs : int
+        Number of Monte Carlo repetitions per `total_cases`.
+    simulation_results_folder : str
+        Root folder where samples, simulation outputs and SA inputs live.
+    samples : list | None, optional
+        Design matrix used for Morris analysis (stored in `sa_config.json`
+        when `is_sobol` is False).
+    calc_second_order : bool | None, optional
+        Whether second-order Sobol indices are computed (stored only when
+        `is_sobol` is True).
+    num_levels : int | None, optional
+        Number of levels in Morris design (stored only when `is_sobol` is False).
+    seed : int | None, optional
+        Random seed used during sampling (stored in SA config for Morris).
+    start_iso : str, optional
+        ISO timestamp from which Prosimos starts case arrivals.
+    disk_format : str, optional
+        File format for KPI chunks, "parquet" (default) or "csv".
+
+    Returns
+    -------
+    None
+        Results and SA configuration are written to disk under
+        `simulation_results_folder`.
     """
 
     # --- 1) Find chunk JSON files ---
@@ -139,16 +186,41 @@ def simulate_all_samples(
     disk_format: str = "parquet",
 ) -> None:
     """
-    Run all JSON chunks for a given total_cases and write KPI results.
+    Simulate all sample-chunk JSON files for a given case volume and
+    store detailed KPIs per run.
 
-    Results are written under:
-        <base_out_dir>/sim_results_<total_cases>_cases/run_<i>/
+    For each `total_cases` value this function:
+      - Creates a folder `sim_results_<total_cases>_cases` under `base_out_dir`.
+      - Saves the SA `problem` definition as problem.json.
+      - Repeats simulations `mc_runs` times (run_1, run_2, ...).
+      - For each run, iterates over all chunk JSON files, simulating every
+        sample in parallel via `simulate_sample`.
+      - Writes per-chunk KPI tables (process, tasks, resources, cases, errors)
+        in the selected `disk_format`.
 
-    For each run:
-      - saves problem.json in the root folder
-      - iterates over all chunk_files
-      - simulates each sample in the chunk with joblib Parallel
-      - writes process/tasks/resources/cases/errors files per chunk
+    Parameters
+    ----------
+    total_cases : int
+        Number of cases to simulate in each Prosimos run.
+    bpmn_path : str | Path
+        Path to the BPMN model.
+    start_iso : str
+        ISO timestamp for the start of the simulation.
+    base_out_dir : str | Path
+        Root folder where per-case simulation result folders are created.
+    problem : dict
+        SA problem dictionary, stored for traceability in each case folder.
+    chunk_files : Iterable[str | Path]
+        List of sample JSON chunk files produced by the sampling step.
+    mc_runs : int
+        Number of Monte Carlo repetitions (run_1, run_2, ...).
+    disk_format : str, optional
+        Output format for KPI chunks, "parquet" (default) or "csv".
+
+    Returns
+    -------
+    None
+        All outputs are written under `<base_out_dir>/sim_results_<total_cases>_cases/`.
     """
     base_out_dir = Path(base_out_dir)
     chunk_files = [Path(cf) for cf in chunk_files]
@@ -280,15 +352,40 @@ def simulate_sample(
     start_iso: str,
 ) -> Dict[str, Any]:
     """
-    Simulate one parameter sample with Prosimos and return all KPI rows.
+    Simulate a single sampled configuration with Prosimos and return
+    all collected KPI rows.
 
-    Returns a dict with keys:
-      - 'sample_id'            : int
-      - 'process_rows'   : list[dict]
-      - 'task_rows'      : list[dict]
-      - 'resource_rows'  : list[dict]
-      - 'case_rows'      : list[dict]
-      - 'error'          : str | None
+    The function writes `sample_data` to a temporary JSON file, runs
+    `_run_simulation`, then reshapes the resulting KPIs into row lists
+    for process, tasks, resources and cases. Any exception is caught and
+    returned via the "error" field.
+
+    Parameters
+    ----------
+    sample_id : int
+        Index of the sample in the design matrix.
+    sample_data : dict
+        Simulation configuration JSON for this sample.
+    bpmn_path : str | Path
+        Path to the BPMN model.
+    total_cases : int
+        Number of cases to simulate.
+    start_iso : str
+        ISO timestamp at which the simulation starts.
+
+    Returns
+    -------
+    dict
+        {
+            "sample_id": int,
+            "process_rows": list[dict],
+            "task_rows": list[dict],
+            "resource_rows": list[dict],
+            "case_rows": list[dict],
+            "error": str | None
+        }
+        If an error occurs, all row lists are empty and "error"
+        contains the exception message.
     """
 
     tmp_path = None
@@ -464,30 +561,32 @@ def write_dataframe_chunk(
     disk_format: str,
 ) -> Path:
     """
-    Write a DataFrame chunk to disk as parquet or CSV, depending on DISK_FORMAT
-    or the optional disk_format override.
+    Write a single KPI DataFrame chunk to disk in parquet or CSV format.
+
+    Files are named as:
+        `<metric_type>_chunk_<chunk_idx>.parquet` or `.csv`
+    and stored in `results_dir`. Empty DataFrames still produce an
+    empty file so schemas remain consistent.
 
     Parameters
     ----------
     simulated_chunk : pd.DataFrame
-        The DataFrame to write.
+        DataFrame to persist for this chunk (may be empty).
     metric_type : str
-        e.g. "process", "tasks", "cases", "resources"
+        Logical type of the data, e.g. "process", "tasks",
+        "resources", or "cases".
     chunk_idx : int
-        Chunk index used for numbering the output file.
+        Chunk index used for zero-padded numbering in the filename.
     results_dir : Path
-        Output directory where the file will be written.
-    disk_format : {"parquet", "csv"}, optional
+        Directory where the file will be written.
+    disk_format : str
+        Output format: "parquet" or "csv".
 
     Returns
     -------
-    Path
-        Full path to the written file.
-
-    Raises
-    ------
-    RuntimeError
-        If writing parquet fails because pyarrow/fastparquet is not available.
+    Path | None
+        Path to the written file if successful. May return None in
+        the non-empty case for historical/backwards-compatibility.
     """
 
     ext = "parquet" if disk_format == "parquet" else "csv"
@@ -522,21 +621,26 @@ def write_dataframe_chunk(
 
 def kpi_to_dict(kpi) -> dict:
     """
-    Convert a KPI-like object into a plain dictionary containing:
-    'min', 'max', 'avg', 'total', 'count'.
+    Convert a KPI-like object into a plain dictionary.
 
-    The function uses getattr() so missing attributes return None
-    instead of raising an error.
+    The function safely reads the usual KPI attributes using
+    `getattr`, returning None when an attribute is missing.
 
     Parameters
     ----------
     kpi : object
-        Any object that may have attributes: min, max, avg, total, count.
+        Object that may expose attributes: min, max, avg, total, count.
 
     Returns
     -------
     dict
-        Dictionary with KPI values or None for missing attributes.
+        {
+            "min":   kpi.min   or None,
+            "max":   kpi.max   or None,
+            "avg":   kpi.avg   or None,
+            "total": kpi.total or None,
+            "count": kpi.count or None,
+        }
     """
     return {
         "min": getattr(kpi, "min", None),
@@ -549,29 +653,41 @@ def kpi_to_dict(kpi) -> dict:
 
 def merge_parquet_chunks(is_sobol: bool, cases_list: list[int], read_dir: str | Path, write_dir: str | Path) -> None:
     """
-    Merge per-run chunk parquet/CSV files into averaged KPI tables
-    for each case folder.
+    Merge per-run KPI chunks into averaged KPI tables for each case size.
 
-    - If is_sobol=True, reads from 'simulation_results/sobol'.
-      Otherwise from 'simulation_results/morris'.
-    - For each <read_dir>/sim_results_<cases>_cases folder:
-        * Collects run_* subfolders.
-        * Concatenates process/tasks/resources/cases chunk files across runs.
-        * Averages KPIs across runs with the following rules:
-            - Cases:    group by (sample_id, case_id), mean(cycle_time_s)
-            - Process:  group by (sample_id, metric),
-                        mean of [min, max, avg, total, count]
-            - Resources:group by (sample_id, resource_name),
-                        mean of [tasks_allocated, available_time_s, utilization]
-            - Tasks:    group by task_name,
-                        mean of the long KPI list you specified.
-        * Writes the averaged DataFrames as parquet files into a
-          'run_avg' folder inside each case folder:
-            - cases_kpis.parquet
-            - process_kpis.parquet
-            - resources_kpis.parquet
-            - tasks_kpis.parquet
-        * If 'run_avg' already exists, it is deleted and recreated.
+    For every `<read_dir>/sim_results_<cases>_cases` folder this function:
+      - Collects all `run_*` subfolders.
+      - Reads process/tasks/resources/cases chunk files (parquet or CSV).
+      - Concatenates chunks across runs.
+      - Aggregates KPIs by averaging over runs using:
+          * Cases:     group by (sample_id, case_id) → mean(cycle_time_s)
+          * Process:   group by (sample_id, metric) → mean of
+                       [min, max, avg, total, count]
+          * Resources: group by (sample_id, resource_name) → mean of
+                       [tasks_allocated, available_time_s, utilization]
+          * Tasks:     group by (sample_id, task_name) → mean of the
+                       task KPI columns.
+      - Writes the aggregated results as parquet files into
+        `<write_dir>/run_avg_<cases>_cases/`.
+
+    Parameters
+    ----------
+    is_sobol : bool
+        Currently unused in merging logic; kept for symmetry with
+        upstream calls (Sobol vs Morris). Reserved for future branching.
+    cases_list : list[int]
+        List of case sizes (e.g. [100, 500, 1000]) whose result folders
+        will be merged.
+    read_dir : str | Path
+        Base directory containing `sim_results_<cases>_cases` folders.
+    write_dir : str | Path
+        Target directory where `run_avg_<cases>_cases` folders with
+        averaged KPIs will be created.
+
+    Returns
+    -------
+    None
+        All merged KPI tables are saved as parquet files in `write_dir`.
     """
 
     # ---------------- helpers ---------------- #
