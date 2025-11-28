@@ -1,6 +1,6 @@
+from .extract_arrival_calendar import _peel_categories_24, build_neighbor_map
 from typing import Dict, Any, List, Set
 import pandas as pd
-from .extract_arrival_calendar import _peel_categories_24, build_neighbor_map
 
 
 DAY_ORDER = ["MONDAY", "TUESDAY", "WEDNESDAY",
@@ -14,7 +14,17 @@ def extract_resource_calendars(
     seed: int | None = None,
 ) -> pd.DataFrame | None:
     """
-    Extract resource calendar assignments and expand them to slot IDs.
+    Extract resource calendar assignments from the config and expand them to slots.
+
+    This function:
+      1. Scans `data["resource_profiles"]` to build a table that maps each
+         resource_id to the name of its assigned calendar.
+      2. Uses `data["resource_calendars"]` and `base_calendar` to translate each
+         calendar's time_periods into concrete slot IDs.
+      3. Adds a 'slots' column (list of slot_ids) and a 'working_hours' column
+         (number of slots).
+      4. Calls `compute_peel_order_resource_calendars` to compute a peel_order
+         per resource, using the arrival calendar as reference.
 
     Expected structure
     ------------------
@@ -45,12 +55,27 @@ def extract_resource_calendars(
         ...
     ]
 
+    Parameters
+    ----------
+    data : Dict[str, Any]
+        Parsed JSON-like configuration containing 'resource_profiles'
+        and 'resource_calendars'.
+    arrival_calendar : pd.DataFrame
+        Arrival calendar table with at least ['slots', 'peel_order'], used
+        as reference when computing resource peel orders.
+    base_calendar : pd.DataFrame
+        Base calendar with columns ['slot_id', 'day', 'beginTime', 'endTime'].
+    seed : int or None, optional
+        Optional random seed passed through to the peeling logic for
+        deterministic ordering.
+
     Returns
     -------
     pd.DataFrame or None
-        Columns:
-        ["name", "type", "resource_id", "assigned_calendar",
-         "slots", "working_hours"]
+        Resource calendar table with columns:
+        ['name', 'type', 'resource_id', 'assigned_calendar',
+         'slots', 'working_hours', 'peel_order'].
+        If no resources are defined, an empty DataFrame is returned.
     """
 
     rows: List[Dict[str, Any]] = []
@@ -113,13 +138,27 @@ def extract_resource_calendars(
 
 def _concat_groups(groups: List[List[int]]) -> List[int]:
     """
-    Flatten a list of lists into a single list.
-    Example: [[1,2], [3], []] -> [1,2,3]
+    Flatten a list of lists of integers into a single list.
+
+    Example
+    -------
+    [[1, 2], [3], []] -> [1, 2, 3]
+
+    Parameters
+    ----------
+    groups : List[List[int]]
+        Nested list where each inner list contains node or slot IDs.
+
+    Returns
+    -------
+    List[int]
+        Single list containing all elements from the inner lists in order.
     """
     out: List[int] = []
     for g in groups:
         out.extend(g)
     return out
+
 
 def make_resource_peel_order(
     slots_row: List[int],
@@ -130,30 +169,42 @@ def make_resource_peel_order(
     seed: int | None = None,
 ) -> List[int]:
     """
-    # Builds the final peel order for each resource calendar by:
-    # (1) splitting its slots into non-overlapping vs overlapping with arrival slots,
-    # (2) applying 24-step peeling to non-overlapping slots,
-    # (3) preserving the exact arrival peel order for overlapping slots,
-    # (4) appending any overlap nodes missing from the arrival order.
-    # The final sequence is: non-overlap (Z1–C12) → overlap (arrival order).
+    Build the final peel order for a single resource calendar.
+
+    The algorithm:
+      1. Splits the resource's slot set into:
+         - non-overlapping with arrival slots,
+         - overlapping with arrival slots.
+      2. Applies a full 24-step peeling (Z1–C12) to the non-overlapping slots
+         using `_peel_categories_24`.
+      3. For overlapping slots, follows the arrival calendar's `arrival_peel_order`
+         to preserve their relative order.
+      4. Appends any overlapping nodes that never appeared in the arrival peel
+         order (e.g. 2-core nodes).
+      5. Concatenates the two parts:
+         non-overlap peel order → overlap order.
 
     Parameters
     ----------
     slots_row : List[int]
-        Slot ids assigned to this resource.
+        Slot IDs assigned to this resource calendar.
     arrival_slots : Set[int]
-        All slots from the arrival calendar.
+        All slot IDs present in the arrival calendar.
     arrival_peel_order : List[int]
-        Full peel order of the arrival calendar (Z1,C1,...Z12,C12).
+        Flattened peel order of the arrival calendar (Z1, C1, ..., Z12, C12).
     arrival_peel_set : Set[int]
-        Fast lookup version of peel order.
-    seed : int | None
-        Optional deterministic randomness.
+        Set version of `arrival_peel_order` for fast membership checks.
+    nbr_map : Dict[int, Set[int]]
+        Neighbor map slot_id -> neighboring slot_ids.
+    seed : int or None, optional
+        Optional random seed used for the local peeling of non-overlapping slots.
 
     Returns
     -------
     List[int]
-        Final peel order for this resource's slots.
+        Final peel order for the resource's slots, with non-overlapping slots
+        peeled first and overlapping slots ordered consistently with the arrival
+        calendar.
     """
 
     # Convert input safely
@@ -195,27 +246,36 @@ def compute_peel_order_resource_calendars(
     seed: int | None = None,
 ) -> pd.DataFrame:
     """
-    Compute peel_order for all resource calendars by merging:
-    - independent 24-check peeling for NON-overlapping slots
-    - arrival-calendar peel order for overlapping slots
+    Compute peel orders for all resource calendars, aligned with the arrival calendar.
 
-    Adds a new column 'peel_order' to resource_calendars.
+    For each resource calendar row, this function:
+      - uses the global neighbor map from `base_calendar`,
+      - reads its 'slots',
+      - merges two components:
+          * a 24-step peeling of slots not overlapping with the arrival calendar,
+          * the arrival calendar's peel order for overlapping slots (with any
+            missing overlap nodes appended),
+      - stores the resulting sequence in a new 'peel_order' column.
 
     Parameters
     ----------
     resource_calendars : pd.DataFrame
-        Must contain column 'slots' (list of slot_ids).
+        Table describing resource calendars; must contain a 'slots' column
+        where each entry is a list of slot_ids.
     arrival_calendar : pd.DataFrame
-        Must contain columns: ['slots', 'peel_order'] (arrival calendar).
+        Arrival calendar with at least one row and columns:
+        ['slots', 'peel_order']; only the first row is used as reference.
     base_calendar : pd.DataFrame
-        Must contain 'slot_id' and 'neighboring_slots'.
-    seed : int | None
-        Optional deterministic peels.
+        Base calendar with 'slot_id' and 'neighboring_slots' columns, used
+        to build the neighbor map for peeling.
+    seed : int or None, optional
+        Optional seed used when computing the non-overlapping peeling part.
 
     Returns
     -------
     pd.DataFrame
-        resource_calendars with a new column 'peel_order'.
+        Copy of `resource_calendars` with an added 'peel_order' column
+        containing the final peel order (list[int]) for each resource.
     """
 
     # --- Build neighbor map ---
