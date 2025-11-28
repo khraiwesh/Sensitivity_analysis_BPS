@@ -1,5 +1,20 @@
 import { useState, useMemo } from "react";
 
+/**
+ * SamplingAndSimulation
+ * ----------------------
+ * Frontend panel to:
+ *  - upload a BPMN model + JSON config,
+ *  - choose a sensitivity analysis method (Sobol / Morris),
+ *  - configure SA parameters (samples / trajectories / levels),
+ *  - define analysis scope (between vs within groups),
+ *  - select which parameter dimensions to include,
+ *  - send everything to the backend `/simulate` endpoint,
+ *  - and display the maximum process cycle time returned by the backend.
+ *
+ * All business logic here is purely client-side: validation, form state,
+ * and building the POST request payload for the Flask API.
+ */
 export default function SamplingAndSimulation() {
   const [bpmnFile, setBpmnFile] = useState(null);
   const [jsonFile, setJsonFile] = useState(null);
@@ -7,13 +22,13 @@ export default function SamplingAndSimulation() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // Sensitivity method
+  // Sensitivity method: "Sobol" (global) or "Morris" (local)
   const [analysisType, setAnalysisType] = useState("Sobol"); // "Sobol" | "Morris"
 
-  // Group scope
-  const [is_groups, setIsGroups] = useState(true); // true: between groups, false: within group
+  // Group scope: true = between groups, false = within a single group
+  const [is_groups, setIsGroups] = useState(true);
 
-  // Dimension flags
+  // Dimension flags: which parameter sets are included in SA
   const [flags, setFlags] = useState({
     is_gateway: true,
     is_arrival_distribution: true,
@@ -25,52 +40,64 @@ export default function SamplingAndSimulation() {
 
   // --- Sensitivity Analysis Parameters ---
 
-  // Sobol
+  // Sobol-specific
   const [nOfSamples, setNOfSamples] = useState("256");
   const [calcSecondOrder, setCalcSecondOrder] = useState(false);
 
-  // Morris
+  // Morris-specific
   const [nOfTrajectories, setNOfTrajectories] = useState("30");
   const [nOfLevels, setNOfLevels] = useState("6");
 
-  // Common
+  // Common parameters (used by both Sobol and Morris)
   const [caseCounts, setCaseCounts] = useState("100");
   const [nMcRuns, setNMcRuns] = useState("1");
   const [seed, setSeed] = useState("");
   const [resultsFolder, setResultsFolder] = useState("");
 
+  // File pickers
   const pickBPMN = (e) => setBpmnFile(e.target.files?.[0] ?? null);
   const pickJSON = (e) => setJsonFile(e.target.files?.[0] ?? null);
 
+  // Count how many dimensions are selected
   const selectedCount = useMemo(
     () => Object.values(flags).filter(Boolean).length,
     [flags]
   );
 
+  // Scope rule:
+  // - Between groups: at least 2 selected
+  // - Within group: exactly 1 selected
   const selectionValid = is_groups ? selectedCount >= 2 : selectedCount === 1;
 
+  // Utility: set all flags to one value (true/false)
   const setAllFlags = (prev, value) =>
     Object.fromEntries(Object.keys(prev).map((k) => [k, value]));
 
+  // Toggle one dimension tile, respecting scope logic
   const toggle = (key) => {
     setFlags((prev) => {
       if (!is_groups) {
+        // Within group → only one dimension can be active
         const next = setAllFlags(prev, false);
         next[key] = true;
         return next;
       }
+      // Between groups → just flip this one
       return { ...prev, [key]: !prev[key] };
     });
   };
 
+  // Switch between "Between groups" and "Within group"
   const handleScopeChange = (value) => {
     const nextIsGroups = value === "groups";
     setIsGroups(nextIsGroups);
 
     setFlags((prev) => {
       if (nextIsGroups) {
+        // When switching to between-groups, turn everything on
         return setAllFlags(prev, true);
       } else {
+        // When switching to within-group, keep exactly one active
         const firstTrue =
           Object.entries(prev).find(([_, v]) => v)?.[0] ?? "is_gateway";
         const next = setAllFlags(prev, false);
@@ -80,6 +107,7 @@ export default function SamplingAndSimulation() {
     });
   };
 
+  // Small helper: parse integer > 1, else throw
   const parseIntGreaterThanOne = (value, fieldLabel) => {
     const n = Number(value);
     if (!Number.isInteger(n) || n <= 1) {
@@ -88,6 +116,7 @@ export default function SamplingAndSimulation() {
     return n;
   };
 
+  // Main submit handler: validate, build FormData, POST to backend
   const handleSubmit = async () => {
     if (!bpmnFile || !jsonFile) {
       setError("Please upload both BPMN and JSON files.");
@@ -110,6 +139,7 @@ export default function SamplingAndSimulation() {
     let nMcRunsInt = null;
 
     try {
+      // Analysis-type specific numeric validation
       if (analysisType === "Sobol") {
         nSamples = parseIntGreaterThanOne(
           nOfSamples,
@@ -126,10 +156,12 @@ export default function SamplingAndSimulation() {
         );
       }
 
+      // Optional seed
       if (seed.trim() !== "") {
         seedInt = parseIntGreaterThanOne(seed, "Seed");
       }
 
+      // Parse comma-separated case counts
       const rawCases = caseCounts.trim();
       if (!rawCases) {
         throw new Error("Number of Cases cannot be empty.");
@@ -151,6 +183,7 @@ export default function SamplingAndSimulation() {
       });
       caseList = parsedCases;
 
+      // Monte Carlo runs
       const mc = Number(nMcRuns);
       if (!Number.isInteger(mc) || mc <= 0) {
         throw new Error("Number of Monte Carlo Runs must be a positive integer.");
@@ -161,6 +194,7 @@ export default function SamplingAndSimulation() {
       return;
     }
 
+    // Build request payload
     setLoading(true);
     setError(null);
     setMaxValue(null);
@@ -197,6 +231,7 @@ export default function SamplingAndSimulation() {
       formData.append("simulation_results_folder", resultsFolder.trim());
     }
 
+    // Call backend /simulate endpoint
     try {
       const resp = await fetch("http://localhost:5000/simulate", {
         method: "POST",
@@ -220,7 +255,7 @@ export default function SamplingAndSimulation() {
 
   return (
     <div className="space-y-6">
-      {/* BPMN */}
+      {/* BPMN file input */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-2">
           BPMN File
@@ -241,7 +276,7 @@ export default function SamplingAndSimulation() {
         </label>
       </div>
 
-      {/* JSON */}
+      {/* JSON config input */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-2">
           JSON Configuration
@@ -262,7 +297,7 @@ export default function SamplingAndSimulation() {
         </label>
       </div>
 
-      {/* Sensitivity method */}
+      {/* Sensitivity method selector */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-2">
           Sensitivity Analysis Method
@@ -281,7 +316,7 @@ export default function SamplingAndSimulation() {
         </p>
       </div>
 
-      {/* Sensitivity parameters */}
+      {/* Sensitivity parameters block (Sobol vs Morris) */}
       <div>
         <h3 className="block text-sm font-medium text-gray-700 mb-2">
           Sensitivity Analysis Parameters
@@ -303,6 +338,7 @@ export default function SamplingAndSimulation() {
               />
             </div>
 
+            {/* Toggle for Sobol second-order indices */}
             <button
               type="button"
               onClick={() => setCalcSecondOrder((v) => !v)}
@@ -368,7 +404,7 @@ export default function SamplingAndSimulation() {
           </div>
         )}
 
-        {/* Common params */}
+        {/* Common numeric parameters (cases, MC runs) */}
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-medium text-gray-700 mb-1">
@@ -405,7 +441,7 @@ export default function SamplingAndSimulation() {
         </div>
       </div>
 
-      {/* Seed */}
+      {/* Optional RNG seed */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-2">
           Seed for reproducible results
@@ -424,7 +460,7 @@ export default function SamplingAndSimulation() {
         </p>
       </div>
 
-      {/* Analysis scope */}
+      {/* Analysis scope selector */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-2">
           Analysis Scope
@@ -464,7 +500,7 @@ export default function SamplingAndSimulation() {
         </p>
       </div>
 
-      {/* Tiles */}
+      {/* Dimension selection tiles */}
       <div>
         <p className="block text-sm font-medium text-gray-700 mb-3">
           Include in Sensitivity
@@ -516,7 +552,7 @@ export default function SamplingAndSimulation() {
         )}
       </div>
 
-      {/* Results folder */}
+      {/* Optional backend folder name for this experiment */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-2">
           Results Folder Name
@@ -534,7 +570,7 @@ export default function SamplingAndSimulation() {
         </p>
       </div>
 
-      {/* Run */}
+      {/* Run button */}
       <button
         onClick={handleSubmit}
         disabled={loading || !bpmnFile || !jsonFile || !selectionValid}
@@ -550,7 +586,7 @@ export default function SamplingAndSimulation() {
         )}
       </button>
 
-      {/* Error */}
+      {/* Error banner */}
       {error && (
         <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
           <p className="font-semibold mb-1">Error</p>
@@ -558,7 +594,7 @@ export default function SamplingAndSimulation() {
         </div>
       )}
 
-      {/* Result */}
+      {/* Result summary banner */}
       {maxValue !== null && (
         <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-5">
           <p className="text-emerald-900 font-semibold">✓ Simulation Complete</p>
@@ -576,6 +612,13 @@ export default function SamplingAndSimulation() {
   );
 }
 
+/**
+ * ToggleTile
+ * ----------
+ * Small reusable button component representing one SA dimension
+ * (e.g., Gateways, Arrival Calendar). Visually behaves like a tile
+ * with a label, subtitle, and slider-style on/off indicator.
+ */
 function ToggleTile({ label, sub, active, onClick }) {
   return (
     <button
