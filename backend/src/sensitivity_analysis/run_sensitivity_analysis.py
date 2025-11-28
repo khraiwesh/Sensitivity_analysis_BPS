@@ -1,7 +1,7 @@
 from pathlib import Path
-import json
-import numpy as np
 import pandas as pd
+import numpy as np
+import json
 
 from src.sensitivity_analysis.read_sa_inputs import read_sa_inputs
 from src.sensitivity_analysis.sobol_analysis import sobol_analysis
@@ -16,39 +16,51 @@ def run_sensitivity_analysis(
     output_folder: Path,
 ) -> dict:
     """
-    Run sensitivity analysis for a selected KPI and statistic and
-    save the analysis results as JSON files in the given output folder.
+    Run a Sobol or Morris sensitivity analysis for a selected KPI/statistic
+    and save the results as JSON files in the given output folder.
 
     Parameters
     ----------
     kpi : str
-        The KPI/metric to evaluate, e.g. "cycle_time", "processing_time".
-    
+        Name of the KPI / metric to analyse
+        (e.g. "cycle_time", "processing_time").
     stat_type : str
-        The statistic to extract from process KPIs.
-        Must be one of: {"min", "max", "avg", "total"}.
-
+        Statistic to use for the analysis. Must be one of:
+        {"min", "max", "avg", "total"} and correspond to a column
+        in `process_kpis`.
     process_kpis : pd.DataFrame
-        A dataframe loaded from process_kpis.parquet.
-        Must contain columns:
-            ["sample_id", "metric", "min", "max", "avg", "total", ...].
-
+        DataFrame with KPI statistics per (sample_id, num_cases).
+        Must contain at least the columns:
+        ["num_cases", "sample_id", "metric", "min", "max", "avg", "total"].
     sa_config : dict
-        JSON configuration dictionary controlling sensitivity analysis.
-
-    output_folder : Path
-        Folder where the sensitivity analysis JSON files will be written.
+        Sensitivity-analysis configuration loaded from JSON.
+        For Sobol, it must include:
+            {"problem", "is_sobol", "cases_list", "calc_second_order"}.
+        For Morris, it must include:
+            {
+                "problem", "is_sobol", "cases_list",
+                "samples", "conf_level", "num_levels", "seed"
+            }.
+    output_folder : Path or str
+        Directory where the sensitivity-analysis outputs will be written.
+        The function creates the folder if it does not exist and writes:
+            - user_config.json
+            - sobol_first_and_total_order.json / sobol_second_order.json
+              (for Sobol), or
+            - morris_first_order.json (for Morris).
 
     Returns
     -------
     dict
-        JSON-serializable dictionary containing a summary:
-        - "kpi": str
-        - "stat_type": str
-        - "n_samples": int
-        - "is_sobol": bool
-        - "output_folder": str
-        - "files_written": list[str]
+        Summary dictionary with JSON-serializable fields:
+        {
+            "kpi": str,              # selected KPI
+            "stat_type": str,        # selected statistic
+            "n_samples": int,        # number of rows used in the analysis
+            "is_sobol": bool,        # True if Sobol, False if Morris
+            "output_folder": str,    # absolute/relative path as string
+            "files_written": list[str]  # list of result JSON file paths
+        }
     """
 
     # Helper: recursively convert numpy types to JSON-serializable objects
