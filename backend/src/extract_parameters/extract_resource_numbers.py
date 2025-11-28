@@ -1,12 +1,17 @@
-import pandas as pd
 from typing import Dict, Any
+import pandas as pd
 
 
 def extract_resource_numbers(
     data: Dict[str, Any]
 ) -> pd.DataFrame | None:
     """
-    Extract resource numbers from resource profiles.
+    Extract resource-number parameters from the configuration.
+
+    This function scans all entries under `data["resource_profiles"]`
+    and collects each resource's ID into a compact parameter table.
+    Each resource becomes a row with a generated name ("rn_1", "rn_2", ...),
+    a fixed type "resource_number", and its corresponding `resource_id`.
 
     Expected structure
     ------------------
@@ -20,11 +25,16 @@ def extract_resource_numbers(
         ...
     ]
 
+    Parameters
+    ----------
+    data : Dict[str, Any]
+        Parsed JSON-like configuration containing a "resource_profiles" list.
+
     Returns
     -------
     pd.DataFrame or None
-        Columns: ["name", "type", "resource_id"]
-        One row per resource in all profiles.
+        DataFrame with columns ["name", "type", "resource_id"], one row per
+        resource found. Returns an empty DataFrame if no resources exist.
     """
 
     rows = []
