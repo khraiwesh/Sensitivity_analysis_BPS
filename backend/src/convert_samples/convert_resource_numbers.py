@@ -1,6 +1,7 @@
+from typing import Tuple, Sequence
 import numpy as np
 import pandas as pd
-from typing import Tuple, Sequence
+
 
 def convert_resource_numbers(
     samples: np.ndarray,
@@ -8,24 +9,29 @@ def convert_resource_numbers(
 ) -> pd.DataFrame:
     """
     Convert resource-number parameters from uniform samples into integer
-    resource counts and return a long-format DataFrame with one row per
-    (sample, parameter).
+    resource counts and return them in a long-format table.
+
+    This wrapper:
+      1. Uses `uniforms_to_resource_numbers` to map uniform samples for
+         parameters of type 'resource_number' to integer counts.
+      2. Uses `build_resource_numbers_converted_df` to construct a
+         long-format DataFrame with one row per (sample, parameter).
 
     Parameters
     ----------
-    samples : ndarray
-        Global Sobol/Morris sample matrix of shape (M, D).
-    merged_parameters : DataFrame
-        Full parameter table containing at least:
-            ['name', 'type']
-        Used to locate which columns correspond to 'resource_number'.
+    samples : np.ndarray
+        Global uniform sample matrix of shape (n_samples, n_parameters),
+        e.g. from Sobol/Morris sampling.
+    merged_parameters : pd.DataFrame
+        Full parameter table containing at least ['name', 'type'], used
+        to locate which columns correspond to 'resource_number'.
 
     Returns
     -------
-    DataFrame
-        Long-format table with columns:
-            ['name', 'sample', 'value']
-        containing the final integer resource counts per sample.
+    pd.DataFrame
+        Long-format table with columns ['name', 'sample', 'value'],
+        where 'value' contains the final integer resource counts per
+        sample and parameter.
     """
     
     # ---- Step 1: convert uniform samples to integer resource counts
@@ -50,43 +56,47 @@ def uniforms_to_resource_numbers(
     validate: bool = True,
     min_val: int = 1,
     max_val: int = 20,
-) -> Tuple[np.ndarray, Sequence[str], np.ndarray, np.ndarray]:
+) -> Tuple[np.ndarray, Sequence[str]]:
     """
     Convert uniform samples for resource-number parameters into integer counts.
 
     Steps:
       1. Extract columns whose type == 'resource_number'.
-      2. (Optional) Clip uniforms into (0,1).
-      3. Column-wise normalize uniforms to [0,1].
+      2. Optionally clip uniforms into (0, 1) for numerical safety.
+      3. Normalize each column to [0, 1] using its min/max.
       4. Linearly map normalized values to [min_val, max_val].
-      5. Ceil-round to ensure whole units; clip to the allowed range.
+      5. Ceil-round to whole units and clip to [min_val, max_val].
 
     Parameters
     ----------
-    samples : ndarray
-        Global uniform sample matrix (M x D).
-    merged_parameters : DataFrame
-        Parameter table with ['name','type'] to locate resource_number columns.
+    samples : np.ndarray
+        Global uniform sample matrix of shape (n_samples, n_parameters).
+    merged_parameters : pd.DataFrame
+        Parameter table with at least ['name', 'type'], used to locate
+        the resource_number columns in `samples`.
     validate : bool, optional
-        If True, clamp uniforms into (0,1).
+        If True, clamp uniform values into the open interval (0, 1)
+        before normalization.
     min_val : int, optional
         Minimum allowed resource count (default 1).
     max_val : int, optional
         Maximum allowed resource count (default 20).
 
     Variables
-    -------
-    rn_samples : ndarray
-        (M x D_rn) raw sliced uniforms for resource numbers.
-    rn_pct : ndarray
-        (M x D_rn) normalized fractions in [0,1].
+    ---------
+    rn_samples : np.ndarray
+        (n_samples × n_rn) raw sliced uniforms for resource numbers.
+    rn_pct : np.ndarray
+        (n_samples × n_rn) normalized fractions in [0, 1].
 
     Returns
     -------
-    rn_names : list[str]
-        Names aligned with the columns of rn_samples.
-    rn_samples_inverse : ndarray
-        (M x D_rn) integer resource counts after ceil-rounding.
+    np.ndarray
+        (n_samples × n_rn) integer resource counts after mapping and
+        ceil-rounding, clipped to [min_val, max_val].
+    Sequence[str]
+        Names of the resource-number parameters, aligned with the
+        columns of the returned array.
     """
 
     # --- 1) find resource_number columns ---
@@ -128,16 +138,18 @@ def build_resource_numbers_converted_df(
 
     Parameters
     ----------
-    rn_samples_inverse : ndarray
-        Integer resource counts of shape (n_samples, n_resource_numbers).
-    rn_names : sequence of str
-        Names aligned with the columns of rn_samples_inverse.
+    rn_samples_inverse : np.ndarray
+        Integer resource counts of shape (n_samples, n_resource_numbers),
+        as produced by `uniforms_to_resource_numbers`.
+    rn_names : Sequence[str]
+        Parameter names aligned with the columns of `rn_samples_inverse`.
 
     Returns
     -------
-    DataFrame
-        Long-form table with columns:
-        ['name', 'sample', 'value'].
+    pd.DataFrame
+        Long-form table with columns ['name', 'sample', 'value'], where
+        each row corresponds to a single (sample, parameter) resource
+        count.
     """
 
     n_samples, n_rn = rn_samples_inverse.shape
