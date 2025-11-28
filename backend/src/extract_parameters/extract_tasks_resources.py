@@ -1,9 +1,17 @@
 from typing import Any, Dict, List
 import pandas as pd
 
+
 def extract_tasks_resources(data: Dict[str, Any]) -> tuple[pd.DataFrame, dict]:
     """
-    Extract task–resource distributions from parsed JSON config.
+    Extract task–resource distribution parameters from the configuration.
+
+    This function reads `data["task_resource_distribution"]`, flattens all
+    task–resource entries into a tabular format, and collects their
+    distribution names and up to four numeric parameters. It then filters
+    out distributions that are not supported for sensitivity analysis
+    (i.e. anything other than gamma, norm, lognorm, expon, uniform) and
+    returns both the filtered DataFrame and a summary of discarded types.
 
     Expected structure
     ------------------
@@ -24,23 +32,35 @@ def extract_tasks_resources(data: Dict[str, Any]) -> tuple[pd.DataFrame, dict]:
         ...
     ]
 
+    Parameters
+    ----------
+    data : Dict[str, Any]
+        Parsed JSON-like configuration containing a
+        "task_resource_distribution" list.
+
     Returns
     -------
     pd.DataFrame
-        Columns:
-        ["name", "type", "task_id", "resource_id",
-         "distribution_name", "parameter_1", "parameter_2",
-         "parameter_3", "parameter_4"]
-        One row per resource distribution. Filters out all distributions except gamma, norm, lognorm, expon and uniform.
-    Warning dict example:
-        {
-            "total": 42,
-            "distributions": [
-                {"name": "fix", "count": 10, "pct": 23.8},
-                {"name": "triang", "count": 5, "pct": 11.9},
-                {"name": "exponnorm", "count": 2, "pct": 4.8}
-            ]
-        }
+        A table with one row per (task_id, resource_id) distribution and
+        columns:
+            ["name", "type", "task_id", "resource_id",
+             "distribution_name", "parameter_1", "parameter_2",
+             "parameter_3", "parameter_4"].
+        Only rows whose `distribution_name` is in
+        {"gamma", "norm", "expon", "lognorm", "uniform"} are retained
+        after filtering.
+    dict
+        Warning summary describing all distributions that were present but
+        not used for sensitivity analysis, with keys:
+            - "total": total number of rows before filtering (int)
+            - "distributions": list of dicts with
+                {
+                    "name": <str>,   # distribution_name
+                    "count": <int>,  # how many times it occurred
+                    "pct": <float>,  # percentage of total
+                }
+        If no rows are found at all, returns:
+            {"total": 0, "distributions": []}.
     """
     columns = [
         "name", "type", "task_id", "resource_id",
