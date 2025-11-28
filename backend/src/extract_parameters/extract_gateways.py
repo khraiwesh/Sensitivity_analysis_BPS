@@ -1,4 +1,3 @@
-# src/simulation/parameters/variable_extractor.py
 from typing import Any, Dict, List
 import pandas as pd
 
