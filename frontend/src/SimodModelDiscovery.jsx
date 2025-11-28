@@ -1,5 +1,23 @@
 import { useState } from "react";
 
+/**
+ * SimodModelDiscovery
+ * -------------------
+ * UI panel for running a full SIMOD model discovery job from the browser.
+ *
+ * What it does:
+ *  - Lets the user upload:
+ *      • a train event log (CSV),
+ *      • a test event log (CSV),
+ *      • a SIMOD configuration file (YAML).
+ *  - Sends these three files in a FormData POST request to the backend
+ *    `/simod` endpoint.
+ *  - Shows loading state, error messages, and the raw JSON response from
+ *    the backend (e.g., output folder paths and metadata).
+ *
+ * This component **does not** visualize the discovered model; it only
+ * triggers the SIMOD run and reports what the backend did.
+ */
 export default function SimodModelDiscovery() {
   const [trainFile, setTrainFile] = useState(null);
   const [testFile, setTestFile] = useState(null);
