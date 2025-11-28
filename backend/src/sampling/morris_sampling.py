@@ -1,7 +1,7 @@
-import pandas as pd
-import numpy as np
 from typing import Tuple, Dict, Any
 from SALib.sample import morris
+import pandas as pd
+import numpy as np
 
 
 def morris_sampling(
@@ -14,33 +14,55 @@ def morris_sampling(
     seed: int | None = None,
 ) -> Tuple[np.ndarray, Dict[str, Any]]:
     """
-    Generate Morris sampling trajectories for all parameters while preserving
-    gateway-based grouping. Ungrouped parameters receive unique singleton IDs.
+    Build a SALib Morris problem definition (with groups) and draw a
+    Morris sampling matrix for all active parameters.
+
+    Behaviour
+    ---------
+    - Uses `merged_parameters["name"]` as parameter names.
+    - Uses `merged_parameters["groups"]` as Morris groups:
+        * non-NaN entries are used as group IDs directly,
+        * NaN entries are replaced by unique singleton IDs of the form
+          "__singleton__:<param_name>" so that ungrouped parameters remain
+          independent.
+    - All parameters share the same bounds [0.05, 0.95].
+    - Calls `SALib.sample.morris.sample(...)` with the given options.
 
     Parameters
     ----------
     merged_parameters : pd.DataFrame
-        Must contain columns ["name", "groups"].
-    n_trajectories : int
-        Base number of Morris trajectories (N in SALib).
-    num_levels : int
-        Grid levels (must be even, e.g. 4, 6, 8).
-    optimal_trajectories : int | None
-        If given, SALib will select this many "optimal" trajectories.
-    local_optimization : bool
-        Whether to use SALib's local optimization.
-    seed : int | None
-        Random seed for reproducibility.
+        Parameter index table with at least the columns:
+          - "name"   : parameter identifiers (str)
+          - "groups" : group labels or NaN for ungrouped parameters.
+    n_trajectories : int, default 20
+        Base number of Morris trajectories N to generate.
+    num_levels : int, default 6
+        Number of grid levels for each parameter (must be even, e.g. 4, 6, 8).
+    optimal_trajectories : int or None, default None
+        If not None, SALib selects this many trajectories from the generated
+        set using its "optimal trajectories" heuristic.
+    local_optimization : bool, default False
+        If True, enables SALib's local optimization for the trajectory
+        selection step.
+    seed : int or None, default None
+        Random seed passed to SALib for reproducibility.
 
     Returns
     -------
     samples : np.ndarray
-        Sample matrix shaped per SALib:
-        ((G or D) + 1) * T rows by D columns,
-        where D = #parameters, G = #groups (if used),
-        T = N or optimal_trajectories.
+        Morris sample matrix of shape:
+          ((G or D) + 1) * T  by  D
+        where:
+          - D is the total number of parameters,
+          - G is the number of distinct groups (if groups are used),
+          - T is the effective number of trajectories
+            (N or `optimal_trajectories` if provided).
     problem : dict
-        SALib problem dict, with bounds in [0.05, 0.95] and groups preserved.
+        SALib problem dictionary with keys:
+          - "num_vars" : int, number of parameters D
+          - "names"    : list[str], parameter names
+          - "bounds"   : list[list[float]], [0.05, 0.95] for each parameter
+          - "groups"   : list[str], group ID for each parameter
     """
     if num_levels % 2 != 0:
         raise ValueError("num_levels must be even (e.g., 4, 6, 8).")
