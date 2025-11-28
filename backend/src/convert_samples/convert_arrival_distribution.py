@@ -1,8 +1,8 @@
-import math
-from typing import Tuple, List, Optional, Sequence
-import numpy as np
-import pandas as pd
 from scipy.stats import uniform, lognorm, gamma, norm, expon
+from typing import Tuple, Optional, Sequence
+import pandas as pd
+import numpy as np
+import math
 
 
 def convert_arrival_distribution(
@@ -17,22 +17,22 @@ def convert_arrival_distribution(
 
     Parameters
     ----------
-    samples : ndarray
-        Global Sobol/Morris sample matrix (M x D).
-    merged_parameters : DataFrame
-        Full parameter table with at least the columns:
-        ['name', 'type'].
-        Used to identify which columns correspond to arrival distributions.
-    arrival_distribution : DataFrame
-        Arrival-distribution parameter table containing columns such as:
-        ['name', 'distribution_name', 'parameter_1', ..., 'parameter_4'].
+    samples : np.ndarray
+        Global Sobol/Morris sample matrix of shape (n_samples, n_parameters).
+    merged_parameters : pd.DataFrame
+        Full parameter table with at least the columns ['name', 'type'],
+        used to identify which columns correspond to arrival distributions.
+    arrival_distribution : pd.DataFrame
+        Arrival-distribution parameter table containing columns such as
+        ['name', 'distribution_name', 'parameter_1', ..., 'parameter_4'],
+        defining the distribution type and its parameters.
 
     Returns
     -------
-    DataFrame
-        Long-format DataFrame with columns:
-        ['name', 'sample', 'value'],
-        containing the transformed arrival-distribution parameter values.
+    pd.DataFrame
+        Long-format DataFrame with columns ['name', 'sample', 'value'],
+        where 'value' contains the transformed arrival-distribution parameter
+        values (e.g. inter-arrival times) for each sample and parameter.
     """
     
     # ---- Step 1: inverse-transform uniforms via the configured distributions
@@ -57,16 +57,17 @@ def uniforms_to_distributions_arrival_distribution(
     merged_parameters: pd.DataFrame,
     arrival_distribution: pd.DataFrame,
     validate: bool = True,
-) -> Tuple[np.ndarray, List[str], np.ndarray]:
+) -> Tuple[np.ndarray, Sequence[str]]:
     """
     Extract arrival-distribution parameters from the global sample matrix and
-    convert their uniform samples into numeric inter-arrival times.
+    map their uniform samples to numeric values via configured distributions.
 
-    For each parameter of type 'arrival_dist', the function:
-      - selects the corresponding columns from samples,
-      - (optionally) clips uniforms into (0, 1) for safety,
+    For each parameter of type 'arrival_dist', this function:
+      - selects the corresponding columns from the global sample matrix,
+      - optionally clips the uniform samples into (0, 1) for numerical safety,
       - applies the appropriate inverse CDF (uniform, lognorm, gamma, norm,
-        expon, or pass-through) with optional truncation.
+        expon, or pass-through) with optional truncation based on the
+        configured bounds.
 
     Distribution parameter mapping (per row in arrival_distribution):
       - uniform:  parameter_1 = minimum,      parameter_2 = maximum
@@ -81,24 +82,28 @@ def uniforms_to_distributions_arrival_distribution(
 
     Parameters
     ----------
-    samples : ndarray
-        Full sample matrix (M x D), e.g. from Sobol/Morris.
-    merged_parameters : DataFrame
-        Global parameter table with at least ['name', 'type'].
-    arrival_distribution : DataFrame
-        Arrival-distribution table with columns:
-        ['name', 'distribution_name', 'parameter_1'..'parameter_4'].
+    samples : np.ndarray
+        Full sample matrix of shape (n_samples, n_parameters), e.g. from
+        Sobol or Morris sampling.
+    merged_parameters : pd.DataFrame
+        Global parameter table with at least ['name', 'type'], used to
+        select columns of type 'arrival_dist'.
+    arrival_distribution : pd.DataFrame
+        Arrival-distribution table with columns
+        ['name', 'distribution_name', 'parameter_1', ..., 'parameter_4'],
+        defining the distribution family and its parameters for each name.
     validate : bool, optional
-        If True, clips uniforms into (0, 1) when needed.
+        If True, clips selected uniform samples into (0, 1) where needed.
 
     Returns
     -------
-    ad_samples : ndarray
-        (M x D_ad) uniforms for arrival_dist parameters.
-    ad_names : list of str
-        ad_names aligned with the columns of ad_samples and ad_samples_inverse.
-    ad_samples_inverse : ndarray
-        (M x D_ad) inverse-transformed numeric values.
+    np.ndarray
+        Array of shape (n_samples, n_arrival_dist) containing the
+        inverse-transformed numeric values (e.g. inter-arrival times)
+        for each arrival-distribution parameter.
+    Sequence[str]
+        List of parameter names (ad_names) aligned with the columns of
+        the returned numeric array.
     """
 
     # 1) select arrival_dist columns and ad_names in the global parameter table
@@ -205,24 +210,28 @@ def build_arrival_distribution_converted_df(
     ad_names: Optional[Sequence[str]] = None,   # pass ad_names if aligned
 ) -> pd.DataFrame:
     """
-    Build a long-format DataFrame of arrival-distribution samples.
+    Build a long-format DataFrame of arrival-distribution values.
 
     Parameters
     ----------
-    arrival_distribution : DataFrame
-        Arrival distribution table with at least a 'name' column.
-        Used as fallback for column ad_names if `ad_names` is not provided.
-    ad_samples_inverse : ndarray
-        (n_samples x n_params) array of numeric arrival values
-        (e.g. from uniforms_for_arrival).
-    ad_names : sequence of str, optional
-        Explicit parameter ad_names aligned with ad_samples_inverse columns (e.g. ad_names).
-        If None, arrival_distribution['name'] is used.
+    arrival_distribution : pd.DataFrame
+        Arrival-distribution table with at least a 'name' column.
+        Used as a fallback source for parameter names if `ad_names`
+        is not explicitly provided.
+    ad_samples_inverse : np.ndarray
+        Array of shape (n_samples, n_params) containing numeric values
+        obtained from inverse-transforming the uniform arrival samples.
+    ad_names : Optional[Sequence[str]], optional
+        Explicit parameter names aligned with the columns of
+        `ad_samples_inverse`. If None, `arrival_distribution['name']`
+        is used instead.
 
     Returns
     -------
-    DataFrame
-        Long-form table with columns ['name', 'sample', 'value'].
+    pd.DataFrame
+        Long-form table with columns ['name', 'sample', 'value'], where
+        each row corresponds to a single (sample, parameter) combination
+        for the arrival-distribution parameters.
     """
     n_samples, n_params = ad_samples_inverse.shape
 
