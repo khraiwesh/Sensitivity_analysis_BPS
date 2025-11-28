@@ -1,37 +1,44 @@
-import math
-from typing import Tuple, List, Optional, Sequence
-import numpy as np
-import pandas as pd
 from scipy.stats import uniform, lognorm, gamma, norm, expon
+from typing import Tuple, Optional, Sequence
+import pandas as pd
+import numpy as np
+import math
+
 
 def convert_tasks_resources(
     samples: np.ndarray,
     merged_parameters: pd.DataFrame,
     tasks_resources: pd.DataFrame,
 ) -> pd.DataFrame:
-    
     """
-    Convert task–resource parameters from uniform samples to numeric
-    values using their configured distributions, and return a long-format
-    DataFrame with one row per (sample, parameter).
+    Convert task–resource parameters from uniform samples into numeric
+    values using their configured probability distributions, and return
+    them in a long-format DataFrame.
+
+    This wrapper:
+      1. Uses `uniforms_to_distributions_task_resources` to inverse-transform
+         the uniform samples of parameters with type 'task_resource'.
+      2. Uses `build_tasks_resources_converted_df` to construct a long-format
+         table with one row per (sample, parameter).
 
     Parameters
     ----------
-    samples : ndarray
-        Global Sobol/Morris sample matrix (M x D).
-    merged_parameters : DataFrame
-        Full parameter table with at least columns:
-        ['name', 'type'].
-    tasks_resources : DataFrame
-        Task–resource table with columns including:
-        ['name', 'distribution_name', 'parameter_1'..'parameter_4'].
+    samples : np.ndarray
+        Global Sobol/Morris sample matrix of shape (n_samples, n_parameters).
+    merged_parameters : pd.DataFrame
+        Full parameter table with at least ['name', 'type'], used to select
+        columns corresponding to 'task_resource' parameters.
+    tasks_resources : pd.DataFrame
+        Task–resource definition table with columns including
+        ['name', 'distribution_name', 'parameter_1', ..., 'parameter_4'],
+        which specify the distribution family and its parameters.
 
     Returns
     -------
-    DataFrame
-        Long-format table with columns:
-        ['name', 'sample', 'value'], containing the transformed
-        task–resource parameter values.
+    pd.DataFrame
+        Long-format DataFrame with columns ['name', 'sample', 'value'],
+        where 'value' contains the transformed task–resource parameter
+        values for each sample.
     """
     
     # ---- Step 1: inverse-transform uniforms via the configured distributions
@@ -56,11 +63,17 @@ def uniforms_to_distributions_task_resources(
     merged_parameters: pd.DataFrame,
     tasks_resources: pd.DataFrame,
     validate: bool = True,
-) -> Tuple[np.ndarray, List[str], np.ndarray]:
+) -> Tuple[np.ndarray, Sequence[str]]:
     """
-    Extract task_resource columns from the global sample matrix and
-    inverse-transform their uniform samples into numeric values using
-    the distribution specified in tasks_resources.
+    Inverse-transform uniform samples for task–resource parameters into
+    numeric values using their configured probability distributions.
+
+    For each parameter of type 'task_resource', this function:
+      - selects the corresponding column from the global uniform sample matrix,
+      - optionally clips the uniforms into (0, 1) for numerical safety,
+      - applies the appropriate inverse CDF (uniform, lognorm, gamma, norm,
+        expon) with optional truncation based on the parameters in
+        `tasks_resources`.
 
     Distribution parameter mapping (per row in tasks_resources):
       - uniform:  parameter_1 = minimum,      parameter_2 = maximum
@@ -73,12 +86,28 @@ def uniforms_to_distributions_task_resources(
       - expon:    parameter_1 = mean,         parameter_2 = minimum,
                    parameter_3 = maximum
 
+    Parameters
+    ----------
+    samples : np.ndarray
+        Global uniform sample matrix of shape (n_samples, n_parameters).
+    merged_parameters : pd.DataFrame
+        Parameter table with at least ['name', 'type'], used to locate
+        'task_resource' columns in `samples`.
+    tasks_resources : pd.DataFrame
+        Task–resource configuration table with columns
+        ['name', 'distribution_name', 'parameter_1', ..., 'parameter_4'],
+        defining the distribution and its parameters for each entry.
+    validate : bool, optional
+        If True, clips the selected uniform samples into (0, 1) where needed.
+
     Returns
     -------
-    tr_names : list of str
-        Names of task_resource parameters, aligned with columns.
-    tr_samples_inverse : ndarray
-        Transformed numeric values (M x D_tr).
+    np.ndarray
+        Array of shape (n_samples, n_tr) containing the inverse-transformed
+        numeric task–resource values.
+    Sequence[str]
+        Sequence of task–resource parameter names, aligned with the columns
+        of the returned numeric array.
     """
 
     # 1) pick task_resource columns (by type) and names
@@ -182,23 +211,27 @@ def build_tasks_resources_converted_df(
     tr_names: Optional[Sequence[str]] = None,
 ) -> pd.DataFrame:
     """
-    Build a long-format DataFrame listing each task–resource parameter
-    value for each sample.
+    Build a long-format DataFrame of task–resource values per sample.
 
     Parameters
     ----------
     tasks_resources : pd.DataFrame
-        Task–resource table; used only if tr_names=None.
+        Task–resource table; used as a fallback source of names if
+        `tr_names` is None.
     tr_samples_inverse : np.ndarray
-        Numeric values (samples x parameters) from inverse transforms.
-    tr_names : sequence of str, optional
-        Column tr_names aligned to tr_samples_inverse. If None, tasks_resources['name']
-        must match tr_samples_inverse columns.
+        Numeric task–resource values of shape (n_samples, n_params),
+        obtained from `uniforms_to_distributions_task_resources`.
+    tr_names : Optional[Sequence[str]], optional
+        Explicit parameter names aligned with the columns of
+        `tr_samples_inverse`. If None, `tasks_resources['name']`
+        is used instead.
 
     Returns
     -------
     pd.DataFrame
-        Columns: ['name', 'sample', 'value']
+        Long-format table with columns ['name', 'sample', 'value'],
+        where each row corresponds to a single (sample, parameter)
+        task–resource value.
     """
 
     n_samples, n_params = tr_samples_inverse.shape
