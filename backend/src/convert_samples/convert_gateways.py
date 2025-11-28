@@ -1,8 +1,9 @@
-import numpy as np
-import pandas as pd
-from scipy.stats import gamma
 from typing import Tuple, List, Sequence
 from collections import defaultdict
+from scipy.stats import gamma
+import pandas as pd
+import numpy as np
+
 
 def convert_gateways(
     samples: np.ndarray,
@@ -10,20 +11,36 @@ def convert_gateways(
     gateways: pd.DataFrame,
 ) -> pd.DataFrame:
     """
-    Expandable wrapper for gateway-related transformations.
+    Convert uniform gateway samples into branch probabilities in long format.
 
-    Currently:
-        - Calls uniforms_to_dirichlet_gamma_gateways() only.
+    This wrapper performs the full transformation pipeline for gateway-related
+    parameters:
+      1. Use `uniforms_to_dirichlet_gamma_gateways` to map uniform samples for
+         gateway parameters to Gamma-distributed values.
+      2. Normalize the Gamma values within each gateway so that the outgoing
+         branches of every gateway sum to 1 via `normalize_within_gateways`.
+      3. Build a long-format DataFrame with one row per (sample, gateway
+         branch) using `build_gateways_converted_df`.
 
-    Later phases:
-        - Add Dirichlet normalization
-        - Add grouping-by-gateway
-        - Add any domain-specific post-processing
+    Parameters
+    ----------
+    samples : np.ndarray
+        Global sample matrix of shape (n_samples, n_parameters), containing
+        uniform samples for all parameters.
+    merged_parameters : pd.DataFrame
+        Global parameter table with at least ['name', 'type'], used to select
+        the columns corresponding to gateway parameters.
+    gateways : pd.DataFrame
+        Gateway configuration table with at least ['name', 'value', 'gateway_id'],
+        where 'value' provides base probabilities and 'gateway_id' groups branches
+        belonging to the same gateway.
 
     Returns
     -------
-    gw_samples_inverse : np.ndarray
-    gw_names : list[str]
+    pd.DataFrame
+        Long-format DataFrame with columns ['name', 'sample', 'probability'],
+        where 'probability' gives the normalized branch probability for each
+        gateway parameter and sample.
     """
     
     # ---- Step 1: Inverse-CDF Gamma transform -----------------------
@@ -59,37 +76,54 @@ def uniforms_to_dirichlet_gamma_gateways(
     validate: bool = True,
 ) -> Tuple[np.ndarray, List[str]]:
     """
-    Convert uniform samples samples[:, gateway_columns] into Gamma-distributed
-    samples using Gateway base probabilities from gateways.
+    Map uniform gateway samples to Gamma-distributed values using base probabilities.
+
+    This function:
+      - selects gateway-related columns from the global sample matrix based on
+        `merged_parameters['type'] == "gateway"`,
+      - optionally clips uniform values into (0, 1) for numerical safety,
+      - aligns each gateway parameter with its base probability from
+        `gateways['value']`,
+      - computes Gamma shape parameters `alpha = max(c * base_prob, eps_alpha)`,
+      - applies the Gamma inverse CDF (ppf) with scale=1 to obtain
+        Gamma-distributed samples.
 
     Parameters
     ----------
     samples : np.ndarray
-        Full SALib sample matrix (rows = samples, cols = parameters).
+        Full SALib-style sample matrix (n_samples × n_parameters) containing
+        uniform samples.
     merged_parameters : pd.DataFrame
-        Parameter table containing 'name' and 'type'; used to identify gateway columns.
+        Parameter table containing at least ['name', 'type']; used to identify
+        which columns correspond to gateway parameters.
     gateways : pd.DataFrame
-        Gateway parameter table containing:
-            - name : str
-            - value : float   (base probability)
+        Gateway parameter table with at least:
+          - 'name'  : str, gateway parameter name,
+          - 'value' : float, base probability for that branch.
     c : float, optional
-        Concentration multiplier for alpha = c * base_prob (default 20.0).
+        Concentration multiplier for computing the Gamma shape parameter
+        alpha = c * base_prob (default 20.0).
     eps_alpha : float, optional
-        Minimum allowed shape parameter (default 1e-12).
+        Minimum allowed shape parameter, used as a lower bound for alpha
+        (default 1e-12).
     validate : bool, optional
-        If True, automatically clips U values to (0,1) if out of bounds.
+        If True, clips uniform samples into (0, 1) when any values lie
+        outside that open interval.
 
     Returns
     -------
-    gw_samples_inverse : np.ndarray
-        Gamma-transformed samples, shape = (n_samples, n_gateway_parameters).
-    gw_names : List[str]
-        Gateway names corresponding to the columns of gw_samples_inverse.
+    np.ndarray
+        Gamma-transformed samples of shape (n_samples, n_gateway_parameters),
+        where each column corresponds to a gateway branch.
+    List[str]
+        List of gateway parameter names in the same order as the columns
+        of the returned Gamma sample array.
 
     Raises
     ------
     KeyError
-        If a gateway in merged_parameters lacks a matching base probability.
+        If any gateway name in `merged_parameters` is missing a base
+        probability entry in `gateways`.
     """
 
     # -------------------------------------------
@@ -146,28 +180,35 @@ def normalize_within_gateways(
     eps_sum: float = 1e-12
 ) -> np.ndarray:
     """
-    Normalize Gamma-sampled gateway branch values so that, for every sample,
-    each gateway's outgoing branches sum to 1.
+    Normalize Gamma-sampled gateway branch values to per-gateway probabilities.
 
-    Columns belonging to the same gateway_id (from gateways) are grouped
-    and normalized together. If a gateway's total weight is extremely small,
-    the function falls back to a uniform distribution over its branches.
+    Columns belonging to the same `gateway_id` (from `gateways`) are grouped
+    and normalized so that, for each sample, the outgoing branches of that
+    gateway sum to 1. If the sum of a gateway's branch weights is extremely
+    small, the function falls back to a uniform distribution over its branches.
 
     Parameters
     ----------
-    gw_samples_inverse : ndarray
-        Gamma-sampled values (n_samples × n_gateway_parameters).
-    gw_names : sequence of str
-        Column names aligned with gw_samples_inverse.
-    gateways : DataFrame
-        Must contain 'name' and 'gateway_id'.
-    eps_sum : float
-        Threshold for detecting near-zero totals.
+    gw_samples_inverse : np.ndarray
+        Gamma-sampled values of shape (n_samples, n_gateway_parameters),
+        as produced by `uniforms_to_dirichlet_gamma_gateways`.
+    gw_names : Sequence[str]
+        Names of gateway parameters, aligned with the columns of
+        `gw_samples_inverse`.
+    gateways : pd.DataFrame
+        Gateway configuration with at least ['name', 'gateway_id'], where
+        'gateway_id' groups branches belonging to the same gateway.
+    eps_sum : float, optional
+        Threshold used to detect near-zero sums when normalizing. If a sum is
+        below this threshold, a uniform distribution is assigned instead
+        (default 1e-12).
 
     Returns
     -------
-    ndarray
-        Normalized probabilities with the same shape as gw_samples_inverse.
+    np.ndarray
+        Array of normalized probabilities with the same shape as
+        `gw_samples_inverse`, where each row contains valid probability
+        vectors for all gateway branches.
     """
 
     # Map names -> gateway_id aligned to gw_names (not gateways order)
@@ -209,22 +250,26 @@ def build_gateways_converted_df(
     """
     Construct a long-format DataFrame of gateway branch probabilities.
 
-    Produces rows of:
-        name, sample, probability
+    Produces one row per (sample, gateway branch) containing the branch
+    probability, suitable for export or downstream analysis.
 
     Parameters
     ----------
-    gateways : DataFrame
-        Must contain a column 'name' with one row per gateway parameter
-        (aligned with the columns of `gw_probabilities`).
-    gw_probabilities : ndarray
-        Array of shape (n_samples, n_gateway_parameters)
-        containing normalized probabilities.
+    gateways : pd.DataFrame
+        Gateway configuration table with at least a 'name' column. The order
+        of `gateways['name']` must be aligned with the columns of
+        `gw_probabilities`.
+    gw_probabilities : np.ndarray
+        Array of shape (n_samples, n_gateway_parameters) containing normalized
+        probabilities for each gateway branch and sample.
 
     Returns
     -------
-    DataFrame
-        Long-format table suitable for export or analysis.
+    pd.DataFrame
+        Long-format table with columns:
+          - 'name'       : gateway branch name,
+          - 'sample'     : sample index (0-based),
+          - 'probability': normalized probability for that branch.
     """
     n_samples, n_params = gw_probabilities.shape
 
