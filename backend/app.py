@@ -8,8 +8,8 @@ import sys
 import os
 import re
 
-from src.run_pipeline.upload_file_handler import extract_uploaded_files, cleanup_files
-from src.run_pipeline.run_pipeline import run_process_simulation
+from src.simulation_pipeline.upload_file_handler import extract_uploaded_files, cleanup_files
+from src.simulation_pipeline.run_simulation_pipeline import run_simulation_pipeline
 from src.sensitivity_analysis.run_sensitivity_analysis import run_sensitivity_analysis
 from src.simod.run_simod import run_simod
 
@@ -68,7 +68,7 @@ def simulate():
       2. Reads analysis options from form fields (Sobol vs. Morris, flags for
          parameter dimensions, sampling settings, Monte Carlo runs, case counts).
       3. Builds a unique simulation results folder and passes all arguments to
-         `run_process_simulation`, which performs sampling, simulation, and
+         `run_simulation_pipeline`, which performs sampling, simulation, and
          writes all outputs to disk.
       4. Returns a JSON response with a summary of the simulation run.
 
@@ -107,7 +107,7 @@ def simulate():
     -------
     flask.Response
         JSON with either:
-          - success summary returned by `run_process_simulation`, HTTP 200
+          - success summary returned by `run_simulation_pipeline`, HTTP 200
           - {"error": "..."} and HTTP 400/500 on failure.
     """
     bpmn_path = json_path = None
@@ -266,7 +266,7 @@ def simulate():
             }), 400
 
         # 6) Run simulation (runner extended to accept mc_runs and cases_list)
-        result = run_process_simulation(
+        result = run_simulation_pipeline(
             bpmn_path=bpmn_path,
             json_path=json_path,
             is_sobol=is_sobol,

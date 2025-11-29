@@ -5,16 +5,16 @@ import json
 import os
 
 from prosimos.simulation_engine import run_simulation as _run_simulation
-from src.extract_parameters.extract_parameters import extract_parameters
-from src.extract_parameters.write_distributions_warning_files import write_tasks_resources_warning_file
-from src.extract_parameters.write_distributions_warning_files import write_arrival_distribution_warning_file
-from src.sampling.run_sampling import run_sampling
-from src.convert_samples.convert_samples import convert_samples
-from src.convert_samples.write_converted_samples import write_all_samples_to_json_files
-from src.simulation.run_simulation import run_simulation
+from src.simulation_pipeline.extract_parameters.extract_parameters import extract_parameters
+from src.simulation_pipeline.extract_parameters.write_distributions_warning_files import write_tasks_resources_warning_file
+from src.simulation_pipeline.extract_parameters.write_distributions_warning_files import write_arrival_distribution_warning_file
+from src.simulation_pipeline.sampling.run_sampling import run_sampling
+from src.simulation_pipeline.convert_samples.convert_samples import convert_samples
+from src.simulation_pipeline.convert_samples.write_converted_samples import write_all_samples_to_json_files
+from src.simulation_pipeline.simulation.simulate_samples import simulate_samples
 
 
-def run_process_simulation(
+def run_simulation_pipeline(
     *,
     bpmn_path: str,
     json_path: str,
@@ -268,7 +268,7 @@ def run_process_simulation(
         simulation_results_folder=simulation_results_folder,
     )
     
-    run_simulation(
+    simulate_samples(
         is_sobol=is_sobol,
         problem=problem,
         bpmn_path=bpmn_path,

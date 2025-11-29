@@ -2,9 +2,9 @@ from typing import Dict, Any, Tuple
 import pandas as pd
 import numpy as np
 
-from src.sampling.merge_parameter_tables import merge_parameter_tables
-from src.sampling.sobol_sampling import sobol_sampling
-from src.sampling.morris_sampling import morris_sampling
+from src.simulation_pipeline.sampling.merge_parameter_tables import merge_parameter_tables
+from src.simulation_pipeline.sampling.sobol_sampling import sobol_sampling
+from src.simulation_pipeline.sampling.morris_sampling import morris_sampling
 
 
 def run_sampling(

@@ -1,5 +1,5 @@
-from prosimos.simulation_engine import run_simulation as _run_simulation
-from src.convert_samples.write_converted_samples import joblib_tqdm
+from prosimos.simulation_engine import run_simulation as _simulate_samples
+from src.simulation_pipeline.convert_samples.write_converted_samples import joblib_tqdm
 from typing import Dict, Any, Iterable, List
 from joblib import Parallel, delayed
 from pathlib import Path
@@ -15,7 +15,7 @@ import os
 import re
 
 
-def run_simulation(
+def simulate_samples(
     is_sobol: bool,
     problem: Dict[str, Any],
     bpmn_path: str,
@@ -356,7 +356,7 @@ def simulate_sample(
     all collected KPI rows.
 
     The function writes `sample_data` to a temporary JSON file, runs
-    `_run_simulation`, then reshapes the resulting KPIs into row lists
+    `_simulate_samples`, then reshapes the resulting KPIs into row lists
     for process, tasks, resources and cases. Any exception is caught and
     returned via the "error" field.
 
@@ -398,7 +398,7 @@ def simulate_sample(
             json.dump(sample_data, tmp, ensure_ascii=False, indent=2)
             tmp_path = Path(tmp.name)
 
-        res = _run_simulation(
+        res = _simulate_samples(
             bpmn_path=str(bpmn_path),
             json_path=str(tmp_path),
             total_cases=total_cases,
@@ -415,7 +415,7 @@ def simulate_sample(
             and len(res[0]) >= 5
         ):
             raise RuntimeError(
-                f"Unexpected return shape from _run_simulation for sample {sample_id}"
+                f"Unexpected return shape from _simulate_samples for sample {sample_id}"
             )
 
         process_kpi, task_kpi, resource_kpi, started, ended = res[0][:5]
