@@ -237,14 +237,28 @@ export default function SamplingAndSimulation() {
         method: "POST",
         body: formData,
       });
+
+      let data = null;
+      try {
+        data = await resp.json();
+      } catch {
+        data = null;
+      }
+
       if (!resp.ok) {
         let msg = "Simulation failed";
-        try {
-          msg = (await resp.json())?.error ?? msg;
-        } catch {}
+        if (data?.error_type && data?.error) {
+          msg = `${data.error_type}: ${data.error}`;
+        } else if (data?.error) {
+          msg = data.error;
+        }
+        if (data?.trace) {
+          console.error("Traceback:\n", data.trace);
+        }
         throw new Error(msg);
       }
-      const data = await resp.json();
+
+      // success path
       setMaxValue(data.max_cycle_time);
     } catch (e) {
       setError(e.message || "Something went wrong");

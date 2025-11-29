@@ -47,16 +47,27 @@ export default function SensitivityAnalysis() {
         body: JSON.stringify(payload),
       });
 
+      let data = null;
+      try {
+        data = await resp.json();
+      } catch {
+        data = null;
+      }
+
       if (!resp.ok) {
         let msg = "Sensitivity analysis failed.";
-        try {
-          const data = await resp.json();
-          if (data?.error) msg = data.error;
-        } catch {}
+        if (data?.error_type && data?.error) {
+          msg = `${data.error_type}: ${data.error}`;
+        } else if (data?.error) {
+          msg = data.error;
+        }
+        if (data?.trace) {
+          console.error("Traceback:\n", data.trace);
+        }
         throw new Error(msg);
       }
 
-      const data = await resp.json();
+      // success
       setResult(data);
     } catch (e) {
       // @ts-expect-error

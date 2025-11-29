@@ -3,6 +3,7 @@ from datetime import datetime
 from flask_cors import CORS
 from pathlib import Path
 import pandas as pd
+import traceback
 import json
 import sys
 import os
@@ -285,8 +286,11 @@ def simulate():
         return jsonify(result), 200
 
     except Exception as e:
-        # Any error -> return JSON with message
-        return jsonify({"error": str(e)}), 500
+        return jsonify({
+            "error": str(e),
+            "error_type": type(e).__name__,
+            "trace": traceback.format_exc(),
+        }), 500
 
     finally:
         cleanup_files(bpmn_path, json_path)
@@ -463,7 +467,11 @@ def sensitivity_analysis():
         return jsonify(result), 200
 
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        return jsonify({
+            "error": str(e),
+            "error_type": type(e).__name__,
+            "trace": traceback.format_exc(),
+        }), 500
     
 
 @app.route("/simod", methods=["POST"])
@@ -531,7 +539,11 @@ def simod():
         return jsonify(result), 200
 
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        return jsonify({
+            "error": str(e),
+            "error_type": type(e).__name__,
+            "trace": traceback.format_exc(),
+        }), 500
 
 
 @app.route("/health")

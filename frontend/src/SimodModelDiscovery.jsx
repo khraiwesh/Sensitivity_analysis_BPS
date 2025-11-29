@@ -54,18 +54,28 @@ export default function SimodModelDiscovery() {
         body: formData,
       });
 
+      let data = null;
+      try {
+        data = await resp.json();
+      } catch {
+        data = null;
+      }
+
       if (!resp.ok) {
         let msg = "SIMOD model discovery failed.";
-        try {
-          msg = (await resp.json())?.error ?? msg;
-        } catch {
-          // ignore JSON parse errors, fall back to default msg
+        if (data?.error_type && data?.error) {
+          msg = `${data.error_type}: ${data.error}`;
+        } else if (data?.error) {
+          msg = data.error;
+        }
+        if (data?.trace) {
+          console.error("Traceback:\n", data.trace);
         }
         throw new Error(msg);
       }
 
-      const data = await resp.json();
-      setResult(data); // you can later shape this based on what backend returns
+      // success
+      setResult(data);
     } catch (e) {
       setError(e.message || "Something went wrong while running SIMOD.");
     } finally {
