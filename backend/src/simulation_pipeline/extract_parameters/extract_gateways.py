@@ -24,10 +24,10 @@ def extract_gateways(data: Dict[str, Any]) -> pd.DataFrame:
     Returns
     -------
     pd.DataFrame
-        Columns: ["name", "type", "gateway_id", "path_id", "value"]
+        Columns: ["name", "vis_name", "type", "gateway_id", "path_id", "value"]
         One row per gateway path probability. May return empty DataFrame.
     """
-    columns = ["name", "type", "gateway_id", "path_id", "value"]
+    columns = ["name", "vis_name", "type", "gateway_id", "path_id", "value"]
 
     raw_list = data.get("gateway_branching_probabilities", [])
     rows: List[Dict[str, Any]] = []
@@ -40,6 +40,7 @@ def extract_gateways(data: Dict[str, Any]) -> pd.DataFrame:
         for prob in probabilities:
             rows.append({
                 "name": f"gw_{gw_counter}",
+                "vis_name": f"Gateway {gateway_id}",
                 "type": "gateway",
                 "gateway_id": gateway_id,
                 "path_id": prob.get("path_id"),

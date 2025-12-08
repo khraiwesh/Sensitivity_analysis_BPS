@@ -22,6 +22,7 @@ def read_sa_inputs(kpi, stat_type, process_kpis, sa_config):
         Must always contain:
             - "problem"   : SALib problem dict,
             - "is_sobol"  : bool,
+            - "is_groups" : bool,
             - "cases_list": list[int]
         and then:
             If is_sobol is True:
@@ -43,6 +44,7 @@ def read_sa_inputs(kpi, stat_type, process_kpis, sa_config):
             {
                 "problem": dict,
                 "is_sobol": True,
+                "is_groups": bool,
                 "cases_list": list[int],
                 "calc_second_order": bool,
             }
@@ -51,6 +53,7 @@ def read_sa_inputs(kpi, stat_type, process_kpis, sa_config):
             {
                 "problem": dict,
                 "is_sobol": False,
+                "is_groups": bool,
                 "cases_list": list[int],
                 "samples": np.ndarray,
                 "conf_level": float,
@@ -88,13 +91,14 @@ def read_sa_inputs(kpi, stat_type, process_kpis, sa_config):
         raise TypeError("sa_config must be a dict loaded from JSON.")
 
     # We always need at least these
-    base_required = ["problem", "is_sobol", "cases_list"]
+    base_required = ["problem", "is_sobol", "is_groups", "cases_list"]
     for key in base_required:
         if key not in sa_config:
             raise ValueError(f"sa_config missing required key: '{key}'")
 
     problem = sa_config["problem"]
     is_sobol = bool(sa_config["is_sobol"])
+    is_groups = bool(sa_config["is_groups"])
     cases_list = sa_config["cases_list"]
 
     # Branch on is_sobol and build DIFFERENT config dicts
@@ -103,6 +107,7 @@ def read_sa_inputs(kpi, stat_type, process_kpis, sa_config):
         required_config = [
             "problem",
             "is_sobol",
+            "is_groups",
             "cases_list",
             "calc_second_order",
         ]
@@ -115,6 +120,7 @@ def read_sa_inputs(kpi, stat_type, process_kpis, sa_config):
         config_values = {
             "problem": problem,
             "is_sobol": True,
+            "is_groups" : is_groups,
             "cases_list": cases_list,
             "calc_second_order": calc_second_order,
         }
@@ -124,6 +130,7 @@ def read_sa_inputs(kpi, stat_type, process_kpis, sa_config):
         required_config = [
             "problem",
             "is_sobol",
+            "is_groups",
             "cases_list",
             "samples",
             "conf_level",
@@ -144,6 +151,7 @@ def read_sa_inputs(kpi, stat_type, process_kpis, sa_config):
         config_values = {
             "problem": problem,
             "is_sobol": False,
+            "is_groups": is_groups,
             "cases_list": cases_list,
             "samples": samples,
             "conf_level": conf_level,

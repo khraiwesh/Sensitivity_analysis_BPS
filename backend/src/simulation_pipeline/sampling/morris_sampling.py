@@ -21,10 +21,6 @@ def morris_sampling(
     ---------
     - Uses `merged_parameters["name"]` as parameter names.
     - Uses `merged_parameters["groups"]` as Morris groups:
-        * non-NaN entries are used as group IDs directly,
-        * NaN entries are replaced by unique singleton IDs of the form
-          "__singleton__:<param_name>" so that ungrouped parameters remain
-          independent.
     - All parameters share the same bounds [0.05, 0.95].
     - Calls `SALib.sample.morris.sample(...)` with the given options.
 
@@ -33,7 +29,7 @@ def morris_sampling(
     merged_parameters : pd.DataFrame
         Parameter index table with at least the columns:
           - "name"   : parameter identifiers (str)
-          - "groups" : group labels or NaN for ungrouped parameters.
+          - "groups" : group labels or singletongs for ungrouped parameters.
     n_trajectories : int, default 20
         Base number of Morris trajectories N to generate.
     num_levels : int, default 6
@@ -62,18 +58,13 @@ def morris_sampling(
           - "num_vars" : int, number of parameters D
           - "names"    : list[str], parameter names
           - "bounds"   : list[list[float]], [0.05, 0.95] for each parameter
-          - "groups"   : list[str], group ID for each parameter
+          - "groups"   : list[str], group name for each parameter
     """
     if num_levels % 2 != 0:
         raise ValueError("num_levels must be even (e.g., 4, 6, 8).")
 
     names = merged_parameters["name"].astype(str).tolist()
-    # Preserve grouping; create singleton group IDs for NaN entries
-    gcol = merged_parameters["groups"]
-    groups = [
-        (g if pd.notna(g) else f"__singleton__:{n}")
-        for g, n in zip(gcol.tolist(), names)
-    ]
+    groups = merged_parameters["groups"].astype(str).tolist()
 
     problem: Dict[str, Any] = {
         "num_vars": len(names),

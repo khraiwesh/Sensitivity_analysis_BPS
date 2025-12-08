@@ -17,6 +17,7 @@ import re
 
 def simulate_samples(
     is_sobol: bool,
+    is_groups: bool,
     problem: Dict[str, Any],
     bpmn_path: str,
     cases_list: list[int],
@@ -50,6 +51,9 @@ def simulate_samples(
     is_sobol : bool
         If True, configure SA for Sobol (global) analysis; otherwise
         for Morris (local) analysis.
+    is_groups : bool
+        If True, configure visualization for between groups; otherwise
+        for within group.
     problem : dict
         SALib-style problem definition with at least "num_vars" and "names".
     bpmn_path : str
@@ -147,6 +151,7 @@ def simulate_samples(
     if is_sobol:
         sa_config = {
             "is_sobol": is_sobol,
+            "is_groups": is_groups,
             "cases_list": cases_list,
             "problem": problem,
             "calc_second_order": calc_second_order,
@@ -158,6 +163,7 @@ def simulate_samples(
     else:
         sa_config = {
             "is_sobol": is_sobol,
+            "is_groups": is_groups,
             "cases_list": cases_list,
             "problem": problem,
             "calc_second_order": None,

@@ -35,10 +35,10 @@ def run_sensitivity_analysis(
     sa_config : dict
         Sensitivity-analysis configuration loaded from JSON.
         For Sobol, it must include:
-            {"problem", "is_sobol", "cases_list", "calc_second_order"}.
+            {"problem", "is_sobol", "is_groups", "cases_list", "calc_second_order"}.
         For Morris, it must include:
             {
-                "problem", "is_sobol", "cases_list",
+                "problem", "is_sobol", "is_groups", "cases_list",
                 "samples", "conf_level", "num_levels", "seed"
             }.
     output_folder : Path or str
@@ -53,14 +53,27 @@ def run_sensitivity_analysis(
     -------
     dict
         Summary dictionary with JSON-serializable fields:
+
+        Always:
         {
-            "kpi": str,              # selected KPI
-            "stat_type": str,        # selected statistic
-            "n_samples": int,        # number of rows used in the analysis
-            "is_sobol": bool,        # True if Sobol, False if Morris
-            "output_folder": str,    # absolute/relative path as string
-            "files_written": list[str]  # list of result JSON file paths
+            "kpi": str,
+            "stat_type": str,
+            "is_sobol": bool,
+            "is_groups": bool,
+            "output_folder": str,
+            ...
         }
+
+        If is_sobol is True (Sobol analysis):
+            - always includes:
+                "calc_second_order": bool,
+                "sobol_results_first_and_total_order": ...
+            - and if calc_second_order is True:
+                "sobol_results_second_order": ...
+
+        If is_sobol is False (Morris analysis):
+            - includes:
+                "morris_results_first_order": ...
     """
 
     # Helper: recursively convert numpy types to JSON-serializable objects
@@ -76,7 +89,7 @@ def run_sensitivity_analysis(
         if isinstance(obj, (list, tuple)):
             return [_to_serializable(v) for v in obj]
         return obj
-        
+
     # Ensure output folder exists
     output_folder = Path(output_folder)
     output_folder.mkdir(parents=True, exist_ok=True)
@@ -90,7 +103,7 @@ def run_sensitivity_analysis(
     config_path = output_folder / "user_config.json"
     with open(config_path, "w") as f:
         json.dump(user_config, f, indent=2)
-    print(f"Sensitivity-analysis config saved to {user_config}")
+    print(f"Sensitivity-analysis config saved to {config_path}")
 
     # Step 1: filter KPI data and parse SA configuration
     df_output_metric, config_values = read_sa_inputs(
@@ -101,27 +114,56 @@ def run_sensitivity_analysis(
     )
 
     is_sobol = config_values["is_sobol"]
-    files_written = []
+    is_groups = config_values["is_groups"]
+    summary = {
+        "kpi": kpi,
+        "stat_type": stat_type,
+        "is_sobol": bool(is_sobol),
+        "is_groups": bool(is_groups),
+        "output_folder": str(output_folder),
+    }
 
     if is_sobol:
+        calc_second_order = bool(config_values["calc_second_order"])
+
         sobol_results_first_and_total_order, sobol_results_second_order = sobol_analysis(
             stat_type=stat_type,
             df_output_metric=df_output_metric,
             problem=config_values["problem"],
-            calc_second_order=config_values["calc_second_order"],
+            calc_second_order=calc_second_order,
             cases_list=config_values["cases_list"],
+        )
+
+        sobol_results_first_and_total_order = (
+            sobol_results_first_and_total_order
+            .replace({np.nan: None})
+            .replace({float("inf"): None, float("-inf"): None})
         )
 
         # Save Sobol results to JSON
         sobol_first_total_path = output_folder / "sobol_first_and_total_order.json"
-        sobol_second_path = output_folder / "sobol_second_order.json"
-
         with open(sobol_first_total_path, "w") as f:
             json.dump(_to_serializable(sobol_results_first_and_total_order), f, indent=2)
-        with open(sobol_second_path, "w") as f:
-            json.dump(_to_serializable(sobol_results_second_order), f, indent=2)
 
-        files_written.extend([str(sobol_first_total_path), str(sobol_second_path)])
+        if calc_second_order:
+            sobol_results_second_order = (
+                sobol_results_second_order
+                .replace({np.nan: None})
+                .replace({float("inf"): None, float("-inf"): None})
+            )
+            sobol_second_path = output_folder / "sobol_second_order.json"
+            with open(sobol_second_path, "w") as f:
+                json.dump(_to_serializable(sobol_results_second_order), f, indent=2)
+
+        # Populate return payload for Sobol
+        summary["calc_second_order"] = calc_second_order
+        summary["sobol_results_first_and_total_order"] = _to_serializable(
+            sobol_results_first_and_total_order
+        )
+        if calc_second_order:
+            summary["sobol_results_second_order"] = _to_serializable(
+                sobol_results_second_order
+            )
 
     else:
         morris_results_first_order = morris_analysis(
@@ -135,19 +177,20 @@ def run_sensitivity_analysis(
             cases_list=config_values["cases_list"],
         )
 
+        morris_results_first_order = (
+            morris_results_first_order
+            .replace({np.nan: None})
+            .replace({float("inf"): None, float("-inf"): None})
+        )
+
         # Save Morris results to JSON
         morris_path = output_folder / "morris_first_order.json"
         with open(morris_path, "w") as f:
             json.dump(_to_serializable(morris_results_first_order), f, indent=2)
 
-        files_written.append(str(morris_path))
+        # Populate return payload for Morris
+        summary["morris_results_first_order"] = _to_serializable(
+            morris_results_first_order
+        )
 
-    # Summary result back to the API caller
-    return {
-        "kpi": kpi,
-        "stat_type": stat_type,
-        "n_samples": int(len(df_output_metric)),
-        "is_sobol": bool(is_sobol),
-        "output_folder": str(output_folder),
-        "files_written": files_written,
-    }
+    return summary

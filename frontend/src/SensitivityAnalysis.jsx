@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Visualization from "./Visualization";
 
 /**
  * SensitivityAnalysis
@@ -8,17 +9,15 @@ import { useState } from "react";
  *  - choose a target process KPI and statistic (min/max/avg/total),
  *  - optionally define an output folder name for SA results,
  *  - send a JSON request to the backend `/sensitivity-analysis` endpoint,
- *  - and show a raw JSON summary of what was written (files, folders, etc.).
- *
- * This component does **not** visualize the indices; it just triggers the
- * analysis and displays the backend response.
+ *  - and show a summary of what was done plus the raw JSON response.
+ *  - builds some visualizations based on the analysis configuration
  */
 export default function SensitivityAnalysis() {
   // User-configurable inputs
-  const [runFolderName, setRunFolderName] = useState("");   // simulation results folder (optional)
+  const [runFolderName, setRunFolderName] = useState(""); // simulation results folder (optional)
   const [outputFolderName, setOutputFolderName] = useState(""); // SA output folder (optional)
-  const [kpi, setKpi] = useState("cycle_time");             // process KPI
-  const [statType, setStatType] = useState("avg");          // statistic type
+  const [kpi, setKpi] = useState("cycle_time"); // process KPI
+  const [statType, setStatType] = useState("avg"); // statistic type
 
   // Request / UI state
   const [loading, setLoading] = useState(false);
@@ -70,11 +69,36 @@ export default function SensitivityAnalysis() {
       // success
       setResult(data);
     } catch (e) {
-      // @ts-expect-error
       setError(e.message || "Something went wrong while running analysis.");
     } finally {
       setLoading(false);
     }
+  };
+
+  // Helpers for the success message
+  const renderSuccessHeader = () => {
+    if (!result) return null;
+
+    if (result.is_sobol) {
+      return (
+        <>
+          <p className="font-semibold">
+            Sobol sensitivity analysis completed.
+          </p>
+          <p className="mt-1">
+            {result.calc_second_order
+              ? "Second order effects calculation is on."
+              : "Second order effect calculation is off."}
+          </p>
+        </>
+      );
+    }
+
+    return (
+      <p className="font-semibold">
+        Morris sensitivity analysis completed.
+      </p>
+    );
   };
 
   return (
@@ -182,14 +206,45 @@ export default function SensitivityAnalysis() {
         </div>
       )}
 
-      {/* Result (temporary raw JSON preview) */}
       {result && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
-          <p className="font-semibold mb-1">Sensitivity analysis completed.</p>
-          <pre className="mt-2 text-xs whitespace-pre-wrap break-all">
-            {JSON.stringify(result, null, 2)}
-          </pre>
-        </div>
+        <>
+          {/* Summary + raw JSON (green-ish) */}
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900 space-y-3">
+            {renderSuccessHeader()}
+
+            <p className="mt-2">
+              KPI is {result.stat_type} {result.kpi}.
+            </p>
+
+            <p>
+              The results are saved to{" "}
+              <code className="font-mono">{result.output_folder}</code> folder.
+            </p>
+
+            <details className="mt-3">
+              <summary className="cursor-pointer text-xs underline">
+                Show raw JSON response
+              </summary>
+              <pre className="mt-2 text-xs whitespace-pre-wrap break-all">
+                {JSON.stringify(result, null, 2)}
+              </pre>
+            </details>
+          </div>
+
+          {/* Visualization card (separate, white background) */}
+          <div className="rounded-xl border border-gray-200 bg-white p-4 text-sm text-gray-900">
+            <Visualization
+              is_sobol={result.is_sobol}
+              is_groups={result.is_groups}
+              calc_second_order={result.calc_second_order}
+              sobol_results_first_and_total_order={
+                result.sobol_results_first_and_total_order
+              }
+              sobol_results_second_order={result.sobol_results_second_order}
+              morris_results_first_order={result.morris_results_first_order}
+            />
+          </div>
+        </>
       )}
     </div>
   );

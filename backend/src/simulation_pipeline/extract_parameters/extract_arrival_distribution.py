@@ -39,7 +39,7 @@ def extract_arrival_distribution(
     Tuple[pd.DataFrame, Optional[dict]]
         df :
             - For allowed distributions: one-row DataFrame with columns
-              ['name', 'type', 'distribution_name',
+              ['name', 'vis_name', 'type', 'distribution_name',
                'parameter_1', 'parameter_2', 'parameter_3', 'parameter_4'].
             - For 'fix', unsupported, or missing distributions: empty DataFrame
               with the same columns.
@@ -65,7 +65,7 @@ def extract_arrival_distribution(
     p4 = params[3] if len(params) > 3 else None
 
     cols = [
-        "name", "type", "distribution_name",
+        "name", "vis_name", "type", "distribution_name",
         "parameter_1", "parameter_2", "parameter_3", "parameter_4",
     ]
 
@@ -73,6 +73,7 @@ def extract_arrival_distribution(
     df = pd.DataFrame(
         [{
             "name": "ad_1",
+            "vis_name": "Arrival Distribution",
             "type": "arrival_dist",
             "distribution_name": dist_name,
             "parameter_1": p1,

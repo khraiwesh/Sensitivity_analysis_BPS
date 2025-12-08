@@ -270,6 +270,7 @@ def run_simulation_pipeline(
     
     simulate_samples(
         is_sobol=is_sobol,
+        is_groups=is_groups,
         problem=problem,
         bpmn_path=bpmn_path,
         mc_runs=mc_runs,

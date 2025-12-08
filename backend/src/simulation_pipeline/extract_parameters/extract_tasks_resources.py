@@ -43,7 +43,7 @@ def extract_tasks_resources(data: Dict[str, Any]) -> tuple[pd.DataFrame, dict]:
     pd.DataFrame
         A table with one row per (task_id, resource_id) distribution and
         columns:
-            ["name", "type", "task_id", "resource_id",
+            ["name", "vis_name", "type", "task_id", "resource_id",
              "distribution_name", "parameter_1", "parameter_2",
              "parameter_3", "parameter_4"].
         Only rows whose `distribution_name` is in
@@ -63,7 +63,7 @@ def extract_tasks_resources(data: Dict[str, Any]) -> tuple[pd.DataFrame, dict]:
             {"total": 0, "distributions": []}.
     """
     columns = [
-        "name", "type", "task_id", "resource_id",
+        "name", "vis_name", "type", "task_id", "resource_id",
         "distribution_name", "parameter_1", "parameter_2",
         "parameter_3", "parameter_4"
     ]
@@ -88,6 +88,7 @@ def extract_tasks_resources(data: Dict[str, Any]) -> tuple[pd.DataFrame, dict]:
 
             rows.append({
                 "name": f"tr_{tr_counter}",
+                "vis_name": f"Task {task_id} Resource {res.get('resource_id')}",
                 "type": "task_resource",
                 "task_id": task_id,
                 "resource_id": res.get("resource_id"),

@@ -73,7 +73,7 @@ def extract_resource_calendars(
     -------
     pd.DataFrame or None
         Resource calendar table with columns:
-        ['name', 'type', 'resource_id', 'assigned_calendar',
+        ['name', 'vis_name', 'type', 'resource_id', 'assigned_calendar',
          'slots', 'working_hours', 'peel_order'].
         If no resources are defined, an empty DataFrame is returned.
     """
@@ -86,6 +86,7 @@ def extract_resource_calendars(
         for resource in profile.get("resource_list", []):
             rows.append({
                 "name": f"rc_{resource_counter}",  # rc_1, rc_2, ...
+                "vis_name": f"Resource Calendar {resource.get('id')}",
                 "type": "resource_calendar",
                 "resource_id": resource.get("id"),
                 "assigned_calendar": resource.get("calendar"),

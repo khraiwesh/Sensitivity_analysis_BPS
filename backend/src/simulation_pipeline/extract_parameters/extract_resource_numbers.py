@@ -33,7 +33,7 @@ def extract_resource_numbers(
     Returns
     -------
     pd.DataFrame or None
-        DataFrame with columns ["name", "type", "resource_id"], one row per
+        DataFrame with columns ["name", "vis_name", "type", "resource_id"], one row per
         resource found. Returns an empty DataFrame if no resources exist.
     """
 
@@ -44,6 +44,7 @@ def extract_resource_numbers(
         for resource in profile.get("resource_list", []) or []:
             rows.append({
                 "name": f"rn_{rn_counter}",
+                "vis_name": f"Resource Numbers {resource.get('id')}",
                 "type": "resource_number",
                 "resource_id": resource.get("id"),
             })
@@ -51,7 +52,7 @@ def extract_resource_numbers(
 
     df = pd.DataFrame(
         rows,
-        columns=["name", "type", "resource_id"]
+        columns=["name", "vis_name", "type", "resource_id"]
     ).reset_index(drop=True)
 
     return df

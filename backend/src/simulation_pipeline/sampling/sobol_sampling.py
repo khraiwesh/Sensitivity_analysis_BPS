@@ -19,10 +19,6 @@ def sobol_sampling(
     ---------
     - Uses `merged_parameters["name"]` as parameter names.
     - Uses `merged_parameters["groups"]` as group labels:
-        * non-NaN entries are taken as group IDs,
-        * NaN entries are replaced by unique singleton IDs of the form
-          "__singleton__:<param_name>" so that ungrouped parameters
-          remain independent.
     - All parameters share the same bounds [0.05, 0.95].
     - Calls `SALib.sample.sobol.sample(...)` with the given options.
 
@@ -31,7 +27,7 @@ def sobol_sampling(
     merged_parameters : pd.DataFrame
         Parameter index table with at least the columns:
           - "name"   : parameter identifiers (str)
-          - "groups" : group labels or NaN for ungrouped parameters.
+          - "groups" : group labels or singletongs for ungrouped parameters.
     n_samples : int, default 128
         Base Sobol sample size N. The actual number of generated rows
         follows SALib's Sobol design (e.g. (2 + calc_second_order) * N * D).
@@ -52,7 +48,7 @@ def sobol_sampling(
           - "num_vars" : int, number of parameters D
           - "names"    : list[str], parameter names
           - "bounds"   : list[list[float]], [0.05, 0.95] for each parameter
-          - "groups"   : list[str], group ID for each parameter
+          - "groups"   : list[str], group name for each parameter
     """
 
     # Extract parameter names
@@ -60,11 +56,7 @@ def sobol_sampling(
     D = len(names)
 
     # Build SALib groups
-    gcol = merged_parameters["groups"].tolist()
-    groups = [
-        (g if pd.notna(g) else f"__singleton__:{n}")
-        for g, n in zip(gcol, names)
-    ]
+    groups = merged_parameters["groups"].astype(str).tolist()
 
     # SALib problem definition
     problem = {

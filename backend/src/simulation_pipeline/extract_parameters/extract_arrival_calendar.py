@@ -19,6 +19,7 @@ def extract_arrival_calendar(
       3. Builds a one-row DataFrame describing this arrival calendar with
          columns:
            - 'name'          : fixed identifier "ac_1",
+           - 'vis_name'      : naming for visualizations
            - 'type'          : "arrival_calendar",
            - 'slots'         : sorted, unique list of slot_ids,
            - 'working_hours' : number of slots.
@@ -39,7 +40,7 @@ def extract_arrival_calendar(
     -------
     pd.DataFrame
         Arrival calendar table with columns:
-        ['name', 'type', 'slots', 'working_hours', 'peel_order'].
+        ['name', 'vis_name', 'type', 'slots', 'working_hours', 'peel_order'].
         If no slots are matched, 'slots' will be empty and
         'working_hours' will be 0.
     """
@@ -71,6 +72,7 @@ def extract_arrival_calendar(
 
     df = pd.DataFrame([{
         "name": "ac_1",
+        "vis_name": "Arrival Calendar",
         "type": "arrival_calendar",
         "slots": slots,
         "working_hours": len(slots),
