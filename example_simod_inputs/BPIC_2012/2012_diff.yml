@@ -5,8 +5,6 @@ version: 5
 common:
   # Path to the event log in CSV format
   train_log_path: BPIC_2012_train.csv
-  # Event log to evaluate the discovered BPS model with
-  test_log_path: BPIC_2012_test.csv
   # Use observed arrival distributions
   use_observed_arrival_distribution: false
   # Specify the name for each of the columns in the CSV file (XES standard by default)
@@ -16,18 +14,6 @@ common:
     resource: "resource"
     start_time: "start_time"
     end_time: "end_time"
-  # Number of evaluations of the discovered BPS model
-  num_final_evaluations: 10
-  # Metrics to evaluate the discovered BPS model
-  evaluation_metrics:
-    - 3_gram_distance
-    - 2_gram_distance
-    - absolute_event_distribution
-    - relative_event_distribution
-    - circadian_event_distribution
-    - arrival_event_distribution
-    - cycle_time_distribution
-    - circadian_workforce_distribution
   # Whether to discover case attributes or not
   discover_data_attributes: false
 #################

@@ -75,15 +75,12 @@ def run_simod(
 
     # Override train/test paths to the uploaded files
     settings.common.train_log_path = Path(train_path)
-    settings.common.test_log_path = Path(test_path)
 
     # --- 6) Build and preprocess event log ---
     event_log = EventLog.from_path(
         log_ids=settings.common.log_ids,
         train_log_path=settings.common.train_log_path,
-        test_log_path=settings.common.test_log_path,
         preprocessing_settings=settings.preprocessing,
-        need_test_partition=settings.common.perform_final_evaluation,
     )
 
     # --- 7) Run SIMOD (outputs now stored in output_folder/outputs/) ---
