@@ -8,8 +8,10 @@ import { useState } from "react";
  * What it does:
  *  - Lets the user upload:
  *      • a train event log (CSV)
- *  - Sends the file in a FormData POST request to the backend
- *    `/simod` endpoint.
+ *  - Lets the user optionally provide:
+ *      • a results folder name
+ *  - Sends the file (and optional folder name) in a FormData POST request
+ *    to the backend `/simod` endpoint.
  *  - Shows loading state, error messages, and the raw JSON response from
  *    the backend (e.g., output folder paths and metadata).
  *
@@ -18,6 +20,9 @@ import { useState } from "react";
  */
 export default function SimodModelDiscovery() {
   const [trainFile, setTrainFile] = useState(null);
+
+  // Optional user-defined results folder name
+  const [resultsFolderName, setResultsFolderName] = useState("");
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -39,6 +44,14 @@ export default function SimodModelDiscovery() {
     // 📝 These field names must match what you expect in the backend:
     // e.g. request.files["train_csv"]
     formData.append("train_csv", trainFile);
+
+    // 📝 Optional field:
+    // Only send results_folder_name if the user actually provided one.
+    // Backend should handle the case where it is missing.
+    const trimmedFolder = resultsFolderName.trim();
+    if (trimmedFolder) {
+      formData.append("results_folder_name", trimmedFolder);
+    }
 
     try {
       const resp = await fetch("http://localhost:5000/simod", {
@@ -85,7 +98,8 @@ export default function SimodModelDiscovery() {
           SIMOD – Model Discovery
         </h2>
         <p className="text-sm text-gray-600 mt-1">
-          Upload your train log. The backend will use the log to run model discovery.
+          Upload your train log. Optionally specify a results folder name;
+          otherwise the backend will generate one automatically.
         </p>
       </div>
 
@@ -108,6 +122,23 @@ export default function SimodModelDiscovery() {
             className="hidden"
           />
         </label>
+      </div>
+
+      {/* Results folder name (optional) */}
+      <div>
+        <label className="block text-sm font-medium text-gray-700 mb-2">
+          Results Folder Name (optional)
+        </label>
+        <input
+          type="text"
+          value={resultsFolderName}
+          onChange={(e) => setResultsFolderName(e.target.value)}
+          placeholder="e.g. simod_run_2025_12_12"
+          className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        />
+        <p className="mt-1 text-xs text-gray-500">
+          Leave empty to let the backend choose a default folder name.
+        </p>
       </div>
 
       {/* Run button */}

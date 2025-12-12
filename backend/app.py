@@ -494,6 +494,10 @@ def simod():
     train_csv : file
         Training event log in CSV format.
 
+    results_folder_name : str, optional
+        Optional folder name under output/simod_outputs/.
+        If omitted or empty, a timestamped name is used.
+
     Returns
     -------
     flask.Response
@@ -507,10 +511,24 @@ def simod():
         if not train_file or not train_file.filename:
             return jsonify({"error": "Missing train_csv file."}), 400
 
+        # Optional user-provided folder name
+        results_folder_name = request.form.get("results_folder_name", "")
+        results_folder_name = (results_folder_name or "").strip()
+
         # Build output folder name, but don't create it here
         base_output = Path("output") / "simod_outputs"
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        output_folder = base_output / f"SIMOD {timestamp}"
+
+        # If user did not provide a name, fall back to timestamped naming
+        folder_name = results_folder_name if results_folder_name else f"SIMOD {timestamp}"
+
+        # Basic sanitization to prevent path traversal and illegal names
+        # (keeps it predictable across OSes)
+        folder_name = folder_name.replace("\\", "_").replace("/", "_").replace("..", "_").strip()
+        if not folder_name:
+            folder_name = f"SIMOD {timestamp}"
+
+        output_folder = base_output / folder_name
 
         output_folder = Path(output_folder)
         if output_folder.exists():
