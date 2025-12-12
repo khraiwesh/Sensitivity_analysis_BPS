@@ -6,4 +6,4 @@ joblib==1.4.2
 tqdm==4.66.4
 prosimos==2.0.6
 simod==5.1.6
-
+ruamel.yaml==0.17.40

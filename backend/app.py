@@ -483,8 +483,6 @@ def simod():
     saves them to a timestamped folder, and runs SIMOD:
 
       - train_csv  (CSV): training event log
-      - test_csv   (CSV): test/validation event log
-      - config_yml (YAML): SIMOD configuration
 
     Files are stored under:
       output/simod_outputs/SIMOD YYYYMMDD_HHMMSS/inputs/
@@ -495,10 +493,6 @@ def simod():
     -----------
     train_csv : file
         Training event log in CSV format.
-    test_csv : file
-        Test event log in CSV format.
-    config_yml : file
-        SIMOD configuration in YAML format.
 
     Returns
     -------
@@ -509,15 +503,9 @@ def simod():
     """
     try:
         train_file = request.files.get("train_csv")
-        test_file = request.files.get("test_csv")
-        config_file = request.files.get("config_yml")
 
         if not train_file or not train_file.filename:
             return jsonify({"error": "Missing train_csv file."}), 400
-        if not test_file or not test_file.filename:
-            return jsonify({"error": "Missing test_csv file."}), 400
-        if not config_file or not config_file.filename:
-            return jsonify({"error": "Missing config_yml file."}), 400
 
         # Build output folder name, but don't create it here
         base_output = Path("output") / "simod_outputs"
@@ -531,8 +519,6 @@ def simod():
         # Pass raw files + folder target into run_simod
         result = run_simod(
             train_file=train_file,
-            test_file=test_file,
-            config_file=config_file,
             output_folder=output_folder,
         )
 

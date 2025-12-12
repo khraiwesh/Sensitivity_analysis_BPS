@@ -7,10 +7,8 @@ import { useState } from "react";
  *
  * What it does:
  *  - Lets the user upload:
- *      • a train event log (CSV),
- *      • a test event log (CSV),
- *      • a SIMOD configuration file (YAML).
- *  - Sends these three files in a FormData POST request to the backend
+ *      • a train event log (CSV)
+ *  - Sends the file in a FormData POST request to the backend
  *    `/simod` endpoint.
  *  - Shows loading state, error messages, and the raw JSON response from
  *    the backend (e.g., output folder paths and metadata).
@@ -20,20 +18,16 @@ import { useState } from "react";
  */
 export default function SimodModelDiscovery() {
   const [trainFile, setTrainFile] = useState(null);
-  const [testFile, setTestFile] = useState(null);
-  const [configFile, setConfigFile] = useState(null);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null);
 
   const pickTrain = (e) => setTrainFile(e.target.files?.[0] ?? null);
-  const pickTest = (e) => setTestFile(e.target.files?.[0] ?? null);
-  const pickConfig = (e) => setConfigFile(e.target.files?.[0] ?? null);
 
   const handleSubmit = async () => {
-    if (!trainFile || !testFile || !configFile) {
-      setError("Please upload train CSV, test CSV, and configuration YML.");
+    if (!trainFile) {
+      setError("Please upload train data CSV.");
       return;
     }
 
@@ -43,10 +37,8 @@ export default function SimodModelDiscovery() {
 
     const formData = new FormData();
     // 📝 These field names must match what you expect in the backend:
-    // e.g. request.files["train_csv"], request.files["test_csv"], request.files["config_yml"]
+    // e.g. request.files["train_csv"]
     formData.append("train_csv", trainFile);
-    formData.append("test_csv", testFile);
-    formData.append("config_yml", configFile);
 
     try {
       const resp = await fetch("http://localhost:5000/simod", {
@@ -83,7 +75,7 @@ export default function SimodModelDiscovery() {
     }
   };
 
-  const disabled = loading || !trainFile || !testFile || !configFile;
+  const disabled = loading || !trainFile;
 
   return (
     <div className="space-y-6">
@@ -93,8 +85,7 @@ export default function SimodModelDiscovery() {
           SIMOD – Model Discovery
         </h2>
         <p className="text-sm text-gray-600 mt-1">
-          Upload your train and test event logs together with a SIMOD
-          configuration file. The backend will use these to run model discovery.
+          Upload your train log. The backend will use the log to run model discovery.
         </p>
       </div>
 
@@ -117,51 +108,6 @@ export default function SimodModelDiscovery() {
             className="hidden"
           />
         </label>
-      </div>
-
-      {/* Test CSV */}
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          Test Dataset (CSV)
-        </label>
-        <label className="flex items-center justify-between gap-4 px-4 py-3 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-indigo-500 transition">
-          <span className="text-sm text-gray-600 truncate">
-            {testFile ? testFile.name : "Choose test CSV file"}
-          </span>
-          <span className="text-xs px-2 py-1 rounded bg-gray-100 text-gray-700">
-            Browse
-          </span>
-          <input
-            type="file"
-            accept=".csv,text/csv"
-            onChange={pickTest}
-            className="hidden"
-          />
-        </label>
-      </div>
-
-      {/* Config YML */}
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          Configuration File (YAML)
-        </label>
-        <label className="flex items-center justify-between gap-4 px-4 py-3 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-indigo-500 transition">
-          <span className="text-sm text-gray-600 truncate">
-            {configFile ? configFile.name : "Choose configuration .yml or .yaml"}
-          </span>
-          <span className="text-xs px-2 py-1 rounded bg-gray-100 text-gray-700">
-            Browse
-          </span>
-          <input
-            type="file"
-            accept=".yml"
-            onChange={pickConfig}
-            className="hidden"
-          />
-        </label>
-        <p className="mt-1 text-xs text-gray-500">
-          This should be a SIMOD-compatible YAML configuration.
-        </p>
       </div>
 
       {/* Run button */}
