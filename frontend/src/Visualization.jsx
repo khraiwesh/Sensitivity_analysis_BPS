@@ -1,12 +1,13 @@
 import BumpChart from "./VisualizationComponents/BumpChart";
 import BarChart from "./VisualizationComponents/BarChart";
+import Heatmap from "./VisualizationComponents/Heatmap"; // to be implemented later
 
 const Visualization = ({
   is_sobol,
   is_groups,
-  calc_second_order, // currently unused, but kept for future
+  calc_second_order,
   sobol_results_first_and_total_order,
-  sobol_results_second_order, // currently unused
+  sobol_results_second_order,
   morris_results_first_order,
 }) => {
   // Pick the main data source based on analysis type
@@ -69,11 +70,12 @@ const Visualization = ({
       )}
 
       {/* Bar chart is ALWAYS shown when data is available */}
-      <BarChart
-        data={dataForChart}
-        groupField={groupField}
-        isSobol={is_sobol}
-      />
+      <BarChart data={dataForChart} groupField={groupField} isSobol={is_sobol} />
+
+      {/* Heatmap: only Sobol + second-order enabled */}
+      {is_sobol && calc_second_order && is_groups && (
+        <Heatmap data={sobol_results_second_order}/>
+      )}
     </>
   );
 };
