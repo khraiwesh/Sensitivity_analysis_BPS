@@ -1,0 +1,246 @@
+import {
+  ResponsiveContainer,
+  BarChart as ReBarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ErrorBar,
+} from "recharts";
+
+/**
+ * BarChart
+ * --------
+ * Renders horizontal grouped bar charts with confidence intervals.
+ * - Bar *groups* (categories) are `cases`
+ * - Bar *series* are parameter groups/names, ranked per effect.
+ */
+const BarChart = ({ data, isSobol, groupField }) => {
+  if (!data || data.length === 0) {
+    return (
+      <div className="mt-4 rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700">
+        No data available for bar chart.
+      </div>
+    );
+  }
+
+  const casesList = [...new Set(data.map((d) => d.cases))].sort(
+    (a, b) => a - b
+  );
+  const groupNames = [...new Set(data.map((d) => d[groupField]))];
+
+  const pivotAndSortByCases = (effectKey, confKey) => {
+    const grouped = new Map();
+
+    data.forEach((d) => {
+      const c = d.cases;
+      const g = d[groupField];
+
+      if (!grouped.has(c)) grouped.set(c, { cases: c });
+
+      const row = grouped.get(c);
+      const baseKey = `${g}_${effectKey}`;
+
+      row[baseKey] = d[effectKey];
+      row[`${baseKey}_conf`] = d[confKey];
+    });
+
+    const rows = Array.from(grouped.values());
+
+    // ⬇️ always sort cases descending on the Y-axis (e.g. 200, 100, 50)
+    return rows.sort((a, b) => b.cases - a.cases);
+  };
+
+  const getColor = (index, total) => {
+    const hue = ((index / total) * 360) | 0;
+    return `hsl(${hue}, 60%, 55%)`;
+  };
+
+  const HorizontalEffectChart = ({
+    title,
+    description,
+    effectKey,
+    rows,
+    xLabel,
+  }) => {
+    const VERTICAL_FACTOR = 180; // huge spacing per case
+    const BASE_HEIGHT = 500;
+    const chartHeight = Math.max(BASE_HEIGHT, rows.length * VERTICAL_FACTOR);
+
+    const maxCases = Math.max(...casesList);
+
+    // Sort groups by effect at highest cases value (ranking)
+    const sortedGroupNames = [...groupNames].sort((a, b) => {
+      const da = data.find(
+        (d) => d.cases === maxCases && d[groupField] === a
+      );
+      const db = data.find(
+        (d) => d.cases === maxCases && d[groupField] === b
+      );
+      const va = da ? da[effectKey] : -Infinity;
+      const vb = db ? db[effectKey] : -Infinity;
+      return vb - va; // descending
+    });
+
+    // Custom tooltip: sort entries by value (per hovered case)
+    const CustomTooltip = ({ active, payload, label }) => {
+      if (!active || !payload || payload.length === 0) return null;
+
+      const sortedPayload = [...payload]
+        .filter((p) => typeof p.value === "number")
+        .sort((a, b) => b.value - a.value);
+
+      return (
+        <div className="rounded-lg border bg-white px-3 py-2 text-xs shadow-md">
+          <p className="font-semibold mb-1">Cases: {label}</p>
+          {sortedPayload.map((entry, idx) => (
+            <div key={entry.dataKey} className="flex items-center gap-2">
+              <span
+                className="inline-block h-2 w-2 rounded-sm"
+                style={{ backgroundColor: entry.color }}
+              />
+              <span className="truncate max-w-[120px]" title={entry.name}>
+                {entry.name}
+              </span>
+              <span className="ml-auto text-[10px] text-gray-500">
+                #{idx + 1}
+              </span>
+              <span className="ml-2">
+                {entry.value.toFixed(3)}
+              </span>
+            </div>
+          ))}
+        </div>
+      );
+    };
+
+    return (
+      <div className="mt-4 space-y-2">
+        <h3 className="text-sm font-semibold text-gray-900">{title}</h3>
+        <p className="text-xs text-gray-600">{description}</p>
+
+        <div
+          className="w-full flex gap-6"
+          style={{ height: `${chartHeight}px` }}
+        >
+          {/* Chart area */}
+          <div className="flex-1">
+            <ResponsiveContainer>
+              <ReBarChart
+                data={rows}
+                layout="vertical"
+                // bars start close to left edge
+                margin={{ top: 40, right: 10, left: 0, bottom: 40 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" />
+
+                <XAxis
+                  type="number"
+                  label={{
+                    value: xLabel,
+                    position: "insideBottom",
+                    offset: -5,
+                    style: { textAnchor: "middle", fontSize: 11 },
+                  }}
+                />
+
+                <YAxis
+                  type="category"
+                  dataKey="cases"
+                  tick={{ fontSize: 14 }}
+                  width={55}
+                  label={{
+                    value: "# of Cases",
+                    angle: -90,
+                    position: "insideLeft",
+                    style: { textAnchor: "middle", fontSize: 11 },
+                  }}
+                />
+
+                <Tooltip content={<CustomTooltip />} />
+
+                {sortedGroupNames.map((g, idx) => {
+                  const baseKey = `${g}_${effectKey}`;
+                  return (
+                    <Bar
+                      key={baseKey}
+                      dataKey={baseKey}
+                      name={g}
+                      fill={getColor(idx, sortedGroupNames.length)}
+                      barSize={22}
+                    >
+                      <ErrorBar
+                        dataKey={`${baseKey}_conf`}
+                        width={5}
+                        strokeWidth={2}
+                        direction="x"
+                      />
+                    </Bar>
+                  );
+                })}
+              </ReBarChart>
+            </ResponsiveContainer>
+          </div>
+
+          {/* Custom legend on the right, ordered by rank at max cases */}
+          <div className="w-52 flex flex-col justify-center text-xs space-y-1">
+            <p className="font-semibold mb-1">Groups (by final rank)</p>
+            {sortedGroupNames.map((g, idx) => (
+              <div key={g} className="flex items-center gap-2">
+                <span
+                  className="inline-block h-2 w-2 rounded-sm"
+                  style={{
+                    backgroundColor: getColor(idx, sortedGroupNames.length),
+                  }}
+                />
+                <span className="truncate" title={g}>
+                  {g}
+                </span>
+                <span className="ml-auto text-[10px] text-gray-500">
+                  #{idx + 1}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  if (isSobol) {
+    return (
+      <div className="mt-6 space-y-10">
+        <HorizontalEffectChart
+          title="Sobol Total Order Effects Bar Chart"
+          description="Bars grouped by cases; each color is a parameter group ranked by ST at the highest cases value."
+          effectKey="ST"
+          rows={pivotAndSortByCases("ST", "ST_conf")}
+          xLabel="ST (magnitude of effect)"
+        />
+
+        <HorizontalEffectChart
+          title="Sobol First Order Effect Bar Chart"
+          description="Bars grouped by cases; each color is a parameter group ranked by S1 at the highest cases value."
+          effectKey="S1"
+          rows={pivotAndSortByCases("S1", "S1_conf")}
+          xLabel="S1 (magnitude of effect)"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="mt-6 space-y-10">
+      <HorizontalEffectChart
+        title="Morris First Order Effecs Bar Chart"
+        description="Bars grouped by cases; each color is a parameter group ranked by μ* at the highest cases value."
+        effectKey="mu_star"
+        rows={pivotAndSortByCases("mu_star", "mu_star_conf")}
+        xLabel="μ* (magnitude of effect)"
+      />
+    </div>
+  );
+};
+
+export default BarChart;

@@ -58,9 +58,7 @@ const BumpChart = ({
     const subset = data.filter((d) => d.cases === casesVal);
 
     // Sort in descending order of effect
-    const sorted = [...subset].sort(
-      (a, b) => b[valueField] - a[valueField]
-    );
+    const sorted = [...subset].sort((a, b) => b[valueField] - a[valueField]);
 
     const ranks = {};
     sorted.forEach((d, idx) => {
@@ -119,35 +117,52 @@ const BumpChart = ({
   });
 
   // --------------------------------------------
-  // Custom Tooltip
+  // Custom Tooltip (sorted by rank for that case)
   // --------------------------------------------
 
   const CustomTooltip = ({ active, payload, label }) => {
     if (!active || !payload || payload.length === 0) return null;
 
+    // payload[i].value is the *inverted* y (nGroups + 1 - rank)
+    const rows = payload
+      .filter((entry) => entry && typeof entry.value === "number")
+      .map((entry) => {
+        const groupName = entry.dataKey;
+        const rank = nGroups + 1 - entry.value;
+        const effectVal = effectLookup[`${label}__${groupName}`];
+        return {
+          entry,
+          groupName,
+          rank,
+          effectVal,
+        };
+      })
+      .sort((a, b) => a.rank - b.rank); // rank 1 (highest effect) first
+
     return (
       <div className="rounded-lg border bg-white px-3 py-2 text-xs shadow-md">
         <p className="font-semibold mb-1">Cases: {label}</p>
 
-        {payload.map((entry) => {
-          const groupName = entry.dataKey;
-          const rank = nGroups + 1 - entry.value;
-          const effectVal = effectLookup[`${label}__${groupName}`];
-
-          return (
-            <div key={groupName} className="flex items-center gap-2">
-              <span
-                className="inline-block h-2 w-2 rounded-full"
-                style={{ backgroundColor: entry.color }}
-              />
-              <span>{groupName}</span>
-              <span className="ml-auto">
-                Rank: {rank} | {isSobol ? "ST" : "μ*"}:{" "}
-                {effectVal.toFixed(3)}
-              </span>
-            </div>
-          );
-        })}
+        {rows.map(({ entry, groupName, rank, effectVal }) => (
+          <div key={groupName} className="flex items-center gap-2">
+            <span
+              className="inline-block h-2 w-2 rounded-full"
+              style={{ backgroundColor: entry.color }}
+            />
+            <span className="truncate max-w-[120px]" title={groupName}>
+              {groupName}
+            </span>
+            <span className="ml-auto text-[10px] text-gray-500">
+              #{rank}
+            </span>
+            <span className="ml-2">
+              {isSobol ? "ST" : "μ*"}:{" "}
+              {typeof effectVal === "number"
+                ? effectVal.toFixed(3)
+                : "n/a"}
+            </span>
+          </div>
+        ))}
       </div>
     );
   };

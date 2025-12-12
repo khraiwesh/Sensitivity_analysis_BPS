@@ -29,7 +29,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen grid place-items-center bg-gradient-to-br from-indigo-50 to-blue-100">
-      <div className="w-full max-w-4xl px-6">
+      <div className="w-full max-w-6xl px-6">
         <div className="bg-white/90 backdrop-blur rounded-2xl shadow-xl p-10">
           
           {/* ---------- Application Header ---------- */}
