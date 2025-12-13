@@ -1,0 +1,25 @@
+# ---- Backend image (Flask) ----
+FROM python:3.11.9-slim
+
+# Prevents Python from writing .pyc files and buffers
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# System deps (safe defaults; add more only if you hit missing libs)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+  && rm -rf /var/lib/apt/lists/*
+
+# Install Python deps first (better build caching)
+COPY backend/requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy backend code
+COPY backend/ /app/
+
+EXPOSE 5000
+
+# Run your app
+CMD ["python", "app.py"]

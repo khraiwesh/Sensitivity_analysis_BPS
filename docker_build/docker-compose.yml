@@ -1,0 +1,24 @@
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    container_name: BPS_Sensitivity_Analysis_backend
+    ports:
+      - "5000:5000"
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+      args:
+        # This value is baked into the frontend during build
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL}
+    container_name: BPS_Sensitivity_Analysis_frontend
+    ports:
+      # host 5173 -> container 80 (nginx)
+      - "5173:80"
+    depends_on:
+      - backend

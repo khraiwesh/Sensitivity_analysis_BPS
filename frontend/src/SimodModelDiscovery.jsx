@@ -1,4 +1,5 @@
 import { useState } from "react";
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
 
 /**
  * SimodModelDiscovery
@@ -54,7 +55,7 @@ export default function SimodModelDiscovery() {
     }
 
     try {
-      const resp = await fetch("http://localhost:5000/simod", {
+      const resp = await fetch(`${API_BASE}/simod`, {
         method: "POST",
         body: formData,
       });

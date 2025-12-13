@@ -9,7 +9,7 @@ frontend/node_modules/
 Thumbs.db
 
 # output files
-backend/output
+output/
 
 # Python cache
 __pycache__/

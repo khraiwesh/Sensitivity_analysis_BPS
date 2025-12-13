@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
 
 /**
  * SamplingAndSimulation
@@ -233,7 +234,7 @@ export default function SamplingAndSimulation() {
 
     // Call backend /simulate endpoint
     try {
-      const resp = await fetch("http://localhost:5000/simulate", {
+      const resp = await fetch(`${API_BASE}/simulate`, {
         method: "POST",
         body: formData,
       });

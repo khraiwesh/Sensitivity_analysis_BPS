@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Visualization from "./Visualization";
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
 
 /**
  * SensitivityAnalysis
@@ -40,7 +41,7 @@ export default function SensitivityAnalysis() {
 
     setLoading(true);
     try {
-      const resp = await fetch("http://localhost:5000/sensitivity-analysis", {
+      const resp = await fetch(`${API_BASE}/sensitivity-analysis`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
