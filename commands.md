@@ -91,7 +91,7 @@ python app.py
 
 
 docker 
-
+run docker desktop
 
 docker compose -f docker/docker-compose.yml --env-file .env up -d --build
 docker save -o BPS_Sensitivity_Analysis_backend_image.tar BPS_Sensitivity_Analysis_backend_image
