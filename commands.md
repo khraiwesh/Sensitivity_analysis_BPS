@@ -110,3 +110,8 @@ docker load -i BPS_Sensitivity_Analysis_frontend_image.tar
 Then on the other laptop:
 docker compose -f docker-compose.bind.yml --env-file .env up
 docker compose -f docker-compose.bind.yml --env-file .env up -d
+
+
+
+after saving the images to local, save them at dockerhub
+
