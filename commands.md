@@ -25,6 +25,8 @@ Install frontend dependencies:
 
 npm install
 
+make sure to check to add it to path, environment variables, while installing
+
 
 This will create a node_modules/ folder.
 
@@ -36,24 +38,27 @@ npm run dev
 
 backend setup steps
 
+install java - java.com
+java -version
 
  Verify Python 3.11 is Available
 py -3.11 --version
 
 if not, install python 3.11 (I used 3.11.9)
+make sure to check to add it to path, environment variables, while installing
 
 Use the py launcher to create a venv specifically with Python 3.11:
-cmdpy -3.11 -m venv venv
+py -3.11 -m venv venv
 This creates a venv folder using Python 3.11.
 
-cmdvenv\Scripts\activate
+venv\Scripts\activate
 
 You should now see `(venv)` at the beginning of your command prompt line, like:
 ```
 (venv) C:\Users\YourName\Desktop\bpmn-simulator>
 
 Step 5: Verify You're Using Python 3.11
-cmdpython --version
+python --version
 It should show Python 3.11.x now (not 3.13).
 
 
