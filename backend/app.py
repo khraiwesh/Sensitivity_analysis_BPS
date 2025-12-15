@@ -283,7 +283,7 @@ def simulate():
             **flags,
         )
 
-        return jsonify(result), 200
+        return result, 200
 
     except Exception as e:
         return jsonify({
@@ -540,7 +540,7 @@ def simod():
             output_folder=output_folder,
         )
 
-        return jsonify(result), 200
+        return result, 200
 
     except Exception as e:
         return jsonify({
@@ -556,5 +556,6 @@ def health():
 
 
 if __name__ == "__main__":
-    # app.run(debug=True, port=5000)
-    app.run(host="0.0.0.0", port=5000, debug=False)
+    # app.run(host="0.0.0.0", port=5000, debug=False)
+    # debug=True for dev purposes
+    app.run(host="0.0.0.0", port=5000, debug=True)

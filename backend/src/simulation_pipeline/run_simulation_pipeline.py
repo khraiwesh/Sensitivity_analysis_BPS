@@ -282,24 +282,8 @@ def run_simulation_pipeline(
         seed=seed,
     )
 
-    # -------------------------------------------------------------------------
-    # 3) RUN BASE PROCESS SIMULATION (Prosimos)
-    # -------------------------------------------------------------------------
-    START_ISO = "2026-02-18T00:00:00+02:00"
-
-    result = _run_simulation(
-        bpmn_path=bpmn_path,
-        json_path=json_path,
-        total_cases=100,
-        starting_at=START_ISO,
-        stat_out_path=None,
-        log_out_path=None,
+    return (
+        "The sampling and simulation pipeline has completed successfully. "
+        f"All results have been written to the directory "
+        f"'{simulation_results_folder}'."
     )
-
-    process_kpi, task_kpi, resource_kpi, started, ended = result[0][:5]
-    max_cycle_time = float(process_kpi.cycle_time.max)
-
-    return {
-        "status": "success",
-        "max_cycle_time": max_cycle_time
-    }

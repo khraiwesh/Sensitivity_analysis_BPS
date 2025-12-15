@@ -8,7 +8,7 @@ import SimodModelDiscovery from "./SimodModelDiscovery";
  * App Component (Main Entry Point)
  * --------------------------------
  * This component serves as the top-level layout and tab controller for the entire
- * BPMN Simulation application. It provides:
+ * BPS Sensitivity Analysis Tool. It provides:
  *
  * 1. A clean UI wrapper and centered content area.
  * 2. A navigation bar with four main tabs:
@@ -33,16 +33,16 @@ export default function App() {
         <div className="bg-white/90 backdrop-blur rounded-2xl shadow-xl p-10">
           
           {/* ---------- Application Header ---------- */}
-          <h1 className="text-3xl font-bold text-gray-900">BPMN Simulation</h1>
+          <h1 className="text-3xl font-bold text-gray-900">BPS Sensitivity Analysis Tool</h1>
           <p className="text-gray-600 mt-1 mb-6">
-            Discover models with SIMOD, upload your BPMN and JSON files,
+            Discover models with SIMOD from event logs, upload your BPMN and JSON files,
             perform sampling, run simulations and sensitivity analysis.
           </p>
 
           {/* ---------- Navigation Tabs ---------- */}
           {/* These buttons only modify state; actual content switches below. */}
           <div className="border-b border-gray-200 mb-6">
-            <nav className="-mb-px flex flex-wrap gap-2 text-sm font-medium">
+            <nav className="-mb-px flex flex-wrap gap-2 text-lg font-bold">
 
               {/* Instructions Tab */}
               <button

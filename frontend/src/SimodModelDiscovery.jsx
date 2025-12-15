@@ -8,7 +8,7 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL;
  *
  * What it does:
  *  - Lets the user upload:
- *      • a train event log (CSV)
+ *      • an event log (CSV)
  *  - Lets the user optionally provide:
  *      • a results folder name
  *  - Sends the file (and optional folder name) in a FormData POST request
@@ -20,31 +20,31 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL;
  * triggers the SIMOD run and reports what the backend did.
  */
 export default function SimodModelDiscovery() {
-  const [trainFile, setTrainFile] = useState(null);
+  const [eventLogFile, setEventLogFile] = useState(null);
 
   // Optional user-defined results folder name
   const [resultsFolderName, setResultsFolderName] = useState("");
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [result, setResult] = useState(null);
+  const [resultMessage, setResultMessage] = useState(null);
 
-  const pickTrain = (e) => setTrainFile(e.target.files?.[0] ?? null);
+  const pickEventLog = (e) => setEventLogFile(e.target.files?.[0] ?? null);
 
   const handleSubmit = async () => {
-    if (!trainFile) {
-      setError("Please upload train data CSV.");
+    if (!eventLogFile) {
+      setError("Please upload event log CSV.");
       return;
     }
 
     setLoading(true);
     setError(null);
-    setResult(null);
+    setResultMessage(null);
 
     const formData = new FormData();
     // 📝 These field names must match what you expect in the backend:
-    // e.g. request.files["train_csv"]
-    formData.append("train_csv", trainFile);
+    // e.g. request.files["eventlog_csv"]
+    formData.append("train_csv", eventLogFile);
 
     // 📝 Optional field:
     // Only send results_folder_name if the user actually provided one.
@@ -60,28 +60,15 @@ export default function SimodModelDiscovery() {
         body: formData,
       });
 
-      let data = null;
-      try {
-        data = await resp.json();
-      } catch {
-        data = null;
-      }
+      const text = await resp.text();
 
       if (!resp.ok) {
-        let msg = "SIMOD model discovery failed.";
-        if (data?.error_type && data?.error) {
-          msg = `${data.error_type}: ${data.error}`;
-        } else if (data?.error) {
-          msg = data.error;
-        }
-        if (data?.trace) {
-          console.error("Traceback:\n", data.trace);
-        }
-        throw new Error(msg);
+        // backend should return a helpful error string; fall back if empty
+        throw new Error(text || "SIMOD model discovery failed.");
       }
 
       // success
-      setResult(data);
+      setResultMessage(text);
     } catch (e) {
       setError(e.message || "Something went wrong while running SIMOD.");
     } finally {
@@ -89,29 +76,25 @@ export default function SimodModelDiscovery() {
     }
   };
 
-  const disabled = loading || !trainFile;
+  const disabled = loading || !eventLogFile;
 
   return (
     <div className="space-y-6">
       {/* Title */}
       <div>
-        <h2 className="text-xl font-semibold text-gray-900">
-          SIMOD – Model Discovery
-        </h2>
         <p className="text-sm text-gray-600 mt-1">
-          Upload your train log. Optionally specify a results folder name;
-          otherwise the backend will generate one automatically.
+          Upload your event log. Optionally specify a results folder name for the model discovery outputs.
         </p>
       </div>
 
-      {/* Train CSV */}
+      {/* event log CSV */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-2">
-          Train Dataset (CSV)
+          Event Log (CSV)
         </label>
         <label className="flex items-center justify-between gap-4 px-4 py-3 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-indigo-500 transition">
           <span className="text-sm text-gray-600 truncate">
-            {trainFile ? trainFile.name : "Choose train CSV file"}
+            {eventLogFile ? eventLogFile.name : "Choose event log CSV file"}
           </span>
           <span className="text-xs px-2 py-1 rounded bg-gray-100 text-gray-700">
             Browse
@@ -119,7 +102,7 @@ export default function SimodModelDiscovery() {
           <input
             type="file"
             accept=".csv,text/csv"
-            onChange={pickTrain}
+            onChange={pickEventLog}
             className="hidden"
           />
         </label>
@@ -128,13 +111,13 @@ export default function SimodModelDiscovery() {
       {/* Results folder name (optional) */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-2">
-          Results Folder Name (optional)
+          Results Folder Name
         </label>
         <input
           type="text"
           value={resultsFolderName}
           onChange={(e) => setResultsFolderName(e.target.value)}
-          placeholder="e.g. simod_run_2025_12_12"
+          placeholder="Optional. e.g. simod_run_2025_12_12"
           className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
         />
         <p className="mt-1 text-xs text-gray-500">
@@ -167,13 +150,11 @@ export default function SimodModelDiscovery() {
         </div>
       )}
 
-      {/* Result block */}
-      {result && (
+      {/* Result block (PLAIN TEXT) */}
+      {resultMessage && (
         <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900 space-y-1">
           <p className="font-semibold">✓ SIMOD run completed</p>
-          <pre className="mt-2 text-xs text-emerald-900 bg-emerald-100/60 rounded-lg p-2 overflow-x-auto">
-            {JSON.stringify(result, null, 2)}
-          </pre>
+          <p className="mt-2 whitespace-pre-line">{resultMessage}</p>
         </div>
       )}
     </div>

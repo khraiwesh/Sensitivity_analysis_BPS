@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+
 const API_BASE = import.meta.env.VITE_API_BASE_URL;
 
 /**
@@ -11,15 +12,15 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL;
  *  - define analysis scope (between vs within groups),
  *  - select which parameter dimensions to include,
  *  - send everything to the backend `/simulate` endpoint,
- *  - and display the maximum process cycle time returned by the backend.
+ *  - and display the plain-text success message returned by the backend.
  *
- * All business logic here is purely client-side: validation, form state,
- * and building the POST request payload for the Flask API.
+ *   The backend returns plain text:
+ *   return result, 200
  */
 export default function SamplingAndSimulation() {
   const [bpmnFile, setBpmnFile] = useState(null);
   const [jsonFile, setJsonFile] = useState(null);
-  const [maxValue, setMaxValue] = useState(null);
+  const [resultMessage, setResultMessage] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -198,7 +199,7 @@ export default function SamplingAndSimulation() {
     // Build request payload
     setLoading(true);
     setError(null);
-    setMaxValue(null);
+    setResultMessage(null);
 
     const formData = new FormData();
     formData.append("bpmn", bpmnFile);
@@ -212,10 +213,7 @@ export default function SamplingAndSimulation() {
 
     if (analysisType === "Sobol") {
       formData.append("n_samples", String(nSamples));
-      formData.append(
-        "calc_second_order",
-        calcSecondOrder ? "true" : "false"
-      );
+      formData.append("calc_second_order", calcSecondOrder ? "true" : "false");
     } else {
       formData.append("n_trajectories", String(nTraj));
       formData.append("num_levels", String(nLevels));
@@ -239,28 +237,14 @@ export default function SamplingAndSimulation() {
         body: formData,
       });
 
-      let data = null;
-      try {
-        data = await resp.json();
-      } catch {
-        data = null;
-      }
+      const text = await resp.text();
 
       if (!resp.ok) {
-        let msg = "Simulation failed";
-        if (data?.error_type && data?.error) {
-          msg = `${data.error_type}: ${data.error}`;
-        } else if (data?.error) {
-          msg = data.error;
-        }
-        if (data?.trace) {
-          console.error("Traceback:\n", data.trace);
-        }
-        throw new Error(msg);
+        throw new Error(text || "Simulation failed");
       }
 
-      // success path
-      setMaxValue(data.max_cycle_time);
+      // success path: show message
+      setResultMessage(text);
     } catch (e) {
       setError(e.message || "Something went wrong");
     } finally {
@@ -322,13 +306,9 @@ export default function SamplingAndSimulation() {
           onChange={(e) => setAnalysisType(e.target.value)}
           className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
         >
-          <option value="Sobol">Sobol (Global)</option>
-          <option value="Morris">Morris (Local)</option>
+          <option value="Sobol">Sobol (Global Sensitivity Analysis)</option>
+          <option value="Morris">Morris (Local Sensitivity Analysis)</option>
         </select>
-        <p className="mt-2 text-xs text-gray-500">
-          If you select <span className="font-medium">Sobol</span>, the frontend
-          sends <code>is_sobol = true</code>, otherwise <code>false</code>.
-        </p>
       </div>
 
       {/* Sensitivity parameters block (Sobol vs Morris) */}
@@ -341,7 +321,7 @@ export default function SamplingAndSimulation() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
             <div>
               <label className="block text-xs font-medium text-gray-700 mb-1">
-                Number of Samples (default 256)
+                Number of Samples
               </label>
               <input
                 type="number"
@@ -351,6 +331,9 @@ export default function SamplingAndSimulation() {
                 onChange={(e) => setNOfSamples(e.target.value)}
                 className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
+              <p className="mt-1 text-xs text-gray-500">
+                Number of samples must be a power of two.
+            </p>
             </div>
 
             {/* Toggle for Sobol second-order indices */}
@@ -449,8 +432,7 @@ export default function SamplingAndSimulation() {
               className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
             <p className="mt-1 text-xs text-gray-500">
-              Positive integer. For each case size, simulations will be
-              repeated this many times.
+              Must be a positive integer.
             </p>
           </div>
         </div>
@@ -510,8 +492,8 @@ export default function SamplingAndSimulation() {
         </div>
         <p className="mt-2 text-xs text-gray-500">
           {is_groups
-            ? "Select at least two dimensions to compare across groups."
-            : "Select exactly one dimension to analyze within a single group."}
+            ? "Select at least two dimensions to compare parameter groups."
+            : "Select exactly one dimension to analyze individual parameters within a parameter group."}
         </p>
       </div>
 
@@ -580,8 +562,7 @@ export default function SamplingAndSimulation() {
           className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
         />
         <p className="mt-1 text-xs text-gray-500">
-          If provided, the backend can use this as the folder name to store
-          sampling and simulation results.
+          Leave empty to let the backend choose a default folder name.
         </p>
       </div>
 
@@ -609,17 +590,12 @@ export default function SamplingAndSimulation() {
         </div>
       )}
 
-      {/* Result summary banner */}
-      {maxValue !== null && (
+      {/* Result summary banner (PLAIN TEXT) */}
+      {resultMessage && (
         <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-5">
           <p className="text-emerald-900 font-semibold">✓ Simulation Complete</p>
-          <p className="text-gray-800 mt-1">
-            Maximum Cycle Time:
-            <span className="block mt-2 font-mono text-2xl font-bold text-emerald-700">
-              {Number.isFinite(maxValue)
-                ? maxValue.toFixed(2)
-                : String(maxValue)}
-            </span>
+          <p className="text-gray-800 mt-2 whitespace-pre-line">
+            {resultMessage}
           </p>
         </div>
       )}

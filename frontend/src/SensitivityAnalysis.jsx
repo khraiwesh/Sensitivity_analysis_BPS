@@ -107,13 +107,13 @@ export default function SensitivityAnalysis() {
       {/* Simulation Results folder name (optional) */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-2">
-          Simulation Results Folder Name (optional)
+          Simulation Results Folder Name
         </label>
         <input
           type="text"
           value={runFolderName}
           onChange={(e) => setRunFolderName(e.target.value)}
-          placeholder='e.g. "Simulation Results 20251123_170203" or leave empty for latest'
+          placeholder='Optional. e.g. "Simulation Results 20251123_170203"'
           className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
         />
         <p className="mt-1 text-xs text-gray-500">
@@ -122,28 +122,24 @@ export default function SensitivityAnalysis() {
           <code className="font-mono">Simulation Results 20251123_170203</code>.
           <br />
           If left empty, the backend automatically selects the{" "}
-          <strong>most recent</strong> simulation results folder and reads its{" "}
-          <code className="font-mono">sensitivity_analysis_inputs</code>{" "}
-          contents.
+          <strong>most recent</strong> simulation results folder to run sensitivity analysis.
         </p>
       </div>
 
       {/* Sensitivity Analysis Outputs folder name (optional) */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-2">
-          Sensitivity Analysis Outputs Folder Name (optional)
+          Sensitivity Analysis Results Folder Name
         </label>
         <input
           type="text"
           value={outputFolderName}
           onChange={(e) => setOutputFolderName(e.target.value)}
-          placeholder='e.g. "Sensitivity Analysis 20251123_171500" or leave empty for default'
+          placeholder='Optional. e.g. "Sensitivity Analysis 20251123_171500"'
           className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
         />
         <p className="mt-1 text-xs text-gray-500">
-          Enter only the folder name the backend should use for writing
-          sensitivity analysis results. If left empty, the backend will use its
-          default naming scheme.
+          Leave empty to let the backend choose a default folder name.
         </p>
       </div>
 

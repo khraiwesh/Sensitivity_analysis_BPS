@@ -101,12 +101,8 @@ def run_simod(
     simod.run()
 
     # --- 9) Return summary ---
-    return {
-        "message": "SIMOD model discovery completed.",
-        "output_folder": str(output_folder),
-        "inputs": {
-            "train_csv": str(train_path),
-            "config_yaml": str(config_path),
-        },
-        "simod_outputs_dir": str(simod_output_dir),
-    }
+    return (
+        "SIMOD model discovery successfully completed. "
+        "The discovered BPMN model and the corresponding parameters JSON file "
+        f"have been saved to {simod_outputs_dir}."
+    )

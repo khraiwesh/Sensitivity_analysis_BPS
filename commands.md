@@ -84,7 +84,8 @@ Running with Python 3.11...
  * Running on http://127.0.0.1:5000
 ✅ Backend is running! Keep this Command Prompt window open.
 
-
+turn debug mode on in app.py
+    app.run(host="0.0.0.0", port=5000, debug=True)
 
 Open Command Prompt
 cd Desktop\bpmn-simulator
