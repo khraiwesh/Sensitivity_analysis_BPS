@@ -248,6 +248,10 @@ Each module can also be run independently.
 
 Discovers a BPMN process model and its parameters from an event log.
 
+#### 💡 Example Inputs Available
+
+The `example_simod_inputs/` folder contains sample event logs (BPIC 2012 and BPIC 2017) that you can use to test SIMOD.
+
 #### Event Log Requirements
 
 Your event log CSV file must contain the following columns:
@@ -281,6 +285,10 @@ For more information, visit the [SIMOD documentation](https://simod.readthedocs.
 ### Module 2: Sampling & Simulation
 
 Uses the BPMN model and parameters JSON to perform sampling and run simulations.
+
+#### 💡 Example Inputs Available
+
+The `example_sensitivity_analysis_inputs/` folder contains pre-generated BPMN models and parameter files (BPIC 2012 and BPIC 2017) that you can use to test sampling and simulation without running SIMOD first.
 
 #### Sampling
 
@@ -316,22 +324,23 @@ A computationally cheaper method for identifying influential parameters with fir
 - Defines the grid on which parameters can move within their range
 - Affects resolution and slightly affects runtime
 
+**Learn More:**
+- [SALib Documentation](https://salib.readthedocs.io/en/latest/) - Read more about Sobol and Morris methods
+
 #### Simulation Settings
 
 ##### Number of Cases
-- One case = one full process execution
-- Controls the number of simulated arrivals
+- One case = one complete process execution
 - More cases → smoother KPIs, less noise
-- **Recommendation**: Use the same number of cases as in the original event log
+- **💡 Recommendation**: Use the same count as your original event log
 
 ##### Monte Carlo Runs
-- Repeats simulations to average out randomness
-- More runs → more stable KPIs
-- Runtime increases linearly
+- Number of simulation replications to average out randomness
+- More runs → more stable KPIs, but longer runtime
 
-##### Seed
+##### Random Seed
 - Ensures reproducibility of sampling and sensitivity analysis
-- Note: The simulation engine (Prosimos) does not use a seed, so run-to-run variations may remain
+- **⚠️ Note**: Prosimos simulation engine doesn't use seeds, so some variation may remain
 
 #### Analysis Scope
 
@@ -387,17 +396,16 @@ Contents include:
 
 ### Module 3: Sensitivity Analysis & Visualization
 
-In the final step, you can:
-- Select a simulation results folder
-- Choose a KPI and statistic
-- Run sensitivity analysis
-- Visualize the results
+In the final step:
 
-If no folder is selected, the latest run is used automatically.
+1. Select a simulation results folder (or use the latest automatically)
+2. Choose a KPI and statistic
+3. Run sensitivity analysis
+4. Visualize the results
 
-#### Notes
+#### Important Notes
 
-- Sensitivity analysis currently supports process-level KPIs
+- Sensitivity analysis currently supports **process-level KPIs**
 - Simulation outputs also include case-, task-, and resource-level KPIs for advanced analysis
 
 Results are saved under:
