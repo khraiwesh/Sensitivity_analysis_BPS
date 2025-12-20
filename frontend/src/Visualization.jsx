@@ -70,7 +70,7 @@ const Visualization = ({
       )}
 
       {/* Bar chart is ALWAYS shown when data is available */}
-      <BarChart data={dataForChart} groupField={groupField} isSobol={is_sobol} />
+      <BarChart data={dataForChart} groupField={groupField} isSobol={is_sobol} isGroups={is_groups} />
 
       {/* Heatmap: only Sobol + second-order enabled */}
       {is_sobol && calc_second_order && is_groups && (

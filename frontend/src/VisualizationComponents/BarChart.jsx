@@ -16,7 +16,7 @@ import {
  * - Bar *groups* (categories) are `cases`
  * - Bar *series* are parameter groups/names, ranked per effect.
  */
-const BarChart = ({ data, isSobol, groupField }) => {
+const BarChart = ({ data, isSobol, groupField, isGroups }) => {
   if (!data || data.length === 0) {
     return (
       <div className="mt-4 rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700">
@@ -26,15 +26,18 @@ const BarChart = ({ data, isSobol, groupField }) => {
   }
 
   const casesList = [...new Set(data.map((d) => d.cases))].sort(
-    (a, b) => a - b
+    (a, b) => b - a
   );
   const groupNames = [...new Set(data.map((d) => d[groupField]))];
 
-  const pivotAndSortByCases = (effectKey, confKey) => {
+  const pivotAndSortByCases = (effectKey, confKey, singleCase = null) => {
     const grouped = new Map();
 
     data.forEach((d) => {
       const c = d.cases;
+      // If singleCase is specified, only include that case
+      if (singleCase !== null && c !== singleCase) return;
+      
       const g = d[groupField];
 
       if (!grouped.has(c)) grouped.set(c, { cases: c });
@@ -63,6 +66,7 @@ const BarChart = ({ data, isSobol, groupField }) => {
     effectKey,
     rows,
     xLabel,
+    singleCase = null,
   }) => {
     const numCases = rows.length;
     const numGroups = groupNames.length;
@@ -76,15 +80,16 @@ const BarChart = ({ data, isSobol, groupField }) => {
     const heightPerCase = numGroups * (BAR_SIZE + SPACING_BETWEEN_BARS);
     const chartHeight = Math.max(400, (numCases * heightPerCase) + MARGIN_TOP_BOTTOM);
 
-    const maxCases = Math.max(...casesList);
+    // Determine which case to use for sorting: if singleCase provided, use that; otherwise use max
+    const sortingCase = singleCase !== null ? singleCase : Math.max(...casesList);
 
-    // Sort groups by effect at highest cases value (ranking)
+    // Sort groups by effect at the sorting case value (ranking)
     const sortedGroupNames = [...groupNames].sort((a, b) => {
       const da = data.find(
-        (d) => d.cases === maxCases && d[groupField] === a
+        (d) => d.cases === sortingCase && d[groupField] === a
       );
       const db = data.find(
-        (d) => d.cases === maxCases && d[groupField] === b
+        (d) => d.cases === sortingCase && d[groupField] === b
       );
       const va = da ? da[effectKey] : -Infinity;
       const vb = db ? db[effectKey] : -Infinity;
@@ -192,12 +197,12 @@ const BarChart = ({ data, isSobol, groupField }) => {
           </div>
 
           {/* Custom legend on the right, ordered by rank at max cases */}
-          <div className="w-52 flex flex-col text-xs space-y-1" style={{ paddingTop: '40px' }}>
+          <div className="w-60 flex flex-col text-xs space-y-1 flex-shrink-0" style={{ paddingTop: '40px' }}>
             <p className="font-semibold mb-1">Groups (by final rank)</p>
             {sortedGroupNames.map((g, idx) => (
               <div key={g} className="flex items-center gap-2">
                 <span
-                  className="inline-block h-2 w-2 rounded-sm"
+                  className="inline-block h-2 w-2 rounded-sm flex-shrink-0"
                   style={{
                     backgroundColor: getColor(idx, sortedGroupNames.length),
                   }}
@@ -205,7 +210,7 @@ const BarChart = ({ data, isSobol, groupField }) => {
                 <span className="truncate" title={g}>
                   {g}
                 </span>
-                <span className="ml-auto text-[10px] text-gray-500">
+                <span className="ml-auto text-[10px] text-gray-500 flex-shrink-0">
                   #{idx + 1}
                 </span>
               </div>
@@ -217,6 +222,35 @@ const BarChart = ({ data, isSobol, groupField }) => {
   };
 
   if (isSobol) {
+    if (!isGroups) {
+      // Render separate charts for each case
+      return (
+        <div className="mt-6 space-y-10">
+          {casesList.map((caseNum) => (
+            <div key={caseNum} className="space-y-6">
+              <HorizontalEffectChart
+                title={`Sobol Total Order Effects Bar Chart (Cases: ${caseNum})`}
+                description="Each bar represents a parameter ranked by ST value."
+                effectKey="ST"
+                rows={pivotAndSortByCases("ST", "ST_conf", caseNum)}
+                xLabel="ST (magnitude of effect)"
+                singleCase={caseNum}
+              />
+
+              <HorizontalEffectChart
+                title={`Sobol First Order Effect Bar Chart (Cases: ${caseNum})`}
+                description="Each bar represents a parameter ranked by S1 value."
+                effectKey="S1"
+                rows={pivotAndSortByCases("S1", "S1_conf", caseNum)}
+                xLabel="S1 (magnitude of effect)"
+                singleCase={caseNum}
+              />
+            </div>
+          ))}
+        </div>
+      );
+    }
+
     return (
       <div className="mt-6 space-y-10">
         <HorizontalEffectChart
@@ -234,6 +268,25 @@ const BarChart = ({ data, isSobol, groupField }) => {
           rows={pivotAndSortByCases("S1", "S1_conf")}
           xLabel="S1 (magnitude of effect)"
         />
+      </div>
+    );
+  }
+
+  if (!isGroups) {
+    // Render separate charts for each case
+    return (
+      <div className="mt-6 space-y-10">
+        {casesList.map((caseNum) => (
+          <HorizontalEffectChart
+            key={caseNum}
+            title={`Morris First Order Effects Bar Chart (Cases: ${caseNum})`}
+            description="Each bar represents a parameter ranked by μ* value."
+            effectKey="mu_star"
+            rows={pivotAndSortByCases("mu_star", "mu_star_conf", caseNum)}
+            xLabel="μ* (magnitude of effect)"
+            singleCase={caseNum}
+          />
+        ))}
       </div>
     );
   }

@@ -507,37 +507,37 @@ export default function SamplingAndSimulation({ setIsRunning }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <ToggleTile
             label="Gateways"
-            sub="Branching probabilities"
+            sub="Analyze how branching probability distributions affect process outcomes"
             active={flags.is_gateway}
             onClick={() => toggle("is_gateway")}
           />
           <ToggleTile
             label="Arrival Distribution"
-            sub="Inter-arrival parameters"
+            sub="Examine sensitivity to inter-arrival time distribution parameters"
             active={flags.is_arrival_distribution}
             onClick={() => toggle("is_arrival_distribution")}
           />
           <ToggleTile
             label="Arrival Calendar"
-            sub="Daily/weekly arrival patterns"
+            sub="Study impact of temporal arrival patterns (weekday/weekend, business hours)"
             active={flags.is_arrival_calendar}
             onClick={() => toggle("is_arrival_calendar")}
           />
           <ToggleTile
             label="Tasks ↔ Resources"
-            sub="Assignment rules/mapping"
+            sub="Test sensitivity of task-resource assignment and processing time distributions"
             active={flags.is_tasks_resources}
             onClick={() => toggle("is_tasks_resources")}
           />
           <ToggleTile
             label="Resource Calendars"
-            sub="Shifts & availability"
+            sub="Evaluate how resource availability schedules influence performance"
             active={flags.is_resource_calendars}
             onClick={() => toggle("is_resource_calendars")}
           />
           <ToggleTile
             label="Resource Numbers"
-            sub="Capacity per role"
+            sub="Assess impact of varying resource pool sizes on process metrics"
             active={flags.is_resource_numbers}
             onClick={() => toggle("is_resource_numbers")}
           />
