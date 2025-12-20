@@ -13,6 +13,7 @@ from src.simulation_pipeline.extract_parameters.extract_resource_numbers import 
 def extract_parameters(
     config: Dict[str, Any],
     *,
+    bpmn_path: str,
     is_gateway: bool,
     is_arrival_distribution: bool,
     is_arrival_calendar: bool,
@@ -73,7 +74,7 @@ def extract_parameters(
 
     
     if is_tasks_resources:
-        parameter_tables["tasks_resources"], extract_tasks_resources_warning = extract_tasks_resources(config)
+        parameter_tables["tasks_resources"], extract_tasks_resources_warning = extract_tasks_resources(config, bpmn_path)
 
     if is_arrival_calendar or is_resource_calendars:
         parameter_tables["base_calendar"] = build_calendar_with_neighbors()

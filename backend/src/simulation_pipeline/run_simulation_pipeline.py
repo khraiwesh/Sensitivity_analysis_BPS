@@ -195,6 +195,7 @@ def run_simulation_pipeline(
     # -------------------------------------------------------------------------
     parameter_tables, extract_tasks_resources_warning, extract_arrival_distribution_warning = extract_parameters(
         config,
+        bpmn_path=bpmn_path,
         is_gateway=is_gateway,
         is_arrival_distribution=is_arrival_distribution,
         is_arrival_calendar=is_arrival_calendar,

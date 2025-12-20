@@ -1,8 +1,9 @@
 from typing import Any, Dict, List
 import pandas as pd
+import xml.etree.ElementTree as ET
 
 
-def extract_tasks_resources(data: Dict[str, Any]) -> tuple[pd.DataFrame, dict]:
+def extract_tasks_resources(data: Dict[str, Any], bpmn_path: str) -> tuple[pd.DataFrame, dict]:
     """
     Extract task–resource distribution parameters from the configuration.
 
@@ -68,12 +69,30 @@ def extract_tasks_resources(data: Dict[str, Any]) -> tuple[pd.DataFrame, dict]:
         "parameter_3", "parameter_4"
     ]
 
+    # Parse BPMN file to build task_id -> task_name mapping
+    task_id_to_name = {}
+    try:
+        tree = ET.parse(bpmn_path)
+        root = tree.getroot()
+        # BPMN uses default namespace (xmlns without prefix), so we use full qualified name
+        # This is an XML namespace identifier, not a website URL
+        # Find all task elements using full namespace URI
+        for task in root.findall('.//{http://www.omg.org/spec/BPMN/20100524/MODEL}task'):
+            task_id = task.get('id')
+            task_name = task.get('name', task_id)  # Use task_id as fallback if no name
+            if task_id:
+                task_id_to_name[task_id] = task_name
+    except Exception as e:
+        print(f"Warning: Could not parse BPMN file at {bpmn_path}: {e}")
+        print("Will use task IDs instead of task names.")
+
     raw_list = data.get("task_resource_distribution", [])
     rows: List[Dict[str, Any]] = []
     tr_counter = 1
 
     for tr in raw_list:
         task_id = tr.get("task_id")
+        task_name = task_id_to_name.get(task_id, task_id)  # Use task_id as fallback
         resources = tr.get("resources", [])
 
         for res in resources:
@@ -88,7 +107,7 @@ def extract_tasks_resources(data: Dict[str, Any]) -> tuple[pd.DataFrame, dict]:
 
             rows.append({
                 "name": f"tr_{tr_counter}",
-                "vis_name": f"Task {task_id} Resource {res.get('resource_id')}",
+                "vis_name": f"Task {task_name} Resource {res.get('resource_id')}",
                 "type": "task_resource",
                 "task_id": task_id,
                 "resource_id": res.get("resource_id"),
