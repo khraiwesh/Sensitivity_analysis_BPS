@@ -8,416 +8,314 @@ export default function InstructionsPanel() {
   return (
     <div className="bg-white/90 rounded-2xl border border-gray-100 p-6 space-y-4">
 
-      <h3 className="font-semibold text-gray-900">
+      <h3 className="font-semibold text-gray-900 text-lg">
         BPS Sensitivity Analysis Tool
       </h3>
 
-      <p className="text-sm text-gray-600">
-        <strong>Overview &amp; Usage</strong>
-      </p>
-
-      <p className="text-sm text-gray-600">
-        The BPS Sensitivity Analysis Tool helps you understand how uncertainty in
-        process parameters affects simulation results and KPIs.
-        It combines process discovery, simulation, and sensitivity analysis into a single workflow.
+      <p className="text-sm text-gray-700 leading-relaxed">
+        This tool helps you understand how uncertainty in process parameters affects 
+        simulation results and KPIs. It combines process discovery, simulation, and 
+        sensitivity analysis into a single workflow.
       </p>
 
       <hr />
 
-      <h4 className="font-medium text-gray-900">
-        Workflow at a Glance
+      <h4 className="font-semibold text-gray-900">
+        Workflow Overview
       </h4>
 
       <p className="text-sm text-gray-600">
         The tool consists of three modules, typically used in sequence:
       </p>
 
-      <ol className="list-decimal list-inside text-sm text-gray-600 space-y-1">
+      <ol className="list-decimal list-inside text-sm text-gray-700 space-y-2 ml-2">
         <li>
-          <strong>SIMOD – Model Discovery</strong><br />
-          Discover a BPMN model and parameters from an event log.
+          <strong>SIMOD – Model Discovery:</strong> Discover a BPMN model and parameters from an event log
         </li>
         <li>
-          <strong>Sampling &amp; Simulation</strong><br />
-          Perturb parameters, run simulations, and compute KPIs.
+          <strong>Sampling & Simulation:</strong> Perturb parameters, run simulations, and compute KPIs
         </li>
         <li>
-          <strong>Sensitivity Analysis</strong><br />
-          Quantify how much each parameter (or parameter group) influences the results.
+          <strong>Sensitivity Analysis:</strong> Quantify how much each parameter influences the results
         </li>
       </ol>
 
-      <p className="text-sm text-gray-600">
+      <p className="text-sm text-gray-600 italic">
         Each module can also be run independently.
       </p>
 
       <hr />
 
-      <h4 className="font-medium text-gray-900">
+      <h4 className="font-semibold text-gray-900">
         1. SIMOD – Model Discovery
       </h4>
 
-      <p className="text-sm text-gray-600">
+      <p className="text-sm text-gray-700">
         Discovers a BPMN process model and its parameters from an event log.
       </p>
 
-      <p className="text-sm text-gray-600 font-medium">
-        Event Log Requirements
-      </p>
-
-      <ul className="list-disc list-inside text-sm text-gray-600">
-        <li><code>case_id</code></li>
-        <li><code>activity</code></li>
-        <li><code>resource</code></li>
-        <li><code>start_time</code></li>
-        <li><code>end_time</code></li>
-      </ul>
-
-      <p className="text-sm text-gray-600 font-medium">
-        Outputs
-      </p>
-
-      <ul className="list-disc list-inside text-sm text-gray-600">
-        <li>A BPMN model</li>
-        <li>A parameters JSON file</li>
-      </ul>
-
-      <p className="text-sm text-gray-600">
-        Saved under:
-      </p>
-
-      <pre className="bg-gray-50 text-sm p-2 rounded">
-output/simod_outputs/{`{folder_name}`}
-      </pre>
-
-      <p className="text-sm text-gray-600">
-        If no folder name is provided, it is created automatically.
-      </p>
-
-      <p className="text-sm text-gray-600 font-medium">
-        Current Setup
-      </p>
-
-      <ul className="list-disc list-inside text-sm text-gray-600">
-        <li>SIMOD version: 5.1.6</li>
-        <li>Calendars: Crisp (discrete)</li>
-        <li>Extraneous delays: Disabled</li>
-        <li>Model discovery includes optimization</li>
-        <li>No test log or model evaluation is performed</li>
-      </ul>
-
-      <p className="text-sm text-gray-600">
-        More information:
-        <br />
-        <a
-          href="https://simod.readthedocs.io/en/latest/index.html"
-          className="text-blue-600 underline"
-          target="_blank"
-          rel="noreferrer"
-        >
-          https://simod.readthedocs.io/en/latest/index.html
-        </a>
-      </p>
-
-      <hr />
-
-      <h4 className="font-medium text-gray-900">
-        2. Sampling &amp; Simulation
-      </h4>
-
-      <p className="text-sm text-gray-600">
-        Uses the BPMN model and parameters JSON to perform sampling and run simulations.
-      </p>
-
-      <p className="text-sm text-gray-600 font-medium">
-        Sampling
-      </p>
-
-      <p className="text-sm text-gray-600">
-        Sampling means systematically perturbing parameters within their defined ranges.
-        Each sampled configuration is simulated and KPIs are stored for analysis.
-      </p>
-
-      <hr />
-
-      <h4 className="font-medium text-gray-900">
-        Sensitivity Analysis Methods
-      </h4>
-
-      <p className="text-sm text-gray-600 font-medium">
-        Sobol (Global Sensitivity Analysis)
-      </p>
-
-      <p className="text-sm text-gray-600">
-        Sobol measures how parameters influence output variance across the full parameter space.
-      </p>
-
-      <p className="text-sm text-gray-600 font-medium">
-        Computed indices:
-      </p>
-
-      <ul className="list-disc list-inside text-sm text-gray-600">
-        <li>First-order (S₁): Direct effect of a single parameter.</li>
-        <li>Total-order (Sₜ): Overall importance, including interactions.</li>
-        <li>Second-order (Sᵢⱼ) (optional): Interaction effects between parameter pairs.</li>
-      </ul>
-
-      <p className="text-sm text-gray-600 font-medium">
-        Number of samples
-      </p>
-
-      <ul className="list-disc list-inside text-sm text-gray-600">
-        <li>Determines how many model evaluations are required to estimate global sensitivity indices</li>
-        <li>Controls accuracy</li>
-        <li>Should be a power of 2</li>
-        <li>Runtime increases linearly with number of samples</li>
-      </ul>
-
-      <hr />
-
-      <p className="text-sm text-gray-600 font-medium">
-        Morris (Local Sensitivity Analysis)
-      </p>
-
-      <p className="text-sm text-gray-600">
-        Morris is a computationally cheaper method for identifying influential parameters with first order effects only.
-      </p>
-
-      <p className="text-sm text-gray-600 font-medium">
-          Trajectories
-      </p>
-
-      <ul className="list-disc list-inside text-sm text-gray-600">
-        <li>
-          Number of random paths through the parameter space<br />
-        </li>
-        <li>
-          Each trajectory is one path where parameters are changed one at a time<br />
-        </li>
-        <li>
-          More trajectories → more reliable results
-        </li>
-      </ul>
-
-      <p className="text-sm text-gray-600 font-medium">
-          Levels
-      </p>
-
-      <ul className="list-disc list-inside text-sm text-gray-600">
-        <li>
-          This defines the grid on which parameters can move within their range<br />
-        </li>
-        <li>
-          Affects resolution and slightly affects runtime
-        </li>
-      </ul>
-
-      <hr />
-
-      <h4 className="font-medium text-gray-900">
-        Simulation Settings
-      </h4>
-
-      <h5 className="font-medium text-gray-800">
-        Number of Cases
-      </h5>
-
-      <ul className="list-disc list-inside text-sm text-gray-600">
-        <li>One case = one full process execution</li>
-        <li>Controls the number of simulated arrivals</li>
-        <li>More cases → smoother KPIs, less noise</li>
-      </ul>
-
-      <p className="text-sm text-gray-600 font-medium">
-        Recommendation:
-      </p>
-
-      <p className="text-sm text-gray-600">
-        Use the same number of cases as in the original event log.
-      </p>
-
-      <h5 className="font-medium text-gray-800">
-        Monte Carlo Runs
-      </h5>
-
-      <ul className="list-disc list-inside text-sm text-gray-600">
-        <li>Repeats simulations to average out randomness</li>
-        <li>More runs → more stable KPIs</li>
-        <li>Runtime increases linearly</li>
-      </ul>
-
-      <h5 className="font-medium text-gray-800">
-        Seed
-      </h5>
-
-      <ul className="list-disc list-inside text-sm text-gray-600">
-        <li>Ensures reproducibility of sampling and sensitivity analysis</li>
-        <li>
-          However, the simulation engine (Prosimos) does not use a seed
-          <br />
-          → Run-to-run variations may remain
-        </li>
-      </ul>
-
-      <hr />
-
-      <h4 className="font-medium text-gray-900">
-        Analysis Scope
-      </h4>
-
-      <p className="text-sm text-gray-600">
-        Defines what counts as a dimension in sensitivity analysis.
-      </p>
-
-      <p className="text-sm text-gray-600">
-        Examples:
-      </p>
-
-      <ul className="list-disc list-inside text-sm text-gray-600">
-        <li>
-          Parameter groups (e.g. resources, gateways)
-          <br />
-          → Dimensions = number of groups
-        </li>
-        <li>
-          Individual parameters (e.g. gateway 1, gateway 2 etc.)
-          <br />
-          → Dimensions = number of parameters
-        </li>
-      </ul>
-
-      <p className="text-sm text-gray-600">
-        More dimensions → longer runtime.
-      </p>
-
-      <hr />
-
-      <h4 className="font-medium text-gray-900">
-        Runtime Intuition
-      </h4>
-
-      <h5 className="font-medium text-gray-800">
-        Sobol
-      </h5>
-
-      <ul className="list-disc list-inside text-sm text-gray-600">
-        <li>
-          Runtime grows linearly with:
-          <ul className="list-disc list-inside ml-4">
-            <li>number of dimensions (D)</li>
-            <li>samples (N)</li>
-            <li>cases (C)</li>
-            <li>Monte Carlo runs (M)</li>
+      <div className="ml-4 space-y-3">
+        <div>
+          <p className="text-sm font-medium text-gray-900 mb-1">
+            Required Event Log Columns
+          </p>
+          <ul className="list-disc list-inside text-sm text-gray-600 space-y-0.5">
+            <li><code className="bg-gray-100 px-1 rounded">case_id</code></li>
+            <li><code className="bg-gray-100 px-1 rounded">activity</code></li>
+            <li><code className="bg-gray-100 px-1 rounded">resource</code></li>
+            <li><code className="bg-gray-100 px-1 rounded">start_time</code></li>
+            <li><code className="bg-gray-100 px-1 rounded">end_time</code></li>
           </ul>
-        </li>
-        <li>Enabling second-order effects roughly doubles runtime</li>
-      </ul>
+        </div>
 
-      <p className="text-sm text-gray-600 font-medium">
-        Formula (simplified):
-      </p>
-
-      <pre className="bg-gray-50 text-sm p-2 rounded">
-        Runtime ~ N × (D + 2) × C × M
-      </pre>
-
-      <h5 className="font-medium text-gray-800">
-        Morris
-      </h5>
-
-      <ul className="list-disc list-inside text-sm text-gray-600">
-        <li>
-          Runtime grows linearly with:
-          <ul className="list-disc list-inside ml-4">
-            <li>number of dimensions (D)</li>
-            <li>trajectories (r)</li>
-            <li>cases (C)</li>
-            <li>Monte Carlo runs (M)</li>
+        <div>
+          <p className="text-sm font-medium text-gray-900 mb-1">
+            Outputs
+          </p>
+          <ul className="list-disc list-inside text-sm text-gray-600">
+            <li>BPMN model (.bpmn file)</li>
+            <li>Parameters JSON file</li>
           </ul>
-        </li>
-        <li>Significantly cheaper than Sobol</li>
-      </ul>
+          <p className="text-sm text-gray-600 mt-2">
+            Saved to: <code className="bg-gray-100 px-1 rounded text-xs">output/simod_outputs/{`{folder_name}`}</code>
+            <br />
+            <span className="text-xs italic">Folder name is auto-generated if not provided.</span>
+          </p>
+        </div>
 
-      <p className="text-sm text-gray-600 font-medium">
-        Formula (simplified):
-      </p>
-
-      <pre className="bg-gray-50 text-sm p-2 rounded">
-        Runtime ~ r × (D + 1) × C × M
-      </pre>
-
-      <hr />
-
-      <h4 className="font-medium text-gray-900">
-        Outputs &amp; Results
-      </h4>
-
-      <p className="text-sm text-gray-600">
-        All results are stored under:
-      </p>
-
-      <pre className="bg-gray-50 text-sm p-2 rounded">
-        output/simulation_and_sensitivity_analysis_outputs/{`{folder_name}`}
-      </pre>
-
-      <p className="text-sm text-gray-600">
-        Contents include:
-      </p>
-
-      <ul className="list-disc list-inside text-sm text-gray-600">
-        <li>
-          <code>user_config.json</code> : Run configuration summary
-        </li>
-        <li>
-          <code>samples/</code> : Sampled parameter values
-        </li>
-        <li>
-          <code>simulation_results/</code> : Computed KPIs
-        </li>
-        <li>
-          <code>sensitivity_analysis_inputs/</code> : Inputs used for analysis
-        </li>
-      </ul>
+        <div>
+          <p className="text-sm font-medium text-gray-900 mb-1">
+            Configuration
+          </p>
+          <ul className="list-disc list-inside text-sm text-gray-600 space-y-0.5">
+            <li>SIMOD version 5.1.6</li>
+            <li>Crisp (discrete) calendars</li>
+            <li>Extraneous delays disabled</li>
+            <li>Includes optimization</li>
+            <li>No test log evaluation</li>
+          </ul>
+          <p className="text-sm text-gray-600 mt-2">
+            <a
+              href="https://simod.readthedocs.io/en/latest/index.html"
+              className="text-blue-600 hover:text-blue-700 underline"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Learn more about SIMOD →
+            </a>
+          </p>
+        </div>
+      </div>
 
       <hr />
 
-      <h4 className="font-medium text-gray-900">
-        3. Sensitivity Analysis &amp; Visualization
+      <h4 className="font-semibold text-gray-900">
+        2. Sampling & Simulation
       </h4>
 
-      <p className="text-sm text-gray-600">
-        In the final step, you can:
+      <p className="text-sm text-gray-700 mb-3">
+        Takes the BPMN model and parameters, then systematically perturbs parameters 
+        within defined ranges. Each sampled configuration is simulated to compute KPIs.
       </p>
 
-      <ul className="list-disc list-inside text-sm text-gray-600">
-        <li>Select a simulation results folder</li>
+      <div className="ml-4 space-y-4">
+        <div>
+          <h5 className="font-medium text-gray-900 text-sm mb-2">
+            Sensitivity Analysis Methods
+          </h5>
+
+          <div className="space-y-3">
+            <div className="bg-blue-50 p-3 rounded">
+              <p className="text-sm font-medium text-gray-900">
+                Sobol (Global Sensitivity Analysis)
+              </p>
+              <p className="text-sm text-gray-700 mt-1">
+                Measures how parameters influence output variance across the entire parameter space.
+              </p>
+              
+              <p className="text-xs font-medium text-gray-800 mt-2 mb-1">Computed Indices:</p>
+              <ul className="list-disc list-inside text-sm text-gray-700 space-y-0.5">
+                <li><strong>First-order (S₁):</strong> Direct effect of a single parameter</li>
+                <li><strong>Total-order (Sₜ):</strong> Overall importance, including interactions</li>
+                <li><strong>Second-order (Sᵢⱼ):</strong> Pairwise interaction effects (optional)</li>
+              </ul>
+
+              <p className="text-xs font-medium text-gray-800 mt-2 mb-1">Number of Samples:</p>
+              <ul className="list-disc list-inside text-sm text-gray-700 space-y-0.5">
+                <li>Controls accuracy of sensitivity indices</li>
+                <li>Should be a power of 2 (e.g., 256, 512, 1024)</li>
+                <li>Runtime increases linearly with sample count</li>
+              </ul>
+            </div>
+
+            <div className="bg-green-50 p-3 rounded">
+              <p className="text-sm font-medium text-gray-900">
+                Morris (Local Sensitivity Analysis)
+              </p>
+              <p className="text-sm text-gray-700 mt-1">
+                Computationally cheaper method for identifying influential parameters. 
+                Focuses on first-order effects only.
+              </p>
+
+              <p className="text-xs font-medium text-gray-800 mt-2 mb-1">Trajectories:</p>
+              <ul className="list-disc list-inside text-sm text-gray-700 space-y-0.5">
+                <li>Number of random paths through parameter space</li>
+                <li>Each trajectory changes one parameter at a time</li>
+                <li>More trajectories → more reliable results</li>
+              </ul>
+
+              <p className="text-xs font-medium text-gray-800 mt-2 mb-1">Levels:</p>
+              <ul className="list-disc list-inside text-sm text-gray-700 space-y-0.5">
+                <li>Defines the grid resolution within parameter ranges</li>
+                <li>Affects granularity, minimal impact on runtime</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h5 className="font-medium text-gray-900 text-sm mb-2">
+            Simulation Settings
+          </h5>
+
+          <div className="space-y-2">
+            <div>
+              <p className="text-sm font-medium text-gray-900">Number of Cases</p>
+              <ul className="list-disc list-inside text-sm text-gray-700">
+                <li>One case = one complete process execution</li>
+                <li>More cases → smoother KPIs, less noise</li>
+              </ul>
+              <p className="text-xs italic text-gray-600 mt-1">
+                💡 Recommendation: Use the same count as your original event log
+              </p>
+            </div>
+
+            <div>
+              <p className="text-sm font-medium text-gray-900">Monte Carlo Runs</p>
+              <ul className="list-disc list-inside text-sm text-gray-700">
+                <li>Number of simulation replications to average out randomness</li>
+                <li>More runs → more stable KPIs, but longer runtime</li>
+              </ul>
+            </div>
+
+            <div>
+              <p className="text-sm font-medium text-gray-900">Random Seed</p>
+              <ul className="list-disc list-inside text-sm text-gray-700">
+                <li>Ensures reproducibility of sampling and sensitivity analysis</li>
+                <li>⚠️ Note: Prosimos simulation engine doesn't use seeds, so some variation may remain</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h5 className="font-medium text-gray-900 text-sm mb-2">
+            Analysis Scope
+          </h5>
+          <p className="text-sm text-gray-700 mb-2">
+            Defines what counts as a dimension in sensitivity analysis:
+          </p>
+          <ul className="list-disc list-inside text-sm text-gray-700 space-y-1">
+            <li>
+              <strong>Parameter groups</strong> (e.g., resources, gateways) 
+              → Dimensions = number of groups
+            </li>
+            <li>
+              <strong>Individual parameters</strong> (e.g., gateway 1, gateway 2) 
+              → Dimensions = number of parameters
+            </li>
+          </ul>
+          <p className="text-xs italic text-gray-600 mt-1">
+            More dimensions → longer runtime
+          </p>
+        </div>
+      </div>
+
+      <hr />
+
+      <h4 className="font-semibold text-gray-900">
+        Runtime Estimates
+      </h4>
+
+      <div className="space-y-3 ml-4">
+        <div className="bg-gray-50 p-3 rounded">
+          <p className="text-sm font-medium text-gray-900 mb-1">Sobol Method</p>
+          <p className="text-sm text-gray-700">
+            Runtime grows linearly with: dimensions (D), samples (N), cases (C), and Monte Carlo runs (M)
+          </p>
+          <p className="text-xs font-mono text-gray-600 mt-2">
+            Runtime ~ N × (D + 2) × C × M
+          </p>
+          <p className="text-xs text-gray-600 mt-1 italic">
+            Enabling second-order effects roughly doubles runtime
+          </p>
+        </div>
+
+        <div className="bg-gray-50 p-3 rounded">
+          <p className="text-sm font-medium text-gray-900 mb-1">Morris Method</p>
+          <p className="text-sm text-gray-700">
+            Runtime grows linearly with: dimensions (D), trajectories (r), cases (C), and Monte Carlo runs (M)
+          </p>
+          <p className="text-xs font-mono text-gray-600 mt-2">
+            Runtime ~ r × (D + 1) × C × M
+          </p>
+          <p className="text-xs text-gray-600 mt-1 italic">
+            Significantly faster than Sobol
+          </p>
+        </div>
+      </div>
+
+      <hr />
+
+      <h4 className="font-semibold text-gray-900">
+        Outputs & Results
+      </h4>
+
+      <p className="text-sm text-gray-700 mb-2">
+        All results are saved to:
+      </p>
+      <pre className="bg-gray-50 text-xs p-2 rounded border border-gray-200 overflow-x-auto">
+output/simulation_and_sensitivity_analysis_outputs/{`{folder_name}`}
+      </pre>
+
+      <p className="text-sm text-gray-700 mt-3 mb-1">Contents include:</p>
+      <ul className="list-disc list-inside text-sm text-gray-700 space-y-0.5">
+        <li><code className="bg-gray-100 px-1 rounded text-xs">user_config.json</code> – Run configuration summary</li>
+        <li><code className="bg-gray-100 px-1 rounded text-xs">samples/</code> – Sampled parameter values</li>
+        <li><code className="bg-gray-100 px-1 rounded text-xs">simulation_results/</code> – Computed KPIs</li>
+        <li><code className="bg-gray-100 px-1 rounded text-xs">sensitivity_analysis_inputs/</code> – Analysis inputs</li>
+      </ul>
+
+      <hr />
+
+      <h4 className="font-semibold text-gray-900">
+        3. Sensitivity Analysis & Visualization
+      </h4>
+
+      <p className="text-sm text-gray-700 mb-2">
+        In the final step:
+      </p>
+
+      <ol className="list-decimal list-inside text-sm text-gray-700 space-y-1 ml-2">
+        <li>Select a simulation results folder (or use the latest automatically)</li>
         <li>Choose a KPI and statistic</li>
         <li>Run sensitivity analysis</li>
         <li>Visualize the results</li>
-      </ul>
+      </ol>
 
-      <p className="text-sm text-gray-600">
-        If no folder is selected, the latest run is used automatically.
+      <div className="bg-yellow-50 border-l-4 border-yellow-400 p-3 mt-3">
+        <p className="text-sm font-medium text-gray-900 mb-1">Important Notes</p>
+        <ul className="list-disc list-inside text-sm text-gray-700 space-y-0.5">
+          <li>Sensitivity analysis currently supports <strong>process-level KPIs</strong></li>
+          <li>Simulation outputs also include case-, task-, and resource-level KPIs for advanced analysis</li>
+        </ul>
+      </div>
+
+      <p className="text-sm text-gray-700 mt-3">
+        Results are saved to:
       </p>
-
-      <p className="text-sm text-gray-600 font-medium">
-        Notes
-      </p>
-
-      <ul className="list-disc list-inside text-sm text-gray-600">
-        <li>Sensitivity analysis currently supports process-level KPIs</li>
-        <li>
-          Simulation outputs also include case-, task-, and resource-level KPIs
-          for advanced analysis
-        </li>
-      </ul>
-
-      <p className="text-sm text-gray-600">
-        Results are saved under:
-      </p>
-
-      <pre className="bg-gray-50 text-sm p-2 rounded">
-        .../{`{simulation_results_folder}`}/sensitivity_analysis_outputs/{`{analysis_run}`}
+      <pre className="bg-gray-50 text-xs p-2 rounded border border-gray-200 overflow-x-auto">
+.../{`{simulation_results_folder}`}/sensitivity_analysis_outputs/{`{analysis_run}`}
       </pre>
 
     </div>

@@ -137,6 +137,17 @@ Make sure all the following software is installed and added to your system's PAT
    ```bash
    npm run dev
    ```
+   
+   You should see:
+   ```
+   VITE v7.2.2  ready in 1899 ms
+
+   ➜  Local:   http://localhost:5173/
+   ➜  Network: use --host to expose
+   ➜  press h + enter to show help
+   ```
+   
+   ✅ Frontend is running! Open http://localhost:5173/ in your browser.
 
 #### Backend Setup
 
