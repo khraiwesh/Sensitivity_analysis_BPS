@@ -93,8 +93,8 @@ def simulate_samples(
     if not chunk_files:
         raise FileNotFoundError("❌ No chunk files found in the expected samples folder.")
 
-    print(f"Found {len(chunk_files)} chunks.")
-    print("First/last:", chunk_files[0], "…", chunk_files[-1])
+    print(f"Found {len(chunk_files)} chunks.\n")
+    print("First/last:", chunk_files[0], "…", chunk_files[-1], "\n")
 
     # --- 2) Resolve paths for BPMN + OUT_DIR ---
     output_folder = os.path.join(simulation_results_folder, "simulation_results")
@@ -178,7 +178,7 @@ def simulate_samples(
     with open(sa_config_path, "w") as f:
         json.dump(sa_config, f, indent=2)
 
-    print(f"SA configuration saved to: {sa_config_path}")
+    print(f"SA configuration saved to: {sa_config_path}\n")
 
 
 def simulate_all_samples(
@@ -254,7 +254,7 @@ def simulate_all_samples(
             sample_ids = sorted(all_samples.keys(), key=lambda x: int(x))
 
             print(
-                f"\n▶️ Running chunk {i}/{len(chunk_files)} — "
+                f"▶️ Running chunk {i}/{len(chunk_files)} — "
                 f"{chunk_file} ({len(sample_ids)} samples) — "
                 f"TOTAL_CASES={total_cases} — RUN={run_idx}"
             )
@@ -320,7 +320,7 @@ def simulate_all_samples(
             print(
                 f" process_chunk_{i:05d}.{disk_format}: +{len(df_proc)} rows\n"
                 f" Totals so far → process:{total_proc:,} "
-                f"tasks:{total_task:,} resources:{total_res:,} cases:{total_case:,}"
+                f"tasks:{total_task:,} resources:{total_res:,} cases:{total_case:,}\n"
             )
 
             # free memory
@@ -341,12 +341,12 @@ def simulate_all_samples(
 
         total_time = time.perf_counter() - start_time
         print(
-            f"\n⏱ TOTAL_CASES={total_cases} RUN={run_idx} "
-            f"finished in {total_time/60:.2f} min ({total_time:.1f} s)"
+            f"⏱ TOTAL_CASES={total_cases} RUN={run_idx} "
+            f"finished in {total_time/60:.2f} min ({total_time:.1f} s)\n"
         )
-        print(f"All chunks written to: {results_dir}")
+        print(f"All chunks written to: {results_dir}\n")
 
-    print(f"\nAll runs complete for TOTAL_CASES={total_cases}. Root: {root_dir}")
+    print(f"All runs complete for TOTAL_CASES={total_cases}. Root: {root_dir}\n")
 
 
 # ---- worker: simulate ONE sample and return row lists ----
@@ -733,10 +733,10 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int], read_dir: str | 
     for cases in cases_list:
         read_folder = read_dir / f"sim_results_{cases}_cases"
         if not read_folder.exists():
-            print(f"⚠️ Missing case folder: {read_folder}")
+            print(f"⚠️ Missing case folder: {read_folder}\n")
             continue
 
-        print(f"📂 Merging runs for {read_folder}")
+        print(f"📂 Merging runs for {read_folder}\n")
 
         # run_avg folder handling
         write_folder = write_dir / f"run_avg_{cases}_cases"
@@ -750,7 +750,7 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int], read_dir: str | 
             key=lambda d: int(d.name.split("_")[1]),
         )
         if not run_dirs:
-            print(f"⚠️ No run_* read_folders found in {read_folder}")
+            print(f"⚠️ No run_* read_folders found in {read_folder}\n")
             continue
 
         all_proc, all_tasks, all_res, all_cases = [], [], [], []
@@ -781,7 +781,7 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int], read_dir: str | 
                 all_cases.append(cas)
 
         if not any([all_proc, all_tasks, all_res, all_cases]):
-            print(f"⚠️ No data found in runs for {read_folder}")
+            print(f"⚠️ No data found in runs for {read_folder}\n")
             continue
 
         process_df = pd.concat(all_proc, ignore_index=True) if all_proc else pd.DataFrame()
@@ -800,7 +800,7 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int], read_dir: str | 
                     .mean()
                 )
             else:
-                print(f"⚠️ cases_df missing required columns in {read_folder}, skipping cases_kpis")
+                print(f"⚠️ cases_df missing required columns in {read_folder}, skipping cases_kpis\n")
                 cases_kpis = pd.DataFrame()
         else:
             cases_kpis = pd.DataFrame()
@@ -816,7 +816,7 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int], read_dir: str | 
                     .mean()
                 )
             else:
-                print(f"⚠️ process_df missing required columns in {read_folder}, skipping process_kpis")
+                print(f"⚠️ process_df missing required columns in {read_folder}, skipping process_kpis\n")
                 process_kpis = pd.DataFrame()
         else:
             process_kpis = pd.DataFrame()
@@ -832,7 +832,7 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int], read_dir: str | 
                     .mean()
                 )
             else:
-                print(f"⚠️ resources_df missing required columns in {read_folder}, skipping resources_kpis")
+                print(f"⚠️ resources_df missing required columns in {read_folder}, skipping resources_kpis\n")
                 resources_kpis = pd.DataFrame()
         else:
             resources_kpis = pd.DataFrame()
@@ -860,7 +860,7 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int], read_dir: str | 
                     .mean()
                 )
             else:
-                print(f"⚠️ tasks_df missing required columns in {read_folder}, skipping tasks_kpis")
+                print(f"⚠️ tasks_df missing required columns in {read_folder}, skipping tasks_kpis\n")
                 tasks_kpis = pd.DataFrame()
         else:
             tasks_kpis = pd.DataFrame()
@@ -880,5 +880,5 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int], read_dir: str | 
         print(
             f"✅ Averaged KPIs for {cases} cases → {write_folder} "
             f"(cases:{len(cases_kpis)}, process:{len(process_kpis)}, "
-            f"resources:{len(resources_kpis)}, tasks:{len(tasks_kpis)})"
+            f"resources:{len(resources_kpis)}, tasks:{len(tasks_kpis)})\n"
         )

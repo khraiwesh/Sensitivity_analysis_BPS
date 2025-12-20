@@ -381,7 +381,7 @@ def sensitivity_analysis():
         # If no folder given → choose latest simulation results automatically
         if not run_folder:
             run_folder = get_latest_simulation_folder()
-            print("Auto-selected latest simulation folder:", run_folder)
+            print("Auto-selected latest simulation folder:", run_folder, "\n")
 
         # Build the input folder path
         base_output = Path("output/simulation_and_sensitivity_analysis_outputs")

@@ -103,7 +103,7 @@ def run_sensitivity_analysis(
     config_path = output_folder / "user_config.json"
     with open(config_path, "w") as f:
         json.dump(user_config, f, indent=2)
-    print(f"Sensitivity-analysis config saved to {config_path}")
+    print(f"Sensitivity-analysis config saved to {config_path}\n")
 
     # Step 1: filter KPI data and parse SA configuration
     df_output_metric, config_values = read_sa_inputs(

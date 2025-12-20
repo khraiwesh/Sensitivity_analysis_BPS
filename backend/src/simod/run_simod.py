@@ -4,7 +4,6 @@ from typing import Dict, Any
 from ruamel.yaml import YAML
 from pathlib import Path
 import shutil
-import yaml
 
 from simod.settings.simod_settings import SimodSettings
 from simod.event_log.event_log import EventLog
