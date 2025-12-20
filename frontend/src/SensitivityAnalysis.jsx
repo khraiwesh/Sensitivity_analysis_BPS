@@ -13,7 +13,7 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL;
  *  - and show a summary of what was done plus the raw JSON response.
  *  - builds some visualizations based on the analysis configuration
  */
-export default function SensitivityAnalysis() {
+export default function SensitivityAnalysis({ setIsRunning }) {
   // User-configurable inputs
   const [runFolderName, setRunFolderName] = useState(""); // simulation results folder (optional)
   const [outputFolderName, setOutputFolderName] = useState(""); // SA output folder (optional)
@@ -40,6 +40,7 @@ export default function SensitivityAnalysis() {
     };
 
     setLoading(true);
+    setIsRunning(true);
     try {
       const resp = await fetch(`${API_BASE}/sensitivity-analysis`, {
         method: "POST",
@@ -73,6 +74,7 @@ export default function SensitivityAnalysis() {
       setError(e.message || "Something went wrong while running analysis.");
     } finally {
       setLoading(false);
+      setIsRunning(false);
     }
   };
 

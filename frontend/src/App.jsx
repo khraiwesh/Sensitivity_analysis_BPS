@@ -26,6 +26,9 @@ import SimodModelDiscovery from "./SimodModelDiscovery";
 export default function App() {
   // activeTab controls which component is rendered.
   const [activeTab, setActiveTab] = useState("instructions");
+  
+  // Track loading state across all tabs to prevent tab switching during operations
+  const [isRunning, setIsRunning] = useState(false);
 
   return (
     <div className="min-h-screen grid place-items-center bg-gradient-to-br from-indigo-50 to-blue-100">
@@ -47,12 +50,14 @@ export default function App() {
               {/* Instructions Tab */}
               <button
                 type="button"
-                onClick={() => setActiveTab("instructions")}
+                onClick={() => !isRunning && setActiveTab("instructions")}
+                disabled={isRunning}
                 className={[
-                  "pb-2 border-b-2 px-1",
+                  "pb-2 border-b-2 px-1 transition-opacity",
                   activeTab === "instructions"
                     ? "border-indigo-500 text-indigo-700"
                     : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300",
+                  isRunning ? "opacity-50 cursor-not-allowed" : "",
                 ].join(" ")}
               >
                 Instructions
@@ -61,12 +66,14 @@ export default function App() {
               {/* SIMOD Model Discovery Tab */}
               <button
                 type="button"
-                onClick={() => setActiveTab("simod")}
+                onClick={() => !isRunning && setActiveTab("simod")}
+                disabled={isRunning}
                 className={[
-                  "pb-2 border-b-2 px-1",
+                  "pb-2 border-b-2 px-1 transition-opacity",
                   activeTab === "simod"
                     ? "border-indigo-500 text-indigo-700"
                     : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300",
+                  isRunning ? "opacity-50 cursor-not-allowed" : "",
                 ].join(" ")}
               >
                 SIMOD – Model Discovery
@@ -75,12 +82,14 @@ export default function App() {
               {/* Sampling & Simulation Tab */}
               <button
                 type="button"
-                onClick={() => setActiveTab("sampling")}
+                onClick={() => !isRunning && setActiveTab("sampling")}
+                disabled={isRunning}
                 className={[
-                  "pb-2 border-b-2 px-1",
+                  "pb-2 border-b-2 px-1 transition-opacity",
                   activeTab === "sampling"
                     ? "border-indigo-500 text-indigo-700"
                     : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300",
+                  isRunning ? "opacity-50 cursor-not-allowed" : "",
                 ].join(" ")}
               >
                 Sampling &amp; Simulation
@@ -89,12 +98,14 @@ export default function App() {
               {/* Sensitivity Analysis Tab */}
               <button
                 type="button"
-                onClick={() => setActiveTab("sensitivity")}
+                onClick={() => !isRunning && setActiveTab("sensitivity")}
+                disabled={isRunning}
                 className={[
-                  "pb-2 border-b-2 px-1",
+                  "pb-2 border-b-2 px-1 transition-opacity",
                   activeTab === "sensitivity"
                     ? "border-indigo-500 text-indigo-700"
                     : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300",
+                  isRunning ? "opacity-50 cursor-not-allowed" : "",
                 ].join(" ")}
               >
                 Sensitivity Analysis
@@ -107,9 +118,9 @@ export default function App() {
           {/* Controlled by activeTab state; no logic here except conditional rendering */}
           <div>
             {activeTab === "instructions" && <InstructionsPanel />}
-            {activeTab === "simod" && <SimodModelDiscovery />}
-            {activeTab === "sampling" && <SamplingAndSimulation />}
-            {activeTab === "sensitivity" && <SensitivityAnalysis />}
+            {activeTab === "simod" && <SimodModelDiscovery setIsRunning={setIsRunning} />}
+            {activeTab === "sampling" && <SamplingAndSimulation setIsRunning={setIsRunning} />}
+            {activeTab === "sensitivity" && <SensitivityAnalysis setIsRunning={setIsRunning} />}
           </div>
 
         </div>

@@ -17,7 +17,7 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL;
  *   The backend returns plain text:
  *   return result, 200
  */
-export default function SamplingAndSimulation() {
+export default function SamplingAndSimulation({ setIsRunning }) {
   const [bpmnFile, setBpmnFile] = useState(null);
   const [jsonFile, setJsonFile] = useState(null);
   const [resultMessage, setResultMessage] = useState(null);
@@ -198,6 +198,7 @@ export default function SamplingAndSimulation() {
 
     // Build request payload
     setLoading(true);
+    setIsRunning(true);
     setError(null);
     setResultMessage(null);
 
@@ -249,6 +250,7 @@ export default function SamplingAndSimulation() {
       setError(e.message || "Something went wrong");
     } finally {
       setLoading(false);
+      setIsRunning(false);
     }
   };
 

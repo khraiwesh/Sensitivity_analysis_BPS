@@ -19,7 +19,7 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL;
  * This component **does not** visualize the discovered model; it only
  * triggers the SIMOD run and reports what the backend did.
  */
-export default function SimodModelDiscovery() {
+export default function SimodModelDiscovery({ setIsRunning }) {
   const [eventLogFile, setEventLogFile] = useState(null);
 
   // Optional user-defined results folder name
@@ -38,6 +38,7 @@ export default function SimodModelDiscovery() {
     }
 
     setLoading(true);
+    setIsRunning(true);
     setError(null);
     setResultMessage(null);
 
@@ -73,6 +74,7 @@ export default function SimodModelDiscovery() {
       setError(e.message || "Something went wrong while running SIMOD.");
     } finally {
       setLoading(false);
+      setIsRunning(false);
     }
   };
 
