@@ -41,7 +41,7 @@ def run_simod(
             Absolute or relative path to the main output folder.
         - "inputs" : dict
             Paths to the stored training log, test log, and config file.
-        - "simod_outputs_dir" : str
+        - "simod_output_dir" : str
             Path to the directory containing SIMOD-generated outputs.
     """
 
@@ -103,5 +103,5 @@ def run_simod(
     return (
         "SIMOD model discovery successfully completed. "
         "The discovered BPMN model and the corresponding parameters JSON file "
-        f"have been saved to {simod_outputs_dir}."
+        f"have been saved to {simod_output_dir}."
     )
