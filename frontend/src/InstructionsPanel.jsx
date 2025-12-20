@@ -54,6 +54,14 @@ export default function InstructionsPanel() {
         Discovers a BPMN process model and its parameters from an event log.
       </p>
 
+      <div className="bg-blue-50 border-l-4 border-blue-400 p-3 my-3">
+        <p className="text-sm font-medium text-gray-900 mb-1">💡 Example Inputs Available</p>
+        <p className="text-sm text-gray-700">
+          The <code className="bg-white px-1 rounded text-xs">example_simod_inputs/</code> folder 
+          contains sample event logs (BPIC 2012 and BPIC 2017) that you can use to test SIMOD.
+        </p>
+      </div>
+
       <div className="ml-4 space-y-3">
         <div>
           <p className="text-sm font-medium text-gray-900 mb-1">
@@ -118,6 +126,15 @@ export default function InstructionsPanel() {
         within defined ranges. Each sampled configuration is simulated to compute KPIs.
       </p>
 
+      <div className="bg-blue-50 border-l-4 border-blue-400 p-3 my-3">
+        <p className="text-sm font-medium text-gray-900 mb-1">💡 Example Inputs Available</p>
+        <p className="text-sm text-gray-700">
+          The <code className="bg-white px-1 rounded text-xs">example_sensitivity_analysis_inputs/</code> folder 
+          contains pre-generated BPMN models and parameter files (BPIC 2012 and BPIC 2017) that you can use 
+          to test sampling and simulation without running SIMOD first.
+        </p>
+      </div>
+
       <div className="ml-4 space-y-4">
         <div>
           <h5 className="font-medium text-gray-900 text-sm mb-2">
@@ -171,6 +188,17 @@ export default function InstructionsPanel() {
               </ul>
             </div>
           </div>
+
+          <p className="text-sm text-gray-700 mt-3">
+            <a
+              href="https://salib.readthedocs.io/en/latest/"
+              className="text-blue-600 hover:text-blue-700 underline"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Read more about Sobol and Morris →
+            </a>
+          </p>
         </div>
 
         <div>
