@@ -1,5 +1,19 @@
 
-Installation guide:
+Docker Images - Installation guide:
+
+running with docker images:
+One must have docker desktop installed.
+then:
+clone gitlab repo (the gitlab repo link will come here later)
+go to docker_prebuilt folder.
+docker pull eksicek/bps_sensitivity_analysis_backend:latest
+docker pull eksicek/bps_sensitivity_analysis_frontend:latest
+mkdir -p output
+docker compose -f docker-compose.bind.yml --env-file .env up -d
+
+Local Installation Guide - Using Windows OS
+
+While installing libraries, make sure that it is added to the path, environment variables. 
 
 Install python 3.11
 Python has to be <3.12
@@ -21,56 +35,28 @@ OpenJDK 64-Bit Server VM Corretto-8.472.08.1 (build 25.472-b08, mixed mode)
 
 
 Frontend Setup Steps
-
 Open a new terminal and navigate to the frontend folder:
-
-On Windows
-
-Go to https://nodejs.org
-
-Download LTS version
-
-Run the installer
-✔️ Make sure “npm” is checked
-
-Verify:
-
-node -v
-npm -v
-
-cd frontend
-
-
+Inside the frontend folder, run terminal.
+Verify npm -v
+If not make sure nodejs is installed and it is added to path, environment variables
+If verified, 
 Install frontend dependencies:
-
 npm install
-
-make sure to check to add it to path, environment variables, while installing
-
-
 This will create a node_modules/ folder.
-
 Start the frontend development server:
-
 npm run dev
 
 
-
-backend setup steps
-
-
-
- Verify Python 3.11 is Available
+Backend setup steps
+Verify Python 3.11 is Available
 py -3.11 --version
-
-if not, install python 3.11 (I used 3.11.9)
-make sure to check to add it to path, environment variables, while installing
-
+If not make sure python 3.11 is installed and it is added to path, environment variables
+If verified, 
 Use the py launcher to create a venv specifically with Python 3.11:
 py -3.11 -m venv venv
 This creates a venv folder using Python 3.11.
 
-venv\Scripts\activate
+venv\Scripts\activate   (later "deactivate" to close venv)
 
 You should now see `(venv)` at the beginning of your command prompt line, like:
 ```
@@ -80,16 +66,11 @@ Step 5: Verify You're Using Python 3.11
 python --version
 It should show Python 3.11.x now (not 3.13).
 
-
-
-
-
-Step 8: Install Dependencies
+Install Dependencies
 Make sure you see (venv) in your command prompt, then run:
 python -m pip install --upgrade pip
 Wait for it to finish, then:
 pip install -r requirements.txt
-⏳ This will take 5-10 minutes. You'll see lots of text scrolling. Wait until you see the command prompt again.
 
 Step 9: Start the Backend
 python app.py
@@ -106,24 +87,24 @@ Running with Python 3.11...
 turn debug mode on in app.py
     app.run(host="0.0.0.0", port=5000, debug=True)
 
-Open Command Prompt
-cd Desktop\bpmn-simulator
+
+
+later while running again cd frontend
+npm run dev
+
+later while running again cd backend
 venv\Scripts\activate
 python app.py
 
 
 
-
-
-docker 
-run docker desktop
+how to save docker images docker 
+Run docker desktop
 
 docker compose -f docker-compose.yml --env-file .env up -d --build
 
-
-docker save -o ../docker_prebuilt/bps_sensitivity_analysis_backend_image.tar BPS_sensitivity_analysis_backend_image:latest
-
-docker save -o ../docker_prebuilt/bps_sensitivity_analysis_frontend_image.tar BPS_sensitivity_analysis_frontend_image:latest
+docker save -o ../docker_prebuilt/bps_sensitivity_analysis_backend_image.tar bps_sensitivity_analysis_backend_image:latest
+docker save -o ../docker_prebuilt/bps_sensitivity_analysis_frontend_image.tar bps_sensitivity_analysis_frontend_image:latest
 
 
 Copy these files to the other laptop (USB / local transfer):
@@ -139,11 +120,14 @@ docker load -i bps_sensitivity_analysis_frontend_image.tar
 
 mkdir -p output
 
-Then on the other laptop:
-docker compose -f docker-compose.bind.yml --env-file .env up
 docker compose -f docker-compose.bind.yml --env-file .env up -d
 
+docker tag bps_sensitivity_analysis_backend_image:latest {dockerhub_username}/bps_sensitivity_analysis_backend:latest
+docker tag bps_sensitivity_analysis_frontend_image:latest {dockerhub_username}/bps_sensitivity_analysis_frontend:latest
+docker push {dockerhub_username}/bps_sensitivity_analysis_frontend:latest
+docker push {dockerhub_username}/bps_sensitivity_analysis_frontend:latest
 
 
-after saving the images to local, save them at dockerhub
+
+
 
