@@ -1,4 +1,24 @@
 
+Installation guide:
+
+Install python 3.11
+Python has to be <3.12
+PS C:\Users\Ugur> python --version
+Python 3.11.9
+https://www.python.org/downloads/release/python-3119/
+
+Install node.js for windows, using docker with npm
+https://nodejs.org/en/download
+PS C:\Users\Ugur> npm -v
+10.8.1
+
+Install java version 8
+https://www.java.com/en/download/manual.jsp
+PS C:\Users\Ugur> java -version
+openjdk version "1.8.0_472"
+OpenJDK Runtime Environment Corretto-8.472.08.1 (build 1.8.0_472-b08)
+OpenJDK 64-Bit Server VM Corretto-8.472.08.1 (build 25.472-b08, mixed mode)
+
 
 Frontend Setup Steps
 
@@ -38,8 +58,7 @@ npm run dev
 
 backend setup steps
 
-install java - java.com
-java -version
+
 
  Verify Python 3.11 is Available
 py -3.11 --version
@@ -99,19 +118,26 @@ python app.py
 docker 
 run docker desktop
 
-docker compose -f docker/docker-compose.yml --env-file .env up -d --build
-docker save -o BPS_Sensitivity_Analysis_backend_image.tar BPS_Sensitivity_Analysis_backend_image
-docker save -o BPS_Sensitivity_Analysis_frontend_image.tar BPS_Sensitivity_Analysis_frontend_image
-Copy these files to the other laptop (USB / local transfer):
+docker compose -f docker-compose.yml --env-file .env up -d --build
 
-backend-image.tar
-frontend-image.tar
+
+docker save -o ../docker_prebuilt/bps_sensitivity_analysis_backend_image.tar BPS_sensitivity_analysis_backend_image:latest
+
+docker save -o ../docker_prebuilt/bps_sensitivity_analysis_frontend_image.tar BPS_sensitivity_analysis_frontend_image:latest
+
+
+Copy these files to the other laptop (USB / local transfer):
+bps_sensitivity_analysis_backend_image.tar 
+bps_sensitivity_analysis_frontend_image.tar 
 docker-compose.yml
 .env (optional, but useful)
 
 C) Load images on the other laptop
-docker load -i BPS_Sensitivity_Analysis_backend_image.tar
-docker load -i BPS_Sensitivity_Analysis_frontend_image.tar
+docker load -i bps_sensitivity_analysis_backend_image.tar 
+docker load -i bps_sensitivity_analysis_frontend_image.tar 
+
+
+mkdir -p output
 
 Then on the other laptop:
 docker compose -f docker-compose.bind.yml --env-file .env up

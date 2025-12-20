@@ -1,6 +1,6 @@
 services:
   backend:
-    image: BPS_Sensitivity_Analysis_backend_image
+    image: bps_sensitivity_analysis_backend_image:latest
     container_name: BPS_Sensitivity_Analysis_backend
     ports:
       - "5000:5000"
@@ -10,8 +10,8 @@ services:
       - ./output:/app/output
 
   frontend:
-    image: BPS_Sensitivity_Analysis_frontend_image
-    container_name: BPS_Sensitivity_Analysis_backend
+    image: bps_sensitivity_analysis_frontend_image:latest
+    container_name: BPS_Sensitivity_Analysis_frontend
     ports:
       - "5173:80"
     depends_on:
