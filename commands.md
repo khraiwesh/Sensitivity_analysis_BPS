@@ -98,29 +98,11 @@ python app.py
 
 
 
-how to save docker images docker 
+how to save docker images
 Run docker desktop
+login to dockerhub account
 
 docker compose -f docker-compose.yml --env-file .env up -d --build
-
-docker save -o ../docker_prebuilt/bps_sensitivity_analysis_backend_image.tar bps_sensitivity_analysis_backend_image:latest
-docker save -o ../docker_prebuilt/bps_sensitivity_analysis_frontend_image.tar bps_sensitivity_analysis_frontend_image:latest
-
-
-Copy these files to the other laptop (USB / local transfer):
-bps_sensitivity_analysis_backend_image.tar 
-bps_sensitivity_analysis_frontend_image.tar 
-docker-compose.yml
-.env (optional, but useful)
-
-C) Load images on the other laptop
-docker load -i bps_sensitivity_analysis_backend_image.tar 
-docker load -i bps_sensitivity_analysis_frontend_image.tar 
-
-
-mkdir -p output
-
-docker compose -f docker-compose.bind.yml --env-file .env up -d
 
 docker tag bps_sensitivity_analysis_backend_image:latest {dockerhub_username}/bps_sensitivity_analysis_backend:latest
 docker tag bps_sensitivity_analysis_frontend_image:latest {dockerhub_username}/bps_sensitivity_analysis_frontend:latest
