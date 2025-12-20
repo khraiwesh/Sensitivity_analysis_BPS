@@ -64,9 +64,17 @@ const BarChart = ({ data, isSobol, groupField }) => {
     rows,
     xLabel,
   }) => {
-    const VERTICAL_FACTOR = 180; // huge spacing per case
-    const BASE_HEIGHT = 500;
-    const chartHeight = Math.max(BASE_HEIGHT, rows.length * VERTICAL_FACTOR);
+    const numCases = rows.length;
+    const numGroups = groupNames.length;
+    
+    // Each case needs enough height for all groups to stack vertically
+    // barSize is 22px per bar, plus some spacing
+    const BAR_SIZE = 10;
+    const SPACING_BETWEEN_BARS = 8;
+    const MARGIN_TOP_BOTTOM = 10; // for labels and axes
+    
+    const heightPerCase = numGroups * (BAR_SIZE + SPACING_BETWEEN_BARS);
+    const chartHeight = Math.max(400, (numCases * heightPerCase) + MARGIN_TOP_BOTTOM);
 
     const maxCases = Math.max(...casesList);
 
@@ -92,21 +100,21 @@ const BarChart = ({ data, isSobol, groupField }) => {
         .sort((a, b) => b.value - a.value);
 
       return (
-        <div className="rounded-lg border bg-white px-3 py-2 text-xs shadow-md">
+        <div className="rounded-lg border bg-white px-3 py-2 text-xs shadow-md max-w-sm">
           <p className="font-semibold mb-1">Cases: {label}</p>
           {sortedPayload.map((entry, idx) => (
-            <div key={entry.dataKey} className="flex items-center gap-2">
+            <div key={entry.dataKey} className="flex items-center gap-2 mb-0.5">
               <span
-                className="inline-block h-2 w-2 rounded-sm"
+                className="inline-block h-2 w-2 rounded-sm flex-shrink-0"
                 style={{ backgroundColor: entry.color }}
               />
-              <span className="truncate max-w-[120px]" title={entry.name}>
+              <span className="flex-1 truncate min-w-0" title={entry.name}>
                 {entry.name}
               </span>
-              <span className="ml-auto text-[10px] text-gray-500">
+              <span className="text-[10px] text-gray-500 flex-shrink-0">
                 #{idx + 1}
               </span>
-              <span className="ml-2">
+              <span className="flex-shrink-0 font-mono">
                 {entry.value.toFixed(3)}
               </span>
             </div>
@@ -121,12 +129,12 @@ const BarChart = ({ data, isSobol, groupField }) => {
         <p className="text-xs text-gray-600">{description}</p>
 
         <div
-          className="w-full flex gap-6"
-          style={{ height: `${chartHeight}px` }}
+          className="w-full flex gap-6 overflow-auto border rounded-lg bg-gray-50 p-4"
+          style={{ maxHeight: '80vh' }}
         >
           {/* Chart area */}
-          <div className="flex-1">
-            <ResponsiveContainer>
+          <div className="flex-1" style={{ height: `${chartHeight}px`, minHeight: `${chartHeight}px` }}>
+            <ResponsiveContainer width="100%" height={chartHeight}>
               <ReBarChart
                 data={rows}
                 layout="vertical"
@@ -184,7 +192,7 @@ const BarChart = ({ data, isSobol, groupField }) => {
           </div>
 
           {/* Custom legend on the right, ordered by rank at max cases */}
-          <div className="w-52 flex flex-col justify-center text-xs space-y-1">
+          <div className="w-52 flex flex-col text-xs space-y-1" style={{ paddingTop: '40px' }}>
             <p className="font-semibold mb-1">Groups (by final rank)</p>
             {sortedGroupNames.map((g, idx) => (
               <div key={g} className="flex items-center gap-2">
