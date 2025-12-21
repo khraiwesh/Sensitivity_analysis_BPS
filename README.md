@@ -26,8 +26,8 @@ There are two ways to install and run the BPS Sensitivity Analysis Tool: using D
 
 3. Pull the Docker images:
    ```bash
-   docker pull eksicek/bps_sensitivity_analysis_backend:latest
-   docker pull eksicek/bps_sensitivity_analysis_frontend:latest
+   docker pull eksicek/bps_sensitivity_analysis_backend_image:latest
+   docker pull eksicek/bps_sensitivity_analysis_frontend_image:latest
    ```
 
 4. Start the containers:
@@ -81,14 +81,14 @@ If you want to publish your built images to Docker Hub:
 
 2. Tag the images with your Docker Hub username:
    ```bash
-   docker tag bps_sensitivity_analysis_backend_image:latest {dockerhub_username}/bps_sensitivity_analysis_backend:latest
-   docker tag bps_sensitivity_analysis_frontend_image:latest {dockerhub_username}/bps_sensitivity_analysis_frontend:latest
+   docker tag bps_sensitivity_analysis_backend_image:latest {dockerhub_username}/bps_sensitivity_analysis_backend_image:latest
+   docker tag bps_sensitivity_analysis_frontend_image:latest {dockerhub_username}/bps_sensitivity_analysis_frontend_image:latest
    ```
 
 3. Push the images to Docker Hub:
    ```bash
-   docker push {dockerhub_username}/bps_sensitivity_analysis_backend:latest
-   docker push {dockerhub_username}/bps_sensitivity_analysis_frontend:latest
+   docker push {dockerhub_username}/bps_sensitivity_analysis_backend_image:latest
+   docker push {dockerhub_username}/bps_sensitivity_analysis_frontend_image:latest
    ```
 
 ### Option 2: Local Installation (Windows)

@@ -1,3 +1,5 @@
+name: bps-sensitivity-analysis-tool
+
 services:
   backend:
     image: eksicek/bps_sensitivity_analysis_backend_image:latest
