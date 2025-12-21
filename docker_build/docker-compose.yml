@@ -1,3 +1,5 @@
+name: bps-sensitivity-analysis-tool
+
 services:
   backend:
     image: bps_sensitivity_analysis_backend_image:latest
@@ -9,6 +11,8 @@ services:
       - "5000:5000"
     environment:
       - PYTHONUNBUFFERED=1
+    volumes:
+      - ./output:/app/output
 
   frontend:
     image: bps_sensitivity_analysis_frontend_image:latest

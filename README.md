@@ -30,15 +30,16 @@ There are two ways to install and run the BPS Sensitivity Analysis Tool: using D
    docker pull eksicek/bps_sensitivity_analysis_frontend:latest
    ```
 
-4. Create the output directory:
-   ```bash
-   mkdir -p output
-   ```
-
-5. Start the containers:
+4. Start the containers:
    ```bash
    docker compose -f docker-compose.bind.yml --env-file .env up -d
    ```
+
+5. Access the application:
+   - Frontend: http://localhost:5173
+   - Backend API: http://localhost:5000
+   - Output files will be stored in `docker_prebuilt/output/`
+
 
 #### Option 1B: Building Docker Images from Source
 
@@ -63,6 +64,11 @@ There are two ways to install and run the BPS Sensitivity Analysis Tool: using D
    ```bash
    docker compose -f docker-compose.yml --env-file .env up -d --build
    ```
+
+4. Access the application:
+   - Frontend: http://localhost:5173
+   - Backend API: http://localhost:5000
+   - Output files will be stored in `docker_build/output/`
 
 ##### Publishing Docker Images (Optional)
 
@@ -96,8 +102,10 @@ Make sure all the following software is installed and added to your system's PAT
    - Verify installation:
      ```bash
      python --version
-     # Should output: Python 3.11.9 (or similar 3.11.x)
      ```
+     Should output: `Python 3.11.9` (or similar 3.11.x)
+   - ⚠️ **Important**: If you see a different Python version, update your system PATH environment variable to prioritize Python 3.11
+
 
 2. **Node.js with npm**
    - Download from: https://nodejs.org/en/download
@@ -158,12 +166,15 @@ Make sure all the following software is installed and added to your system's PAT
 
 2. Verify Python 3.11 is available:
    ```bash
-   py -3.11 --version
+   python --version
    ```
+   Should output: `Python 3.11.9` (or similar 3.11.x)
+   
+   ⚠️ **Important**: If you see a different Python version, update your system PATH environment variable to prioritize Python 3.11
 
 3. Create a virtual environment using Python 3.11:
    ```bash
-   py -3.11 -m venv venv
+   python -m venv venv
    ```
    This creates a `venv` folder using Python 3.11.
 
