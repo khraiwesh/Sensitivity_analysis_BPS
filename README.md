@@ -15,7 +15,7 @@ There are two ways to install and run the BPS Sensitivity Analysis Tool: using D
 
 1. Clone the repository:
    ```bash
-   git clone [GITLAB_REPO_LINK]
+   git clone https://gitlab.com/ugureksimetu/thesis
    cd bps_sensitivity_analysis_tool
    ```
 
@@ -51,7 +51,7 @@ There are two ways to install and run the BPS Sensitivity Analysis Tool: using D
 
 1. Clone the repository:
    ```bash
-   git clone [GITLAB_REPO_LINK]
+   git clone https://gitlab.com/ugureksimetu/thesis
    cd bps_sensitivity_analysis_tool
    ```
 
