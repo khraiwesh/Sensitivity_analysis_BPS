@@ -25,10 +25,10 @@ const Heatmap = ({ data }) => {
   // Symmetric key so (i,j) == (j,i) for lookup
   const pairKey = (a, b) => (a < b ? `${a}__${b}` : `${b}__${a}`);
 
-  // Color scale (sequential): 0 (white) -> max (red)
-  const makeColor = (val, maxVal) => {
-    if (val == null || !Number.isFinite(val) || maxVal <= 0 || val <= 0) return "hsl(0, 0%, 98%)";
-    const t = Math.min(1, val / maxVal); // 0..1
+  // Color scale based on S2/S2_conf ratio: higher ratio (more significant) -> red, lower ratio -> white
+  const makeColor = (ratio, maxRatio) => {
+    if (ratio == null || !Number.isFinite(ratio) || maxRatio <= 0 || ratio <= 0) return "hsl(0, 0%, 98%)";
+    const t = Math.min(1, ratio / maxRatio); // 0..1
     const light = 95 - t * 45; // 95 (white) to 50 (darker red)
     const hue = 5; // red
     return `hsl(${hue}, 70%, ${light}%)`;
@@ -72,7 +72,7 @@ const Heatmap = ({ data }) => {
       </h3>
       <p className="text-xs text-gray-600">
         Upper-triangular matrix per <code className="font-mono">cases</code>.
-        Cell value = S2.
+        Cell value = S2. Cell color indicates significance (S2/S2_conf ratio, darker red = higher ratio).
       </p>
 
       {/* tooltip */}
@@ -100,13 +100,20 @@ const Heatmap = ({ data }) => {
       {casesList.map((casesVal) => {
         const lookup = byCasesLookup[casesVal];
         
-        // Calculate max value for this specific case
-        const maxVal = Math.max(
-          0,
-          ...data
-            .filter((d) => d.cases === casesVal)
-            .map((d) => (Number.isFinite(d.S2) ? clamp(d.S2) : 0))
-        );
+        // Calculate S2/S2_conf ratios for this specific case (using clamped values)
+        const ratios = data
+          .filter((d) => d.cases === casesVal)
+          .map((d) => {
+            const s2 = clamp(d.S2);
+            const conf = clamp(d.S2_conf);
+            if (!Number.isFinite(s2) || !Number.isFinite(conf) || conf === 0) return null;
+            // Include ratio even if s2 is 0 (from clamping)
+            return s2 / conf;
+          })
+          .filter((r) => r !== null && Number.isFinite(r));
+        
+        const maxRatio = ratios.length > 0 ? Math.max(...ratios) : 0;
+        const minRatio = ratios.length > 0 ? Math.min(...ratios) : 0;
 
         return (
           <div
@@ -118,7 +125,7 @@ const Heatmap = ({ data }) => {
                 Cases: {casesVal}
               </h4>
               <div className="text-[11px] text-gray-500">
-                Color scale: 0 to {maxVal.toFixed(3)}
+                S2/S2_conf ratio — min: {minRatio.toFixed(3)}, max: {maxRatio.toFixed(3)}
               </div>
             </div>
 
@@ -172,9 +179,14 @@ const Heatmap = ({ data }) => {
 
                       const rec = lookup.get(pairKey(rowG, colG));
                       const s2 = clamp(rec?.S2);
-                      const s2conf = rec?.S2_conf;
+                      const s2conf = clamp(rec?.S2_conf);
+                      
+                      // Calculate ratio for coloring (using clamped values)
+                      const ratio = (rec && Number.isFinite(s2) && Number.isFinite(s2conf) && s2conf !== 0 && s2 > 0)
+                        ? s2 / s2conf
+                        : 0;
 
-                      const bg = makeColor(s2, maxVal);
+                      const bg = makeColor(ratio, maxRatio);
 
                       return (
                         <div
@@ -204,9 +216,9 @@ const Heatmap = ({ data }) => {
 
             {/* little legend */}
             <div className="mt-4 flex items-center gap-3 text-[11px] text-gray-600">
-              <span className="font-medium">Legend</span>
+              <span className="font-medium">Color Legend (by S2/S2_conf ratio)</span>
               <div className="flex items-center gap-2">
-                <span>0</span>
+                <span>lower significance</span>
                 <span
                   className="inline-block h-3 w-10 rounded border border-gray-200"
                   style={{ background: "hsl(0, 0%, 98%)" }}
@@ -219,7 +231,7 @@ const Heatmap = ({ data }) => {
                   className="inline-block h-3 w-10 rounded"
                   style={{ background: "hsl(5, 70%, 50%)" }}
                 />
-                <span>max</span>
+                <span>higher significance</span>
               </div>
             </div>
           </div>
