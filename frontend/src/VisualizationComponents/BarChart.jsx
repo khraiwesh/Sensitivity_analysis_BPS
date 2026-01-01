@@ -17,6 +17,9 @@ import {
  * - Bar *series* are parameter groups/names, ranked per effect.
  */
 const BarChart = ({ data, isSobol, groupField, isGroups }) => {
+  // Helper to clamp negative values to 0 for display
+  const clamp = (val) => (typeof val === 'number' && val < 0 ? 0 : val);
+
   if (!data || data.length === 0) {
     return (
       <div className="mt-4 rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700">
@@ -45,7 +48,7 @@ const BarChart = ({ data, isSobol, groupField, isGroups }) => {
       const row = grouped.get(c);
       const baseKey = `${g}_${effectKey}`;
 
-      row[baseKey] = d[effectKey];
+      row[baseKey] = clamp(d[effectKey]);
       row[`${baseKey}_conf`] = d[confKey];
     });
 
@@ -91,8 +94,8 @@ const BarChart = ({ data, isSobol, groupField, isGroups }) => {
       const db = data.find(
         (d) => d.cases === sortingCase && d[groupField] === b
       );
-      const va = da ? da[effectKey] : -Infinity;
-      const vb = db ? db[effectKey] : -Infinity;
+      const va = da ? clamp(da[effectKey]) : -Infinity;
+      const vb = db ? clamp(db[effectKey]) : -Infinity;
       return vb - va; // descending
     });
 

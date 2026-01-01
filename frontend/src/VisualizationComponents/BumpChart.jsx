@@ -23,6 +23,9 @@ const BumpChart = ({
   title,
   effectLabel,
 }) => {
+  // Helper to clamp negative values to 0 for display
+  const clamp = (val) => (typeof val === 'number' && val < 0 ? 0 : val);
+
   if (!data || data.length === 0) {
     return (
       <div className="mt-4 rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700">
@@ -47,7 +50,7 @@ const BumpChart = ({
   const effectLookup = {};
   data.forEach((d) => {
     const g = d[groupField];
-    effectLookup[`${d.cases}__${g}`] = d[valueField];
+    effectLookup[`${d.cases}__${g}`] = clamp(d[valueField]);
   });
 
   // --------------------------------------------
@@ -57,8 +60,8 @@ const BumpChart = ({
   const chartData = casesList.map((casesVal) => {
     const subset = data.filter((d) => d.cases === casesVal);
 
-    // Sort in descending order of effect
-    const sorted = [...subset].sort((a, b) => b[valueField] - a[valueField]);
+    // Sort in descending order of effect (with clamped values)
+    const sorted = [...subset].sort((a, b) => clamp(b[valueField]) - clamp(a[valueField]));
 
     const ranks = {};
     sorted.forEach((d, idx) => {

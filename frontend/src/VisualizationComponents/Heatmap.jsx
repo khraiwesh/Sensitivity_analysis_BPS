@@ -16,6 +16,7 @@ const Heatmap = ({ data }) => {
   }
 
   // --- helpers ---
+  const clamp = (val) => (typeof val === 'number' && val < 0 ? 0 : val);
   const uniq = (arr) => Array.from(new Set(arr));
 
   const fmt = (v) =>
@@ -24,12 +25,12 @@ const Heatmap = ({ data }) => {
   // Symmetric key so (i,j) == (j,i) for lookup
   const pairKey = (a, b) => (a < b ? `${a}__${b}` : `${b}__${a}`);
 
-  // Color scale (diverging): negative -> blue, positive -> red, 0 -> white
-  const makeColor = (val, maxAbs) => {
-    if (val == null || !Number.isFinite(val) || maxAbs <= 0) return "transparent";
-    const t = Math.min(1, Math.abs(val) / maxAbs); // 0..1
-    const light = 95 - t * 45; // 95..50
-    const hue = val >= 0 ? 5 : 215; // red-ish vs blue-ish
+  // Color scale (sequential): 0 (white) -> max (red)
+  const makeColor = (val, maxVal) => {
+    if (val == null || !Number.isFinite(val) || maxVal <= 0 || val <= 0) return "hsl(0, 0%, 98%)";
+    const t = Math.min(1, val / maxVal); // 0..1
+    const light = 95 - t * 45; // 95 (white) to 50 (darker red)
+    const hue = 5; // red
     return `hsl(${hue}, 70%, ${light}%)`;
   };
 
@@ -38,12 +39,6 @@ const Heatmap = ({ data }) => {
   const allGroups = uniq(
     data.flatMap((d) => [d.group_i, d.group_j]).filter(Boolean)
   ).sort((a, b) => a.localeCompare(b));
-
-  // Global max abs for consistent coloring across all heatmaps
-  const maxAbs = Math.max(
-    0,
-    ...data.map((d) => (Number.isFinite(d.S2) ? Math.abs(d.S2) : 0))
-  );
 
   // Build per-case lookup map: key -> row
   const byCasesLookup = {};
@@ -104,6 +99,14 @@ const Heatmap = ({ data }) => {
 
       {casesList.map((casesVal) => {
         const lookup = byCasesLookup[casesVal];
+        
+        // Calculate max value for this specific case
+        const maxVal = Math.max(
+          0,
+          ...data
+            .filter((d) => d.cases === casesVal)
+            .map((d) => (Number.isFinite(d.S2) ? clamp(d.S2) : 0))
+        );
 
         return (
           <div
@@ -115,7 +118,7 @@ const Heatmap = ({ data }) => {
                 Cases: {casesVal}
               </h4>
               <div className="text-[11px] text-gray-500">
-                Color scale: ±{maxAbs.toFixed(3)}
+                Color scale: 0 to {maxVal.toFixed(3)}
               </div>
             </div>
 
@@ -168,10 +171,10 @@ const Heatmap = ({ data }) => {
                       }
 
                       const rec = lookup.get(pairKey(rowG, colG));
-                      const s2 = rec?.S2;
+                      const s2 = clamp(rec?.S2);
                       const s2conf = rec?.S2_conf;
 
-                      const bg = makeColor(s2, maxAbs);
+                      const bg = makeColor(s2, maxVal);
 
                       return (
                         <div
@@ -203,20 +206,20 @@ const Heatmap = ({ data }) => {
             <div className="mt-4 flex items-center gap-3 text-[11px] text-gray-600">
               <span className="font-medium">Legend</span>
               <div className="flex items-center gap-2">
-                <span>negative</span>
-                <span
-                  className="inline-block h-3 w-10 rounded"
-                  style={{ background: "hsl(215, 70%, 60%)" }}
-                />
+                <span>0</span>
                 <span
                   className="inline-block h-3 w-10 rounded border border-gray-200"
                   style={{ background: "hsl(0, 0%, 98%)" }}
                 />
                 <span
                   className="inline-block h-3 w-10 rounded"
-                  style={{ background: "hsl(5, 70%, 60%)" }}
+                  style={{ background: "hsl(5, 70%, 75%)" }}
                 />
-                <span>positive</span>
+                <span
+                  className="inline-block h-3 w-10 rounded"
+                  style={{ background: "hsl(5, 70%, 50%)" }}
+                />
+                <span>max</span>
               </div>
             </div>
           </div>

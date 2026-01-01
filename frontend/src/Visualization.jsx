@@ -1,6 +1,6 @@
 import BumpChart from "./VisualizationComponents/BumpChart";
 import BarChart from "./VisualizationComponents/BarChart";
-import Heatmap from "./VisualizationComponents/Heatmap"; // to be implemented later
+import Heatmap from "./VisualizationComponents/Heatmap";
 
 const Visualization = ({
   is_sobol,
@@ -41,6 +41,14 @@ const Visualization = ({
 
   return (
     <>
+      {/* Info banner about negative value handling */}
+      <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900">
+        <p className="font-semibold mb-1">Display Note</p>
+        <p>
+          Negative sensitivity values (ST, S1, S2, or μ*) are displayed as 0 in all visualizations for clarity, while preserving the original values in the data files.
+        </p>
+      </div>
+
       {/* Non-group mode info banner (bump chart not available) */}
       {!is_groups && (
         <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
