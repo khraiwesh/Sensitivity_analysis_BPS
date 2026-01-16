@@ -21,7 +21,7 @@ def simulate_samples(
     problem: Dict[str, Any],
     bpmn_path: str,
     cases_list: list[int],
-    mc_runs: int,
+    replication_runs: int,
     simulation_results_folder: str,
     samples: list | None = None,
     calc_second_order: bool | None = None,
@@ -39,7 +39,7 @@ def simulate_samples(
       1. Discovers all sample chunk JSON files under
          `<simulation_results_folder>/samples/`.
       2. For each value in `cases_list`, simulates every sample (with
-         `mc_runs` Monte Carlo runs) and stores raw KPIs under
+         `replication_runs` replication runs) and stores raw KPIs under
          `simulation_results/`.
       3. Merges per-run KPI chunks and computes averaged KPIs using
          `merge_parquet_chunks`.
@@ -60,8 +60,8 @@ def simulate_samples(
         Path to the BPMN model used in Prosimos simulations.
     cases_list : list[int]
         List of total case counts to simulate (e.g. [100, 500, 1000]).
-    mc_runs : int
-        Number of Monte Carlo repetitions per `total_cases`.
+    replication_runs : int
+        Number of replication runs per `total_cases`.
     simulation_results_folder : str
         Root folder where samples, simulation outputs and SA inputs live.
     samples : list | None, optional
@@ -120,7 +120,7 @@ def simulate_samples(
             base_out_dir=OUT_DIR,
             problem=problem,
             chunk_files=chunk_files,
-            mc_runs=mc_runs,
+            replication_runs=replication_runs,
             disk_format=disk_format,
         )
 
@@ -188,7 +188,7 @@ def simulate_all_samples(
     base_out_dir: str | Path,
     problem: Dict[str, Any],
     chunk_files: Iterable[str | Path],
-    mc_runs: int,
+    replication_runs: int,
     disk_format: str = "parquet",
 ) -> None:
     """
@@ -198,7 +198,7 @@ def simulate_all_samples(
     For each `total_cases` value this function:
       - Creates a folder `sim_results_<total_cases>_cases` under `base_out_dir`.
       - Saves the SA `problem` definition as problem.json.
-      - Repeats simulations `mc_runs` times (run_1, run_2, ...).
+      - Repeats simulations `replication_runs` times (run_1, run_2, ...).
       - For each run, iterates over all chunk JSON files, simulating every
         sample in parallel via `simulate_sample`.
       - Writes per-chunk KPI tables (process, tasks, resources, cases, errors)
@@ -218,8 +218,8 @@ def simulate_all_samples(
         SA problem dictionary, stored for traceability in each case folder.
     chunk_files : Iterable[str | Path]
         List of sample JSON chunk files produced by the sampling step.
-    mc_runs : int
-        Number of Monte Carlo repetitions (run_1, run_2, ...).
+    replication_runs : int
+        Number of replication runs (run_1, run_2, ...).
     disk_format : str, optional
         Output format for KPI chunks, "parquet" (default) or "csv".
 
@@ -240,7 +240,7 @@ def simulate_all_samples(
         encoding="utf-8",
     )
 
-    for run_idx in range(1, mc_runs + 1):
+    for run_idx in range(1, replication_runs + 1):
         start_time = time.perf_counter()
         results_dir = root_dir / f"run_{run_idx}"
         results_dir.mkdir(parents=True, exist_ok=True)

@@ -219,7 +219,7 @@ export default function InstructionsPanel() {
             </div>
 
             <div>
-              <p className="text-sm font-medium text-gray-900">Monte Carlo Runs</p>
+              <p className="text-sm font-medium text-gray-900">Replication Runs</p>
               <ul className="list-disc list-inside text-sm text-gray-700">
                 <li>Number of simulation replications to average out randomness</li>
                 <li>More runs → more stable KPIs, but longer runtime</li>
@@ -269,10 +269,10 @@ export default function InstructionsPanel() {
         <div className="bg-gray-50 p-3 rounded">
           <p className="text-sm font-medium text-gray-900 mb-1">Sobol Method</p>
           <p className="text-sm text-gray-700">
-            Runtime grows linearly with: dimensions (D), samples (N), cases (C), and Monte Carlo runs (M)
+            Runtime grows linearly with: dimensions (D), samples (N), cases (C), and replication runs (R)
           </p>
           <p className="text-xs font-mono text-gray-600 mt-2">
-            Runtime ~ N × (D + 2) × C × M
+            Runtime ~ N × (D + 2) × C × R
           </p>
           <p className="text-xs text-gray-600 mt-1 italic">
             Enabling second-order effects roughly doubles runtime
@@ -282,10 +282,10 @@ export default function InstructionsPanel() {
         <div className="bg-gray-50 p-3 rounded">
           <p className="text-sm font-medium text-gray-900 mb-1">Morris Method</p>
           <p className="text-sm text-gray-700">
-            Runtime grows linearly with: dimensions (D), trajectories (r), cases (C), and Monte Carlo runs (M)
+            Runtime grows linearly with: dimensions (D), trajectories (r), cases (C), and replication runs (R)
           </p>
           <p className="text-xs font-mono text-gray-600 mt-2">
-            Runtime ~ r × (D + 1) × C × M
+            Runtime ~ r × (D + 1) × C × R
           </p>
           <p className="text-xs text-gray-600 mt-1 italic">
             Significantly faster than Sobol

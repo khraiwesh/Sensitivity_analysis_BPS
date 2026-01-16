@@ -52,7 +52,7 @@ export default function SamplingAndSimulation({ setIsRunning }) {
 
   // Common parameters (used by both Sobol and Morris)
   const [caseCounts, setCaseCounts] = useState("100");
-  const [nMcRuns, setNMcRuns] = useState("1");
+  const [nReplicationRuns, setNReplicationRuns] = useState("1");
   const [seed, setSeed] = useState("");
   const [resultsFolder, setResultsFolder] = useState("");
 
@@ -138,7 +138,7 @@ export default function SamplingAndSimulation({ setIsRunning }) {
     let nLevels = null;
     let seedInt = null;
     let caseList = null;
-    let nMcRunsInt = null;
+    let nReplicationRunsInt = null;
 
     try {
       // Analysis-type specific numeric validation
@@ -185,12 +185,12 @@ export default function SamplingAndSimulation({ setIsRunning }) {
       });
       caseList = parsedCases;
 
-      // Monte Carlo runs
-      const mc = Number(nMcRuns);
-      if (!Number.isInteger(mc) || mc <= 0) {
-        throw new Error("Number of Monte Carlo Runs must be a positive integer.");
+      // Replication runs
+      const rn = Number(nReplicationRuns);
+      if (!Number.isInteger(rn) || rn <= 0) {
+        throw new Error("Number of Replication Runs must be a positive integer.");
       }
-      nMcRunsInt = mc;
+      nReplicationRunsInt = rn;
     } catch (e) {
       setError(e.message || "Invalid sensitivity analysis parameters.");
       return;
@@ -221,7 +221,7 @@ export default function SamplingAndSimulation({ setIsRunning }) {
     }
 
     formData.append("cases_list", JSON.stringify(caseList));
-    formData.append("mc_runs", String(nMcRunsInt));
+    formData.append("replication_runs", String(nReplicationRunsInt));
 
     if (seedInt !== null) {
       formData.append("seed", String(seedInt));
@@ -404,7 +404,7 @@ export default function SamplingAndSimulation({ setIsRunning }) {
           </div>
         )}
 
-        {/* Common numeric parameters (cases, MC runs) */}
+        {/* Common numeric parameters (cases, replication runs) */}
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-medium text-gray-700 mb-1">
@@ -423,14 +423,14 @@ export default function SamplingAndSimulation({ setIsRunning }) {
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-700 mb-1">
-              Number of Monte Carlo Runs
+              Number of Replication Runs
             </label>
             <input
               type="number"
               min={1}
               step={1}
-              value={nMcRuns}
-              onChange={(e) => setNMcRuns(e.target.value)}
+              value={nReplicationRuns}
+              onChange={(e) => setNReplicationRuns(e.target.value)}
               className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
             <p className="mt-1 text-xs text-gray-500">

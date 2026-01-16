@@ -345,7 +345,7 @@ A computationally cheaper method for identifying influential parameters with fir
 - More cases → smoother KPIs, less noise
 - **💡 Recommendation**: Use the same count as your original event log
 
-##### Monte Carlo Runs
+##### Simulation Replications per Sample
 - Number of simulation replications to average out randomness
 - More runs → more stable KPIs, but longer runtime
 
@@ -370,13 +370,13 @@ Runtime grows linearly with:
 - Number of dimensions (D)
 - Samples (N)
 - Cases (C)
-- Monte Carlo runs (M)
+- Replication runs (R)
 
 Enabling second-order effects roughly doubles runtime.
 
 **Formula (simplified):**
 ```
-Runtime ~ N × (D + 2) × C × M
+Runtime ~ N × (D + 2) × C × R
 ```
 
 ##### Morris
@@ -384,13 +384,13 @@ Runtime grows linearly with:
 - Number of dimensions (D)
 - Trajectories (r)
 - Cases (C)
-- Monte Carlo runs (M)
+- Replication runs (R)
 
 Significantly cheaper than Sobol.
 
 **Formula (simplified):**
 ```
-Runtime ~ r × (D + 1) × C × M
+Runtime ~ r × (D + 1) × C × R
 ```
 
 #### Outputs
@@ -502,7 +502,7 @@ The BPS Sensitivity Analysis Tool follows a client-server architecture with a Re
 │     - Create individual JSON configs for each sample        │
 │  ↓                                                            │
 │  5. simulate_samples()                                       │
-│     - Run Prosimos simulations (Monte Carlo)                │
+│     - Run Prosimos simulations (with replications)            │
 │     - Aggregate KPIs across runs                             │
 │  ↓                                                            │
 │  Output: Process KPIs (Parquet files) + SA Config            │
@@ -572,7 +572,7 @@ This orchestrator coordinates five sub-modules:
 
 **2.5 Simulation** (`simulation/`)
 - `simulate_samples()`: Runs Prosimos simulation engine
-- Executes Monte Carlo runs for each sample configuration
+- Executes replication runs for each sample configuration
 - Aggregates KPIs: cycle time, processing time, waiting time, etc.
 - Outputs Parquet files with process-, case-, task-, and resource-level KPIs
 

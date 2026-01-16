@@ -30,7 +30,7 @@ def run_simulation_pipeline(
     calc_second_order: bool = False,
     n_trajectories: int | None = None,
     num_levels: int | None = None,
-    mc_runs: int,
+    replication_runs: int,
     cases_list: list[int],
     simulation_results_folder: str,
     seed: int | None = None,
@@ -51,7 +51,7 @@ def run_simulation_pipeline(
       6. Converts sampled uniforms into domain-specific values (probabilities,
          distributions, calendars, counts).
       7. Writes all sampled configurations to chunked JSON files for Prosimos.
-      8. Runs the Monte Carlo process simulation and the base Prosimos
+      8. Runs the replication process simulation and the base Prosimos
          simulation on the original BPMN/JSON.
       9. Returns a small summary dict containing the maximum cycle time.
 
@@ -89,8 +89,8 @@ def run_simulation_pipeline(
     num_levels : int or None, optional
         Number of levels for Morris sampling (e.g. 4, 6, 8). May also be
         passed on to downstream SA routines.
-    mc_runs : int
-        Number of Monte Carlo runs per configuration in the Prosimos
+    replication_runs : int
+        Number of replication runs per configuration in the Prosimos
         simulation.
     cases_list : list[int]
         List of case counts to simulate (e.g. [100, 500, 1000]) for the
@@ -151,7 +151,7 @@ def run_simulation_pipeline(
         "calc_second_order": calc_second_order,
         "n_trajectories": n_trajectories,
         "num_levels": num_levels,
-        "mc_runs": mc_runs,
+        "replication_runs": replication_runs,
         "cases_list": cases_list,
         "simulation_results_folder": simulation_results_folder,
         "seed": seed,
@@ -274,7 +274,7 @@ def run_simulation_pipeline(
         is_groups=is_groups,
         problem=problem,
         bpmn_path=bpmn_path,
-        mc_runs=mc_runs,
+        replication_runs=replication_runs,
         cases_list=cases_list,
         simulation_results_folder=simulation_results_folder,
         samples=samples,

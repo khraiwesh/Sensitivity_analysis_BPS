@@ -67,7 +67,7 @@ def simulate():
     This endpoint:
       1. Receives a BPMN file and a JSON configuration file (multipart/form-data).
       2. Reads analysis options from form fields (Sobol vs. Morris, flags for
-         parameter dimensions, sampling settings, Monte Carlo runs, case counts).
+         parameter dimensions, sampling settings, replication runs, case counts).
       3. Builds a unique simulation results folder and passes all arguments to
          `run_simulation_pipeline`, which performs sampling, simulation, and
          writes all outputs to disk.
@@ -98,8 +98,8 @@ def simulate():
         Random seed for sampling.
     cases_list : JSON str
         JSON-encoded list of case volumes, e.g. "[100, 500, 3000]".
-    mc_runs : int, optional
-        Number of Monte Carlo runs per case volume (default: 1).
+    replication_runs : int, optional
+        Number of Replication runs per case volume (default: 1).
     simulation_results_folder : str, optional
         Custom folder name under
         "output/simulation_and_sensitivity_analysis_outputs/".
@@ -185,7 +185,7 @@ def simulate():
                 allow_empty=True,
             )
 
-        # 5) Common sensitivity parameters: cases_list and mc_runs
+        # 5) Common sensitivity parameters: cases_list and replication_runs
         # Frontend sends case_counts as JSON string, e.g. "[100, 500, 3000]"
         raw_cases = request.form.get("cases_list", "").strip()
         if not raw_cases:
@@ -231,10 +231,10 @@ def simulate():
                     )
                 cases_list.append(v_int)
 
-        # Number of Monte Carlo Runs (n_mc_runs / mc_runs)
-        mc_runs = get_int_param(
+        # Number of Replication Runs (n_replication_runs / replication_runs)
+        replication_runs = get_int_param(
             request.form,
-            "mc_runs",
+            "replication_runs",
             default=1,
             min_value=1,
             allow_empty=False,
@@ -266,7 +266,7 @@ def simulate():
                 )
             }), 400
 
-        # 6) Run simulation (runner extended to accept mc_runs and cases_list)
+        # 6) Run simulation (runner extended to accept replication_runs and cases_list)
         result = run_simulation_pipeline(
             bpmn_path=bpmn_path,
             json_path=json_path,
@@ -277,7 +277,7 @@ def simulate():
             n_trajectories=n_trajectories,
             num_levels=num_levels,
             seed=seed,
-            mc_runs=mc_runs,
+            replication_runs=replication_runs,
             cases_list=cases_list,
             simulation_results_folder=simulation_results_folder,
             **flags,
