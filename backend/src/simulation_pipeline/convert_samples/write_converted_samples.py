@@ -183,7 +183,7 @@ def write_all_samples_to_json_files(
         desc = f"Chunk {chunk_idx + 1}/{total_chunks} [{lo}-{hi}]"
         with joblib_tqdm(total=len(samples_this_chunk), desc=desc, position=1, leave=False):
             pairs = Parallel(
-                n_jobs=-2,
+                n_jobs=3,
                 backend="loky",
                 prefer="processes",
                 batch_size=CHUNK_SIZE,

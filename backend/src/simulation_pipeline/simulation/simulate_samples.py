@@ -270,7 +270,7 @@ def simulate_all_samples(
                 leave=False,
             ):
                 outs = Parallel(
-                    n_jobs=-2,
+                    n_jobs=3,
                     backend="loky",
                     prefer="processes",
                     verbose=0,
