@@ -305,11 +305,12 @@ def simulate_all_samples(
 
             # write to disk for this run & chunk
             write_dataframe_chunk(df_proc, "process", i, results_dir, disk_format=disk_format)
-            write_dataframe_chunk(df_task, "tasks", i, results_dir, disk_format=disk_format)
-            write_dataframe_chunk(df_res, "resources", i, results_dir, disk_format=disk_format)
-            write_dataframe_chunk(df_case, "cases", i, results_dir, disk_format=disk_format)
-            if not df_err.empty:
-                write_dataframe_chunk(df_err, "errors", i, results_dir, disk_format=disk_format)
+            # Commenting out tasks, resources, cases, errors to reduce disk usage
+            # write_dataframe_chunk(df_task, "tasks", i, results_dir, disk_format=disk_format)
+            # write_dataframe_chunk(df_res, "resources", i, results_dir, disk_format=disk_format)
+            # write_dataframe_chunk(df_case, "cases", i, results_dir, disk_format=disk_format)
+            # if not df_err.empty:
+            #    write_dataframe_chunk(df_err, "errors", i, results_dir, disk_format=disk_format)
 
             total_proc += len(df_proc)
             total_task += len(df_task)
