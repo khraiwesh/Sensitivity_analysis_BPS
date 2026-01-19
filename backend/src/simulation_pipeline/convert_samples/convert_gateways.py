@@ -71,7 +71,7 @@ def uniforms_to_dirichlet_gamma_gateways(
     merged_parameters: pd.DataFrame,
     gateways: pd.DataFrame,
     *,
-    c: float = 20.0,
+    c: float = 5.0,
     eps_alpha: float = 1e-12,
     validate: bool = True,
 ) -> Tuple[np.ndarray, List[str]]:

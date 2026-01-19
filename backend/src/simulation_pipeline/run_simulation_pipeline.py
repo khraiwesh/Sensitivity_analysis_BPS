@@ -214,7 +214,7 @@ def run_simulation_pipeline(
         warning_path_ad = Path(simulation_results_folder) / "extract_arrival_distribution_warning.txt"
         write_arrival_distribution_warning_file(extract_arrival_distribution_warning, warning_path_ad)
 
-    merged_parameters, problem, samples = run_sampling(
+    merged_parameters, problem, sensitivity_analysis_samples, simulation_samples = run_sampling(
         parameter_tables,
         is_sobol=is_sobol,
         is_groups=is_groups,
@@ -232,7 +232,7 @@ def run_simulation_pipeline(
     )
 
     converted_samples = convert_samples(
-        samples=samples,
+        samples=simulation_samples,
         merged_parameters=merged_parameters,
         parameter_tables=parameter_tables,
         is_gateway=is_gateway,
@@ -245,7 +245,7 @@ def run_simulation_pipeline(
 
     write_all_samples_to_json_files(
         data=config,
-        samples=samples,
+        samples=simulation_samples,
         is_sobol=is_sobol,
         is_gateway=is_gateway,
         is_arrival_distribution=is_arrival_distribution,
@@ -277,7 +277,7 @@ def run_simulation_pipeline(
         replication_runs=replication_runs,
         cases_list=cases_list,
         simulation_results_folder=simulation_results_folder,
-        samples=samples,
+        samples=sensitivity_analysis_samples,
         num_levels=num_levels,
         calc_second_order=calc_second_order,
         seed=seed,

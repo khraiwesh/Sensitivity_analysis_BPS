@@ -43,7 +43,7 @@ def extract_resource_numbers(
     for profile in data.get("resource_profiles", []) or []:
         for resource in profile.get("resource_list", []) or []:
             rows.append({
-                "name": f"rn_{rn_counter}",
+                "name": f"Resource Number {rn_counter}",
                 "vis_name": f"Resource Numbers {resource.get('id')}",
                 "type": "resource_number",
                 "resource_id": resource.get("id"),

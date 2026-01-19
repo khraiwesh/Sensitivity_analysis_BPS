@@ -72,7 +72,7 @@ def extract_arrival_distribution(
     # Full-row DataFrame (we may or may not keep it)
     df = pd.DataFrame(
         [{
-            "name": "ad_1",
+            "name": "Arrival Distribution",
             "vis_name": "Arrival Distribution",
             "type": "arrival_dist",
             "distribution_name": dist_name,

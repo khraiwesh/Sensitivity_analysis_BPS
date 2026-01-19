@@ -106,7 +106,7 @@ def extract_tasks_resources(data: Dict[str, Any], bpmn_path: str) -> tuple[pd.Da
             p4 = params[3] if len(params) > 3 else None
 
             rows.append({
-                "name": f"tr_{tr_counter}",
+                "name": f"Task Resource {tr_counter}",
                 "vis_name": f"Task {task_name} Resource {res.get('resource_id')}",
                 "type": "task_resource",
                 "task_id": task_id,

@@ -71,7 +71,7 @@ def extract_arrival_calendar(
     slots = sorted(set(slots))
 
     df = pd.DataFrame([{
-        "name": "ac_1",
+        "name": "Arrival Calendar",
         "vis_name": "Arrival Calendar",
         "type": "arrival_calendar",
         "slots": slots,

@@ -97,20 +97,22 @@ def run_sampling(
 
     # 2) Perform sampling
     if is_sobol:
-        samples, problem = sobol_sampling(
+        sensitivity_analysis_samples, problem, simulation_samples = sobol_sampling(
             merged_parameters,
             n_samples=n_samples,
             calc_second_order=calc_second_order,
             seed=seed,
+            is_groups=is_groups,
         )
     else:  # !is_sobol = morris
-        samples, problem = morris_sampling(
+        sensitivity_analysis_samples, problem, simulation_samples = morris_sampling(
             merged_parameters,
             n_trajectories=n_trajectories * 2,
             num_levels=num_levels,
             local_optimization=True,
             optimal_trajectories=n_trajectories,
             seed=seed,
+            is_groups=is_groups,
         )
 
-    return merged_parameters, problem, samples
+    return merged_parameters, problem, sensitivity_analysis_samples, simulation_samples

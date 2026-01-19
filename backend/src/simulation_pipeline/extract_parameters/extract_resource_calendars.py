@@ -85,7 +85,7 @@ def extract_resource_calendars(
     for profile in data.get("resource_profiles", []):
         for resource in profile.get("resource_list", []):
             rows.append({
-                "name": f"rc_{resource_counter}",  # rc_1, rc_2, ...
+                "name": f"Resource Calendar {resource_counter}",  # Resource Calendar 1, 2, ...
                 "vis_name": f"Resource Calendar {resource.get('id')}",
                 "type": "resource_calendar",
                 "resource_id": resource.get("id"),

@@ -39,7 +39,7 @@ def extract_gateways(data: Dict[str, Any]) -> pd.DataFrame:
 
         for prob in probabilities:
             rows.append({
-                "name": f"gw_{gw_counter}",
+                "name": f"Gateway_{gw_counter}",
                 "vis_name": f"Gateway {gateway_id}",
                 "type": "gateway",
                 "gateway_id": gateway_id,
