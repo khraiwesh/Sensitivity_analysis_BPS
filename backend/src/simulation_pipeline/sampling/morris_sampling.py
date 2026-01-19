@@ -2,7 +2,6 @@ from typing import Tuple, Dict, Any
 from SALib.sample import morris
 import pandas as pd
 import numpy as np
-from pathlib import Path
 
 
 def morris_sampling(
@@ -138,9 +137,9 @@ def morris_sampling(
         seed=seed,
     )
 
-    # sensitivity_analysis_samples: shape (n_rows, D)
-    # merged_parameters: DataFrame with column "type"
-    # Also: gateways appear as individual parameters (one per row), other types share one parameter per type.
+    # Map SALib samples (D columns) back to merged_parameters (M rows).
+    # - Gateways: one-to-one mapping (each gateway gets its own column).
+    # - Other types: broadcast the same column to all parameters of that type.
 
     merged_types = merged_parameters["type"].astype(str).to_numpy()
     M = merged_types.shape[0]
@@ -180,31 +179,5 @@ def morris_sampling(
     # Optional sanity checks (recommended while developing)
     # assert simulation_samples.shape[1] == len(merged_parameters)
     # assert sample_col == sensitivity_analysis_samples.shape[1], (sample_col, sensitivity_analysis_samples.shape[1])
-
-    out = Path("output")
-    out.mkdir(exist_ok=True)
-
-    # Save merged parameters
-    merged_parameters.to_csv(
-        out / "merged_parameters.csv",
-        index=False,
-    )
-
-    # Save Sobol samples
-    pd.DataFrame(sensitivity_analysis_samples).to_csv(
-        out / "sobol_samples.csv",
-        index=False,
-    )
-
-    # Save expanded simulation samples
-    pd.DataFrame(
-        simulation_samples,
-        columns=merged_parameters["name"].astype(str).tolist(),
-    ).to_csv(
-        out / "simulation_samples.csv",
-        index=False,
-    )
-
-    print("[OK] CSV debug files saved in ./output", flush=True)
 
     return sensitivity_analysis_samples, problem, simulation_samples
