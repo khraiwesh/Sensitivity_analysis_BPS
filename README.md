@@ -13,10 +13,10 @@ There are two ways to install and run the BPS Sensitivity Analysis Tool: using D
 
 ##### Steps
 
-1. Clone the repository:
+1. Clone the repository and checkout the final branch:
    ```bash
-   git clone https://gitlab.com/ugureksimetu/bps_sensitivity_analysis
-   cd bps_sensitivity_analysis_tool
+   git clone -b final https://gitlab.com/ugureksimetu/bps_sensitivity_analysis bps_sensitivity_analysis_tool_final
+   cd bps_sensitivity_analysis_tool_final
    ```
 
 2. Navigate to the docker_prebuilt folder:
@@ -49,10 +49,10 @@ There are two ways to install and run the BPS Sensitivity Analysis Tool: using D
 
 ##### Steps
 
-1. Clone the repository:
+1. Clone the repository and checkout the final branch:
    ```bash
-   git clone https://gitlab.com/ugureksimetu/bps_sensitivity_analysis
-   cd bps_sensitivity_analysis_tool
+   git clone -b final https://gitlab.com/ugureksimetu/bps_sensitivity_analysis bps_sensitivity_analysis_tool_final
+   cd bps_sensitivity_analysis_tool_final
    ```
 
 2. Navigate to the docker_build folder:
