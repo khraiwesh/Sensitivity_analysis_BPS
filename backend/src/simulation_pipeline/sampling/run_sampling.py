@@ -107,10 +107,9 @@ def run_sampling(
     else:  # !is_sobol = morris
         sensitivity_analysis_samples, problem, simulation_samples = morris_sampling(
             merged_parameters,
-            n_trajectories=n_trajectories * 2,
+            n_trajectories=n_trajectories,
             num_levels=num_levels,
             local_optimization=True,
-            optimal_trajectories=n_trajectories,
             seed=seed,
             is_groups=is_groups,
         )
