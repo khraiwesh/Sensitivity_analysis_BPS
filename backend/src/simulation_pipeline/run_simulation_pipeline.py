@@ -6,11 +6,17 @@ import os
 
 from prosimos.simulation_engine import run_simulation as _run_simulation
 from src.simulation_pipeline.extract_parameters.extract_parameters import extract_parameters
+from src.simulation_pipeline.extract_parameters.extract_tasks_resources import extract_tasks_resources
+from src.simulation_pipeline.extract_parameters.extract_arrival_distribution import extract_arrival_distribution
 from src.simulation_pipeline.extract_parameters.write_distributions_warning_files import write_tasks_resources_warning_file
 from src.simulation_pipeline.extract_parameters.write_distributions_warning_files import write_arrival_distribution_warning_file
 from src.simulation_pipeline.sampling.run_sampling import run_sampling
 from src.simulation_pipeline.convert_samples.convert_samples import convert_samples
 from src.simulation_pipeline.convert_samples.write_converted_samples import write_all_samples_to_json_files
+from src.simulation_pipeline.convert_samples.fix_tasks_resources import fix_tasks_resources
+from src.simulation_pipeline.convert_samples.write_fix_tasks_resources import write_fix_tasks_resources
+from src.simulation_pipeline.convert_samples.fix_arrival_distribution import fix_arrival_distribution
+from src.simulation_pipeline.convert_samples.write_fix_arrival_distribution import write_fix_arrival_distribution
 from src.simulation_pipeline.simulation.simulate_samples import simulate_samples
 
 
@@ -213,6 +219,19 @@ def run_simulation_pipeline(
     if extract_arrival_distribution_warning:
         warning_path_ad = Path(simulation_results_folder) / "extract_arrival_distribution_warning.txt"
         write_arrival_distribution_warning_file(extract_arrival_distribution_warning, warning_path_ad)
+
+    # -------------------------------------------------------------------------
+    # Fix tasks_resources and arrival_distribution if not selected for SA
+    # -------------------------------------------------------------------------
+    if not is_tasks_resources:
+        tasks_resources_df, _ = extract_tasks_resources(config, bpmn_path)
+        fix_tasks_resources_df = fix_tasks_resources(tasks_resources_df)
+        write_fix_tasks_resources(fix_tasks_resources_df, config)
+
+    if not is_arrival_distribution:
+        arrival_distribution_df, _ = extract_arrival_distribution(config)
+        fix_arrival_distribution_df = fix_arrival_distribution(arrival_distribution_df)
+        write_fix_arrival_distribution(config, fix_arrival_distribution_df)
 
     merged_parameters, problem, sensitivity_analysis_samples, simulation_samples = run_sampling(
         parameter_tables,
