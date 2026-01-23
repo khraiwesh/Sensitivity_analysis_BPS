@@ -131,6 +131,7 @@ def run_sensitivity_analysis(
             df_output_metric=df_output_metric,
             problem=config_values["problem"],
             calc_second_order=calc_second_order,
+            seed=config_values["seed"],
             cases_list=config_values["cases_list"],
         )
 

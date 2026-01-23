@@ -8,6 +8,7 @@ def sobol_analysis(
     df_output_metric: pd.DataFrame,
     problem: dict,
     calc_second_order: bool,
+    seed: int,
     cases_list: list[int],
 ) -> tuple[pd.DataFrame, pd.DataFrame | None]:
     """
@@ -31,6 +32,8 @@ def sobol_analysis(
     calc_second_order : bool
         If True, compute second-order indices S2 and S2_conf in addition
         to first-order (S1) and total-order (ST) indices.
+    seed : int
+        Random seed for the Sobol analysis (used internally by SALib).
     cases_list : list[int]
         List of num_cases values (e.g. [50, 100, 200]) for which the
         analysis is repeated. For each value, Y is taken from the rows
@@ -109,6 +112,7 @@ def sobol_analysis(
                 Y=Y,
                 calc_second_order=calc_second_order,
                 print_to_console=False,
+                seed=seed,
             )
         except Exception:
             # If Sobol fails for this num_cases, store NaNs for this cases entry

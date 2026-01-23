@@ -157,7 +157,7 @@ def simulate_samples(
             "calc_second_order": calc_second_order,
             "samples": None,
             "num_levels": None,
-            "seed": None,
+            "seed": seed,
             "conf_level": None,
         }
     else:
