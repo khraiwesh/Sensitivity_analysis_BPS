@@ -1,5 +1,8 @@
 # BPS Sensitivity Analysis Tool
 
+Please refer to the following link to read the full thesis:
+https://drive.google.com/file/d/181ZLqbQ1oLn72g--1Dfp4H08hHyRK0lQ/view?usp=sharing
+
 ## Installation
 
 There are two ways to install and run the BPS Sensitivity Analysis Tool: using Docker (recommended) or local installation.
