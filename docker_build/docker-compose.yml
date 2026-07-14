@@ -14,6 +14,23 @@ services:
     volumes:
       - ./output:/app/output
 
+  chat:
+    # separate small service so OpenAI calls stay out of the main backend
+    image: bps_sensitivity_analysis_chat_image_final:latest
+    build:
+      context: ..
+      dockerfile: docker_build/Dockerfile.chat
+    container_name: BPS_Sensitivity_Analysis_chat_final
+    ports:
+      - "5001:5001"
+    environment:
+      - PYTHONUNBUFFERED=1
+    env_file:
+      # required: false so the whole stack still starts before chat.env
+      # is created (see README: SA Chat Assistant Setup)
+      - path: chat.env
+        required: false
+
   frontend:
     image: bps_sensitivity_analysis_frontend_image_final:latest
     build:
@@ -22,8 +39,10 @@ services:
       args:
         # baked into frontend at build time
         VITE_API_BASE_URL: ${VITE_API_BASE_URL}
+        VITE_CHAT_API_BASE_URL: ${VITE_CHAT_API_BASE_URL}
     container_name: BPS_Sensitivity_Analysis_frontend_final
     ports:
       - "5173:80"
     depends_on:
       - backend
+      - chat

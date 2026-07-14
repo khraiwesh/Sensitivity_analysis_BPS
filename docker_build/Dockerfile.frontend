@@ -9,9 +9,11 @@ RUN npm ci
 # Copy the rest and build
 COPY frontend/ ./
 
-# Build-time API base URL (Vite reads VITE_* variables)
+# Build-time API base URLs (Vite reads VITE_* variables)
 ARG VITE_API_BASE_URL
 ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
+ARG VITE_CHAT_API_BASE_URL
+ENV VITE_CHAT_API_BASE_URL=$VITE_CHAT_API_BASE_URL
 
 RUN npm run build
 

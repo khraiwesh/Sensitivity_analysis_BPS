@@ -1,20 +1,30 @@
 # Python venv
 backend/venv/
+.venv/
 
 # Node modules
 frontend/node_modules/
+node_modules/
 
 # General OS junk
 .DS_Store
 Thumbs.db
 
-# output files
+# output files (simulation / SA experiment results)
 output/
+docker_build/output/
 
 # Python cache
 __pycache__/
 **/__pycache__/
 *.pyc
 
+# Build artifacts
+dist/
+build/
+
 # Docker images
 docker_prebuilt_images/
+
+# Secrets
+docker_build/chat.env

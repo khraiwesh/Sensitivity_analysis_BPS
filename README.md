@@ -3,6 +3,17 @@
 Please refer to the following link to read the full thesis:
 https://drive.google.com/file/d/181ZLqbQ1oLn72g--1Dfp4H08hHyRK0lQ/view?usp=sharing
 
+## Credits
+
+The BPS Sensitivity Analysis Tool (SIMOD model discovery, sampling & simulation
+pipeline, and Sobol/Morris sensitivity analysis) was originally developed by
+[Ugur Eksi](https://gitlab.com/ugureksimetu/bps_sensitivity_analysis).
+
+The **SA Chat Assistant** (`chat_service/`, `frontend/src/ChatWidget.jsx`) is a
+Bachelor's thesis extension at TUM, "Evaluating and Explaining Sensitivity
+Analysis Results for BPS Parameters" (RQ3: whether LLM-generated explanations
+improve understandability of SA results).
+
 ## Installation
 
 There are two ways to install and run the BPS Sensitivity Analysis Tool: using Docker (recommended) or local installation.
@@ -11,6 +22,9 @@ There are two ways to install and run the BPS Sensitivity Analysis Tool: using D
 
 #### Option 1A: Using Pre-built Docker Images
 
+⚠️ These pre-built images are the original tool only and do **not** include
+the SA Chat Assistant feature. To get the chat widget, use Option 1B below.
+
 ##### Prerequisites
 - Docker Desktop installed on your system
 
@@ -18,7 +32,7 @@ There are two ways to install and run the BPS Sensitivity Analysis Tool: using D
 
 1. Clone the repository and checkout the final branch:
    ```bash
-   git clone -b final https://gitlab.com/ugureksimetu/bps_sensitivity_analysis bps_sensitivity_analysis_tool_final
+   git clone -b final https://gitlab.com/suedaozkaya/bps_sensitivity_analysis bps_sensitivity_analysis_tool_final
    cd bps_sensitivity_analysis_tool_final
    ```
 
@@ -54,7 +68,7 @@ There are two ways to install and run the BPS Sensitivity Analysis Tool: using D
 
 1. Clone the repository and checkout the final branch:
    ```bash
-   git clone -b final https://gitlab.com/ugureksimetu/bps_sensitivity_analysis bps_sensitivity_analysis_tool_final
+   git clone -b final https://gitlab.com/suedaozkaya/bps_sensitivity_analysis bps_sensitivity_analysis_tool_final
    cd bps_sensitivity_analysis_tool_final
    ```
 
@@ -63,15 +77,54 @@ There are two ways to install and run the BPS Sensitivity Analysis Tool: using D
    cd docker_build
    ```
 
-3. Build and start the containers:
+3. **Add your OpenAI API key** (needed for the SA Chat Assistant feature —
+   see [SA Chat Assistant Setup](#sa-chat-assistant-setup) below for why):
+   ```bash
+   cp chat.env.example chat.env
+   ```
+   Then open `chat.env` and replace the placeholder with a real key:
+   ```
+   OPENAI_API_KEY=sk-...
+   ```
+   ⚠️ If you skip this step, the rest of the tool (SIMOD, simulation,
+   sensitivity analysis) still works fine — only the chat widget on the
+   Sensitivity Analysis tab will show an error when you try to use it.
+
+4. Build and start the containers:
    ```bash
    docker compose -f docker-compose.yml --env-file .env up -d --build
    ```
+   This builds three services: `backend`, `chat` (SA Chat Assistant), and
+   `frontend`.
 
-4. Access the application:
+5. Access the application:
    - Frontend: http://localhost:5173
    - Backend API: http://localhost:5000
+   - SA Chat Assistant API: http://localhost:5001
    - Output files will be stored in `docker_build/output/`
+
+##### SA Chat Assistant Setup
+
+The chat widget on the Sensitivity Analysis tab is powered by a small FastAPI
+service (`chat_service/`) that calls the OpenAI API to explain the results.
+It needs an OpenAI API key to work.
+
+The key is **not** included in this repository (API keys should never be
+committed to git, public or private). Instead:
+
+- `docker_build/chat.env.example` is a template committed to the repo —
+  it only shows which variable is needed, with a placeholder value.
+- `docker_build/chat.env` is where your **real** key goes. This file is
+  listed in `.gitignore`, so it stays on your machine only and is never
+  pushed.
+
+To set it up (if you didn't already do this in step 3 above):
+```bash
+cd docker_build
+cp chat.env.example chat.env
+# now edit chat.env and put your real key in it
+docker compose up -d chat
+```
 
 ##### Publishing Docker Images (Optional)
 
@@ -465,6 +518,16 @@ The BPS Sensitivity Analysis Tool follows a client-server architecture with a Re
 3. **`POST /sensitivity-analysis`** - Sensitivity analysis execution
    - Accepts: KPI selection + simulation folder reference
    - Returns: Sensitivity indices (Sobol or Morris)
+
+#### SA Chat Assistant (FastAPI)
+- **Location**: `chat_service/`
+- **Main Entry**: [main.py](chat_service/main.py) - standalone FastAPI service, separate
+  from the Flask backend, calling the OpenAI API (GPT-4o)
+- **`POST /chat`** - Accepts the SA result JSON already rendered on the Sensitivity
+  Analysis tab (`sa_results`) plus the running conversation (`messages`), and returns
+  a plain-language explanation grounded in that run's actual rankings.
+- Rendered in the frontend by [ChatWidget.jsx](frontend/src/ChatWidget.jsx), a floating
+  button shown only on the Sensitivity Analysis tab once results exist.
 
 ### Data Flow
 

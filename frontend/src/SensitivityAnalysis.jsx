@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Visualization from "./Visualization";
+import ChatWidget from "./ChatWidget";
 const API_BASE = import.meta.env.VITE_API_BASE_URL;
 
 /**
@@ -245,6 +246,9 @@ export default function SensitivityAnalysis({ setIsRunning }) {
           </div>
         </>
       )}
+
+      {/* chat button only shows up once there is a result to explain */}
+      {result && <ChatWidget saResults={result} />}
     </div>
   );
 }
