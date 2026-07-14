@@ -53,3 +53,10 @@ uvicorn main:app --reload --port 5001
 
 Needs `OPENAI_API_KEY` as an environment variable. Through Docker Compose
 this comes from `docker_build/chat.env`.
+
+## Screenshots
+
+The chat panel next to the Sensitivity Analysis charts:
+
+![SA Assistant opening summary](screenshots/chatbot-ref-1.png)
+![SA Assistant follow-up answer](screenshots/chatbot-ref-2.png)
