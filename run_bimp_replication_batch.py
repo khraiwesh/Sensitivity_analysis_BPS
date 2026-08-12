@@ -63,7 +63,10 @@ import requests
 
 REPO_ROOT = Path(__file__).resolve().parent
 
-DEFAULT_SETTINGS_XLSX = r"C:\Users\Samira\Desktop\Sensitivity analysis results\BIMP_replication_settings_500_1000.xlsx"
+# Repo-bundled copy by default (works on any OS after cloning); override with
+# --settings-xlsx / --base-output if you keep results elsewhere (e.g. the
+# original Windows machine's Desktop results folder).
+DEFAULT_SETTINGS_XLSX = str(REPO_ROOT / "BIMP_replication_settings_500_1000.xlsx")
 DEFAULT_BASE_OUTPUT = r"C:\Users\Samira\Desktop\Sensitivity analysis results"
 DEFAULT_LOG_XLSX = str(Path(DEFAULT_BASE_OUTPUT) / "BIMP_replication_batch_log.xlsx")
 DEFAULT_BACKEND_URL = "http://localhost:5000"

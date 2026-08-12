@@ -12,12 +12,16 @@ Reference: https://github.com/AutomatedProcessImprovement/Prosimos
 
 from src.simulation_pipeline.simulation.base_simulator import BaseSimulator
 from typing import Dict, Any
+from pathlib import Path
 import subprocess
 import os
 import re
 import csv
 import statistics
 from datetime import datetime
+
+# Repo-bundled copy, present after cloning on any OS.
+_REPO_BIMP_JAR = Path(__file__).resolve().parents[4] / "backend" / "bimp_engine" / "qbp-simulator-engine.jar"
 
 # BIMP/QBP engine hard-codes a maximum simulated cycle time of 1095 days
 # (3 years) per case. When the sampled scenario's queue backlog projects a
@@ -77,9 +81,9 @@ def _extract_bimp_error(stdout: str, stderr: str) -> str:
 class BimpSimulator(BaseSimulator):
     """Adapter for the BIMP/QBP BPMN process simulator (JAR-based)."""
 
-    # BIMP/QBP simulator engine JAR location. Override via BIMP_JAR_PATH env
-    # var (e.g. on Linux/Ubuntu) since the default is a Windows-only path.
-    BIMP_JAR = os.environ.get("BIMP_JAR_PATH", r"C:\Users\Samira\Downloads\bimp\qbp-simulator-engine.jar")
+    # BIMP/QBP simulator engine JAR location: repo-bundled copy by default
+    # (works on any OS after cloning), overridable via BIMP_JAR_PATH env var.
+    BIMP_JAR = os.environ.get("BIMP_JAR_PATH", str(_REPO_BIMP_JAR))
 
     def __init__(self):
         """Initialize the BIMP simulator."""
