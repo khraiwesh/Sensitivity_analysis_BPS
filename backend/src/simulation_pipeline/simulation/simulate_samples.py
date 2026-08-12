@@ -1,5 +1,8 @@
-from prosimos.simulation_engine import run_simulation as _simulate_samples
 from src.simulation_pipeline.convert_samples.write_converted_samples import joblib_tqdm
+from src.simulation_pipeline.simulation.base_simulator import BaseSimulator
+from src.simulation_pipeline.simulation.prosimos_simulator import ProsimosSimulator
+from src.simulation_pipeline.simulation.scylla_simulator import ScyllaSimulator
+from src.simulation_pipeline.simulation.bimp_simulator import BimpSimulator
 from typing import Dict, Any, Iterable, List
 from joblib import Parallel, delayed
 from pathlib import Path
@@ -29,10 +32,11 @@ def simulate_samples(
     seed: int | None = None,
     start_iso="2023-01-01T00:00:00+02:00",
     disk_format="parquet",  # or "csv"
+    simulator: str = "prosimos",  # "prosimos", "scylla", or "bimp"
 
 ):
     """
-    Run Prosimos simulations for all sampled JSON chunks and prepare
+    Run simulations (Prosimos, Scylla, or BIMP) for all sampled JSON chunks and prepare
     inputs for sensitivity analysis.
 
     The function:
@@ -57,7 +61,7 @@ def simulate_samples(
     problem : dict
         SALib-style problem definition with at least "num_vars" and "names".
     bpmn_path : str
-        Path to the BPMN model used in Prosimos simulations.
+        Path to the BPMN model used in simulations.
     cases_list : list[int]
         List of total case counts to simulate (e.g. [100, 500, 1000]).
     replication_runs : int
@@ -75,9 +79,11 @@ def simulate_samples(
     seed : int | None, optional
         Random seed used during sampling (stored in SA config for Morris).
     start_iso : str, optional
-        ISO timestamp from which Prosimos starts case arrivals.
+        ISO timestamp from which simulations start case arrivals.
     disk_format : str, optional
         File format for KPI chunks, "parquet" (default) or "csv".
+    simulator : str, optional
+        Which simulator to use: "prosimos" (default), "scylla", or "bimp".
 
     Returns
     -------
@@ -86,15 +92,45 @@ def simulate_samples(
         `simulation_results_folder`.
     """
 
+    # --- 0) Select simulator ---
+    if simulator.lower() == "prosimos":
+        sim = ProsimosSimulator()
+    elif simulator.lower() == "scylla":
+        sim = ScyllaSimulator()
+    elif simulator.lower() == "bimp":
+        sim = BimpSimulator()
+    else:
+        raise ValueError(f"Unknown simulator: {simulator}. Use 'prosimos', 'scylla', or 'bimp'.")
+    
+    print(f"Using simulator: {sim.name}\n")
+
     # --- 1) Find chunk JSON files ---
     input_folder = os.path.join(simulation_results_folder, "samples")
 
     chunk_files = sorted(glob.glob(os.path.join(input_folder, "*.json")))
     if not chunk_files:
-        raise FileNotFoundError("❌ No chunk files found in the expected samples folder.")
+        raise FileNotFoundError("[ERROR] No chunk files found in the expected samples folder.")
 
     print(f"Found {len(chunk_files)} chunks.\n")
-    print("First/last:", chunk_files[0], "…", chunk_files[-1], "\n")
+    print("First/last:", chunk_files[0], "...", chunk_files[-1], "\n")
+
+    # --- 1b) Determine the total number of intended samples from chunk filenames ---
+    # Chunk files are named "samples_{sobol|morris}_<lo>_<hi>.json" where <lo>/<hi>
+    # are the *global* 0-based sample indices contained in that chunk. The overall
+    # intended sample count is therefore (max hi across all chunks) + 1. This is
+    # recorded independently of what actually completed, so the sensitivity-analysis
+    # step can later detect missing samples instead of silently producing null results.
+    chunk_range_pattern = re.compile(r"_(\d+)_(\d+)\.json$")
+    max_hi = -1
+    for cf in chunk_files:
+        m = chunk_range_pattern.search(os.path.basename(cf))
+        if not m:
+            raise RuntimeError(f"Could not parse sample index range from chunk filename: {cf}")
+        hi = int(m.group(2))
+        if hi > max_hi:
+            max_hi = hi
+    expected_total_samples = max_hi + 1
+    print(f"Expected total intended samples (from chunk filenames): {expected_total_samples}\n")
 
     # --- 2) Resolve paths for BPMN + OUT_DIR ---
     output_folder = os.path.join(simulation_results_folder, "simulation_results")
@@ -122,6 +158,7 @@ def simulate_samples(
             chunk_files=chunk_files,
             replication_runs=replication_runs,
             disk_format=disk_format,
+            simulator=sim,
         )
 
     # --- 5) Merge and average out KPIs to single files and save to sensitivity analysis folder ---
@@ -159,6 +196,7 @@ def simulate_samples(
             "num_levels": None,
             "seed": seed,
             "conf_level": None,
+            "expected_total_samples": expected_total_samples,
         }
     else:
         sa_config = {
@@ -171,6 +209,7 @@ def simulate_samples(
             "num_levels": num_levels,
             "seed": seed,
             "conf_level": 0.95,
+            "expected_total_samples": expected_total_samples,
         }
 
     # Save dictionary
@@ -190,6 +229,7 @@ def simulate_all_samples(
     chunk_files: Iterable[str | Path],
     replication_runs: int,
     disk_format: str = "parquet",
+    simulator: BaseSimulator = None,
 ) -> None:
     """
     Simulate all sample-chunk JSON files for a given case volume and
@@ -207,7 +247,7 @@ def simulate_all_samples(
     Parameters
     ----------
     total_cases : int
-        Number of cases to simulate in each Prosimos run.
+        Number of cases to simulate in each run.
     bpmn_path : str | Path
         Path to the BPMN model.
     start_iso : str
@@ -222,6 +262,8 @@ def simulate_all_samples(
         Number of replication runs (run_1, run_2, ...).
     disk_format : str, optional
         Output format for KPI chunks, "parquet" (default) or "csv".
+    simulator : BaseSimulator, optional
+        Simulator instance to use. If None, defaults to Prosimos.
 
     Returns
     -------
@@ -254,9 +296,9 @@ def simulate_all_samples(
             sample_ids = sorted(all_samples.keys(), key=lambda x: int(x))
 
             print(
-                f"▶️ Running chunk {i}/{len(chunk_files)} — "
-                f"{chunk_file} ({len(sample_ids)} samples) — "
-                f"TOTAL_CASES={total_cases} — RUN={run_idx}"
+                f"[CHUNK {i}/{len(chunk_files)}] "
+                f"{chunk_file} ({len(sample_ids)} samples) "
+                f"TOTAL_CASES={total_cases} RUN={run_idx}"
             )
 
             # Per-chunk progress bar
@@ -281,6 +323,7 @@ def simulate_all_samples(
                         bpmn_path=bpmn_path,
                         total_cases=total_cases,
                         start_iso=start_iso,
+                        simulator=simulator,
                     )
                     for sample_id in sample_ids
                 )
@@ -291,6 +334,12 @@ def simulate_all_samples(
                 for o in outs
                 if o["error"]
             ]
+
+            # Log simulation errors
+            if err_rows:
+                print(f"[WARNING] SIMULATION ERRORS in chunk {i}: {len(err_rows)} failed simulations")
+                for err in err_rows[:3]:  # Print first 3 errors
+                    print(f"  Sample {err['sample_id']}: {err['error'][:200]}")
 
             proc_rows = [r for o in outs for r in o["process_rows"]]
             task_rows = [r for o in outs for r in o["task_rows"]]
@@ -305,22 +354,23 @@ def simulate_all_samples(
 
             # write to disk for this run & chunk
             write_dataframe_chunk(df_proc, "process", i, results_dir, disk_format=disk_format)
-            # Commenting out tasks, resources, cases, errors to reduce disk usage
+            # Commenting out tasks, resources, cases to reduce disk usage
             # write_dataframe_chunk(df_task, "tasks", i, results_dir, disk_format=disk_format)
             # write_dataframe_chunk(df_res, "resources", i, results_dir, disk_format=disk_format)
             # write_dataframe_chunk(df_case, "cases", i, results_dir, disk_format=disk_format)
-            # if not df_err.empty:
-            #    write_dataframe_chunk(df_err, "errors", i, results_dir, disk_format=disk_format)
+            # Errors are always persisted so failed samples are diagnosable after the run.
+            if not df_err.empty:
+                write_dataframe_chunk(df_err, "errors", i, results_dir, disk_format=disk_format)
 
             total_proc += len(df_proc)
             total_task += len(df_task)
             total_res += len(df_res)
             total_case += len(df_case)
 
-            print(f"✅ Finished chunk {i}/{len(chunk_files)} → [{results_dir.name}]")
+            print(f"[OK] Finished chunk {i}/{len(chunk_files)} [{results_dir.name}]")
             print(
                 f" process_chunk_{i:05d}.{disk_format}: +{len(df_proc)} rows\n"
-                f" Totals so far → process:{total_proc:,} "
+                f" Totals so far -> process:{total_proc:,} "
                 f"tasks:{total_task:,} resources:{total_res:,} cases:{total_case:,}\n"
             )
 
@@ -342,7 +392,7 @@ def simulate_all_samples(
 
         total_time = time.perf_counter() - start_time
         print(
-            f"⏱ TOTAL_CASES={total_cases} RUN={run_idx} "
+            f"[TIME] TOTAL_CASES={total_cases} RUN={run_idx} "
             f"finished in {total_time/60:.2f} min ({total_time:.1f} s)\n"
         )
         print(f"All chunks written to: {results_dir}\n")
@@ -357,13 +407,13 @@ def simulate_sample(
     bpmn_path: str | Path,
     total_cases: int,
     start_iso: str,
+    simulator: BaseSimulator = None,
 ) -> Dict[str, Any]:
     """
-    Simulate a single sampled configuration with Prosimos and return
-    all collected KPI rows.
+    Simulate a single sampled configuration and return all collected KPI rows.
 
     The function writes `sample_data` to a temporary JSON file, runs
-    `_simulate_samples`, then reshapes the resulting KPIs into row lists
+    the simulator, then reshapes the resulting KPIs into row lists
     for process, tasks, resources and cases. Any exception is caught and
     returned via the "error" field.
 
@@ -379,6 +429,8 @@ def simulate_sample(
         Number of cases to simulate.
     start_iso : str
         ISO timestamp at which the simulation starts.
+    simulator : BaseSimulator, optional
+        Simulator instance to use. If None, defaults to Prosimos.
 
     Returns
     -------
@@ -395,6 +447,10 @@ def simulate_sample(
         contains the exception message.
     """
 
+    # Default to Prosimos if no simulator provided
+    if simulator is None:
+        simulator = ProsimosSimulator()
+
     tmp_path = None
 
     try:
@@ -405,134 +461,30 @@ def simulate_sample(
             json.dump(sample_data, tmp, ensure_ascii=False, indent=2)
             tmp_path = Path(tmp.name)
 
-        res = _simulate_samples(
+        # Run simulation using the provided simulator
+        sim_result = simulator.simulate(
             bpmn_path=str(bpmn_path),
             json_path=str(tmp_path),
             total_cases=total_cases,
             starting_at=start_iso,
-            stat_out_path=None,
-            log_out_path=None,
         )
 
-        # Basic shape check
-        if not (
-            isinstance(res, tuple)
-            and len(res) == 2
-            and isinstance(res[0], (list, tuple))
-            and len(res[0]) >= 5
-        ):
-            raise RuntimeError(
-                f"Unexpected return shape from _simulate_samples for sample {sample_id}"
-            )
+        # Check for simulation errors
+        if sim_result.get("error"):
+            return {
+                "sample_id": sample_id,
+                "process_rows": [],
+                "task_rows": [],
+                "resource_rows": [],
+                "case_rows": [],
+                "error": sim_result["error"],
+            }
 
-        process_kpi, task_kpi, resource_kpi, started, ended = res[0][:5]
-        log_info = res[1]
-
-        bpmn_graph = getattr(getattr(log_info, "sim_setup", None), "bpmn_graph", None)
-        element_info = getattr(bpmn_graph, "element_info", {}) if bpmn_graph else {}
-
-        # ---------- process-level rows ----------
-        proc_rows = [
-            {"sample_id": sample_id, "metric": "cycle_time",           **kpi_to_dict(process_kpi.cycle_time)},
-            {"sample_id": sample_id, "metric": "processing_time",      **kpi_to_dict(process_kpi.processing_time)},
-            {"sample_id": sample_id, "metric": "waiting_time",         **kpi_to_dict(process_kpi.waiting_time)},
-            {"sample_id": sample_id, "metric": "idle_cycle_time",      **kpi_to_dict(process_kpi.idle_cycle_time)},
-            {"sample_id": sample_id, "metric": "idle_processing_time", **kpi_to_dict(process_kpi.idle_processing_time)},
-            {"sample_id": sample_id, "metric": "idle_time",            **kpi_to_dict(process_kpi.idle_time)},
-        ]
-
-        # ---------- task-level rows ----------
-        task_rows: List[Dict[str, Any]] = []
-        for task_id, kmap in task_kpi.items():
-            task_name = None
-            if element_info and task_id in element_info:
-                try:
-                    task_name = element_info[task_id].name
-                except Exception:
-                    task_name = None
-
-            task_rows.append(
-                {
-                    "sample_id": sample_id,
-                    "task_id": task_id,
-                    "task_name": task_name,
-                    "count": getattr(getattr(kmap, "cycle_time", None), "count", None),
-
-                    "duration_min":   getattr(getattr(kmap, "duration", None), "min", None),
-                    "duration_max":   getattr(getattr(kmap, "duration", None), "max", None),
-                    "duration_avg":   getattr(getattr(kmap, "duration", None), "avg", None),
-                    "duration_total": getattr(getattr(kmap, "duration", None), "total", None),
-
-                    "waiting_min":    getattr(getattr(kmap, "waiting_time", None), "min", None),
-                    "waiting_max":    getattr(getattr(kmap, "waiting_time", None), "max", None),
-                    "waiting_avg":    getattr(getattr(kmap, "waiting_time", None), "avg", None),
-                    "waiting_total":  getattr(getattr(kmap, "waiting_time", None), "total", None),
-
-                    "processing_min":   getattr(getattr(kmap, "processing_time", None), "min", None),
-                    "processing_max":   getattr(getattr(kmap, "processing_time", None), "max", None),
-                    "processing_avg":   getattr(getattr(kmap, "processing_time", None), "avg", None),
-                    "processing_total": getattr(getattr(kmap, "processing_time", None), "total", None),
-
-                    "cycle_min":      getattr(getattr(kmap, "cycle_time", None), "min", None),
-                    "cycle_max":      getattr(getattr(kmap, "cycle_time", None), "max", None),
-                    "cycle_avg":      getattr(getattr(kmap, "cycle_time", None), "avg", None),
-                    "cycle_total":    getattr(getattr(kmap, "cycle_time", None), "total", None),
-
-                    "idle_min":       getattr(getattr(kmap, "idle_time", None), "min", None),
-                    "idle_max":       getattr(getattr(kmap, "idle_time", None), "max", None),
-                    "idle_avg":       getattr(getattr(kmap, "idle_time", None), "avg", None),
-                    "idle_total":     getattr(getattr(kmap, "idle_time", None), "total", None),
-
-                    "idle_cycle_min":    getattr(getattr(kmap, "idle_cycle_time", None), "min", None),
-                    "idle_cycle_max":    getattr(getattr(kmap, "idle_cycle_time", None), "max", None),
-                    "idle_cycle_avg":    getattr(getattr(kmap, "idle_cycle_time", None), "avg", None),
-                    "idle_cycle_total":  getattr(getattr(kmap, "idle_cycle_time", None), "total", None),
-
-                    "idle_proc_min":     getattr(getattr(kmap, "idle_processing_time", None), "min", None),
-                    "idle_proc_max":     getattr(getattr(kmap, "idle_processing_time", None), "max", None),
-                    "idle_proc_avg":     getattr(getattr(kmap, "idle_processing_time", None), "avg", None),
-                    "idle_proc_total":   getattr(getattr(kmap, "idle_processing_time", None), "total", None),
-
-                    "cost_min":       getattr(getattr(kmap, "cost", None), "min", None),
-                    "cost_max":       getattr(getattr(kmap, "cost", None), "max", None),
-                    "cost_avg":       getattr(getattr(kmap, "cost", None), "avg", None),
-                    "cost_total":     getattr(getattr(kmap, "cost", None), "total", None),
-                }
-            )
-
-        # ---------- resource-level rows ----------
-        resource_rows: List[Dict[str, Any]] = []
-        for rid, rinfo in resource_kpi.items():
-            resource_rows.append(
-                {
-                    "sample_id": sample_id,
-                    "resource_id": rid,
-                    "resource_name": getattr(
-                        getattr(rinfo, "r_profile", None), "resource_name", None
-                    ),
-                    "tasks_allocated": getattr(rinfo, "task_allocated", None),
-                    "worked_time_s": getattr(rinfo, "worked_time", None),
-                    "available_time_s": getattr(rinfo, "available_time", None),
-                    "utilization": getattr(rinfo, "utilization", None),
-                }
-            )
-
-        # ---------- case rows ----------
-        case_rows: List[Dict[str, Any]] = []
-        for tr in getattr(log_info, "trace_list", []):
-            try:
-                dur_s = (tr.completed_at - tr.started_at).total_seconds()
-            except Exception:
-                dur_s = None
-            case_rows.append(
-                {
-                    "sample_id": sample_id,
-                    "case_id": getattr(tr, "p_case", None),
-                    "started_at": getattr(tr, "started_at", None),
-                    "completed_at": getattr(tr, "completed_at", None),
-                    "cycle_time_s": dur_s,
-                }
-            )
+        # Add sample_id to all rows
+        proc_rows = [{"sample_id": sample_id, **r} for r in sim_result["process_rows"]]
+        task_rows = [{"sample_id": sample_id, **r} for r in sim_result["task_rows"]]
+        resource_rows = [{"sample_id": sample_id, **r} for r in sim_result["resource_rows"]]
+        case_rows = [{"sample_id": sample_id, **r} for r in sim_result["case_rows"]]
 
         return {
             "sample_id": sample_id,
@@ -544,13 +496,14 @@ def simulate_sample(
         }
 
     except Exception as e:
+        import traceback
         return {
             "sample_id": sample_id,
             "process_rows": [],
             "task_rows": [],
             "resource_rows": [],
             "case_rows": [],
-            "error": str(e),
+            "error": f"{str(e)}\n{traceback.format_exc()}",
         }
     finally:
         if tmp_path is not None:
@@ -626,36 +579,6 @@ def write_dataframe_chunk(
     return None
 
 
-def kpi_to_dict(kpi) -> dict:
-    """
-    Convert a KPI-like object into a plain dictionary.
-
-    The function safely reads the usual KPI attributes using
-    `getattr`, returning None when an attribute is missing.
-
-    Parameters
-    ----------
-    kpi : object
-        Object that may expose attributes: min, max, avg, total, count.
-
-    Returns
-    -------
-    dict
-        {
-            "min":   kpi.min   or None,
-            "max":   kpi.max   or None,
-            "avg":   kpi.avg   or None,
-            "total": kpi.total or None,
-            "count": kpi.count or None,
-        }
-    """
-    return {
-        "min": getattr(kpi, "min", None),
-        "max": getattr(kpi, "max", None),
-        "avg": getattr(kpi, "avg", None),
-        "total": getattr(kpi, "total", None),
-        "count": getattr(kpi, "count", None),
-    }
 
 
 def merge_parquet_chunks(is_sobol: bool, cases_list: list[int], read_dir: str | Path, write_dir: str | Path) -> None:
@@ -734,10 +657,10 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int], read_dir: str | 
     for cases in cases_list:
         read_folder = read_dir / f"sim_results_{cases}_cases"
         if not read_folder.exists():
-            print(f"⚠️ Missing case folder: {read_folder}\n")
+            print(f"[WARNING] Missing case folder: {read_folder}\n")
             continue
 
-        print(f"📂 Merging runs for {read_folder}\n")
+        print(f"[INFO] Merging runs for {read_folder}\n")
 
         # run_avg folder handling
         write_folder = write_dir / f"run_avg_{cases}_cases"
@@ -751,7 +674,7 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int], read_dir: str | 
             key=lambda d: int(d.name.split("_")[1]),
         )
         if not run_dirs:
-            print(f"⚠️ No run_* read_folders found in {read_folder}\n")
+            print(f"[WARNING] No run_* read_folders found in {read_folder}\n")
             continue
 
         all_proc, all_tasks, all_res, all_cases = [], [], [], []
@@ -782,7 +705,7 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int], read_dir: str | 
                 all_cases.append(cas)
 
         if not any([all_proc, all_tasks, all_res, all_cases]):
-            print(f"⚠️ No data found in runs for {read_folder}\n")
+            print(f"[WARNING] No data found in runs for {read_folder}\n")
             continue
 
         process_df = pd.concat(all_proc, ignore_index=True) if all_proc else pd.DataFrame()
@@ -801,7 +724,7 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int], read_dir: str | 
                     .mean()
                 )
             else:
-                print(f"⚠️ cases_df missing required columns in {read_folder}, skipping cases_kpis\n")
+                print(f"[WARNING] cases_df missing required columns in {read_folder}, skipping cases_kpis\n")
                 cases_kpis = pd.DataFrame()
         else:
             cases_kpis = pd.DataFrame()
@@ -817,7 +740,7 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int], read_dir: str | 
                     .mean()
                 )
             else:
-                print(f"⚠️ process_df missing required columns in {read_folder}, skipping process_kpis\n")
+                print(f"[WARNING] process_df missing required columns in {read_folder}, skipping process_kpis\n")
                 process_kpis = pd.DataFrame()
         else:
             process_kpis = pd.DataFrame()
@@ -833,7 +756,7 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int], read_dir: str | 
                     .mean()
                 )
             else:
-                print(f"⚠️ resources_df missing required columns in {read_folder}, skipping resources_kpis\n")
+                print(f"[WARNING] resources_df missing required columns in {read_folder}, skipping resources_kpis\n")
                 resources_kpis = pd.DataFrame()
         else:
             resources_kpis = pd.DataFrame()
@@ -861,7 +784,7 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int], read_dir: str | 
                     .mean()
                 )
             else:
-                print(f"⚠️ tasks_df missing required columns in {read_folder}, skipping tasks_kpis\n")
+                print(f"[WARNING] tasks_df missing required columns in {read_folder}, skipping tasks_kpis\n")
                 tasks_kpis = pd.DataFrame()
         else:
             tasks_kpis = pd.DataFrame()
@@ -879,7 +802,7 @@ def merge_parquet_chunks(is_sobol: bool, cases_list: list[int], read_dir: str | 
             tasks_kpis.to_parquet(write_folder / f"tasks_kpis_{cases}_cases.parquet", index=False)
 
         print(
-            f"✅ Averaged KPIs for {cases} cases → {write_folder} "
+            f"[OK] Averaged KPIs for {cases} cases -> {write_folder} "
             f"(cases:{len(cases_kpis)}, process:{len(process_kpis)}, "
             f"resources:{len(resources_kpis)}, tasks:{len(tasks_kpis)})\n"
         )

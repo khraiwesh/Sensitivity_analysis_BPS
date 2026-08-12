@@ -40,6 +40,7 @@ def run_simulation_pipeline(
     cases_list: list[int],
     simulation_results_folder: str,
     seed: int | None = None,
+    simulator: str = "prosimos",  # "prosimos", "scylla", or "bimp"
 ) -> Dict[str, Any]:
     """
     Orchestrate sampling, parameter conversion, JSON generation, and process simulation.
@@ -56,15 +57,15 @@ def run_simulation_pipeline(
          `problem` definition and sample matrix.
       6. Converts sampled uniforms into domain-specific values (probabilities,
          distributions, calendars, counts).
-      7. Writes all sampled configurations to chunked JSON files for Prosimos.
-      8. Runs the replication process simulation and the base Prosimos
-         simulation on the original BPMN/JSON.
+      7. Writes all sampled configurations to chunked JSON files for simulation.
+      8. Runs the simulation (Prosimos, Scylla, or BIMP) on the sampled configurations
+         and the base BPMN/JSON.
       9. Returns a small summary dict containing the maximum cycle time.
 
     Parameters
     ----------
     bpmn_path : str
-        Path to the BPMN model file used by Prosimos.
+        Path to the BPMN model file used by the simulator.
     json_path : str
         Path to the base JSON configuration file for the process.
     is_sobol : bool
@@ -96,8 +97,7 @@ def run_simulation_pipeline(
         Number of levels for Morris sampling (e.g. 4, 6, 8). May also be
         passed on to downstream SA routines.
     replication_runs : int
-        Number of replication runs per configuration in the Prosimos
-        simulation.
+        Number of replication runs per configuration in the simulation.
     cases_list : list[int]
         List of case counts to simulate (e.g. [100, 500, 1000]) for the
         SA simulation part.
@@ -108,6 +108,8 @@ def run_simulation_pipeline(
     seed : int or None, optional
         Random seed used throughout sampling and peeling logic to make
         results reproducible.
+    simulator : str, optional
+        Which simulator to use: "prosimos" (default), "scylla", or "bimp".
 
     Returns
     -------
@@ -122,13 +124,8 @@ def run_simulation_pipeline(
     """
 
     # --- Ensure results folder is unique and create it ---
-    if os.path.exists(simulation_results_folder):
-        # This will be caught in Flask and returned as {"error": "..."}
-        raise ValueError(
-            f"Results folder '{simulation_results_folder}' already exists. "
-            "Please choose a different name."
-        )
-    os.makedirs(simulation_results_folder, exist_ok=False)
+    # Create the results folder (with exist_ok=True to allow creation)
+    os.makedirs(simulation_results_folder, exist_ok=True)
 
     def _safe(x):
         """Make values JSON serializable."""
@@ -300,6 +297,7 @@ def run_simulation_pipeline(
         num_levels=num_levels,
         calc_second_order=calc_second_order,
         seed=seed,
+        simulator=simulator,
     )
 
     return (

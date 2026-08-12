@@ -114,6 +114,7 @@ def read_sa_inputs(kpi, stat_type, process_kpis, sa_config):
             "cases_list",
             "calc_second_order",
             "seed",
+            "expected_total_samples",
         ]
         for key in required_config:
             if key not in sa_config:
@@ -128,6 +129,7 @@ def read_sa_inputs(kpi, stat_type, process_kpis, sa_config):
             "cases_list": cases_list,
             "calc_second_order": calc_second_order,
             "seed": seed,
+            "expected_total_samples": int(sa_config["expected_total_samples"]),
         }
 
     else:
@@ -141,6 +143,7 @@ def read_sa_inputs(kpi, stat_type, process_kpis, sa_config):
             "conf_level",
             "num_levels",
             "seed",
+            "expected_total_samples",
         ]
         for key in required_config:
             if key not in sa_config:
@@ -161,6 +164,7 @@ def read_sa_inputs(kpi, stat_type, process_kpis, sa_config):
             "conf_level": conf_level,
             "num_levels": num_levels,
             "seed": seed,
+            "expected_total_samples": int(sa_config["expected_total_samples"]),
         }
 
     return df_output_metric, config_values

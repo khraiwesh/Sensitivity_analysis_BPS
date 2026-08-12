@@ -6,7 +6,7 @@ services:
     build:
       context: ..
       dockerfile: docker_build/Dockerfile.backend
-    container_name: BPS_Sensitivity_Analysis_backend_final
+    container_name: BPS_Sensitivity_Analysis_backend_final_V2
     ports:
       - "5000:5000"
     environment:
@@ -40,7 +40,7 @@ services:
         # baked into frontend at build time
         VITE_API_BASE_URL: ${VITE_API_BASE_URL}
         VITE_CHAT_API_BASE_URL: ${VITE_CHAT_API_BASE_URL}
-    container_name: BPS_Sensitivity_Analysis_frontend_final
+    container_name: BPS_Sensitivity_Analysis_frontend_final_V2
     ports:
       - "5173:80"
     depends_on:

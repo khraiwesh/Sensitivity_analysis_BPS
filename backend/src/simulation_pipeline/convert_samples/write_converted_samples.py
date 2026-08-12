@@ -215,9 +215,9 @@ def write_all_samples_to_json_files(
         global_pbar.update(1)
 
     global_pbar.close()
-    print(f"✅ Wrote {len(files_written)} JSON files.")
+    print(f"[OK] Wrote {len(files_written)} JSON files.")
     if files_written:
-        print("First/last files:", files_written[0], "…", files_written[-1])
+        print("First/last files:", files_written[0], "...", files_written[-1])
 
 
 @contextmanager

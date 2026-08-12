@@ -9,6 +9,18 @@ import sys
 import os
 import re
 
+# On Windows, stdout/stderr redirected to a file (e.g. flask_log.txt) default to
+# the system codepage (cp1252), which cannot encode tqdm progress-bar glyphs or
+# emoji used in log messages elsewhere in the pipeline. That raises
+# UnicodeEncodeError mid-simulation and kills the whole /simulate request.
+# Force UTF-8 with a safe fallback so logging never crashes the pipeline, and
+# propagate it via env var so joblib/loky worker subprocesses inherit it too.
+os.environ.setdefault("PYTHONIOENCODING", "utf-8")
+for _stream_name in ("stdout", "stderr"):
+    _stream = getattr(sys, _stream_name, None)
+    if _stream is not None and hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 from src.simulation_pipeline.upload_file_handler import extract_uploaded_files, cleanup_files
 from src.simulation_pipeline.run_simulation_pipeline import run_simulation_pipeline
 from src.sensitivity_analysis.run_sensitivity_analysis import run_sensitivity_analysis
@@ -103,6 +115,8 @@ def simulate():
     simulation_results_folder : str, optional
         Custom folder name under
         "output/simulation_and_sensitivity_analysis_outputs/".
+    simulator : str, optional
+        Which simulator to use: "prosimos" (default), "scylla", or "bimp".
 
     Returns
     -------
@@ -244,29 +258,40 @@ def simulate():
             "simulation_results_folder", ""
         ).strip()
 
-        # Base directory for simulation + sensitivity analysis
-        base_output = os.path.join("output", "simulation_and_sensitivity_analysis_outputs")
+        # Simulator choice: "prosimos" (default), "scylla", or "bimp"
+        simulator = request.form.get("simulator", "prosimos").strip().lower()
+        if simulator not in ["prosimos", "scylla", "bimp"]:
+            raise ValueError(
+                f'Simulator must be "prosimos", "scylla", or "bimp", got "{simulator}".'
+            )
 
-        # If user gives a name, prepend the base path
+        # Base directory for simulation + sensitivity analysis
+        # CUSTOM OUTPUT PATH: C:\Users\Samira\Desktop\Sensitivity analysis results
+        base_output = r"C:\Users\Samira\Desktop\Sensitivity analysis results"
+
+        # Create base output directory if it doesn't exist
+        os.makedirs(base_output, exist_ok=True)
+
+        # If user gives a name, use it as subfolder (tagged with the simulator name
+        # so results from different simulators are never mixed up / overwritten)
+        simulator_tag = simulator.upper()
         if simulation_results_folder:
-            simulation_results_folder = os.path.join(base_output, simulation_results_folder)
+            simulation_results_folder = os.path.join(
+                base_output, f"{simulation_results_folder}_{simulator_tag}"
+            )
         else:
             # Auto-generate if user didn't provide a name
             simulation_results_folder = os.path.join(
                 base_output,
-                f"Simulation and Sensitivity Analysis Results {datetime.now().strftime('%Y%m%d_%H%M%S')}"
+                f"Simulation and Sensitivity Analysis Results {simulator_tag} "
+                f"{datetime.now().strftime('%Y%m%d_%H%M%S')}"
             )
 
-        # Abort if such folder already exists
-        if os.path.exists(simulation_results_folder):
-            return jsonify({
-                "error": (
-                    f'Simulation and sensitivity analysis results folder "{simulation_results_folder}" already exists. '
-                    f'Please choose another name.'
-                )
-            }), 400
+        # DO NOT create the results folder here - run_simulation_pipeline will create it
+        # os.makedirs(simulation_results_folder, exist_ok=True)
 
         # 6) Run simulation (runner extended to accept replication_runs and cases_list)
+        print(f"\n[START] Simulation pipeline for {simulation_results_folder}...")
         result = run_simulation_pipeline(
             bpmn_path=bpmn_path,
             json_path=json_path,
@@ -280,12 +305,93 @@ def simulate():
             replication_runs=replication_runs,
             cases_list=cases_list,
             simulation_results_folder=simulation_results_folder,
+            simulator=simulator,
             **flags,
         )
+        # run_simulation_pipeline returns a plain message string; wrap it in a
+        # dict so later code can attach "sensitivity_analysis_errors" to it.
+        result = {"status": "success", "message": result}
+        print(f"✅ Simulation pipeline result: {result}")
+
+        # Check if simulations actually ran
+        sim_results_path = Path(simulation_results_folder) / "simulation_results"
+        parquet_files = list(sim_results_path.glob("**/process_chunk_*.parquet")) if sim_results_path.exists() else []
+        print(f"📊 Simulation results check: {len(parquet_files)} parquet files found in simulation_results/")
+
+        # 7) Run sensitivity analysis automatically
+        print(f"\n🔬 Running sensitivity analysis for {simulation_results_folder}...")
+        try:
+            # Load sa_config.json
+            sa_config_path = Path(simulation_results_folder) / "sensitivity_analysis_inputs" / "sa_config.json"
+            with open(sa_config_path, "r") as f:
+                sa_config = json.load(f)
+            
+            # Load process_kpis from parquet files (search recursively in subdirectories)
+            kpi_dir = Path(simulation_results_folder) / "sensitivity_analysis_inputs"
+            parquet_files = sorted(kpi_dir.glob("**/process_kpis_*.parquet"))
+            
+            if not parquet_files:
+                print("⚠️ No process_kpis parquet files found. Skipping sensitivity analysis.")
+            else:
+                parquet_files_processed = []
+                for pfile in parquet_files:
+                    df = pd.read_parquet(pfile)
+                    # Extract num_cases from filename (e.g., process_kpis_100_cases.parquet → 100)
+                    match = re.search(r"process_kpis_(\d+)_cases", pfile.stem)
+                    if not match:
+                        raise ValueError(f"Could not extract num_cases from filename: {pfile.name}")
+                    num_cases = int(match.group(1))
+                    df["num_cases"] = num_cases
+                    parquet_files_processed.append(df)
+                
+                process_kpis = pd.concat(parquet_files_processed, ignore_index=True)
+                
+                # Run sensitivity analysis for each KPI (cycle_time, processing_time, etc.)
+                kpis_to_analyze = ["cycle_time", "processing_time", "waiting_time"]
+                stat_types = ["avg", "total", "min", "max"]
+                
+                sensitivity_analysis_errors = []
+                for kpi in kpis_to_analyze:
+                    for stat_type in stat_types:
+                        try:
+                            sa_output_folder = Path(simulation_results_folder) / f"sensitivity_analysis_{kpi}_{stat_type}"
+                            sa_result = run_sensitivity_analysis(
+                                kpi=kpi,
+                                stat_type=stat_type,
+                                process_kpis=process_kpis,
+                                sa_config=sa_config,
+                                output_folder=sa_output_folder,
+                            )
+                            print(f"✅ Sensitivity analysis completed for KPI={kpi}, stat={stat_type}")
+                        except Exception as e:
+                            error_msg = str(e)
+                            print(f"⚠️ Skipped {kpi}/{stat_type}: {error_msg}")
+                            sensitivity_analysis_errors.append({
+                                "kpi": kpi,
+                                "stat_type": stat_type,
+                                "error": error_msg,
+                            })
+
+                if sensitivity_analysis_errors:
+                    result["sensitivity_analysis_errors"] = sensitivity_analysis_errors
+                    print(
+                        f"⚠️ Sensitivity analysis failed for {len(sensitivity_analysis_errors)} "
+                        f"KPI/stat combination(s) - see 'sensitivity_analysis_errors' in the response."
+                    )
+                            
+        except Exception as e:
+            print(f"⚠️ Sensitivity analysis error: {str(e)}")
+            # Don't fail the whole request, just log the warning
+            traceback.print_exc()
 
         return result, 200
 
     except Exception as e:
+        print(f"\n[ERROR] Exception in /simulate endpoint:")
+        print(f"Error type: {type(e).__name__}")
+        print(f"Error message: {str(e)}")
+        print(f"Traceback:")
+        traceback.print_exc()
         return jsonify({
             "error": str(e),
             "error_type": type(e).__name__,

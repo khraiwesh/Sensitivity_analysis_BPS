@@ -133,6 +133,7 @@ def run_sensitivity_analysis(
             calc_second_order=calc_second_order,
             seed=config_values["seed"],
             cases_list=config_values["cases_list"],
+            expected_total_samples=config_values["expected_total_samples"],
         )
 
         sobol_results_first_and_total_order = (
@@ -145,6 +146,12 @@ def run_sensitivity_analysis(
         sobol_first_total_path = output_folder / "sobol_first_and_total_order.json"
         with open(sobol_first_total_path, "w") as f:
             json.dump(_to_serializable(sobol_results_first_and_total_order), f, indent=2)
+        print(f"Sobol first/total order results saved to {sobol_first_total_path}\n")
+
+        # Save Sobol results to EXCEL
+        sobol_first_total_excel_path = output_folder / "sobol_first_and_total_order.xlsx"
+        sobol_results_first_and_total_order.to_excel(sobol_first_total_excel_path, index=False)
+        print(f"Sobol first/total order results saved to {sobol_first_total_excel_path}\n")
 
         if calc_second_order:
             sobol_results_second_order = (
@@ -155,6 +162,12 @@ def run_sensitivity_analysis(
             sobol_second_path = output_folder / "sobol_second_order.json"
             with open(sobol_second_path, "w") as f:
                 json.dump(_to_serializable(sobol_results_second_order), f, indent=2)
+            print(f"Sobol second order results saved to {sobol_second_path}\n")
+
+            # Save Sobol second order results to EXCEL
+            sobol_second_excel_path = output_folder / "sobol_second_order.xlsx"
+            sobol_results_second_order.to_excel(sobol_second_excel_path, index=False)
+            print(f"Sobol second order results saved to {sobol_second_excel_path}\n")
 
         # Populate return payload for Sobol
         summary["calc_second_order"] = calc_second_order
@@ -176,6 +189,7 @@ def run_sensitivity_analysis(
             num_levels=config_values["num_levels"],
             seed=config_values["seed"],
             cases_list=config_values["cases_list"],
+            expected_total_samples=config_values["expected_total_samples"],
         )
 
         morris_results_first_order = (
@@ -188,6 +202,12 @@ def run_sensitivity_analysis(
         morris_path = output_folder / "morris_first_order.json"
         with open(morris_path, "w") as f:
             json.dump(_to_serializable(morris_results_first_order), f, indent=2)
+        print(f"Morris first order results saved to {morris_path}\n")
+
+        # Save Morris results to EXCEL
+        morris_excel_path = output_folder / "morris_first_order.xlsx"
+        morris_results_first_order.to_excel(morris_excel_path, index=False)
+        print(f"Morris first order results saved to {morris_excel_path}\n")
 
         # Populate return payload for Morris
         summary["morris_results_first_order"] = _to_serializable(

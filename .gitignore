@@ -28,3 +28,13 @@ docker_prebuilt_images/
 
 # Secrets
 docker_build/chat.env
+
+# Scratch debug logs / captured console output / saved API test responses
+# (not used by the pipeline or experiments)
+*.log
+*_log.txt
+flask_log*.txt
+batch_1_console_output.txt
+smoketest*_response.json
+test_response.json
+backend/_scylla_hang_diag/

@@ -12,6 +12,7 @@ def morris_analysis(
     num_levels: int,
     seed: int,
     cases_list: list[int],
+    expected_total_samples: int,
 ) -> pd.DataFrame:
     """
     Run a Morris sensitivity analysis for a chosen KPI across multiple
@@ -21,15 +22,15 @@ def morris_analysis(
     ---------
     For each value in `cases_list`, the function:
       - filters `df_output_metric` to rows with that `num_cases`,
+      - verifies every sample_id in range(expected_total_samples) is present
+        exactly once (raises explicitly otherwise - missing samples are
+        never imputed),
       - sorts by `sample_id` and extracts the column given by `stat_type`
         as the response vector `Y`,
       - calls `SALib.analyze.morris.analyze(...)` with the provided
         `problem`, `samples` and analysis options,
       - extracts Morris indices (mu, mu_star, mu_star_conf, sigma),
       - appends one row per parameter/group to the results list.
-
-    Any case for which the data do not align with the design matrix
-    (e.g. missing rows, wrong length of Y) is skipped with a warning.
 
     Parameters
     ----------
@@ -58,6 +59,12 @@ def morris_analysis(
     cases_list : list[int]
         List of `num_cases` values for which the Morris analysis will
         be computed and reported.
+    expected_total_samples : int
+        The total number of samples that were *intended* to be simulated
+        (i.e. the number of rows of the Morris design matrix at sampling
+        time). Every sample_id in range(expected_total_samples) MUST be
+        present in `df_output_metric` for a given `num_cases`, otherwise
+        the analysis is aborted with an explicit error.
 
     Returns
     -------
@@ -72,8 +79,13 @@ def morris_analysis(
           - "sigma"       : standard deviation of elementary effects.
         Rows are sorted by ["cases", "mu_star"] (mu_star descending).
 
-        If no results can be computed for any case (e.g. all skipped),
-        returns an empty DataFrame with the same columns.
+    Raises
+    ------
+    RuntimeError
+        If, for any `num_cases` value, one or more sample_ids in
+        range(expected_total_samples) are missing from `df_output_metric`
+        (e.g. because the underlying simulation failed/errored for those
+        samples). Missing samples are never imputed.
     """
 
     # Basic checks
@@ -91,6 +103,11 @@ def morris_analysis(
 
     if not isinstance(samples, np.ndarray):
         raise TypeError("samples must be a numpy.ndarray")
+
+    if not isinstance(expected_total_samples, (int, np.integer)) or expected_total_samples <= 0:
+        raise ValueError(
+            f"expected_total_samples must be a positive integer, got: {expected_total_samples!r}"
+        )
 
     # Determine dimensionality num_vars
     if "num_vars" in problem:
@@ -116,6 +133,31 @@ def morris_analysis(
             print(f"⚠️ No rows in df_output_metric for num_cases={cases}; skipping")
             continue
 
+        # --- Explicit completeness check (fail fast, never impute) ---
+        # Every sample_id in [0, expected_total_samples) must be present exactly
+        # once. Any gap means one or more simulations failed/errored for this
+        # num_cases, which would silently misalign Y with the Morris design
+        # matrix `samples` if left unchecked.
+        present_ids = set(df_cases["sample_id"].astype(int).tolist())
+        expected_ids = set(range(expected_total_samples))
+        missing_ids = sorted(expected_ids - present_ids)
+        unexpected_ids = sorted(present_ids - expected_ids)
+        duplicate_ids = sorted(
+            df_cases["sample_id"].astype(int).value_counts().loc[lambda s: s > 1].index.tolist()
+        )
+
+        if missing_ids or unexpected_ids or duplicate_ids:
+            raise RuntimeError(
+                f"Morris analysis aborted for num_cases={cases}: incomplete/invalid sample "
+                f"coverage. Expected {expected_total_samples} samples (sample_id 0.."
+                f"{expected_total_samples - 1}), found {len(present_ids)} unique sample_id(s). "
+                f"Missing: {len(missing_ids)} (e.g. {missing_ids[:10]}). "
+                f"Unexpected (out of range): {len(unexpected_ids)} (e.g. {unexpected_ids[:10]}). "
+                f"Duplicated: {len(duplicate_ids)} (e.g. {duplicate_ids[:10]}). "
+                f"Missing samples are never imputed - fix the underlying simulation failures "
+                f"and re-run before performing Morris analysis."
+            )
+
         # Prepare Y aligned to the Morris design rows
         Y = (
             df_cases.sort_values("sample_id")[stat_type]
@@ -124,24 +166,24 @@ def morris_analysis(
         )
 
         if len(Y) != n_rows:
-            print(
-                f"⚠️ len(Y)={len(Y)} != rows in samples ({n_rows}) for cases={cases}; skipping"
+            raise RuntimeError(
+                f"len(Y)={len(Y)} != rows in Morris design matrix ({n_rows}) for cases={cases}. "
+                f"This indicates the stored design matrix does not match "
+                f"expected_total_samples={expected_total_samples}; aborting rather than "
+                f"silently skipping."
             )
-            continue
 
-        try:
-            morris_analysis_result = morris_analyze.analyze(
-                problem=problem,
-                X=samples,
-                Y=Y,
-                conf_level=conf_level,
-                num_levels=num_levels,
-                print_to_console=False,
-                seed=seed,
-            )
-        except Exception as e:
-            print(f"⚠️ Morris analyze failed for cases={cases}: {e}")
-            continue
+        # Run Morris analysis. Any failure here is allowed to propagate - results
+        # are never silently skipped/replaced with null placeholders.
+        morris_analysis_result = morris_analyze.analyze(
+            problem=problem,
+            X=samples,
+            Y=Y,
+            conf_level=conf_level,
+            num_levels=num_levels,
+            print_to_console=False,
+            seed=seed,
+        )
 
         group_names = morris_analysis_result.get("names", None)
 

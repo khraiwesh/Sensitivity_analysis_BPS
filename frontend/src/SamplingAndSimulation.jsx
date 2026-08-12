@@ -8,6 +8,7 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL;
  * Frontend panel to:
  *  - upload a BPMN model + JSON config,
  *  - choose a sensitivity analysis method (Sobol / Morris),
+ *  - choose a simulator (Prosimos, Scylla, or BIMP),
  *  - configure SA parameters (samples / trajectories / levels),
  *  - define analysis scope (between vs within groups),
  *  - select which parameter dimensions to include,
@@ -26,6 +27,9 @@ export default function SamplingAndSimulation({ setIsRunning }) {
 
   // Sensitivity method: "Sobol" (global) or "Morris" (local)
   const [analysisType, setAnalysisType] = useState("Sobol"); // "Sobol" | "Morris"
+
+  // Simulator choice: "prosimos" (default), "scylla", or "bimp"
+  const [simulator, setSimulator] = useState("prosimos"); // "prosimos" | "scylla" | "bimp"
 
   // Group scope: true = between groups, false = within a single group
   const [is_groups, setIsGroups] = useState(true);
@@ -208,6 +212,7 @@ export default function SamplingAndSimulation({ setIsRunning }) {
 
     formData.append("is_sobol", analysisType === "Sobol" ? "true" : "false");
     formData.append("is_groups", is_groups ? "true" : "false");
+    formData.append("simulator", simulator); // Send simulator choice
     Object.entries(flags).forEach(([key, value]) => {
       formData.append(key, value ? "true" : "false");
     });
@@ -310,6 +315,22 @@ export default function SamplingAndSimulation({ setIsRunning }) {
         >
           <option value="Sobol">Sobol (Global Sensitivity Analysis)</option>
           <option value="Morris">Morris (Local Sensitivity Analysis)</option>
+        </select>
+      </div>
+
+      {/* Simulator selector */}
+      <div style={{ border: "3px solid red", padding: "10px", backgroundColor: "#ffe6e6" }}>
+        <label className="block text-sm font-medium text-gray-700 mb-2">
+          🎯 Simulator (NEW FEATURE)
+        </label>
+        <select
+          value={simulator}
+          onChange={(e) => setSimulator(e.target.value)}
+          className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        >
+          <option value="prosimos">Prosimos (Default BPMN Simulator)</option>
+          <option value="scylla">Scylla (Alternative BPMN Simulator)</option>
+          <option value="bimp">BIMP (QBP Simulator)</option>
         </select>
       </div>
 

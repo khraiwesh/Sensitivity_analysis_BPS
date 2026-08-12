@@ -10,6 +10,7 @@ def sobol_analysis(
     calc_second_order: bool,
     seed: int,
     cases_list: list[int],
+    expected_total_samples: int,
 ) -> tuple[pd.DataFrame, pd.DataFrame | None]:
     """
     Run (grouped) Sobol sensitivity analysis for a given KPI statistic
@@ -38,6 +39,14 @@ def sobol_analysis(
         List of num_cases values (e.g. [50, 100, 200]) for which the
         analysis is repeated. For each value, Y is taken from the rows
         with that num_cases.
+    expected_total_samples : int
+        The total number of samples that were *intended* to be simulated
+        (i.e. the size of the original Saltelli/Sobol design matrix,
+        derived from the sample chunk files at simulation time). Every
+        sample_id in range(expected_total_samples) MUST be present in
+        `df_output_metric` for a given `num_cases`, otherwise the analysis
+        is aborted with an explicit error (missing samples are never
+        imputed or silently skipped).
 
     Returns
     -------
@@ -52,6 +61,16 @@ def sobol_analysis(
                 ["group_i", "group_j", "S2", "S2_conf", "cases"],
             with upper-triangular S2 pairs for each cases value.
         If `calc_second_order` is False, returns None.
+
+    Raises
+    ------
+    RuntimeError
+        If, for any `num_cases` value, one or more sample_ids in
+        `range(expected_total_samples)` are missing from
+        `df_output_metric` (e.g. because the underlying simulation
+        failed/errored for those samples). This is a hard failure:
+        missing samples are never imputed, and no partial/null results
+        are written.
     """
 
     if stat_type not in df_output_metric.columns:
@@ -62,6 +81,11 @@ def sobol_analysis(
 
     if "num_cases" not in df_output_metric.columns or "sample_id" not in df_output_metric.columns:
         raise ValueError("df_output_metric must contain 'num_cases' and 'sample_id' columns")
+
+    if not isinstance(expected_total_samples, (int, np.integer)) or expected_total_samples <= 0:
+        raise ValueError(
+            f"expected_total_samples must be a positive integer, got: {expected_total_samples!r}"
+        )
 
     # Determine dimensionality & group names from problem
     if not isinstance(problem, dict):
@@ -98,6 +122,32 @@ def sobol_analysis(
             # Nothing for this case value → skip
             continue
 
+        # --- Explicit completeness check (fail fast, never impute) ---
+        # Every sample_id in [0, expected_total_samples) must be present exactly
+        # once. Any gap means one or more simulations failed/errored for this
+        # num_cases, which would silently misalign Y with the Sobol design
+        # matrix if left unchecked (SALib requires Y in exact generation order
+        # with length == expected_total_samples).
+        present_ids = set(df_cases["sample_id"].astype(int).tolist())
+        expected_ids = set(range(expected_total_samples))
+        missing_ids = sorted(expected_ids - present_ids)
+        unexpected_ids = sorted(present_ids - expected_ids)
+        duplicate_ids = sorted(
+            df_cases["sample_id"].astype(int).value_counts().loc[lambda s: s > 1].index.tolist()
+        )
+
+        if missing_ids or unexpected_ids or duplicate_ids:
+            raise RuntimeError(
+                f"Sobol analysis aborted for num_cases={cases}: incomplete/invalid sample "
+                f"coverage. Expected {expected_total_samples} samples (sample_id 0.."
+                f"{expected_total_samples - 1}), found {len(present_ids)} unique sample_id(s). "
+                f"Missing: {len(missing_ids)} (e.g. {missing_ids[:10]}). "
+                f"Unexpected (out of range): {len(unexpected_ids)} (e.g. {unexpected_ids[:10]}). "
+                f"Duplicated: {len(duplicate_ids)} (e.g. {duplicate_ids[:10]}). "
+                f"Missing samples are never imputed - fix the underlying simulation failures "
+                f"and re-run before performing Sobol analysis."
+            )
+
         # Build Y using the chosen stat_type, sorted by sample_id
         Y = (
             df_cases.sort_values("sample_id")[stat_type]
@@ -105,39 +155,16 @@ def sobol_analysis(
             .to_numpy()
         )
 
-        # Run Sobol analysis
-        try:
-            sobol_analysis_result = sobol_analyze.analyze(
-                problem=problem,
-                Y=Y,
-                calc_second_order=calc_second_order,
-                print_to_console=False,
-                seed=seed,
-            )
-        except Exception:
-            # If Sobol fails for this num_cases, store NaNs for this cases entry
-            for g_name in group_names:
-                group_rows.append(
-                    {
-                        "group": g_name,
-                        "cases": cases,
-                        "S1": np.nan,
-                        "S1_conf": np.nan,
-                        "ST": np.nan,
-                        "ST_conf": np.nan,
-                    }
-                )
-            if calc_second_order:
-                group_rows_second_order.append(
-                    {
-                        "group_i": np.nan,
-                        "group_j": np.nan,
-                        "S2": np.nan,
-                        "S2_conf": np.nan,
-                        "cases": cases,
-                    }
-                )
-            continue
+        # Run Sobol analysis. Any failure here (e.g. degenerate/constant data)
+        # is allowed to propagate - results are never silently replaced with
+        # null placeholders.
+        sobol_analysis_result = sobol_analyze.analyze(
+            problem=problem,
+            Y=Y,
+            calc_second_order=calc_second_order,
+            print_to_console=False,
+            seed=seed,
+        )
 
         # ---- First & total order ----
         S1 = np.asarray(sobol_analysis_result.get("S1", np.full(group_names_len, np.nan)))
