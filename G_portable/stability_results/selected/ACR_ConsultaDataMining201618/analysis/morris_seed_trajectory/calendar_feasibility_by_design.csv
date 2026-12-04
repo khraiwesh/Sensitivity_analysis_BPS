@@ -1,0 +1,5 @@
+dataset,morris_seed,calendar_group,calendar_count,frozen,coarse,insufficient_total,adequate
+ACR,100,arrival,1,0,0,0,1
+ACR,100,resources,561,4,7,11,550
+ACR,200,arrival,1,0,0,0,1
+ACR,200,resources,561,4,7,11,550

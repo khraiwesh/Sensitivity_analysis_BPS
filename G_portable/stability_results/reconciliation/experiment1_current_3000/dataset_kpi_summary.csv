@@ -1,0 +1,7 @@
+dataset,kpi,matched_pairs,case_values_compared,pairs_exact_case_vector_match,pairs_with_case_diff_over_tolerance,case_values_over_tolerance,max_abs_case_delta_s,mean_pair_max_abs_case_delta_s,p90_pair_max_abs_case_delta_s,max_abs_pair_mean_delta_s,old_historical_reconstruction_max_abs_error_s,mean_historical_to_offline_change_s
+ACR,ACT,420,1260000,420,0,0,0.0,0.0,0.0,0.0,0.0,-642.7295801553389
+ACR,APT,420,1260000,420,0,0,0.0,0.0,0.0,0.0,0.0,-642.729580155339
+ACR,AWT,420,1260000,420,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+BPIC_2017,ACT,420,1260000,420,0,0,0.0,0.0,0.0,0.0,0.0,-1623.131341654896
+BPIC_2017,APT,420,1260000,420,0,0,0.0,0.0,0.0,0.0,0.0,-1623.131341654896
+BPIC_2017,AWT,420,1260000,420,0,0,0.0,0.0,0.0,0.0,0.0,0.0

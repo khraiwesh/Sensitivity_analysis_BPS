@@ -1,0 +1,40 @@
+{
+  "status": "completed",
+  "verified_unique_pairs": 5375,
+  "provenance_slots": 6440,
+  "reference_pairs": 840,
+  "approved_new_pairs": 4535,
+  "allocation_reused_slots": 1065,
+  "plan_sha256": "20ece463c097f02d9c841d600b2b2ac21fec324f2f863623d16430aa1aa415cb",
+  "analysis_code_sha256": "8250aa4795059ef8827a1be52288761ae206eacf190986daea4fc0bc2bc06f69",
+  "outputs": {
+    "morris_statistics.csv": {
+      "rows": 1548,
+      "sha256": "8b0a554e9785e354e3cafa413443201c0954a7edae4be3cbfb55a948442ae417"
+    },
+    "ranking_comparisons.csv": {
+      "rows": 108,
+      "sha256": "665f01d15e1b65962c70c061f2605ebdee22752a703a49d1c84068806b37d6e6"
+    },
+    "mu_star_comparisons.csv": {
+      "rows": 648,
+      "sha256": "c524dac64794d5c615f2789196d0a590080e7e8e11605732c318c0e48b4eb77a"
+    },
+    "replication_stability.csv": {
+      "rows": 354,
+      "sha256": "3c5a69e9ebcd8a62f5dd4f4f8f5901395a3e7d926df37df63e4873dc762b4081"
+    },
+    "mean_kpi_vs_mean_replication.csv": {
+      "rows": 324,
+      "sha256": "bdac7439940972b7d0488c33afcc358cd1942ce85c7a821cd1a831e19a11df1e"
+    },
+    "allocation_realization.csv": {
+      "rows": 1400,
+      "sha256": "c16e7604e8c2995ccd8fdfa6ab6992b46ca684d71a24d2cdecbabeec66606483"
+    },
+    "provenance.csv": {
+      "rows": 6440,
+      "sha256": "f25079a3374d3de103db5653681191c6202cab8bf8405d5386042b815d312bae"
+    }
+  }
+}

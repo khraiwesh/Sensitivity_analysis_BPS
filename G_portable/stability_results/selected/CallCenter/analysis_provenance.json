@@ -1,0 +1,57 @@
+{
+  "dataset": "CallCenter",
+  "status": "completed",
+  "sources": [
+    {
+      "path": "selected/CallCenter/analysis/T20_K3/allocation_aware_indices.csv",
+      "source_artifact": "REC/callcenter_configuration_g_t20_k3_20261130/analysis/allocation_aware_indices.csv",
+      "source_sha256": "0a93fab71d9373f8588d65724ff27d1497fb8c4ffead6ad5f6916dd30d7d3fbc",
+      "packaged_sha256": "b3f5c277a3b6089df604f4eaa57e90c734961e53e98f4ba74ed29f6a7329fb4e",
+      "rows": 18
+    },
+    {
+      "path": "selected/CallCenter/analysis/T20_K3/morris_statistics.csv",
+      "source_artifact": "REC/callcenter_configuration_g_t20_k3_20261130/analysis/morris_statistics.csv",
+      "source_sha256": "0438af99d0e55a7321c89004ba4a6d88c038b8cfae6c5d15785008a223c86fc6",
+      "packaged_sha256": "2465efe0ffbfcb627aaee399850b2e3394ecce7ab5cef06ebe4385e20da01bc0",
+      "rows": 432
+    },
+    {
+      "path": "selected/CallCenter/analysis/T20_K3/provenance.csv",
+      "source_artifact": "REC/callcenter_configuration_g_t20_k3_20261130/analysis/provenance.csv",
+      "source_sha256": "58a1dcdb6da11da7bf876e4f019285b22448f4862061844a3e48dfb5f2ab4d5f",
+      "packaged_sha256": "9ce93f0f4f775ad5650afeaf10ebf329e02be19cd3e83162e54243df70a6f878",
+      "rows": 2520
+    },
+    {
+      "path": "selected/CallCenter/analysis/T20_K3/ranking_comparisons.csv",
+      "source_artifact": "REC/callcenter_configuration_g_t20_k3_20261130/analysis/ranking_comparisons.csv",
+      "source_sha256": "95afbee55e92b1bb9a220f9376192e90e90e026f51c3b67ea99cfab8c09ce649",
+      "packaged_sha256": "bed8d9bd77472240aba0eea149604d7e7756cff5692ea517ead19bf095e13673",
+      "rows": 99
+    },
+    {
+      "path": "selected/CallCenter/analysis/T20_K3/resource_realizations.csv",
+      "source_artifact": "REC/callcenter_configuration_g_t20_k3_20261130/analysis/resource_realizations.csv",
+      "source_sha256": "1af3cf1cce770dfd06929e62611f1dbe609bde612539feedae016333c5e0e628",
+      "packaged_sha256": "0ad5f66820e3ef1b9df002fbbe71a977b77931f651edd3b3a3e23591b00899ac",
+      "rows": 840
+    },
+    {
+      "path": "selected/CallCenter/analysis/T20_K3/summary.json",
+      "source_artifact": "REC/callcenter_configuration_g_t20_k3_20261130/analysis/summary.json",
+      "source_sha256": "15d6ef4f41cb2c8c59309630cd6bf3be7fd1a7efffb4c0bb6b2c3accabcf26e0",
+      "packaged_sha256": "15d6ef4f41cb2c8c59309630cd6bf3be7fd1a7efffb4c0bb6b2c3accabcf26e0",
+      "rows": null
+    },
+    {
+      "path": "selected/CallCenter/allocation_aware_indices.csv",
+      "source_artifact": "REC/callcenter_configuration_g_t20_k3_20261130/analysis/allocation_aware_indices.csv",
+      "source_sha256": "0a93fab71d9373f8588d65724ff27d1497fb8c4ffead6ad5f6916dd30d7d3fbc",
+      "packaged_sha256": "b3f5c277a3b6089df604f4eaa57e90c734961e53e98f4ba74ed29f6a7329fb4e",
+      "rows": 18
+    }
+  ],
+  "external_cache_namespace": "external_artifact_archive/REC/ (pair_path values in portable provenance.csv are relative to this namespace)",
+  "raw_simulation_artifacts_bundled": false
+}

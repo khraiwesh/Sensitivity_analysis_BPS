@@ -1,0 +1,28 @@
+{
+  "status": "stopped_on_failure",
+  "original_plan_sha256": "146a9023e133eeecfc815be39f0c8bc917a9961b4affc9371cda9f8a4c512f44",
+  "settings_and_t40_designs_verified": ["BPIC_2012", "Sepsis", "CallCenter"],
+  "t20_design_prefix_rows_verified_per_dataset": 140,
+  "t20_configurations_authenticated_per_dataset": 840,
+  "t40_configurations_validated": {
+    "BPIC_2012": 154,
+    "Sepsis": 0,
+    "CallCenter": 0
+  },
+  "stopped_at": {
+    "dataset": "BPIC_2012",
+    "allocation_seed": 7,
+    "sample_id": 154,
+    "error": "KeyError: '154'",
+    "cause": "The validation script assumed every profile chunk stored every occurrence. The original plan deduplicates configurations across profiles.",
+    "configuration_sha256": "f33942f67406bba132066049dc8709b719406c672663acf6e96762243418af5a",
+    "stored_source_allocation_seed": 1,
+    "stored_source_sample_id": 154,
+    "source_chunk_sha256_verified": true,
+    "source_configuration_canonical_sha256_verified": true,
+    "source_configuration_ordered_sha256_verified": true
+  },
+  "elapsed_seconds": 907.344000000041,
+  "smoke_tests_run": 0,
+  "new_simulations_run": 0
+}

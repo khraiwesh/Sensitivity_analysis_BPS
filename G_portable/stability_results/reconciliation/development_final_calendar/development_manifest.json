@@ -1,0 +1,38 @@
+{
+  "status": "verified",
+  "simulations_launched": 0,
+  "pair_count": 6720,
+  "prior_saved_max_abs_difference": 2.6921043172478676e-10,
+  "final_calendar_changed_seed_responses": {
+    "ACT": 6720,
+    "APT": 6720,
+    "AWT": 0
+  },
+  "calendar_audit_plan_sha256": "75cbba1a31960e78d10336ec70b339a47e22292eac30bbf9834ffd316fd518aa",
+  "replication_provenance_sha256": "222a4430135e20dfe30a32840e7af2d38d485b97b30b2e2098b999bb82ba85f6",
+  "trajectory_reconciliation_manifest_sha256": "d35eb579af3dc99fb27253616f4ba3669ad99cb7a72203d5f12d5027d1002969",
+  "response_sha256": "8a96ba78846b695ae29c6496871d972e7b4c733b8c5f1c4600f5a70a3ac8a056",
+  "designs": {
+    "ACR_100": {
+      "original_sha256": "61250108253f539a99beb9bf10bfd1b68d55a18311c988736579ae843a5cc9a0",
+      "snapshot_sha256": "a814481dfbf1f176fff649cb35e157bd20c82aed4129ed08700dd83a2c8a9149",
+      "source_manifest_sha256": "d287cf3d9eaedf099dd645e42ed5f6f8c8f0ca498aced272a1dc06f29e070c55"
+    },
+    "ACR_200": {
+      "original_sha256": "5da90b42117c3b14f6717d44baf7e5303c5ea6d76e5e75b0686e47b5824d7470",
+      "snapshot_sha256": "c74f81effe56ef50d63d98c54f31a63ceb2b33e767e5096aac43017c8b1a0a22",
+      "source_manifest_sha256": "0b692523a795a6f14bbafcd071ccf90db488e49b1c24c1bbfdae69eb2b31fdf6"
+    },
+    "BPIC_2017_100": {
+      "original_sha256": "b4c9fac7705a9eba3fbd12d505a754c4d4ed098eb9794c03e48e49a3a6467414",
+      "snapshot_sha256": "4ce27d1ab840742f93a8dc8e050e8ad3c1a23297bef8589b3582f5a350e4e212",
+      "source_manifest_sha256": "56636016e9399321d566c308bd13f160d4cb0cf01963aa07822088a71b900537"
+    },
+    "BPIC_2017_200": {
+      "original_sha256": "c898a5f64fd3f97691bfe845d42cc22e65dc4ae2187ece235159f09ad251a78a",
+      "snapshot_sha256": "b533d81e52e33e1cdbd8ad8eef5ab758499ef1f9e0103604ef4caa9c67188fd8",
+      "source_manifest_sha256": "88d14e2b067bb39032aef464e8c4b5e3aecb2681770b02dfe2e160d8e87f5d3c"
+    }
+  },
+  "interpretation": "Use candidate_mean final-calendar values for matched replication/trajectory comparisons; prior trajectory corrected_avg uses saved_mean."
+}

@@ -1,0 +1,147 @@
+{
+  "schema_version": 2,
+  "purpose": "Distinguish compact stability analyses included in this standalone package from historical simulation artifacts that must be provisioned separately.",
+  "status": {
+    "archive_uri": null,
+    "reason": "The original WORK and REC trees are not available as a portable archive. No external URI or exact filesystem root is asserted.",
+    "reproduction_requirement": "Provision the external archive under external_artifact_archive/WORK/ and external_artifact_archive/REC/, then verify each pair manifest and checksum before reuse."
+  },
+  "path_namespaces": {
+    "WORK/": "Historical workspace artifacts.",
+    "REC/": "Recovery, campaign cache, and corrected analysis artifacts. Portable pair_path values in packaged provenance CSVs are relative to external_artifact_archive/REC/."
+  },
+  "external_storage_assessment": {
+    "allocation_replication_campaign_tree": {
+      "reported_size_human": "about 7.57 GB",
+      "status": "not_bundled"
+    },
+    "original_G_tree": {
+      "reported_size_human": "about 8.38 GB",
+      "status": "not_bundled",
+      "note": "May overlap with other listed campaign trees; do not sum these size estimates."
+    },
+    "callcenter_generated_configuration_json": {
+      "reported_size_human": "about 25.08 GB",
+      "status": "not_bundled",
+      "content": "Generated JSON profile chunks for six allocations. The package includes the licensed baseline model and compact analyses, not these generated chunks."
+    },
+    "raw_pair_caches": {
+      "status": "not_bundled",
+      "contents": "Simulation manifests, process KPI parquet files, and case/event diagnostics.",
+      "recommendation": "Store in an immutable, versioned research archive or object store. Publish a stable retrieval URI, access terms, and SHA256SUMS before claiming full raw-artifact reproducibility."
+    }
+  },
+  "campaigns": [
+    {
+      "id": "acr_bpic2017_corrected_development",
+      "datasets": ["ACR", "BPIC 2017"],
+      "path_roots": [
+        "WORK/G/morris/",
+        "REC/ACR/seed100_t80/",
+        "REC/BPIC_2017/seed100_t80/",
+        "REC/allocation_replication_t20/",
+        "REC/perturbation_range_t20/",
+        "REC/seed100_vs_seed200_t80_analysis/"
+      ],
+      "status": "completed_corrected_outputs_external; compact analyses included",
+      "superseded_data": "Early pre-calendar-correction scores and rankings are not final evidence."
+    },
+    {
+      "id": "bpic2012_independent_validation",
+      "datasets": ["BPIC 2012"],
+      "path_roots": [
+        "REC/independent_validation_t20_k3_v3/",
+        "REC/independent_validation_t20_k5_v4/"
+      ],
+      "status": "completed_outputs_external; compact analyses included"
+    },
+    {
+      "id": "supplementary_bpic2013_production_validation",
+      "datasets": ["BPIC 2013", "Production"],
+      "path_roots": [
+        "REC/independent_validation_t20_k3_v3/",
+        "REC/independent_validation_t20_k5_v4/"
+      ],
+      "status": "completed_supplementary_outputs_external; compact analyses included"
+    },
+    {
+      "id": "sepsis_stage0",
+      "datasets": ["Sepsis"],
+      "path_roots": [],
+      "status": "raw_configuration_and_processed_kpi_artifacts_missing",
+      "note": "Stage 0 execution/KPI findings are documented in the technical report, but its raw/configuration/KPI files were not present in the persistent roots inspected. They are not recreated or claimed as included."
+    },
+    {
+      "id": "sepsis_stage1",
+      "datasets": ["Sepsis"],
+      "path_roots": [
+        "REC/sepsis_stage1_t20_k3_20261129/",
+        "REC/sepsis_stage1_t20_k5_extension_20261130/"
+      ],
+      "status": "completed_outputs_external; compact analyses included"
+    },
+    {
+      "id": "callcenter_runtime_benchmarks",
+      "datasets": ["CallCenter"],
+      "path_roots": ["REC/callcenter_runtime_benchmarks_20261130/"],
+      "status": "completed_outputs_external; compact summary included"
+    },
+    {
+      "id": "callcenter_t20_k3",
+      "datasets": ["CallCenter"],
+      "path_roots": ["REC/callcenter_configuration_g_t20_k3_20261130/"],
+      "status": "completed_outputs_external; compact analyses included"
+    },
+    {
+      "id": "das_rp_generation_only_checks",
+      "datasets": ["Sepsis", "BPIC 2019", "Road Traffic Fines"],
+      "path_roots": ["WORK/G/"],
+      "status": "configuration_generation_and_parser_checks_only",
+      "note": "No BPIC 2019 or Road Traffic Fines simulation/KPI/sensitivity results are claimed."
+    }
+  ],
+  "included_compact_artifacts": [
+    {
+      "path": "selected/five_dataset_indices.csv",
+      "rows": 90,
+      "role": "Final allocation-aware T20/K3 scores and rankings for ACR, BPIC 2017, BPIC 2012, Sepsis, and CallCenter."
+    },
+    {
+      "path": "selected/corrected_development_allocation_mean_conditional.csv",
+      "rows": 36,
+      "role": "Source allocation-averaged corrected and historical scores for ACR and BPIC 2017; the corrected columns supply their packaged allocation-aware indices."
+    },
+    {
+      "path": "supplementary/supplementary_final_indices.csv",
+      "rows": 36,
+      "role": "Allocation-aware T20/K3 scores and rankings for supplementary BPIC 2013 and Production."
+    },
+    {
+      "path": "selected/<dataset>/analysis/",
+      "role": "Machine-readable dataset-specific K3/K5, seed/allocation, precision, resource-realization, and range analyses where evaluated. Provenance CSVs use portable REC-relative paths."
+    },
+    {
+      "path": "supplementary/<dataset>/analysis/",
+      "role": "Machine-readable supplementary BPIC 2013 and Production K3/K5 analyses."
+    },
+    {
+      "path": "supplementary/superseded/previous_five_dataset_indices.csv",
+      "rows": 5886,
+      "role": "Preserved legacy comparison set ACR, BPIC 2012, BPIC 2013, BPIC 2017, and Production; not the final selected-five table."
+    },
+    {
+      "path": "selected/morris_kpi_robustness_comparisons.csv",
+      "role": "Corrected Morris-seed/trajectory robustness comparisons for ACR and BPIC 2017, the only selected datasets with these additional designs."
+    },
+    {
+      "path": "reproduction/experiment_matrix.csv",
+      "role": "Machine-readable settings and status for experiments conducted or explicitly not evaluated."
+    }
+  ],
+  "recommended_archive_format": {
+    "layout": "external_artifact_archive/WORK/ and external_artifact_archive/REC/",
+    "integrity": "Preserve each pair's manifest.json and sidecar hashes; add a top-level SHA256SUMS file for immutable archive objects.",
+    "storage": "Use a versioned research data repository or object store with access controls; keep large raw simulation sidecars outside the Git branch and document a stable retrieval URI.",
+    "publication_blocker": "A stable external archive URI and archive access/license policy have not yet been provided."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "analysis_script": "PRIVATE_PATH_SHA256:7a415853a592a18636276802f15e7880f755cffe26eee93560b24ddf823f9cb8",
+  "analysis_script_sha256": "0cf993aeccbbd50a9ceef2d4eca91d15d524ee032c33150c53ace72d12b60986",
+  "created_at_utc": "2026-12-01T20:09:22.937230+00:00",
+  "inputs": {
+    "seed_subset_kpi_and_ranking_metrics.csv": {
+      "compared_rows": 2076,
+      "rows": 2166,
+      "sha256": "ea054a3ba22cce1c8f070d60f0cdd8b9d5ea3fe2201e9d1e657c116614db3a01"
+    },
+    "seed_subset_morris_indices.csv": {
+      "compared_rows": 12456,
+      "rows": 12996,
+      "sha256": "59ec667e42e4ce4bb80a968fcf072a070decddfdf44c8574c200407b1be3f935"
+    }
+  },
+  "settings": {
+    "configuration_g_modified": false,
+    "importance_relative_to_leader": "max(mu_star_a, mu_star_b) / maximum group mu_star, computed separately for reference and subset",
+    "material_reversal": "strict reversal with either reference or subset separation greater than threshold",
+    "near_equivalent_reversal": "strict reversal with reference and subset relative separations both <= threshold",
+    "reference_only_comparisons_excluded": true,
+    "reference_only_rule": "replication_count == available_seed_count",
+    "relative_separation": "abs(mu_star_a - mu_star_b) / max(abs(mu_star_a), abs(mu_star_b)); zero when both indices are zero",
+    "representative_subset_rule": "at the highest non-reference K for each dataset/KPI, select the subset nearest the median index L1 error and the subset with the most strict pairwise reversals; tie-break by L1 error",
+    "simulations_launched": 0,
+    "strict_tie_tolerance_mu_star": 1e-12,
+    "tolerance_aware_agreement": "1 - material reversals / pair comparisons strictly ordered in both reference and subset",
+    "tolerance_thresholds": [
+      0.01,
+      0.05,
+      0.1,
+      0.2
+    ]
+  },
+  "status": "completed",
+  "summary": {
+    "non_reference_subset_group_rows": 12456,
+    "output_files": {
+      "decision_impact_summary.csv": {
+        "bytes": 4218,
+        "rows": 48,
+        "sha256": "dc3fa781f3000ec0634ded1eed9f59cf1699c08ec77999e70d3bc89bf28260bf"
+      },
+      "pair_reversal_counts_by_dataset_kpi_k.csv": {
+        "bytes": 62031,
+        "rows": 720,
+        "sha256": "c976cb762687b74d6e19abea7cd69beb14e7bc39e606c24f23fdc7601947dbfe"
+      },
+      "pairwise_group_comparisons.csv": {
+        "bytes": 8927040,
+        "rows": 31140,
+        "sha256": "5a7cfc4981abae9f1ae6c17aa941221a5cc12b90bf2db8f7e21dd6e3e0a8dcd6"
+      },
+      "representative_mu_star_vectors.csv": {
+        "bytes": 43763,
+        "rows": 180,
+        "sha256": "fd7d789fbdcb0bf96d331636df35f3ec5a6870b329b299ba8b48d85b52009aeb"
+      },
+      "strict_pairwise_reversal_events.csv": {
+        "bytes": 457226,
+        "rows": 1521,
+        "sha256": "0454adab6f8bf50c97c03116d18b8dabbac1c8af6d177d3f85459ab568b6b00c"
+      },
+      "tolerance_aware_ranking_summary.csv": {
+        "bytes": 20285,
+        "rows": 192,
+        "sha256": "4498e38687a6139e78e325213ba4577174c15735352dd0a995bbf3f28770b401"
+      }
+    },
+    "pairwise_comparisons": 31140,
+    "runtime_seconds": 9.48,
+    "strict_reversal_events": 1521
+  }
+}

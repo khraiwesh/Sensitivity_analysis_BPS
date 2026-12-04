@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "plan_sha256": "073751f4b5280da3d65d461cbad0375f6ff27c45f2bd7b5a197a46ccef77d068",
+  "elapsed_seconds": 23.53200000000652,
+  "manifest_sha256": "fe95aa118d771f4cc168c5aec358b9b8b519122ae14f110b65d44a603c9c1ad2",
+  "case_rows": 3000,
+  "event_rows": 4712,
+  "max_case_reconstruction_abs_error_s": {
+    "cycle_time": 0.0,
+    "processing_time": 0.0,
+    "waiting_time": 0.0,
+    "idle_cycle_time": 0.0,
+    "idle_processing_time": 0.0,
+    "idle_time": 0.0
+  },
+  "process_metrics": [
+    "cycle_time",
+    "processing_time",
+    "waiting_time",
+    "idle_cycle_time",
+    "idle_processing_time",
+    "idle_time"
+  ],
+  "dataset": "CallCenter",
+  "sample_id": 140,
+  "configuration_sha256": "d4f43fe97fc4686ec8240b6e7df240a6ac37b3007df95e0fd2617112237eb717",
+  "seed": 100,
+  "path": "PRIVATE_PATH_SHA256:6bf7b1a12e56f4f823c72ed0202546d789456bd8d68c7727c6349e3985e66987"
+}

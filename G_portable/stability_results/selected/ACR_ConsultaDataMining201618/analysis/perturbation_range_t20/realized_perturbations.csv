@@ -1,0 +1,248 @@
+dataset,profile,group,measure,morris_steps,mean_absolute_step,median_absolute_step,maximum_absolute_step
+ACR,medium,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.33333333333334,13.33333333333334
+ACR,medium,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.600446436931426,13.348164627363744,14.814814814814822
+ACR,medium,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.333333333333345,13.333333333333345
+ACR,medium,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.133335580499104,12.90322580645162,14.814814814814827
+ACR,medium,Resource Calendars,weekly_scheduled_hours_step,20,2097.6499990972216,2083.4999991666664,2624.9999991666664
+ACR,medium,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,15.230160454464269,15.127423215427363,19.059028530728664
+ACR,medium,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,15.607165196937643,15.10126133814024,19.936507933478104
+ACR,medium,Arrival Calendar,weekly_scheduled_hours_step,20,13.549999444444447,13.99999944444444,13.99999944444444
+ACR,medium,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.284313434069158,13.725489913067612,13.725489913067612
+ACR,medium,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,14.78232483538497,14.58333300781249,17.073170285544307
+ACR,medium,Resource Numbers,resource_quantity_step,20,75.0,75.0,75.0
+ACR,medium,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.368983957219251,13.368983957219251,13.368983957219251
+ACR,medium,Resource Numbers,weekly_resource_hours_step,20,1665.549999430555,1736.999999722222,1808.999999722222
+ACR,medium,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,12.092862845173125,12.611631452606174,13.1343933781864
+ACR,medium,Resource Numbers,proportion_resource_entries_modified,20,0.1336898395721925,0.1336898395721925,0.1336898395721925
+ACR,medium,Gateways,mean_gateway_aitchison_distance,20,0.23,0.23,0.2300000000000001
+ACR,medium,Gateways,mean_gateway_total_variation_distance,20,0.0359564030173557,0.0351429980005731,0.0385283448080547
+ACR,medium,Gateways,mean_absolute_branch_probability_change,20,0.0349290772168598,0.0341389123434138,0.037427534956396
+ACR,medium,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+ACR,TRD_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,6.66666666666667,6.66666666666667,6.66666666666667
+ACR,TRD_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,6.722038030149935,6.668519033064744,7.017543859649125
+ACR,TRD_low,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.333333333333345,13.333333333333345
+ACR,TRD_low,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.133335580499104,12.90322580645162,14.814814814814827
+ACR,TRD_low,Resource Calendars,weekly_scheduled_hours_step,20,2097.6499990972216,2083.4999991666664,2624.9999991666664
+ACR,TRD_low,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,15.230160454464269,15.127423215427363,19.059028530728664
+ACR,TRD_low,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,15.607165196937643,15.10126133814024,19.936507933478104
+ACR,TRD_low,Arrival Calendar,weekly_scheduled_hours_step,20,13.549999444444447,13.99999944444444,13.99999944444444
+ACR,TRD_low,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.284313434069158,13.725489913067612,13.725489913067612
+ACR,TRD_low,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,14.78232483538497,14.58333300781249,17.073170285544307
+ACR,TRD_low,Resource Numbers,resource_quantity_step,20,75.0,75.0,75.0
+ACR,TRD_low,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.368983957219251,13.368983957219251,13.368983957219251
+ACR,TRD_low,Resource Numbers,weekly_resource_hours_step,20,1665.549999430555,1736.999999722222,1808.999999722222
+ACR,TRD_low,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,12.092862845173125,12.611631452606174,13.1343933781864
+ACR,TRD_low,Resource Numbers,proportion_resource_entries_modified,20,0.1336898395721925,0.1336898395721925,0.1336898395721925
+ACR,TRD_low,Gateways,mean_gateway_aitchison_distance,20,0.23,0.23,0.2300000000000001
+ACR,TRD_low,Gateways,mean_gateway_total_variation_distance,20,0.0359564030173557,0.0351429980005731,0.0385283448080547
+ACR,TRD_low,Gateways,mean_absolute_branch_probability_change,20,0.0349290772168598,0.0341389123434138,0.037427534956396
+ACR,TRD_low,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+ACR,TRD_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,19.99999999999999,19.999999999999982,19.999999999999982
+ACR,TRD_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,20.709574447628007,20.0501253132832,23.52941176470587
+ACR,TRD_high,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.333333333333345,13.333333333333345
+ACR,TRD_high,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.133335580499104,12.90322580645162,14.814814814814827
+ACR,TRD_high,Resource Calendars,weekly_scheduled_hours_step,20,2097.6499990972216,2083.4999991666664,2624.9999991666664
+ACR,TRD_high,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,15.230160454464269,15.127423215427363,19.059028530728664
+ACR,TRD_high,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,15.607165196937643,15.10126133814024,19.936507933478104
+ACR,TRD_high,Arrival Calendar,weekly_scheduled_hours_step,20,13.549999444444447,13.99999944444444,13.99999944444444
+ACR,TRD_high,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.284313434069158,13.725489913067612,13.725489913067612
+ACR,TRD_high,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,14.78232483538497,14.58333300781249,17.073170285544307
+ACR,TRD_high,Resource Numbers,resource_quantity_step,20,75.0,75.0,75.0
+ACR,TRD_high,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.368983957219251,13.368983957219251,13.368983957219251
+ACR,TRD_high,Resource Numbers,weekly_resource_hours_step,20,1665.549999430555,1736.999999722222,1808.999999722222
+ACR,TRD_high,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,12.092862845173125,12.611631452606174,13.1343933781864
+ACR,TRD_high,Resource Numbers,proportion_resource_entries_modified,20,0.1336898395721925,0.1336898395721925,0.1336898395721925
+ACR,TRD_high,Gateways,mean_gateway_aitchison_distance,20,0.23,0.23,0.2300000000000001
+ACR,TRD_high,Gateways,mean_gateway_total_variation_distance,20,0.0359564030173557,0.0351429980005731,0.0385283448080547
+ACR,TRD_high,Gateways,mean_absolute_branch_probability_change,20,0.0349290772168598,0.0341389123434138,0.037427534956396
+ACR,TRD_high,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+ACR,AD_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.33333333333334,13.33333333333334
+ACR,AD_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.600446436931426,13.348164627363744,14.814814814814822
+ACR,AD_low,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,6.666666666666673,6.666666666666672,6.666666666666672
+ACR,AD_low,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,6.608407654312222,6.557377049180333,7.0175438596491295
+ACR,AD_low,Resource Calendars,weekly_scheduled_hours_step,20,2097.6499990972216,2083.4999991666664,2624.9999991666664
+ACR,AD_low,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,15.230160454464269,15.127423215427363,19.059028530728664
+ACR,AD_low,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,15.607165196937643,15.10126133814024,19.936507933478104
+ACR,AD_low,Arrival Calendar,weekly_scheduled_hours_step,20,13.549999444444447,13.99999944444444,13.99999944444444
+ACR,AD_low,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.284313434069158,13.725489913067612,13.725489913067612
+ACR,AD_low,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,14.78232483538497,14.58333300781249,17.073170285544307
+ACR,AD_low,Resource Numbers,resource_quantity_step,20,75.0,75.0,75.0
+ACR,AD_low,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.368983957219251,13.368983957219251,13.368983957219251
+ACR,AD_low,Resource Numbers,weekly_resource_hours_step,20,1665.549999430555,1736.999999722222,1808.999999722222
+ACR,AD_low,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,12.092862845173125,12.611631452606174,13.1343933781864
+ACR,AD_low,Resource Numbers,proportion_resource_entries_modified,20,0.1336898395721925,0.1336898395721925,0.1336898395721925
+ACR,AD_low,Gateways,mean_gateway_aitchison_distance,20,0.23,0.23,0.2300000000000001
+ACR,AD_low,Gateways,mean_gateway_total_variation_distance,20,0.0359564030173557,0.0351429980005731,0.0385283448080547
+ACR,AD_low,Gateways,mean_absolute_branch_probability_change,20,0.0349290772168598,0.0341389123434138,0.037427534956396
+ACR,AD_low,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+ACR,AD_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.33333333333334,13.33333333333334
+ACR,AD_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.600446436931426,13.348164627363744,14.814814814814822
+ACR,AD_high,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,20.0,20.0,20.0
+ACR,AD_high,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,19.62399605150984,19.047619047619047,23.52941176470588
+ACR,AD_high,Resource Calendars,weekly_scheduled_hours_step,20,2097.6499990972216,2083.4999991666664,2624.9999991666664
+ACR,AD_high,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,15.230160454464269,15.127423215427363,19.059028530728664
+ACR,AD_high,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,15.607165196937643,15.10126133814024,19.936507933478104
+ACR,AD_high,Arrival Calendar,weekly_scheduled_hours_step,20,13.549999444444447,13.99999944444444,13.99999944444444
+ACR,AD_high,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.284313434069158,13.725489913067612,13.725489913067612
+ACR,AD_high,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,14.78232483538497,14.58333300781249,17.073170285544307
+ACR,AD_high,Resource Numbers,resource_quantity_step,20,75.0,75.0,75.0
+ACR,AD_high,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.368983957219251,13.368983957219251,13.368983957219251
+ACR,AD_high,Resource Numbers,weekly_resource_hours_step,20,1665.549999430555,1736.999999722222,1808.999999722222
+ACR,AD_high,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,12.092862845173125,12.611631452606174,13.1343933781864
+ACR,AD_high,Resource Numbers,proportion_resource_entries_modified,20,0.1336898395721925,0.1336898395721925,0.1336898395721925
+ACR,AD_high,Gateways,mean_gateway_aitchison_distance,20,0.23,0.23,0.2300000000000001
+ACR,AD_high,Gateways,mean_gateway_total_variation_distance,20,0.0359564030173557,0.0351429980005731,0.0385283448080547
+ACR,AD_high,Gateways,mean_absolute_branch_probability_change,20,0.0349290772168598,0.0341389123434138,0.037427534956396
+ACR,AD_high,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+ACR,RC_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.33333333333334,13.33333333333334
+ACR,RC_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.600446436931426,13.348164627363744,14.814814814814822
+ACR,RC_low,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.333333333333345,13.333333333333345
+ACR,RC_low,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.133335580499104,12.90322580645162,14.814814814814827
+ACR,RC_low,Resource Calendars,weekly_scheduled_hours_step,20,898.4499995833332,876.4999995833332,1307.9999994444445
+ACR,RC_low,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,6.523270164163033,6.363900382684061,9.496841644007151
+ACR,RC_low,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,6.210594596451733,6.052978124945364,8.645578603490746
+ACR,RC_low,Arrival Calendar,weekly_scheduled_hours_step,20,13.549999444444447,13.99999944444444,13.99999944444444
+ACR,RC_low,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.284313434069158,13.725489913067612,13.725489913067612
+ACR,RC_low,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,14.78232483538497,14.58333300781249,17.073170285544307
+ACR,RC_low,Resource Numbers,resource_quantity_step,20,75.0,75.0,75.0
+ACR,RC_low,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.368983957219251,13.368983957219251,13.368983957219251
+ACR,RC_low,Resource Numbers,weekly_resource_hours_step,20,1751.249999388889,1761.9999988888885,1808.999999722222
+ACR,RC_low,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,12.715094747957064,12.793146004048822,13.1343933781864
+ACR,RC_low,Resource Numbers,proportion_resource_entries_modified,20,0.1336898395721925,0.1336898395721925,0.1336898395721925
+ACR,RC_low,Gateways,mean_gateway_aitchison_distance,20,0.23,0.23,0.2300000000000001
+ACR,RC_low,Gateways,mean_gateway_total_variation_distance,20,0.0359564030173557,0.0351429980005731,0.0385283448080547
+ACR,RC_low,Gateways,mean_absolute_branch_probability_change,20,0.0349290772168598,0.0341389123434138,0.037427534956396
+ACR,RC_low,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+ACR,RC_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.33333333333334,13.33333333333334
+ACR,RC_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.600446436931426,13.348164627363744,14.814814814814822
+ACR,RC_high,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.333333333333345,13.333333333333345
+ACR,RC_high,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.133335580499104,12.90322580645162,14.814814814814827
+ACR,RC_high,Resource Calendars,weekly_scheduled_hours_step,20,2999.4499990972217,2930.9999991666664,3292.9999991666664
+ACR,RC_high,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,21.777753572356627,21.280766714444635,23.909097506945223
+ACR,RC_high,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,23.642944550247314,23.3193973209952,27.768829934176644
+ACR,RC_high,Arrival Calendar,weekly_scheduled_hours_step,20,13.549999444444447,13.99999944444444,13.99999944444444
+ACR,RC_high,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.284313434069158,13.725489913067612,13.725489913067612
+ACR,RC_high,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,14.78232483538497,14.58333300781249,17.073170285544307
+ACR,RC_high,Resource Numbers,resource_quantity_step,20,75.0,75.0,75.0
+ACR,RC_high,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.368983957219251,13.368983957219251,13.368983957219251
+ACR,RC_high,Resource Numbers,weekly_resource_hours_step,20,1594.5999994305553,1665.999999722222,1808.999999722222
+ACR,RC_high,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,11.577724531007608,12.09613010932567,13.1343933781864
+ACR,RC_high,Resource Numbers,proportion_resource_entries_modified,20,0.1336898395721925,0.1336898395721925,0.1336898395721925
+ACR,RC_high,Gateways,mean_gateway_aitchison_distance,20,0.23,0.23,0.2300000000000001
+ACR,RC_high,Gateways,mean_gateway_total_variation_distance,20,0.0359564030173557,0.0351429980005731,0.0385283448080547
+ACR,RC_high,Gateways,mean_absolute_branch_probability_change,20,0.0349290772168598,0.0341389123434138,0.037427534956396
+ACR,RC_high,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+ACR,AC_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.33333333333334,13.33333333333334
+ACR,AC_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.600446436931426,13.348164627363744,14.814814814814822
+ACR,AC_low,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.333333333333345,13.333333333333345
+ACR,AC_low,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.133335580499104,12.90322580645162,14.814814814814827
+ACR,AC_low,Resource Calendars,weekly_scheduled_hours_step,20,2097.6499990972216,2083.4999991666664,2624.9999991666664
+ACR,AC_low,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,15.230160454464269,15.127423215427363,19.059028530728664
+ACR,AC_low,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,15.607165196937643,15.10126133814024,19.936507933478104
+ACR,AC_low,Arrival Calendar,weekly_scheduled_hours_step,20,6.549999722222228,6.999999722222228,6.999999722222228
+ACR,AC_low,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,6.421568477535352,6.862744956533814,6.862744956533814
+ACR,AC_low,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,6.752491185841383,7.070706928998177,7.608695488080238
+ACR,AC_low,Resource Numbers,resource_quantity_step,20,75.0,75.0,75.0
+ACR,AC_low,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.368983957219251,13.368983957219251,13.368983957219251
+ACR,AC_low,Resource Numbers,weekly_resource_hours_step,20,1665.549999430555,1736.999999722222,1808.999999722222
+ACR,AC_low,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,12.092862845173125,12.611631452606174,13.1343933781864
+ACR,AC_low,Resource Numbers,proportion_resource_entries_modified,20,0.1336898395721925,0.1336898395721925,0.1336898395721925
+ACR,AC_low,Gateways,mean_gateway_aitchison_distance,20,0.23,0.23,0.2300000000000001
+ACR,AC_low,Gateways,mean_gateway_total_variation_distance,20,0.0359564030173557,0.0351429980005731,0.0385283448080547
+ACR,AC_low,Gateways,mean_absolute_branch_probability_change,20,0.0349290772168598,0.0341389123434138,0.037427534956396
+ACR,AC_low,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+ACR,AC_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.33333333333334,13.33333333333334
+ACR,AC_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.600446436931426,13.348164627363744,14.814814814814822
+ACR,AC_high,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.333333333333345,13.333333333333345
+ACR,AC_high,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.133335580499104,12.90322580645162,14.814814814814827
+ACR,AC_high,Resource Calendars,weekly_scheduled_hours_step,20,2097.6499990972216,2083.4999991666664,2624.9999991666664
+ACR,AC_high,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,15.230160454464269,15.127423215427363,19.059028530728664
+ACR,AC_high,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,15.607165196937643,15.10126133814024,19.936507933478104
+ACR,AC_high,Arrival Calendar,weekly_scheduled_hours_step,20,19.999998708333337,19.999998333333338,19.99999916666667
+ACR,AC_high,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,19.60784224470288,19.60784187705581,19.60784269404929
+ACR,AC_high,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,23.30900418385747,21.73912901701321,27.777775462962968
+ACR,AC_high,Resource Numbers,resource_quantity_step,20,75.0,75.0,75.0
+ACR,AC_high,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.368983957219251,13.368983957219251,13.368983957219251
+ACR,AC_high,Resource Numbers,weekly_resource_hours_step,20,1665.549999430555,1736.999999722222,1808.999999722222
+ACR,AC_high,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,12.092862845173125,12.611631452606174,13.1343933781864
+ACR,AC_high,Resource Numbers,proportion_resource_entries_modified,20,0.1336898395721925,0.1336898395721925,0.1336898395721925
+ACR,AC_high,Gateways,mean_gateway_aitchison_distance,20,0.23,0.23,0.2300000000000001
+ACR,AC_high,Gateways,mean_gateway_total_variation_distance,20,0.0359564030173557,0.0351429980005731,0.0385283448080547
+ACR,AC_high,Gateways,mean_absolute_branch_probability_change,20,0.0349290772168598,0.0341389123434138,0.037427534956396
+ACR,AC_high,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+ACR,GW_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.33333333333334,13.33333333333334
+ACR,GW_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.600446436931426,13.348164627363744,14.814814814814822
+ACR,GW_low,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.333333333333345,13.333333333333345
+ACR,GW_low,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.133335580499104,12.90322580645162,14.814814814814827
+ACR,GW_low,Resource Calendars,weekly_scheduled_hours_step,20,2097.6499990972216,2083.4999991666664,2624.9999991666664
+ACR,GW_low,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,15.230160454464269,15.127423215427363,19.059028530728664
+ACR,GW_low,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,15.607165196937643,15.10126133814024,19.936507933478104
+ACR,GW_low,Arrival Calendar,weekly_scheduled_hours_step,20,13.549999444444447,13.99999944444444,13.99999944444444
+ACR,GW_low,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.284313434069158,13.725489913067612,13.725489913067612
+ACR,GW_low,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,14.78232483538497,14.58333300781249,17.073170285544307
+ACR,GW_low,Resource Numbers,resource_quantity_step,20,75.0,75.0,75.0
+ACR,GW_low,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.368983957219251,13.368983957219251,13.368983957219251
+ACR,GW_low,Resource Numbers,weekly_resource_hours_step,20,1665.549999430555,1736.999999722222,1808.999999722222
+ACR,GW_low,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,12.092862845173125,12.611631452606174,13.1343933781864
+ACR,GW_low,Resource Numbers,proportion_resource_entries_modified,20,0.1336898395721925,0.1336898395721925,0.1336898395721925
+ACR,GW_low,Gateways,mean_gateway_aitchison_distance,20,0.1150000000000001,0.1150000000000001,0.1150000000000002
+ACR,GW_low,Gateways,mean_gateway_total_variation_distance,20,0.017992262885386,0.017564104243107,0.0191599797069213
+ACR,GW_low,Gateways,mean_absolute_branch_probability_change,20,0.0174781982315178,0.0170622726933039,0.018612551715295
+ACR,GW_low,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+ACR,GW_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.33333333333334,13.33333333333334
+ACR,GW_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.600446436931426,13.348164627363744,14.814814814814822
+ACR,GW_high,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.333333333333345,13.333333333333345
+ACR,GW_high,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.133335580499104,12.90322580645162,14.814814814814827
+ACR,GW_high,Resource Calendars,weekly_scheduled_hours_step,20,2097.6499990972216,2083.4999991666664,2624.9999991666664
+ACR,GW_high,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,15.230160454464269,15.127423215427363,19.059028530728664
+ACR,GW_high,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,15.607165196937643,15.10126133814024,19.936507933478104
+ACR,GW_high,Arrival Calendar,weekly_scheduled_hours_step,20,13.549999444444447,13.99999944444444,13.99999944444444
+ACR,GW_high,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.284313434069158,13.725489913067612,13.725489913067612
+ACR,GW_high,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,14.78232483538497,14.58333300781249,17.073170285544307
+ACR,GW_high,Resource Numbers,resource_quantity_step,20,75.0,75.0,75.0
+ACR,GW_high,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.368983957219251,13.368983957219251,13.368983957219251
+ACR,GW_high,Resource Numbers,weekly_resource_hours_step,20,1665.549999430555,1736.999999722222,1808.999999722222
+ACR,GW_high,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,12.092862845173125,12.611631452606174,13.1343933781864
+ACR,GW_high,Resource Numbers,proportion_resource_entries_modified,20,0.1336898395721925,0.1336898395721925,0.1336898395721925
+ACR,GW_high,Gateways,mean_gateway_aitchison_distance,20,0.4600000000000001,0.4600000000000001,0.4600000000000002
+ACR,GW_high,Gateways,mean_gateway_total_variation_distance,20,0.0716546053535962,0.0702150331726566,0.0776998465961667
+ACR,GW_high,Gateways,mean_absolute_branch_probability_change,20,0.069607330914922,0.0682088893677236,0.0754798509791334
+ACR,GW_high,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+ACR,RN_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.33333333333334,13.33333333333334
+ACR,RN_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.600446436931426,13.348164627363744,14.814814814814822
+ACR,RN_low,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.333333333333345,13.333333333333345
+ACR,RN_low,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.133335580499104,12.90322580645162,14.814814814814827
+ACR,RN_low,Resource Calendars,weekly_scheduled_hours_step,20,2011.6999991944444,2003.4999991666664,2410.9999991666664
+ACR,RN_low,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,14.606113406508763,14.546576631449332,17.50526391858743
+ACR,RN_low,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,15.61048427898424,15.102742219774726,19.936507933478104
+ACR,RN_low,Arrival Calendar,weekly_scheduled_hours_step,20,13.549999444444447,13.99999944444444,13.99999944444444
+ACR,RN_low,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.284313434069158,13.725489913067612,13.725489913067612
+ACR,RN_low,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,14.78232483538497,14.58333300781249,17.073170285544307
+ACR,RN_low,Resource Numbers,resource_quantity_step,20,37.0,37.0,37.0
+ACR,RN_low,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,6.595365418894831,6.595365418894831,6.595365418894831
+ACR,RN_low,Resource Numbers,weekly_resource_hours_step,20,817.5499992638886,843.9999991666664,878.9999991666664
+ACR,RN_low,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,5.935889053795895,6.127931454917742,6.382051835408131
+ACR,RN_low,Resource Numbers,proportion_resource_entries_modified,20,0.0659536541889483,0.0659536541889483,0.0659536541889483
+ACR,RN_low,Gateways,mean_gateway_aitchison_distance,20,0.23,0.23,0.2300000000000001
+ACR,RN_low,Gateways,mean_gateway_total_variation_distance,20,0.0359564030173557,0.0351429980005731,0.0385283448080547
+ACR,RN_low,Gateways,mean_absolute_branch_probability_change,20,0.0349290772168598,0.0341389123434138,0.037427534956396
+ACR,RN_low,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+ACR,RN_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.33333333333334,13.33333333333334
+ACR,RN_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.600446436931426,13.348164627363744,14.814814814814822
+ACR,RN_high,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.333333333333345,13.333333333333345
+ACR,RN_high,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.133335580499104,12.90322580645162,14.814814814814827
+ACR,RN_high,Resource Calendars,weekly_scheduled_hours_step,20,2188.599999097222,2165.4999991666664,2843.9999991666664
+ACR,RN_high,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,15.890510414624297,15.722790964004846,20.649096054368524
+ACR,RN_high,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,15.60616427756428,15.100287522780434,19.936507933478104
+ACR,RN_high,Arrival Calendar,weekly_scheduled_hours_step,20,13.549999444444447,13.99999944444444,13.99999944444444
+ACR,RN_high,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.284313434069158,13.725489913067612,13.725489913067612
+ACR,RN_high,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,14.78232483538497,14.58333300781249,17.073170285544307
+ACR,RN_high,Resource Numbers,resource_quantity_step,20,112.0,112.0,112.0
+ACR,RN_high,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,19.96434937611408,19.96434937611408,19.96434937611408
+ACR,RN_high,Resource Numbers,weekly_resource_hours_step,20,2517.149999430555,2609.999999722222,2717.999999722222
+ACR,RN_high,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,18.275974731619264,18.95011980026644,19.734262688636782
+ACR,RN_high,Resource Numbers,proportion_resource_entries_modified,20,0.1996434937611408,0.1996434937611408,0.1996434937611408
+ACR,RN_high,Gateways,mean_gateway_aitchison_distance,20,0.23,0.23,0.2300000000000001
+ACR,RN_high,Gateways,mean_gateway_total_variation_distance,20,0.0359564030173557,0.0351429980005731,0.0385283448080547
+ACR,RN_high,Gateways,mean_absolute_branch_probability_change,20,0.0349290772168598,0.0341389123434138,0.037427534956396
+ACR,RN_high,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0

@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "plan_sha256": "073751f4b5280da3d65d461cbad0375f6ff27c45f2bd7b5a197a46ccef77d068",
+  "campaign_progress_sha256": "65ed678061c6919a64e5417112161c98bf864ede6aad822af9bd98eea8a76721",
+  "verification_script_sha256": "0e1496f93b00fa8a2295a129c3f6a1994cfba4580f35bc7feb8455f762e496c8",
+  "datasets": {
+    "BPIC_2012": {
+      "occurrence_seed_slots_verified": 5040,
+      "unique_pairs_verified": 3615,
+      "source_slot_counts": {
+        "T20": 2520,
+        "T40": 2520,
+        "T20_suffix_reuse": 0
+      },
+      "provenance_sha256": "f997f8634ead5a4f768d5c9e2769b17821e4e02a57d649ac494fd73c08ff8f01",
+      "mean_response_grid": "passed"
+    },
+    "Sepsis": {
+      "occurrence_seed_slots_verified": 5040,
+      "unique_pairs_verified": 3960,
+      "source_slot_counts": {
+        "T20": 2520,
+        "T40": 2520,
+        "T20_suffix_reuse": 0
+      },
+      "provenance_sha256": "049a6381c62ec31d91aa7a6991a460536b5b3896bfb307923cfc6f4170702933",
+      "mean_response_grid": "passed"
+    },
+    "CallCenter": {
+      "occurrence_seed_slots_verified": 5040,
+      "unique_pairs_verified": 3900,
+      "source_slot_counts": {
+        "T20": 2520,
+        "T40": 2520,
+        "T20_suffix_reuse": 0
+      },
+      "provenance_sha256": "ac349edec41c9f746b58ef4dd1eb45db92eb17b6f523e94dd9bb0f29d5fe6c2a",
+      "mean_response_grid": "passed"
+    }
+  },
+  "elapsed_seconds": 417.18700000003446
+}

@@ -1,0 +1,184 @@
+{
+  "dataset": "ACR",
+  "status": "completed; corrected aggregate outputs; historical detailed per-profile scores retained",
+  "correction_note": "The copied morris_statistics.csv, mu_star_comparisons.csv, and ranking_comparisons.csv files for allocation_replication_t20 and perturbation_range_t20 match historical pre-final-calendar results; other copied KPI-derived comparison files have not been replaced by corrected per-profile outputs. Do not treat these campaign files as corrected output; see ../../reconciliation/experiment1_current_3000/report.md and ../corrected_development_morris_score_comparison.csv for the verified corrected comparison.",
+  "sources": [
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/allocation_replication_t20/allocation_realization.csv",
+      "source_artifact": "REC/allocation_replication_t20/analysis/allocation_realization.csv",
+      "source_sha256": "c16e7604e8c2995ccd8fdfa6ab6992b46ca684d71a24d2cdecbabeec66606483",
+      "packaged_sha256": "8bf03c5cceced81790843908c1cd2ec542a4e41557026ee1f30b9625169526ac",
+      "rows": 700
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/allocation_replication_t20/mean_kpi_vs_mean_replication.csv",
+      "source_artifact": "REC/allocation_replication_t20/analysis/mean_kpi_vs_mean_replication.csv",
+      "source_sha256": "bdac7439940972b7d0488c33afcc358cd1942ce85c7a821cd1a831e19a11df1e",
+      "packaged_sha256": "fb5b0f019977f63458d71e54b57f43b0779d5dd43981aed881c566f8beba3016",
+      "rows": 162
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/allocation_replication_t20/morris_statistics.csv",
+      "source_artifact": "REC/allocation_replication_t20/analysis/morris_statistics.csv",
+      "source_sha256": "8b0a554e9785e354e3cafa413443201c0954a7edae4be3cbfb55a948442ae417",
+      "packaged_sha256": "f2ddfda2bb64ff7cae37d3b25a8dbfe07be524dc4ebb6b984997bb53d9162ff8",
+      "rows": 774
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/allocation_replication_t20/mu_star_comparisons.csv",
+      "source_artifact": "REC/allocation_replication_t20/analysis/mu_star_comparisons.csv",
+      "source_sha256": "c524dac64794d5c615f2789196d0a590080e7e8e11605732c318c0e48b4eb77a",
+      "packaged_sha256": "8fcfaf4511848154a295dca4f409886be64744631d67240be563a8ff1dae560c",
+      "rows": 324
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/allocation_replication_t20/provenance.csv",
+      "source_artifact": "REC/allocation_replication_t20/analysis/provenance.csv",
+      "source_sha256": "f25079a3374d3de103db5653681191c6202cab8bf8405d5386042b815d312bae",
+      "packaged_sha256": "23e3d36cb45e6a9137df0ff21c0981dc7fb23f97b95605a69de86d58342782e4",
+      "rows": 3220
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/allocation_replication_t20/ranking_comparisons.csv",
+      "source_artifact": "REC/allocation_replication_t20/analysis/ranking_comparisons.csv",
+      "source_sha256": "665f01d15e1b65962c70c061f2605ebdee22752a703a49d1c84068806b37d6e6",
+      "packaged_sha256": "6ec570b227c28d0608490d2cd21ad816b0880f7580e55aa14be21d4d7330e117",
+      "rows": 54
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/allocation_replication_t20/replication_stability.csv",
+      "source_artifact": "REC/allocation_replication_t20/analysis/replication_stability.csv",
+      "source_sha256": "3c5a69e9ebcd8a62f5dd4f4f8f5901395a3e7d926df37df63e4873dc762b4081",
+      "packaged_sha256": "1bccca5e74c41ccd836227d162fbd5c405415cdeaf7f9e2ee971a023bfc4ce69",
+      "rows": 177
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/allocation_replication_t20/summary.json",
+      "source_artifact": "REC/allocation_replication_t20/analysis/summary.json",
+      "source_sha256": "c962c40c5100b03ab6b446da27550da1d7a6b8bc96034f00bea997cc6c0ad06a",
+      "packaged_sha256": "c962c40c5100b03ab6b446da27550da1d7a6b8bc96034f00bea997cc6c0ad06a",
+      "rows": null
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/perturbation_range_t20/morris_statistics.csv",
+      "source_artifact": "REC/perturbation_range_t20/analysis/morris_statistics.csv",
+      "source_sha256": "4e7582f1b41d24fdca1919666cd602644617e9da8f16d045ee9624345c1cfe30",
+      "packaged_sha256": "fc2291e7bf5572555d60a0c65022db18267cb867ecb9c7f3ba3b55b9f1b6bd7f",
+      "rows": 936
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/perturbation_range_t20/mu_star_comparisons.csv",
+      "source_artifact": "REC/perturbation_range_t20/analysis/mu_star_comparisons.csv",
+      "source_sha256": "b6fed3987b20cce3ef2801edb59a55cae2496a4839707037f6ce5c52f5804e84",
+      "packaged_sha256": "d93461b3c498f99bfb46bd337bb9120052588c0e81d3aa6cf1ce5058b7e4c40a",
+      "rows": 1296
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/perturbation_range_t20/provenance.csv",
+      "source_artifact": "REC/perturbation_range_t20/analysis/provenance.csv",
+      "source_sha256": "eb483c0a682b79a1496da30568d3977764d8e8333675e0cbf8601fc6fc4cb682",
+      "packaged_sha256": "0043346a0bf8b71df7a06938be59908daeb9c02de933607fdf3ffcc70f676ab5",
+      "rows": 5460
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/perturbation_range_t20/ranking_comparisons.csv",
+      "source_artifact": "REC/perturbation_range_t20/analysis/ranking_comparisons.csv",
+      "source_sha256": "32621121240be18850202cde65cb4ae5491ba33a54a8f9cc89b7e0f1d8c91402",
+      "packaged_sha256": "09c52206b4d905b33b3cc014c227f4970cc1e06f03357e7a3a0939b630964e2a",
+      "rows": 216
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/perturbation_range_t20/realized_perturbations.csv",
+      "source_artifact": "REC/perturbation_range_t20/analysis/realized_perturbations.csv",
+      "source_sha256": "e6a58fc92aa4e60a94adb7dfdf433a3ca3df8ccc724865f3f3438d99f8870a0c",
+      "packaged_sha256": "0330bada92e8d20ecae2e0ca4c9be6cabae19a8a06ccd4dd0d1dae0948c60315",
+      "rows": 247
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/perturbation_range_t20/replication_stability.csv",
+      "source_artifact": "REC/perturbation_range_t20/analysis/replication_stability.csv",
+      "source_sha256": "a4fb9545cba6acaa09e90f4543b2010b759d932e6c3202f7f9e8f64dfcb5dd5b",
+      "packaged_sha256": "738f2629f6960ac9ba08de18292cf24f74cd9cb4e945f0ccd02f24c6cd6e093f",
+      "rows": 117
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/perturbation_range_t20/stability_by_changed_group.csv",
+      "source_artifact": "REC/perturbation_range_t20/analysis/stability_by_changed_group.csv",
+      "source_sha256": "a26fba3391054296191fe9046ddbf562f456d29490cafd608e921cfbed596a3e",
+      "packaged_sha256": "280a5ec5dee20ede7e111372dc2b211ac54c9d7439f04684d599fd49b2af6f41",
+      "rows": 18
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/perturbation_range_t20/summary.json",
+      "source_artifact": "REC/perturbation_range_t20/analysis/summary.json",
+      "source_sha256": "dee730e6fc06026b08a43bacc42341432a74deb8075880b26bd9313ffe489b58",
+      "packaged_sha256": "dee730e6fc06026b08a43bacc42341432a74deb8075880b26bd9313ffe489b58",
+      "rows": null
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/morris_seed_trajectory/calendar_feasibility_by_design.csv",
+      "source_artifact": "REC/seed100_vs_seed200_t80_analysis/trajectory_convergence/calendar_feasibility_by_design.csv",
+      "source_sha256": "cd76372bb17956ca01579c6703a2730c1cb2e437eab9c8017e05156e11f9f1ee",
+      "packaged_sha256": "c964ce730de6aaf1cd9ca4dc74fe7b2b9b2545e04e6c3955379924d34b39655c",
+      "rows": 4
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/morris_seed_trajectory/convergence_against_T80.csv",
+      "source_artifact": "REC/seed100_vs_seed200_t80_analysis/trajectory_convergence/convergence_against_T80.csv",
+      "source_sha256": "6443015ffde0532b3891a4e04a584fe640750f7fdef6f0b5732034acf70d68ab",
+      "packaged_sha256": "93c716c169cf02d1eecce825845c8afd2ac921cdd7b42c7eef97c30af927e1da",
+      "rows": 90
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/morris_seed_trajectory/cross_design_agreement_summary.csv",
+      "source_artifact": "REC/seed100_vs_seed200_t80_analysis/trajectory_convergence/cross_design_agreement_summary.csv",
+      "source_sha256": "72a4dcc2ac2b8cd360e585a2a8d606e9d9fc5537bbee2430f938063aa2ad6a36",
+      "packaged_sha256": "ab15c87e09c77fcfb4eb5c8c2d3eacba50db5672522293ae3ea264d397033414",
+      "rows": 27
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/morris_seed_trajectory/cross_design_ranking_by_trajectory_count.csv",
+      "source_artifact": "REC/seed100_vs_seed200_t80_analysis/trajectory_convergence/cross_design_ranking_by_trajectory_count.csv",
+      "source_sha256": "7ecea3adee326d7b78334273f1e7e3baf12e1957261a6b6c5260f0cefcd65520",
+      "packaged_sha256": "279e42951498d2f05d66d1ca0b89bdb0e8c60a1e0559cfaf2f65aa7ba3d5c295",
+      "rows": 45
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/morris_seed_trajectory/perturbation_comparability_diagnostics.csv",
+      "source_artifact": "REC/seed100_vs_seed200_t80_analysis/trajectory_convergence/perturbation_comparability_diagnostics.csv",
+      "source_sha256": "d7fd67babc84990be5f89ef18e91d6d64be1f3410990dcb7ceaeabcdd8e4611e",
+      "packaged_sha256": "856a7e1628586eabbc8c2788db83d0d5e96fb7f1621c3fe48de1470c039165f4",
+      "rows": 4
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/morris_seed_trajectory/trajectory_convergence_summary.csv",
+      "source_artifact": "REC/seed100_vs_seed200_t80_analysis/trajectory_convergence/trajectory_convergence_summary.csv",
+      "source_sha256": "3cd65421a625391f7950fd691f1c50a06e77fbffd366c6cc83a0379e442107d3",
+      "packaged_sha256": "c97cba1251b5ac6728780ad7a81b8f103021c4403f0fc8d90cc29226a932265c",
+      "rows": 27
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/morris_seed_trajectory/trajectory_morris_statistics.csv",
+      "source_artifact": "REC/seed100_vs_seed200_t80_analysis/trajectory_convergence/trajectory_morris_statistics.csv",
+      "source_sha256": "cbc45ec4da4cf4ebad490d0d4653c53af4863910592b64609946d512015f8e64",
+      "packaged_sha256": "4507f1e575e2694d3d3b569ad34ed1349f5f9390aaa1caeee7b1f35f0b5669f3",
+      "rows": 540
+    },
+    {
+      "path": "selected/ACR_ConsultaDataMining201618/analysis/morris_seed_trajectory/morris_kpi_robustness_comparisons.csv",
+      "source_artifact": "package selected/morris_kpi_robustness_comparisons.csv",
+      "source_sha256": "2f31858b40dd3766381e2f6eeea9ca5a6e2747e55bfa30ada4543a5612131a9f",
+      "packaged_sha256": "5df829b9ac1b5052ea2beb6e1d534d442bb56c8581c4e05562009a2ecf26d2cb",
+      "rows": 312
+    },
+    {
+      "path": "selected/corrected_development_allocation_mean_conditional.csv",
+      "source_artifact": "REC/working_time_offline_audit/corrected_robustness_analysis/allocation_mean_conditional.csv",
+      "source_sha256": "9ae51ae2685a8fcf891bad232712b94efa7785b55f1288337a0bb2aebd293e6a",
+      "packaged_sha256": "9ae51ae2685a8fcf891bad232712b94efa7785b55f1288337a0bb2aebd293e6a",
+      "rows": 36
+    }
+  ],
+  "external_cache_namespace": "external_artifact_archive/REC/ (pair_path values in portable provenance.csv are relative to this namespace)",
+  "raw_simulation_artifacts_bundled": false
+}

@@ -1,0 +1,164 @@
+{
+  "status": "passed",
+  "plan_sha256": "146a9023e133eeecfc815be39f0c8bc917a9961b4affc9371cda9f8a4c512f44",
+  "datasets": {
+    "BPIC_2012": {
+      "design_rows": 280,
+      "prefix_rows": 140,
+      "trajectory_count_validated": 40,
+      "checks": [
+        {
+          "sample": 140,
+          "saved_sha256": "70340c568df0e3d3124ae53752efddea231d86a57cb19044720cb0025e8918ef",
+          "regenerated_sha256": "70340c568df0e3d3124ae53752efddea231d86a57cb19044720cb0025e8918ef",
+          "canonical_match": true,
+          "ordered_match": true,
+          "difference_count": 0,
+          "difference_roots": {},
+          "max_numeric_difference": 0.0,
+          "difference_examples": []
+        },
+        {
+          "sample": 144,
+          "saved_sha256": "af9eeeb5fd5cdbecb3ed38088b67b4b864e90324cfd78b5e81a4b38bf82c3092",
+          "regenerated_sha256": "af9eeeb5fd5cdbecb3ed38088b67b4b864e90324cfd78b5e81a4b38bf82c3092",
+          "canonical_match": true,
+          "ordered_match": true,
+          "difference_count": 0,
+          "difference_roots": {},
+          "max_numeric_difference": 0.0,
+          "difference_examples": []
+        }
+      ],
+      "elapsed_seconds": 0.40600000007543713
+    },
+    "Sepsis": {
+      "design_rows": 280,
+      "prefix_rows": 140,
+      "trajectory_count_validated": 40,
+      "checks": [
+        {
+          "sample": 140,
+          "saved_sha256": "7af7cd9834199d90f7a586a675fc222c78eea8c60e761e131487f7c746557e58",
+          "regenerated_sha256": "0c9f40e06852049474e94a1e53c88758a99c266b54f5e0f6536d93bfd85a448b",
+          "canonical_match": false,
+          "ordered_match": false,
+          "difference_count": 502,
+          "difference_roots": {
+            "arrival_time_calendar": 59,
+            "resource_calendars": 443
+          },
+          "max_numeric_difference": 0.0,
+          "difference_examples": [
+            {
+              "path": "/arrival_time_calendar",
+              "kind": "length",
+              "original": 19,
+              "regenerated": 24
+            },
+            {
+              "path": "/arrival_time_calendar/0/endTime",
+              "kind": "value",
+              "original": "02:00:00",
+              "regenerated": "01:40:00"
+            },
+            {
+              "path": "/arrival_time_calendar/2/endTime",
+              "kind": "value",
+              "original": "23:00:00",
+              "regenerated": "22:40:00"
+            },
+            {
+              "path": "/arrival_time_calendar/4/endTime",
+              "kind": "value",
+              "original": "19:00:00",
+              "regenerated": "11:00:00"
+            },
+            {
+              "path": "/arrival_time_calendar/4/beginTime",
+              "kind": "value",
+              "original": "12:00:00",
+              "regenerated": "10:00:00"
+            }
+          ]
+        },
+        {
+          "sample": 144,
+          "saved_sha256": "3ffd454778f699055b711b3921d4c24396a44223a0d0d494de1ee07397a83dbe",
+          "regenerated_sha256": "8d6611281902419fe2df8078375af8a7e6c090328a074acbacb887c7887af855",
+          "canonical_match": false,
+          "ordered_match": false,
+          "difference_count": 982,
+          "difference_roots": {
+            "arrival_time_calendar": 49,
+            "resource_calendars": 933
+          },
+          "max_numeric_difference": 0.0,
+          "difference_examples": [
+            {
+              "path": "/arrival_time_calendar",
+              "kind": "length",
+              "original": 13,
+              "regenerated": 24
+            },
+            {
+              "path": "/arrival_time_calendar/0/endTime",
+              "kind": "value",
+              "original": "20:00:00",
+              "regenerated": "01:40:00"
+            },
+            {
+              "path": "/arrival_time_calendar/0/beginTime",
+              "kind": "value",
+              "original": "10:00:00",
+              "regenerated": "01:20:00"
+            },
+            {
+              "path": "/arrival_time_calendar/1/endTime",
+              "kind": "value",
+              "original": "23:00:00",
+              "regenerated": "19:40:00"
+            },
+            {
+              "path": "/arrival_time_calendar/1/beginTime",
+              "kind": "value",
+              "original": "22:00:00",
+              "regenerated": "10:20:00"
+            }
+          ]
+        }
+      ],
+      "elapsed_seconds": 0.375
+    },
+    "CallCenter": {
+      "design_rows": 280,
+      "prefix_rows": 140,
+      "trajectory_count_validated": 40,
+      "checks": [
+        {
+          "sample": 140,
+          "saved_sha256": "d4f43fe97fc4686ec8240b6e7df240a6ac37b3007df95e0fd2617112237eb717",
+          "regenerated_sha256": "d4f43fe97fc4686ec8240b6e7df240a6ac37b3007df95e0fd2617112237eb717",
+          "canonical_match": true,
+          "ordered_match": true,
+          "difference_count": 0,
+          "difference_roots": {},
+          "max_numeric_difference": 0.0,
+          "difference_examples": []
+        },
+        {
+          "sample": 144,
+          "saved_sha256": "81c99a6c9c2f644eedbeaa0af844edbfe0443cc4cb99e57d79ebff2ec5f15302",
+          "regenerated_sha256": "81c99a6c9c2f644eedbeaa0af844edbfe0443cc4cb99e57d79ebff2ec5f15302",
+          "canonical_match": true,
+          "ordered_match": true,
+          "difference_count": 0,
+          "difference_roots": {},
+          "max_numeric_difference": 0.0,
+          "difference_examples": []
+        }
+      ],
+      "elapsed_seconds": 30.358999999938533
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "phase": "complete",
+  "original_plan_sha256": "146a9023e133eeecfc815be39f0c8bc917a9961b4affc9371cda9f8a4c512f44",
+  "datasets": {
+    "BPIC_2012": {
+      "t20_configurations_authenticated": 840,
+      "t20_unique_configurations": 570,
+      "t40_configurations_validated": 840
+    },
+    "Sepsis": {
+      "t20_configurations_authenticated": 840,
+      "t20_unique_configurations": 630,
+      "t40_configurations_validated": 840
+    },
+    "CallCenter": {
+      "t20_configurations_authenticated": 840,
+      "t20_unique_configurations": 640,
+      "t40_configurations_validated": 840
+    }
+  },
+  "reference_audit_sha256": "bf2138dde9b15dffbd9f103a69c43a27235215c4d7030c3b0d296496de4d7abd",
+  "validation_test_sha256": "f2cd54740f8748af901ee3a68fa526f46c9d73522955d853097e26a02886452a",
+  "cache_test_sha256": "6cf6dabefc027b15c23ea3bc11225e0352f26146286ea30dc68c7be5e364fb58",
+  "validator_script_sha256": "77dde605cb3b2c77a9f9fda7b91cf0c9af0d3842940298fcbdf9c355f4f1eb1d",
+  "pipeline_guard_sha256": "af12494396c52a23c7a66017b65fde9c3011a43892aa615369519619029b1041",
+  "resources_initial": {
+    "free_disk_bytes": 48144642048,
+    "available_memory_bytes": 10282557440
+  },
+  "elapsed_seconds": 10939.859999999986,
+  "resources_latest": {
+    "free_disk_bytes": 45607665664,
+    "available_memory_bytes": 7790010368
+  },
+  "plan_sha256": "073751f4b5280da3d65d461cbad0375f6ff27c45f2bd7b5a197a46ccef77d068",
+  "resources_final": {
+    "free_disk_bytes": 45578682368,
+    "available_memory_bytes": 8432619520
+  }
+}

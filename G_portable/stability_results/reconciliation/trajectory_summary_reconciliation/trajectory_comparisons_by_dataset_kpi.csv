@@ -1,0 +1,49 @@
+dataset,kpi,morris_seed,trajectories,leader,reference_leader_T80,leader_agreement,top_three_overlap_count,top_three_exact,full_ranking_agreement,pairwise_order_agreement,strict_reversals,eligible_pairs
+ACR,ACT,100,10,Resource Calendars,Resource Calendars,True,2,False,False,0.9333333333333333,1,15
+ACR,APT,100,10,Tasks and Resources Distributions,Tasks and Resources Distributions,True,3,True,False,0.9333333333333333,1,15
+ACR,AWT,100,10,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+ACR,ACT,200,10,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+ACR,APT,200,10,Tasks and Resources Distributions,Tasks and Resources Distributions,True,3,True,True,1.0,0,15
+ACR,AWT,200,10,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+BPIC_2017,ACT,100,10,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+BPIC_2017,APT,100,10,Tasks and Resources Distributions,Resource Calendars,False,3,True,False,0.8666666666666667,2,15
+BPIC_2017,AWT,100,10,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+BPIC_2017,ACT,200,10,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+BPIC_2017,APT,200,10,Resource Calendars,Tasks and Resources Distributions,False,2,False,False,0.8,3,15
+BPIC_2017,AWT,200,10,Arrival Calendar,Arrival Calendar,True,3,True,True,1.0,0,15
+ACR,ACT,100,20,Resource Calendars,Resource Calendars,True,2,False,False,0.9333333333333333,1,15
+ACR,APT,100,20,Tasks and Resources Distributions,Tasks and Resources Distributions,True,3,True,False,0.8666666666666667,2,15
+ACR,AWT,100,20,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+ACR,ACT,200,20,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+ACR,APT,200,20,Tasks and Resources Distributions,Tasks and Resources Distributions,True,3,True,True,1.0,0,15
+ACR,AWT,200,20,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+BPIC_2017,ACT,100,20,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+BPIC_2017,APT,100,20,Tasks and Resources Distributions,Resource Calendars,False,3,True,False,0.9333333333333333,1,15
+BPIC_2017,AWT,100,20,Resource Calendars,Resource Calendars,True,3,True,False,0.9333333333333333,1,15
+BPIC_2017,ACT,200,20,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+BPIC_2017,APT,200,20,Resource Calendars,Tasks and Resources Distributions,False,2,False,False,0.8,3,15
+BPIC_2017,AWT,200,20,Arrival Calendar,Arrival Calendar,True,3,True,True,1.0,0,15
+ACR,ACT,100,40,Resource Calendars,Resource Calendars,True,2,False,False,0.9333333333333333,1,15
+ACR,APT,100,40,Tasks and Resources Distributions,Tasks and Resources Distributions,True,3,True,True,1.0,0,15
+ACR,AWT,100,40,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+ACR,ACT,200,40,Resource Calendars,Resource Calendars,True,3,True,False,0.9333333333333333,1,15
+ACR,APT,200,40,Tasks and Resources Distributions,Tasks and Resources Distributions,True,3,True,True,1.0,0,15
+ACR,AWT,200,40,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+BPIC_2017,ACT,100,40,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+BPIC_2017,APT,100,40,Resource Calendars,Resource Calendars,True,3,True,False,0.9333333333333333,1,15
+BPIC_2017,AWT,100,40,Resource Calendars,Resource Calendars,True,3,True,False,0.9333333333333333,1,15
+BPIC_2017,ACT,200,40,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+BPIC_2017,APT,200,40,Resource Calendars,Tasks and Resources Distributions,False,2,False,False,0.7333333333333333,4,15
+BPIC_2017,AWT,200,40,Arrival Calendar,Arrival Calendar,True,3,True,True,1.0,0,15
+ACR,ACT,100,80,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+ACR,APT,100,80,Tasks and Resources Distributions,Tasks and Resources Distributions,True,3,True,True,1.0,0,15
+ACR,AWT,100,80,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+ACR,ACT,200,80,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+ACR,APT,200,80,Tasks and Resources Distributions,Tasks and Resources Distributions,True,3,True,True,1.0,0,15
+ACR,AWT,200,80,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+BPIC_2017,ACT,100,80,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+BPIC_2017,APT,100,80,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+BPIC_2017,AWT,100,80,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+BPIC_2017,ACT,200,80,Resource Calendars,Resource Calendars,True,3,True,True,1.0,0,15
+BPIC_2017,APT,200,80,Tasks and Resources Distributions,Tasks and Resources Distributions,True,3,True,True,1.0,0,15
+BPIC_2017,AWT,200,80,Arrival Calendar,Arrival Calendar,True,3,True,True,1.0,0,15

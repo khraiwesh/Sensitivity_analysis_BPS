@@ -1,0 +1,25 @@
+{
+  "status": "running",
+  "plan_sha256": "146a9023e133eeecfc815be39f0c8bc917a9961b4affc9371cda9f8a4c512f44",
+  "pairs_verified": 1480,
+  "cases_reconstructed": 4440000,
+  "event_rows": 34730233,
+  "max_case_reconstruction_abs_error_s": {
+    "cycle_time": 0,
+    "processing_time": 0,
+    "waiting_time": 0,
+    "idle_cycle_time": 0,
+    "idle_processing_time": 0,
+    "idle_time": 0
+  },
+  "max_process_mean_abs_error_s": {
+    "cycle_time": 4.3655745685100555e-11,
+    "processing_time": 1.0913936421275139e-11,
+    "waiting_time": 2.546585164964199e-11,
+    "idle_cycle_time": 6.548361852765083e-11,
+    "idle_processing_time": 3.001332515850663e-11,
+    "idle_time": 9.094947017729282e-13
+  },
+  "started_unix": 1796237535.7525353,
+  "elapsed_seconds": 7019.746667385101
+}

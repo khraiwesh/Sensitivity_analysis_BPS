@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "simulations_launched": 0,
+  "protocol_sha256": "d7d4135f3b630fa731d67f0674bb5ac68d79c1d4c3e30e86ebd32a558a2eb377",
+  "script_sha256": "a2ddb28ab41877924395e96f1ae827729035f06a8bab2af1cb40a6ee256571b1",
+  "input_manifest_sha256": "f39cdc754c19e2e320a273a4e4de1b6810970a7feba7926668bb003339e29fb0",
+  "development_manifest_sha256": "45b3a0721b4948fcf84e9eaad6fcdaaa01e33f9fab0924c7e915672838f3a36b",
+  "source_manifest_sha256": "2000acfb8de169376ee5be4a3e47d67bcf42467fdf1bc7b624be7e3509a37f5f",
+  "previous_analysis_manifest_sha256": "e4bde32ff96cde6b6633ce2d46d5213fc01cff2eedf55b25426e79030faea8ca",
+  "output_files": {
+    "adjacent_boundaries.csv": "e200d2c881abfa1983926dd2a6876343678c423ffba1f129b3de844a4f41af25",
+    "comparisons.csv": "5c624c7f3ded6b6f76f50c40716f171f09cd12ee0e1f09605b0183911e359105",
+    "coverage.csv": "9a2927a3c6163f138ec1e0f18795a670c7f50f3634f70917f8db58fe02a80920",
+    "decisions.csv": "9a5d23f25bc3f263234aaf61d982f21aae81759c56247ae6ab35c37f1a612d27",
+    "exploratory_tiers.csv": "7623c33102826c15f9f67719278dfe8b72078e45b3c0e1f01dbe8440e8f226ad",
+    "group_index_changes.csv": "347c8a2610b6a584f0d6b06a2ac08ebc14f931c769b2b39b9e7694811f040389",
+    "K2_screen_diagnostics.csv": "bea44bb1ad7f1fc533c31a892ed907ed46dc5a32d612a41e699bc86307e6b1e6",
+    "pairwise_order.csv": "a4e5d1d23fca17043af60a2439084abb8e4084e2943eb9252706271cf7b748b5",
+    "sensitivity_indices.csv": "59d418f5249f2a85105ef1e779e56da3e575cc87ae2598e89627f6fba7719bb6",
+    "shared_costs.csv": "bc33f554bf8e2767ba6d0d962660382584cfa9b35c8b5ce58274f6e1bafe3921"
+  },
+  "vectors": 2634,
+  "comparisons": 2832,
+  "decision_rows": 10800,
+  "seed_response_rows": 8260
+}

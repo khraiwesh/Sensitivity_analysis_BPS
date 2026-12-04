@@ -1,0 +1,13 @@
+dataset,kpi,result_type,index_rows,corrected_current_max_abs_mu_star_diff,corrected_current_rank_mismatches,historical_magnitudes_changed,historical_rank_entries_changed,historical_leader,corrected_leader,current_leader
+ACR,ACT,mean_kpi,6,4.320099833421409e-11,0,6,0,Resource Calendars,Resource Calendars,Resource Calendars
+ACR,ACT,replication,18,5.32054400537163e-11,0,18,2,Resource Calendars,Resource Calendars,Resource Calendars
+ACR,APT,mean_kpi,6,2.3874235921539366e-12,0,6,2,Tasks and Resources Distributions,Tasks and Resources Distributions,Tasks and Resources Distributions
+ACR,APT,replication,18,3.581135388230905e-12,0,18,7,Tasks and Resources Distributions,Tasks and Resources Distributions,Tasks and Resources Distributions
+ACR,AWT,mean_kpi,6,1.8189894035458565e-11,0,0,0,Resource Calendars,Resource Calendars,Resource Calendars
+ACR,AWT,replication,18,3.9335645851679146e-11,0,0,0,Resource Calendars,Resource Calendars,Resource Calendars
+BPIC_2017,ACT,mean_kpi,6,4.689582056016661e-12,0,6,2,Resource Calendars,Resource Calendars,Resource Calendars
+BPIC_2017,ACT,replication,18,1.0629719326971099e-11,0,18,0,Resource Calendars,Resource Calendars,Resource Calendars
+BPIC_2017,APT,mean_kpi,6,1.2505552149377763e-12,0,6,3,Tasks and Resources Distributions,Tasks and Resources Distributions,Tasks and Resources Distributions
+BPIC_2017,APT,replication,18,3.723243935382925e-12,0,18,13,Arrival Calendar,Tasks and Resources Distributions,Tasks and Resources Distributions
+BPIC_2017,AWT,mean_kpi,6,1.9326762412674725e-12,0,0,0,Resource Calendars,Resource Calendars,Resource Calendars
+BPIC_2017,AWT,replication,18,3.183231456205249e-12,0,0,0,Resource Calendars,Resource Calendars,Resource Calendars

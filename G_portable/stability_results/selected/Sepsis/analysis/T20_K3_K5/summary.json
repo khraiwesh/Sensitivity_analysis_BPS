@@ -1,0 +1,58 @@
+{
+  "status": "completed",
+  "K3_plan_sha256": "f91225e91f089458563284923cc4a04bc613b66d2b8022fce80393074952fe88",
+  "K5_extension_plan_sha256": "0ee8682d3131c7a2531543490cb6d4bac88e2adee23803fde373284166f92419",
+  "K3_progress": {
+    "status": "simulations_complete",
+    "started_at_utc": "2026-11-29T14:47:40.426556+00:00",
+    "plan_sha256": "f91225e91f089458563284923cc4a04bc613b66d2b8022fce80393074952fe88",
+    "new_pairs": 1890,
+    "verified_existing_pairs": 0,
+    "reused_staging_pairs": 0,
+    "failures": 0,
+    "updated_at_utc": "2026-11-29T19:25:14.268234+00:00",
+    "elapsed_seconds": 16653.843999999983
+  },
+  "K5_progress": {
+    "status": "simulations_complete",
+    "started_at_utc": "2026-11-30T05:05:53.212157+00:00",
+    "plan_sha256": "0ee8682d3131c7a2531543490cb6d4bac88e2adee23803fde373284166f92419",
+    "new_pairs": 1260,
+    "verified_existing_pairs": 0,
+    "reused_staging_pairs": 0,
+    "failures": 0,
+    "updated_at_utc": "2026-11-30T06:57:59.776740+00:00",
+    "elapsed_seconds": 6726.563000000024
+  },
+  "K3_pairs": 1890,
+  "K5_new_pairs": 1260,
+  "combined_K5_unique_pairs": 3150,
+  "combined_simulated_cases": 9450000,
+  "K5_extension_elapsed_seconds": 6726.563000000024,
+  "cache_process_files_loaded": 3150,
+  "allocation_seeds": [
+    1,
+    7,
+    13,
+    29,
+    53,
+    97
+  ],
+  "simulation_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104
+  ],
+  "design_sha256": "b15bdd78fff9d1b702f7a561df3b00ba6ab242b0cea66105b4362ae74166eb96",
+  "outputs": {
+    "Cg_indices.csv": "c344e80377222bfa114d9820ec4375e7f2b045e892a4a76a7aa669a1cdd450a7",
+    "morris_statistics.csv": "fa1db8a27e4cfe191a86a7b56e9b8b97b29ac6c27ecacad8ba3c44724bec01ed",
+    "precision_screen.csv": "e2daaf89ef09338eba4c8190b45b22b1bad0dd569c255d96a5f818c099caa2b5",
+    "ranking_comparisons.csv": "7be1b8e3f2d4364a364fd36350aea30b535c8544291ec7f03591d0862d04700d",
+    "simulation_se.csv": "0d027a6a4e9d95e0a7253266a09153b8ba7f49df5a62e66e2b07f9ace800beb7",
+    "simulation_se_summary.csv": "733e2a36fe10380701f723d23614dff14f7ee2f4a6eaa65d03f6a4834c1fc440",
+    "stability_summary.csv": "6c15f165cbdde57c76664d5ca3637b37170294a98b6d14c50117f79b60a7928f"
+  }
+}

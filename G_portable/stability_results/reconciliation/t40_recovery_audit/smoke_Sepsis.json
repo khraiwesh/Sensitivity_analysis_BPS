@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "plan_sha256": "073751f4b5280da3d65d461cbad0375f6ff27c45f2bd7b5a197a46ccef77d068",
+  "elapsed_seconds": 66.98499999998603,
+  "manifest_sha256": "a5e4d093de35409998a06f2e62cf45b6b4567bb776909f2fced533e13e75cb5b",
+  "case_rows": 3000,
+  "event_rows": 37157,
+  "max_case_reconstruction_abs_error_s": {
+    "cycle_time": 0.0,
+    "processing_time": 0.0,
+    "waiting_time": 0.0,
+    "idle_cycle_time": 0.0,
+    "idle_processing_time": 0.0,
+    "idle_time": 0.0
+  },
+  "process_metrics": [
+    "cycle_time",
+    "processing_time",
+    "waiting_time",
+    "idle_cycle_time",
+    "idle_processing_time",
+    "idle_time"
+  ],
+  "dataset": "Sepsis",
+  "sample_id": 140,
+  "configuration_sha256": "0c9f40e06852049474e94a1e53c88758a99c266b54f5e0f6536d93bfd85a448b",
+  "seed": 100,
+  "path": "PRIVATE_PATH_SHA256:bfd653f3700916325f8320d6141d29782bcd70e031d4de587059287c66bb63bd"
+}

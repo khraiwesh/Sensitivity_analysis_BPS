@@ -1,0 +1,49 @@
+{
+  "status": "completed",
+  "pair_count": 840,
+  "pairs_by_dataset": {
+    "ACR": 420,
+    "BPIC_2017": 420
+  },
+  "case_values_per_dataset_kpi": 1260000,
+  "comparison_tolerance_seconds": 1.1e-06,
+  "all_reconciliations_exact": true,
+  "offline_audit_plan_sha256": "75cbba1a31960e78d10336ec70b339a47e22292eac30bbf9834ffd316fd518aa",
+  "offline_reconstruction_code_sha256": "ac245b546752010e8008c8acbdea88831466d16e4f27dd7bb8af0981df42d81a",
+  "experiment1_pair_comparison_sha256": "50f6d1a1f5b524ce1c087f93dbbdd136f8d687f0fefcb3fdb6713b4a1813ce5b",
+  "experiment1_pair_comparison_recorded_sha256": "50f6d1a1f5b524ce1c087f93dbbdd136f8d687f0fefcb3fdb6713b4a1813ce5b",
+  "unique_calendar_schedules_cached": 65,
+  "elapsed_analysis_seconds": 304.60989520000294,
+  "configuration_chunk_hashes": {
+    "samples_morris_00000_00019.json": "d9dc361e1f197e6baf34fe55e2b68aa159dcfd20a0aebbcb25265073bc31a1b6",
+    "samples_morris_00020_00039.json": "3df4e31baec2ba3e7b552c93614187c5345997bb4bdbe2be59284ccb47489ab7",
+    "samples_morris_00040_00059.json": "6e68120917e4f8253ca1aa96c19d3858cc3caaa0dd5188eb98845a2a19ccfef1",
+    "samples_morris_00060_00079.json": "f3d89c108faa6f902f8dc108a5fb4cd15bed298357bab408acba6f8a85a29adb",
+    "samples_morris_00080_00099.json": "90c83d27a70fd3f6a33551507a3453421a07aa74ca809cdac031200e336e81b2",
+    "samples_morris_00100_00119.json": "5e75dcc973aa625d6b5b47b13b37afc1a8d0ec3011b0f78f087cddaa699dee50",
+    "samples_morris_00120_00139.json": "0982efa164023f56cbd275d3b18a4635ef38db18cd454202d8c36812187f5049"
+  },
+  "outputs": {
+    "matched_pair_reconciliation.csv": {
+      "bytes": 258955,
+      "sha256": "a3b7b3a003ab6701b54d41211e25ef6306fe3c35e5598f4276093bd9452ec863"
+    },
+    "dataset_kpi_summary.csv": {
+      "bytes": 726,
+      "sha256": "5f7d4aacef73dd2ab8f898cfaf05cc7ab1a27fc8cad62907d11c63d4b12f359f"
+    },
+    "morris_index_reconciliation.csv": {
+      "bytes": 22155,
+      "sha256": "3f84e220fd67db9acf6fd47c0de84543c30ebadfbe3378a31cbdd2567286c563"
+    },
+    "morris_index_summary.csv": {
+      "bytes": 1714,
+      "sha256": "23eb2ddb78bbc77d3d0197791056bfb0b127fec401edbdeef7838a635209e6e0"
+    },
+    "report.md": {
+      "bytes": 5765,
+      "sha256": "62a336aa2e694c9fdb4a26d92a78a80bb7d0240539b7c84c3c165c2d457db093"
+    }
+  },
+  "morris_profile_reconciliation_source_sha256": "08e702af12e6446f2f8e756353ebe28848a3b2105e84f05e36aaede661d03a3f"
+}

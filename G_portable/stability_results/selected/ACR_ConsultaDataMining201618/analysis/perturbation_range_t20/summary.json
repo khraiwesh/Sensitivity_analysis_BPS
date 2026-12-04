@@ -1,0 +1,44 @@
+{
+  "status": "completed",
+  "dataset_profiles_including_medium": 26,
+  "configuration_replication_slots_including_medium": 10920,
+  "unique_verified_pairs": 9546,
+  "plan_sha256": "f8814e4083cf0cf958159d7f69f6a7126eac5eba9d7ba9ab2fad9893488118b0",
+  "analysis_code_sha256": "c2cae1fad29a69fff8aaa68b65b8377009ded80868b7d4d4da8250a530333926",
+  "original_analysis_code_sha256": "be26533ff2adc3b986d13f1e588447aabde0b5b3784464628c355cfa9f826e2c",
+  "baseline_json_sha256": {
+    "ACR": "806f11d2185de9e442ed7beec150fef2c9c3a9d838cb968aa69c28a6033d0477",
+    "BPIC_2017": "95c246bd5d8ee908f211a0716bd9f6a51d6c35bc2c1286857017aa4f703f946f"
+  },
+  "report_sha256": "1236a96c21515bc1d6cebc3278d468ddb29d50bfbe20ee8a4a0a30316611aeb0",
+  "analysis_files": {
+    "morris_statistics.csv": {
+      "rows": 1872,
+      "sha256": "4e7582f1b41d24fdca1919666cd602644617e9da8f16d045ee9624345c1cfe30"
+    },
+    "ranking_comparisons.csv": {
+      "rows": 432,
+      "sha256": "32621121240be18850202cde65cb4ae5491ba33a54a8f9cc89b7e0f1d8c91402"
+    },
+    "stability_by_changed_group.csv": {
+      "rows": 36,
+      "sha256": "a26fba3391054296191fe9046ddbf562f456d29490cafd608e921cfbed596a3e"
+    },
+    "mu_star_comparisons.csv": {
+      "rows": 2592,
+      "sha256": "b6fed3987b20cce3ef2801edb59a55cae2496a4839707037f6ce5c52f5804e84"
+    },
+    "replication_stability.csv": {
+      "rows": 234,
+      "sha256": "a4fb9545cba6acaa09e90f4543b2010b759d932e6c3202f7f9e8f64dfcb5dd5b"
+    },
+    "realized_perturbations.csv": {
+      "rows": 494,
+      "sha256": "e6a58fc92aa4e60a94adb7dfdf433a3ca3df8ccc724865f3f3438d99f8870a0c"
+    },
+    "provenance.csv": {
+      "rows": 10920,
+      "sha256": "eb483c0a682b79a1496da30568d3977764d8e8333675e0cbf8601fc6fc4cb682"
+    }
+  }
+}

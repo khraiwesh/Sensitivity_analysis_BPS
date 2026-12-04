@@ -1,0 +1,127 @@
+{
+  "dataset": "Production",
+  "status": "completed; supplementary",
+  "sources": [
+    {
+      "path": "supplementary/Production/analysis/T20_K3/allocation_aware_indices.csv",
+      "source_artifact": "REC/independent_validation_t20_k3_v3/analysis/allocation_aware_indices.csv",
+      "source_sha256": "1fa2ccca909a673c90c41569c14990548ed49d476ac5ba0b2203a4d92b46d7fb",
+      "packaged_sha256": "b923ffd9d340042a04f6280b71761de3ed9e81496ec465786eb72ca53e35fb86",
+      "rows": 18
+    },
+    {
+      "path": "supplementary/Production/analysis/T20_K3/morris_statistics.csv",
+      "source_artifact": "REC/independent_validation_t20_k3_v3/analysis/morris_statistics.csv",
+      "source_sha256": "c8f898a37d4a38d5de677e944fd6423244f9286ae1dd4d61bd4c325ef2670f21",
+      "packaged_sha256": "a31d61dfee5a8e7cf85dac91dbd1f2a7d32de6ddaf0e65340e66b7b06bba12d6",
+      "rows": 432
+    },
+    {
+      "path": "supplementary/Production/analysis/T20_K3/provenance.csv",
+      "source_artifact": "REC/independent_validation_t20_k3_v3/analysis/provenance.csv",
+      "source_sha256": "1bb3151b87a4415989b52d3aec1dd584d8fe1931790c0d695b70dcc0c60f87bd",
+      "packaged_sha256": "fbed29c157e109cff0bcbc1b860f2a58a8183f812ed5cb0837eb00e03da21967",
+      "rows": 2520
+    },
+    {
+      "path": "supplementary/Production/analysis/T20_K3/ranking_comparisons.csv",
+      "source_artifact": "REC/independent_validation_t20_k3_v3/analysis/ranking_comparisons.csv",
+      "source_sha256": "e81c5a1dcbb040a5bc2bcbdabb2c14d05d4a1943cc4559ca217e0094b99489e0",
+      "packaged_sha256": "305c1e2f7e0482429b2e67e72aed2338d3605cb9b75cfe74102b57c4686ff597",
+      "rows": 99
+    },
+    {
+      "path": "supplementary/Production/analysis/T20_K3/resource_realizations.csv",
+      "source_artifact": "REC/independent_validation_t20_k3_v3/analysis/resource_realizations.csv",
+      "source_sha256": "6e2e97800db2b2a57439cdf9370bb0fa9723ae67139e64f6f490b64b4cd4cab8",
+      "packaged_sha256": "02d5dc436c1a37911d5e7efb61259603141ba730e12b8884fd24e6cc1960ba1f",
+      "rows": 840
+    },
+    {
+      "path": "supplementary/Production/analysis/T20_K3/source_campaign_summary.json",
+      "source_artifact": "REC/independent_validation_t20_k3_v3/analysis/summary.json",
+      "source_sha256": "efbb34479aac00d5721847486867d3f880c4e424c643719034f54bf308193d75",
+      "packaged_sha256": "efbb34479aac00d5721847486867d3f880c4e424c643719034f54bf308193d75",
+      "rows": null
+    },
+    {
+      "path": "supplementary/Production/analysis/T20_K5/k3_k5_index_comparison.csv",
+      "source_artifact": "REC/independent_validation_t20_k5_v4/analysis/k3_k5_index_comparison.csv",
+      "source_sha256": "dc5eea45b681bc9f62c596c624715f274150beae162c88fbf69663860590e29e",
+      "packaged_sha256": "9be6af03e330a22ae0f115d34a185a733f1a202fa3ce3e788c910c55e1cfd1fa",
+      "rows": 126
+    },
+    {
+      "path": "supplementary/Production/analysis/T20_K5/k3_k5_ranking_comparisons.csv",
+      "source_artifact": "REC/independent_validation_t20_k5_v4/analysis/k3_k5_ranking_comparisons.csv",
+      "source_sha256": "f1223a397a176b8cbb31c7824c2f1423d113ee5a09f06bbcffddc4e57f88d031",
+      "packaged_sha256": "81e1e60aea26bd2e78fb7bd254a003f43a7eaf94735322179155535b77e8840b",
+      "rows": 21
+    },
+    {
+      "path": "supplementary/Production/analysis/T20_K5/k5_allocation_aware_indices.csv",
+      "source_artifact": "REC/independent_validation_t20_k5_v4/analysis/k5_allocation_aware_indices.csv",
+      "source_sha256": "aea0d093281de5b5294309ab0ab04e4e8b7f950433054dbb75f410334948db83",
+      "packaged_sha256": "89f2a703523c70bbc9e25c8872b0ec67386a7d033c75d4d5bf666b68eeb12438",
+      "rows": 18
+    },
+    {
+      "path": "supplementary/Production/analysis/T20_K5/k5_morris_statistics.csv",
+      "source_artifact": "REC/independent_validation_t20_k5_v4/analysis/k5_morris_statistics.csv",
+      "source_sha256": "89288981fd0950370b34f394802f0151188281970e622adac70fd440acdac05c",
+      "packaged_sha256": "3d876dff4d5f9e23817626580f4dc4f2f8ee061913f1299eb5e98a73df1a118b",
+      "rows": 648
+    },
+    {
+      "path": "supplementary/Production/analysis/T20_K5/k5_trajectory_precision.csv",
+      "source_artifact": "REC/independent_validation_t20_k5_v4/analysis/k5_trajectory_precision.csv",
+      "source_sha256": "ea949580aefa33814e9fe5c06e6c128d6724f49acb0019c3e81c1bdd7c6e4fdf",
+      "packaged_sha256": "3ce00e59f781a63fb7dcf3a2add8238e638be22cf98c5b1b5d061dfdc7c5279e",
+      "rows": 18
+    },
+    {
+      "path": "supplementary/Production/analysis/T20_K5/k5_trajectory_precision_summary.csv",
+      "source_artifact": "REC/independent_validation_t20_k5_v4/analysis/k5_trajectory_precision_summary.csv",
+      "source_sha256": "96c71b5439b150adb1bddd4f088a8d27f46a45ffa39e267a55065cd6210860da",
+      "packaged_sha256": "e1c6c75606f8dfd37dc07a167e5f55f8f8a77e81f65b73fba39a19a61420bcc3",
+      "rows": 3
+    },
+    {
+      "path": "supplementary/Production/analysis/T20_K5/provenance.csv",
+      "source_artifact": "REC/independent_validation_t20_k5_v4/analysis/provenance.csv",
+      "source_sha256": "bee48bad11a21dd1ec339cd86f9ad44c325eb54eb93f1991a81b30026cdf7e8b",
+      "packaged_sha256": "e3e13aa9e6dea9330926fa8f505f7510b10d84fc98b54c8dae8a64f23118c113",
+      "rows": 4200
+    },
+    {
+      "path": "supplementary/Production/analysis/T20_K5/replication_pairwise_stability.csv",
+      "source_artifact": "REC/independent_validation_t20_k5_v4/analysis/replication_pairwise_stability.csv",
+      "source_sha256": "691505c6bbe5b509b145cb27f075ada1319f38d78d54fcbbc2492f9b10974122",
+      "packaged_sha256": "aba21dfdc0195341d554a49d6f0ca187d4857c10a1ce3e4a977fc158a95a9e53",
+      "rows": 234
+    },
+    {
+      "path": "supplementary/Production/analysis/T20_K5/response_mean_precision.csv",
+      "source_artifact": "REC/independent_validation_t20_k5_v4/analysis/response_mean_precision.csv",
+      "source_sha256": "6c458642a1681e96373eedb0d60ca1de0f0d006a88355f1f54c14b1e15f307ef",
+      "packaged_sha256": "33f18f98bbe7b5d2f2f8c6c9aad2d3e5ca0245e2567060f62543b88b0066c277",
+      "rows": 3
+    },
+    {
+      "path": "supplementary/Production/analysis/T20_K5/source_campaign_summary.json",
+      "source_artifact": "REC/independent_validation_t20_k5_v4/analysis/summary.json",
+      "source_sha256": "70fca75634f78885fa7573b40c8dee280a9ee0f48b7456168878d7d9bf432d40",
+      "packaged_sha256": "70fca75634f78885fa7573b40c8dee280a9ee0f48b7456168878d7d9bf432d40",
+      "rows": null
+    },
+    {
+      "path": "supplementary/Production/allocation_aware_indices.csv",
+      "source_artifact": "REC/independent_validation_t20_k3_v3/analysis/allocation_aware_indices.csv",
+      "source_sha256": "1fa2ccca909a673c90c41569c14990548ed49d476ac5ba0b2203a4d92b46d7fb",
+      "packaged_sha256": "b923ffd9d340042a04f6280b71761de3ed9e81496ec465786eb72ca53e35fb86",
+      "rows": 18
+    }
+  ],
+  "external_cache_namespace": "external_artifact_archive/REC/ (pair_path values in portable provenance.csv are relative to this namespace)",
+  "raw_simulation_artifacts_bundled": false
+}

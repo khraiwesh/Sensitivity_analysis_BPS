@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "allocation": 1,
+      "sample": 4,
+      "canonical_sha256": "40caeb0890d6745846a074dd60570ebd5207d3079d0b90481d0ff4b976646d20",
+      "ordered_sha256": "5882839c26a3645c67143e4dc8da7cc34d73e708944c145d39eec7104f9bd888"
+    },
+    {
+      "allocation": 97,
+      "sample": 139,
+      "canonical_sha256": "e897b2d72f974de540efd7b7bc707d95aa1ca670dec455e00954deffb61c2c34",
+      "ordered_sha256": "63f75a472fd62c85ce4ab457f35b81c8f170fd37dabc94072ed928789c373e03"
+    }
+  ]
+}

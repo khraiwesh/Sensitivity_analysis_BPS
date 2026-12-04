@@ -1,0 +1,5 @@
+trajectories,comparisons_vs_T80,mu_star_group_comparisons,median_relative_mu_star_change_vs_T80,p90_relative_mu_star_change_vs_T80,leading_group_matches,top_three_set_matches,mean_top_three_overlap_count,full_rank_matches,pooled_strict_pairwise_agreement,strict_reversals,eligible_pair_count
+10,12,72,0.11758630535305956,0.23946149246951187,10,10,2.8333333333333335,8,0.9611111111111112,7,180
+20,12,72,0.06484443650821366,0.1598733509704932,10,10,2.8333333333333335,7,0.9555555555555556,8,180
+40,12,72,0.02983336955174986,0.14248060155585257,11,10,2.8333333333333335,7,0.9555555555555556,8,180
+80,12,72,0.0,0.0,12,12,3.0,12,1.0,0,180

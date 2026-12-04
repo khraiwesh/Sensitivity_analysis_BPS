@@ -1,0 +1,4 @@
+dataset,resource_entries,tasks,resource_task_edges,samples_with_added_resources,maximum_additions,sample_task_capacity_cells,sample_task_cells_with_allocation_dependent_capacity,share_sample_task_cells_seed_dependent_pct,mean_max_min_task_instance_spread,max_task_instance_spread,added_scheduled_hours_range_vs_mean_mean_pct,added_scheduled_hours_range_vs_mean_median_pct,added_scheduled_hours_range_vs_mean_max_pct,positive_addition_samples
+BPIC_2012,47,6,191,86,9,840,462,55,0.9666666667,4,9.314100892,10.84426838,16.3208852,86
+BPIC_2013,1081,3,2426,108,216,420,324,77.14285714,9.016666667,22,0,0,0,108
+Production,48,26,146,113,9,3640,2085,57.28021978,1.071153846,6,95.63964192,70.00801931,162.5231911,113

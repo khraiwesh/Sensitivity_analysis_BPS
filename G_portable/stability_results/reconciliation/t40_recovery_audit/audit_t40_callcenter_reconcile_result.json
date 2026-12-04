@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "field_comparisons_reconciled": 168,
+  "gateway_differences_reconciled": 1764,
+  "other_672_original_configurations_have_exact_five_row_hashes": true,
+  "interpretation": "Every field difference is exactly the change caused by gateway conversion shape. Full-shape gateway output and five-row output for all other fields reproduce the saved values; only two combined configurations were directly rehashed."
+}

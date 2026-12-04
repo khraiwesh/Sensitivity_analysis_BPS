@@ -1,0 +1,86 @@
+{
+  "status": "failed",
+  "plan_sha256": "146a9023e133eeecfc815be39f0c8bc917a9961b4affc9371cda9f8a4c512f44",
+  "datasets": {
+    "Sepsis": {
+      "calendar_resolution_minutes": 20,
+      "design_rows_verified": 140,
+      "configurations_checked": 840,
+      "hash_mismatches": 0,
+      "ordered_hash_mismatches": 0,
+      "mismatch_examples": [],
+      "elapsed_seconds": 91.14099999994505
+    },
+    "CallCenter": {
+      "calendar_resolution_minutes": 60,
+      "design_rows_verified": 140,
+      "configurations_checked": 840,
+      "hash_mismatches": 168,
+      "ordered_hash_mismatches": 168,
+      "mismatch_examples": [
+        {
+          "allocation": 1,
+          "sample": 4,
+          "expected": "40caeb0890d6745846a074dd60570ebd5207d3079d0b90481d0ff4b976646d20",
+          "actual": "a141680d9d70da9c3fa972a3a612f77c8d83aa8382700db68e93faa91814ddc7"
+        },
+        {
+          "allocation": 1,
+          "sample": 9,
+          "expected": "38f201eaa0f04e6a561d9bcbf80ffdde149e72216cafd3b855b26150b665fae6",
+          "actual": "e6234c8cdc21fb4343822e53849cfcfb9215b803760e59f0681053f17707710a"
+        },
+        {
+          "allocation": 1,
+          "sample": 14,
+          "expected": "cf92bbd879aee570f4dd52d9a9ea38e40fb64323dc7ddb2c1f15fc00e222204e",
+          "actual": "31fdfd46fcf2cf17b5ee372ec367820c3eea7a428135316fc844ee8277e0c054"
+        },
+        {
+          "allocation": 1,
+          "sample": 19,
+          "expected": "074eb97b9e46498022f7dea7f6121fafba4505c1110e475bd30317923757857f",
+          "actual": "b0046d1ba42a494c3af2fac43136bb2a3d95729a70b88071d494018baddd00e9"
+        },
+        {
+          "allocation": 1,
+          "sample": 24,
+          "expected": "a42a88f03e64bf13bbdfae1b2e5cc1ec2cd157cdc628cb59a9b7a09c0ba8a2b9",
+          "actual": "eb1bf1a7fd92a4c2eaa3f8a8782024e3e3f28fc73d43cbb5c0faa21211cd2115"
+        },
+        {
+          "allocation": 1,
+          "sample": 29,
+          "expected": "16094909c854af37c143d53e677b1ffd049019347d34f9d648270ac2bc1ec0c9",
+          "actual": "81cc27767685196f9dde8173f7950155a2576525303bc8ee3761b71cdbaf2782"
+        },
+        {
+          "allocation": 1,
+          "sample": 34,
+          "expected": "0b95710048c948c0a531d025fe39b1dd90abb311e3e32cf358bc8390a58f7781",
+          "actual": "fe001945f843472faf0ef0a59330f0473b44a82db6f472cc21bc7ec6093d21a2"
+        },
+        {
+          "allocation": 1,
+          "sample": 39,
+          "expected": "623755fb001ecf2cfec6e950f41f18e20160b2b9eaca0bbfcec8d3d3a6ae4a98",
+          "actual": "cf8ee7526a807243763bd675e031a40ef45f635cdf7de12618a4e81c822c97ed"
+        },
+        {
+          "allocation": 1,
+          "sample": 44,
+          "expected": "be4d7abe26df043a55d0efc6f9863d58db92afb96d0594f1cc74b15d6c4f7db6",
+          "actual": "9d692cc62f0bbef76431a4c7d5f1a34c2d71d4baf3b91b2a4ff342d7bd0f7f2b"
+        },
+        {
+          "allocation": 1,
+          "sample": 49,
+          "expected": "75c6906cc1cd2d54e1a75897ef09a2fc76c4e585be5c41737630acae9fd75385",
+          "actual": "2374a32c9c7c9f5f52dd967a3015d96b4629cf0a6d8b875bf41d80bc32e72f4e"
+        }
+      ],
+      "elapsed_seconds": 6148.25
+    }
+  },
+  "error": "RuntimeError('Regenerated source configurations differ for CallCenter.')"
+}

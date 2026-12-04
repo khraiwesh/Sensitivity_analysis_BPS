@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "notes": [
+    "Hashes identify the exact local files available during preparation; an identical historical experiment input is claimed only where the technical report or saved experiment manifest verifies it.",
+    "Only the CallCenter pair is bundled. Obtain external model pairs from their cited source, then verify both SHA-256 digests before treating them as the historical input.",
+    "The ICPM supplementary repository URL was not preserved in the retained experiment notes; the exact commit and hashes are known for BPIC 2012, BPIC 2013, and Production, but the repository URL must be recovered from the paper artifact before external reproduction.",
+    "The exact historical ACR and BPIC 2017 file identities are not established by this package; the included workspace-pair hashes are not proof that those pairs match every final run."
+  ],
+  "datasets": [
+    {
+      "dataset": "ACR",
+      "model_identity": "ConsultaDataMining201618",
+      "historical_status": "The dataset/model identity is verified; the exact file identity for every final run is not established by this package.",
+      "redistribution": "Not bundled; rights for these exact files were not established.",
+      "retrieval": "Recover the exact pair from the study authors or artifact custodian; compare with the available workspace-pair hashes below before use.",
+      "available_workspace_pair_sha256": {
+        "bpmn": "c0916a00cf8c7cb5c48180907152d6d9aeef9403f02fa58f974e0f477894b7f3",
+        "parameters": "806f11d2185de9e442ed7beec150fef2c9c3a9d838cb968aa69c28a6033d0477"
+      }
+    },
+    {
+      "dataset": "BPIC 2017",
+      "model_identity": "BPIC_2017",
+      "historical_status": "The exact file identity for every final run is not established by this package.",
+      "redistribution": "Not bundled; rights for these exact files were not established.",
+      "retrieval": "Recover the exact pair from the study authors or artifact custodian; compare with the available workspace-pair hashes below before use.",
+      "available_workspace_pair_sha256": {
+        "bpmn": "603623db4d5c45c7c5decd8781d1c2c5fefd168c5962880c3974a7ce4f185b60",
+        "parameters": "95c246bd5d8ee908f211a0716bd9f6a51d6c35bc2c1286857017aa4f703f946f"
+      }
+    },
+    {
+      "dataset": "BPIC 2012",
+      "model_identity": "BPIC 2012 paper-matching model",
+      "historical_status": "The selected BPMN and parameter JSON identities are verified in the final technical report.",
+      "redistribution": "Not bundled; rights for these exact files were not established.",
+      "source": "ICPM supplementary repository snapshot at commit 44d1ef95a496e4a3588bd7af1e16da06ca97cde7",
+      "retrieval": "Use the ICPM paper's supplementary repository at the stated commit; verify the exact file hashes below. The repository URL is not preserved in the available experiment notes.",
+      "sha256": {
+        "bpmn": "1af19d118f3b175abc4c4329b6df318bc5bc2ce8c7ca6701b1b1550c43b008b0",
+        "parameters": "53600ee6f88b1eb7965920ac65eb013d65beb8afefa8f672e6a1c3582e9dcc5b"
+      }
+    },
+    {
+      "dataset": "Sepsis",
+      "model_identity": "Sepsis",
+      "historical_status": "The exact source files used for the final Sepsis evaluation are identified by their hashes.",
+      "redistribution": "Not bundled; the source repository has no license establishing model redistribution rights.",
+      "source": "https://github.com/orlenyslp/DAS-RP/tree/main/assets/Sepsis",
+      "retrieval": "Obtain assets/Sepsis/Sepsis.bpmn and Sepsis.json from the upstream DAS-RP repository; verify hashes below because the historical source commit was not recorded.",
+      "sha256": {
+        "bpmn": "96a30c79d00012fe0af00215838c0dfafd11c2e44b519f7155617692200e52b2",
+        "parameters": "24b3a29d3b544bf0c93f2d1e9fd6eabefd0e92e8c569b4c41e4848ff60e17529"
+      }
+    },
+    {
+      "dataset": "CallCenter",
+      "model_identity": "CallCenter_SIMOD",
+      "historical_status": "The exact converted pair used in the final T20/K3 evaluation is bundled.",
+      "redistribution": "Bundled under the Apache-2.0 license declared by the source Zenodo record; preserve models/CallCenter/NOTICE.md.",
+      "source": "https://doi.org/10.5281/zenodo.12126071",
+      "files": {
+        "bpmn": "CallCenter/CallCenter_SIMOD.bpmn",
+        "parameters": "CallCenter/CallCenter_SIMOD_parameters.json"
+      },
+      "sha256": {
+        "bpmn": "9ee925f8c39c6ad5d41e3721faff2884c45ded8be88fc868d012b485ee3e6be7",
+        "parameters": "94adca0b7ef07e83a22da9cd4eb75098b92c64e9331c4a3d7ccb76bbc388867b"
+      }
+    },
+    {
+      "dataset": "BPIC 2013 (supplementary)",
+      "model_identity": "BPIC 2013 paper-supplied model",
+      "historical_status": "The exact selected pair identities are verified in the final technical report.",
+      "redistribution": "Not bundled; rights for these exact files were not established.",
+      "source": "ICPM supplementary repository snapshot at commit 44d1ef95a496e4a3588bd7af1e16da06ca97cde7",
+      "retrieval": "Use the ICPM paper's supplementary repository at the stated commit; verify the exact file hashes below. The repository URL is not preserved in the available experiment notes.",
+      "sha256": {
+        "bpmn": "666631b07588a76fa303ed4ab08e3effc813caa93b92a1f5d4ca75e67c5a9665",
+        "parameters": "b19706f7763f01b2f7126f63609163f0aba34ec5c243a6a2d072ab6b649febc0"
+      }
+    },
+    {
+      "dataset": "Production (supplementary)",
+      "model_identity": "Production paper-supplied model",
+      "historical_status": "The exact selected pair identities are verified in the final technical report.",
+      "redistribution": "Not bundled; rights for these exact files were not established.",
+      "source": "ICPM supplementary repository snapshot at commit 44d1ef95a496e4a3588bd7af1e16da06ca97cde7",
+      "retrieval": "Use the ICPM paper's supplementary repository at the stated commit; verify the exact file hashes below. The repository URL is not preserved in the available experiment notes.",
+      "sha256": {
+        "bpmn": "d027812d841f226fff7f72cb12e7e8fd6a0ce2503bba8e39363c2f3edb2aff00",
+        "parameters": "196610cf164039b36b19b595a4f2d8759bfc54d6c2d2cd681bb6bf4c4fee5223"
+      }
+    },
+    {
+      "dataset": "BPIC 2019 (static compatibility only)",
+      "model_identity": "BPIC2019",
+      "historical_status": "Generation-only and Prosimos parser checks; no sensitivity simulation was run.",
+      "redistribution": "Not bundled; the upstream repository has no license establishing model redistribution rights.",
+      "source": "https://github.com/orlenyslp/DAS-RP/tree/main/assets/BPIC2019",
+      "retrieval": "Download assets/BPIC2019/BPIC2019.bpmn and BPIC2019.json from DAS-RP; verify hashes below because the historical source commit was not recorded.",
+      "sha256": {
+        "bpmn": "c3171740a2b0c0670acfacac982bacf1ae2d3185c58ad3310458bfcd62bc4903",
+        "parameters": "e5aba3cfbbc9975349904d408a39112302b44a2b5e41a8acd787f08da1b896fb"
+      }
+    },
+    {
+      "dataset": "Road Traffic Fines (static compatibility only)",
+      "model_identity": "Trafic",
+      "historical_status": "Generation-only and Prosimos parser checks; no sensitivity simulation was run.",
+      "redistribution": "Not bundled; the upstream repository has no license establishing model redistribution rights.",
+      "source": "https://github.com/orlenyslp/DAS-RP/tree/main/assets/Trafic",
+      "retrieval": "Download assets/Trafic/Trafic.bpmn and Trafic.json from DAS-RP; verify hashes below because the historical source commit was not recorded.",
+      "sha256": {
+        "bpmn": "d5908c02a21ac5961f372a9fadb7e9843f8759b5c4dd8deea570d4fba49656d6",
+        "parameters": "6e4a25b1a7795945cfc327b2bae03391f7aaf14b4982b83b65946460728e1ec2"
+      }
+    },
+    {
+      "dataset": "AcademicCredentials (alternative)",
+      "model_identity": "AcademicCredentials_SIMOD",
+      "historical_status": "Not evaluated. This is not the ACR model, which is ConsultaDataMining201618.",
+      "redistribution": "Not bundled."
+    }
+  ]
+}

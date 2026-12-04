@@ -1,0 +1,112 @@
+{
+  "configuration_g_modified": false,
+  "existing_trajectory_summaries": [
+    {
+      "mismatch_fields": 0,
+      "mismatches_by_field": {},
+      "rows_checked": 36,
+      "status": "validated",
+      "summary": "convergence_against_T80_mean_kpi"
+    },
+    {
+      "mismatch_fields": 0,
+      "mismatches_by_field": {},
+      "rows_checked": 18,
+      "status": "validated",
+      "summary": "trajectory_convergence_summary_mean_kpi"
+    },
+    {
+      "mismatch_fields": 0,
+      "mismatches_by_field": {},
+      "rows_checked": 18,
+      "status": "validated",
+      "summary": "cross_design_ranking_by_trajectory_count_mean_kpi"
+    },
+    {
+      "mismatch_fields": 0,
+      "mismatches_by_field": {},
+      "rows_checked": 18,
+      "status": "validated",
+      "summary": "cross_design_agreement_summary_mean_kpi"
+    }
+  ],
+  "prior_experiments": {
+    "allocation_range_replication": [
+      {
+        "comparison_rows": 90,
+        "experiment": "allocation",
+        "mismatch_fields": 0,
+        "mismatches_by_field": {},
+        "source": "recovery/working_time_offline_audit/corrected_robustness_analysis/allocation_robustness.csv",
+        "status": "validated"
+      },
+      {
+        "comparison_rows": 108,
+        "experiment": "range",
+        "mismatch_fields": 0,
+        "mismatches_by_field": {},
+        "source": "recovery/working_time_offline_audit/corrected_robustness_analysis/range_robustness.csv",
+        "status": "validated"
+      },
+      {
+        "comparison_rows": 18,
+        "experiment": "replication",
+        "mismatch_fields": 0,
+        "mismatches_by_field": {},
+        "source": "recovery/working_time_offline_audit/corrected_robustness_analysis/replication_robustness.csv",
+        "status": "validated"
+      }
+    ],
+    "case_count": {
+      "current_3000_profile_used": true,
+      "group_mismatches": {},
+      "group_rows": 1440,
+      "maximum_absolute_differences": {
+        "mu_star": 7.450580596923828e-09,
+        "mu_star_conf": 4.656612873077393e-10,
+        "rank": 0.0,
+        "reference_mu_star": 7.450580596923828e-09,
+        "reference_mu_star_conf": 4.656612873077393e-10
+      },
+      "ranking_mismatches": {},
+      "ranking_rows": 240
+    }
+  },
+  "simulations_launched": 0,
+  "trajectory": {
+    "mean_of_replication_statistics_mu_star_max_abs_difference": 1.8189894035458565e-12,
+    "mean_of_replication_statistics_rows_checked": 216,
+    "packaged_corrected_comparison_mismatches": {
+      "mean_of_replication_statistics_mismatch_by_field": {
+        "left_top": 13,
+        "pairwise_order_agreement": 24,
+        "right_top": 14,
+        "spearman": 24,
+        "top_one_agreement": 7,
+        "top_three_overlap": 7
+      },
+      "mismatch_by_field": {
+        "left_top": 13,
+        "pairwise_order_agreement": 20,
+        "right_top": 14,
+        "spearman": 20,
+        "top_one_agreement": 7,
+        "top_three_overlap": 6
+      },
+      "mismatch_by_interval": {
+        "T20_T40_T80_only": 38,
+        "includes_T10": 42
+      }
+    },
+    "packaged_trajectory_comparison_rows": 72,
+    "reconciled_table_integrity": {
+      "corrected_trajectory_fields_changed": 80,
+      "preserved_nontrajectory_and_historical_fields": true,
+      "rows": 624
+    },
+    "reconstructed_mean_kpi_index_rows": 288,
+    "saved_T20_T40_T80_rows_checked": 216,
+    "saved_mu_star_conf_max_abs_difference": 1.2505552149377763e-12,
+    "saved_mu_star_max_abs_difference": 5.4569682106375694e-12
+  }
+}

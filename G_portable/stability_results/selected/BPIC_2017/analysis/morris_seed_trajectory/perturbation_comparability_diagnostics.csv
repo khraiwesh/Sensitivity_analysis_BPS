@@ -1,0 +1,5 @@
+dataset,morris_seed,diagnostic,resource_quantity_baseline_total,resource_quantity_realized_levels,resource_quantity_level_count,resource_quantity_median_relative_change,resource_quantity_max_relative_change,zero_quantity_samples,gateway_reference_delta,gateway_aitchison_step,gateway_ilr_coefficient,calendar_count,same_calendar_status_count,same_realized_level_list_count,same_names
+BPIC_2017,100,resource_quantity,105.0,"[105, 112, 119, 126]",4.0,0.1333333333333333,0.2,171.0,0.6,0.23,0.3833333333333333,,,,
+BPIC_2017,200,resource_quantity,105.0,"[105, 112, 119, 126]",4.0,0.1333333333333333,0.2,158.0,0.6,0.23,0.3833333333333333,,,,
+BPIC_2017,100_vs_200,arrival_calendar_coverage,,,,,,,,,,1.0,1.0,1.0,True
+BPIC_2017,100_vs_200,resources_calendar_coverage,,,,,,,,,,105.0,105.0,105.0,True

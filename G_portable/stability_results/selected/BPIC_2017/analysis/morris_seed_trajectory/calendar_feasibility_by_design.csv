@@ -1,0 +1,5 @@
+dataset,morris_seed,calendar_group,calendar_count,frozen,coarse,insufficient_total,adequate
+BPIC_2017,100,arrival,1,0,0,0,1
+BPIC_2017,100,resources,105,0,0,0,105
+BPIC_2017,200,arrival,1,0,0,0,1
+BPIC_2017,200,resources,105,0,0,0,105

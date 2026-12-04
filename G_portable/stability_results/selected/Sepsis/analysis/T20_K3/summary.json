@@ -1,0 +1,30 @@
+{
+  "status": "completed",
+  "plan_sha256": "f91225e91f089458563284923cc4a04bc613b66d2b8022fce80393074952fe88",
+  "audit_sha256": "da20f733fbe2c6b23480109f5d9497f4d8512b5e2f485f6fa5d90ecfcf6ded2a",
+  "analysis_code_sha256": "bff211a6d2663340bdc974f5e41143539f42e1bf834b862c671608c883607d33",
+  "verified_unique_simulations": 1890,
+  "slots": 2520,
+  "outputs": {
+    "morris_statistics.csv": {
+      "rows": 432,
+      "sha256": "a5bbfbe76b040dde9577d4ef250b1f4301ef5e1e8261f54a40b8f6645d6b529a"
+    },
+    "allocation_aware_indices.csv": {
+      "rows": 18,
+      "sha256": "a1b33c7e37e69401f2a3703693cdbfc985769ac9a395d752f94f346ab340733c"
+    },
+    "ranking_comparisons.csv": {
+      "rows": 99,
+      "sha256": "2fb7e21753658284dcc255325aea129eff92b14eb38f2d46796970680366438f"
+    },
+    "resource_realizations.csv": {
+      "rows": 840,
+      "sha256": "426b4ae1ae82212b3f4bb341891beefc7b87c8e5363c93d6b8973dda43ee290e"
+    },
+    "provenance.csv": {
+      "rows": 2520,
+      "sha256": "2a84331601f240c4e12e22461b88cf8c43926bb6efb1b517d2e14500b588e3f5"
+    }
+  }
+}

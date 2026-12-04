@@ -1,0 +1,4 @@
+dataset,kpi,allocation_profiles,profiles_with_top3_halfwidth_over_25pct,profiles_with_leaders_within_ci_sum,trajectory_precision_flag
+BPIC_2012,ACT,6,6,6,True
+BPIC_2012,APT,6,6,6,True
+BPIC_2012,AWT,6,6,6,True

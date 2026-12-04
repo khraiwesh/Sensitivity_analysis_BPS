@@ -1,0 +1,47 @@
+dataset,profile,kpi,group_a,group_b,t20_separation,t40_separation,t20_higher,t40_higher
+BPIC_2012,seed_1,ACT,Gateways,Tasks and Resources Distributions,0.012115032871403399,0.0015157131913376594,Tasks and Resources Distributions,Gateways
+BPIC_2012,seed_1,APT,Arrival Calendar,Arrival Distribution,0.162594728770574,0.0678207066701448,Arrival Calendar,Arrival Distribution
+BPIC_2012,seed_29,APT,Arrival Calendar,Resource Numbers,0.02816525071953031,0.0555275950249877,Resource Numbers,Arrival Calendar
+BPIC_2012,seed_53,ACT,Arrival Distribution,Resource Numbers,0.012282360849263539,0.13811957675561118,Arrival Distribution,Resource Numbers
+BPIC_2012,seed_53,ACT,Gateways,Tasks and Resources Distributions,0.07139582003319629,0.045124129847425476,Tasks and Resources Distributions,Gateways
+BPIC_2012,seed_53,APT,Arrival Distribution,Resource Calendars,0.022410666268039444,0.0465081968126906,Resource Calendars,Arrival Distribution
+BPIC_2012,seed_7,AWT,Gateways,Tasks and Resources Distributions,0.15207859611401975,0.07814240095013433,Tasks and Resources Distributions,Gateways
+BPIC_2012,seed_97,APT,Arrival Distribution,Resource Calendars,0.1498623494600963,0.04211072606917223,Resource Calendars,Arrival Distribution
+BPIC_2012,seed_97,AWT,Gateways,Tasks and Resources Distributions,0.014537659736190759,0.014945716518825442,Tasks and Resources Distributions,Gateways
+CallCenter,seed_1,ACT,Arrival Calendar,Resource Calendars,0.16801353774429922,0.07304016619248789,Arrival Calendar,Resource Calendars
+CallCenter,seed_1,APT,Arrival Calendar,Resource Calendars,0.12080618321947663,0.3241227049086275,Arrival Calendar,Resource Calendars
+CallCenter,seed_1,AWT,Arrival Calendar,Resource Calendars,0.16740917573627562,0.07214173908533464,Arrival Calendar,Resource Calendars
+CallCenter,seed_13,ACT,Arrival Calendar,Resource Calendars,0.16801353774429922,0.07304016619248789,Arrival Calendar,Resource Calendars
+CallCenter,seed_13,APT,Arrival Calendar,Resource Calendars,0.12080618321947663,0.3241227049086275,Arrival Calendar,Resource Calendars
+CallCenter,seed_13,AWT,Arrival Calendar,Resource Calendars,0.16740917573627562,0.07214173908533464,Arrival Calendar,Resource Calendars
+CallCenter,seed_29,ACT,Arrival Calendar,Resource Calendars,0.16801353774429922,0.07304016619248789,Arrival Calendar,Resource Calendars
+CallCenter,seed_29,APT,Arrival Calendar,Resource Calendars,0.12080618321947663,0.3241227049086275,Arrival Calendar,Resource Calendars
+CallCenter,seed_29,AWT,Arrival Calendar,Resource Calendars,0.16740917573627562,0.07214173908533464,Arrival Calendar,Resource Calendars
+CallCenter,seed_53,ACT,Arrival Calendar,Resource Calendars,0.16801353774429922,0.07304016619248789,Arrival Calendar,Resource Calendars
+CallCenter,seed_53,APT,Arrival Calendar,Resource Calendars,0.12080618321947663,0.3241227049086275,Arrival Calendar,Resource Calendars
+CallCenter,seed_53,AWT,Arrival Calendar,Resource Calendars,0.16740917573627562,0.07214173908533464,Arrival Calendar,Resource Calendars
+CallCenter,seed_7,ACT,Arrival Calendar,Resource Calendars,0.16801353774429922,0.07304016619248789,Arrival Calendar,Resource Calendars
+CallCenter,seed_7,APT,Arrival Calendar,Resource Calendars,0.12080618321947663,0.3241227049086275,Arrival Calendar,Resource Calendars
+CallCenter,seed_7,AWT,Arrival Calendar,Resource Calendars,0.16740917573627562,0.07214173908533464,Arrival Calendar,Resource Calendars
+CallCenter,seed_97,ACT,Arrival Calendar,Resource Calendars,0.16801353774429922,0.07304016619248789,Arrival Calendar,Resource Calendars
+CallCenter,seed_97,APT,Arrival Calendar,Resource Calendars,0.12080618321947663,0.3241227049086275,Arrival Calendar,Resource Calendars
+CallCenter,seed_97,AWT,Arrival Calendar,Resource Calendars,0.16740917573627562,0.07214173908533464,Arrival Calendar,Resource Calendars
+Sepsis,seed_1,APT,Arrival Calendar,Arrival Distribution,0.03132957552020424,0.04710470167472186,Arrival Calendar,Arrival Distribution
+Sepsis,seed_1,APT,Arrival Distribution,Resource Calendars,0.08463555099849085,0.0074005688400753155,Resource Calendars,Arrival Distribution
+Sepsis,seed_13,ACT,Resource Numbers,Tasks and Resources Distributions,0.0015409994921019242,0.05903871008592125,Tasks and Resources Distributions,Resource Numbers
+Sepsis,seed_13,APT,Arrival Calendar,Resource Numbers,0.01932361791897811,0.10209008757234787,Arrival Calendar,Resource Numbers
+Sepsis,seed_13,APT,Arrival Distribution,Resource Calendars,0.01661243628259121,0.06363456608477679,Resource Calendars,Arrival Distribution
+Sepsis,seed_13,APT,Resource Calendars,Resource Numbers,0.09343244243877945,0.010949779157334824,Resource Calendars,Resource Numbers
+Sepsis,seed_13,AWT,Resource Numbers,Tasks and Resources Distributions,0.0005526484632374195,0.06010834872131825,Tasks and Resources Distributions,Resource Numbers
+Sepsis,seed_29,ACT,Resource Numbers,Tasks and Resources Distributions,0.0015409994921019242,0.05903871008592125,Tasks and Resources Distributions,Resource Numbers
+Sepsis,seed_29,APT,Arrival Calendar,Resource Numbers,0.01932361791897811,0.10209008757234787,Arrival Calendar,Resource Numbers
+Sepsis,seed_29,APT,Arrival Distribution,Resource Calendars,0.01661243628259121,0.06363456608477679,Resource Calendars,Arrival Distribution
+Sepsis,seed_29,APT,Resource Calendars,Resource Numbers,0.09343244243877945,0.010949779157334824,Resource Calendars,Resource Numbers
+Sepsis,seed_29,AWT,Resource Numbers,Tasks and Resources Distributions,0.0005526484632374195,0.06010834872131825,Tasks and Resources Distributions,Resource Numbers
+Sepsis,seed_53,APT,Arrival Distribution,Resource Calendars,0.014294104293713571,0.030622869571001236,Resource Calendars,Arrival Distribution
+Sepsis,seed_7,ACT,Resource Numbers,Tasks and Resources Distributions,0.007135828401874641,0.05580320931716394,Tasks and Resources Distributions,Resource Numbers
+Sepsis,seed_7,APT,Arrival Calendar,Arrival Distribution,0.337506896468586,0.00063565061295608,Arrival Calendar,Arrival Distribution
+Sepsis,seed_7,APT,Arrival Distribution,Resource Calendars,0.2676719259908395,0.08868196225907914,Resource Calendars,Arrival Distribution
+Sepsis,seed_7,AWT,Resource Numbers,Tasks and Resources Distributions,0.006041823894911478,0.05693345535168608,Tasks and Resources Distributions,Resource Numbers
+Sepsis,seed_97,APT,Arrival Calendar,Arrival Distribution,0.046120592573549085,0.046543269849917475,Arrival Distribution,Arrival Calendar
+Sepsis,seed_97,APT,Arrival Calendar,Resource Calendars,0.1275187784955134,0.010993372839730387,Resource Calendars,Arrival Calendar

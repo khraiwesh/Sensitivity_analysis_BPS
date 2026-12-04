@@ -1,0 +1,93 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "dataset": "BPIC_2012",
+      "design": "T20",
+      "kind": "direct",
+      "allocation": 1,
+      "occurrence_sample_id": 0,
+      "source_sample_id": 0,
+      "configuration_sha256": "f22aaaf48838ae66db68c4a6da4817258fb5521489cce3a80ce720557729f748",
+      "simulation_seed": 100,
+      "case_count": 3000
+    },
+    {
+      "dataset": "BPIC_2012",
+      "design": "T20",
+      "kind": "deduplicated",
+      "allocation": 7,
+      "occurrence_sample_id": 1,
+      "source_sample_id": 1,
+      "configuration_sha256": "31ccf627b8a0cf571c19fb223e62fdff7f36b731ef207a8ccdbda484c2084413",
+      "simulation_seed": 100,
+      "case_count": 3000
+    },
+    {
+      "dataset": "BPIC_2012",
+      "design": "T40",
+      "kind": "direct",
+      "allocation": 1,
+      "occurrence_sample_id": 140,
+      "source_sample_id": 140,
+      "configuration_sha256": "70340c568df0e3d3124ae53752efddea231d86a57cb19044720cb0025e8918ef",
+      "simulation_seed": 100,
+      "case_count": 3000
+    },
+    {
+      "dataset": "BPIC_2012",
+      "design": "T40",
+      "kind": "deduplicated",
+      "allocation": 7,
+      "occurrence_sample_id": 154,
+      "source_sample_id": 154,
+      "configuration_sha256": "f33942f67406bba132066049dc8709b719406c672663acf6e96762243418af5a",
+      "simulation_seed": 100,
+      "case_count": 3000
+    },
+    {
+      "dataset": "Sepsis",
+      "design": "T20",
+      "kind": "direct",
+      "allocation": 1,
+      "occurrence_sample_id": 0,
+      "source_sample_id": 0,
+      "configuration_sha256": "470be3acc24bd25bdb3a3cba7fb2bb976fb8cdf21b7a55d8997baf4a7c8621b0",
+      "simulation_seed": 100,
+      "case_count": 3000
+    },
+    {
+      "dataset": "Sepsis",
+      "design": "T20",
+      "kind": "deduplicated",
+      "allocation": 7,
+      "occurrence_sample_id": 0,
+      "source_sample_id": 0,
+      "configuration_sha256": "470be3acc24bd25bdb3a3cba7fb2bb976fb8cdf21b7a55d8997baf4a7c8621b0",
+      "simulation_seed": 100,
+      "case_count": 3000
+    },
+    {
+      "dataset": "CallCenter",
+      "design": "T20",
+      "kind": "direct",
+      "allocation": 1,
+      "occurrence_sample_id": 0,
+      "source_sample_id": 0,
+      "configuration_sha256": "912da4cd1e2dbf54973a86dd7d3eb391e5a4df58bb72d7ef350242f4f57acb91",
+      "simulation_seed": 100,
+      "case_count": 3000
+    },
+    {
+      "dataset": "CallCenter",
+      "design": "T20",
+      "kind": "deduplicated",
+      "allocation": 7,
+      "occurrence_sample_id": 1,
+      "source_sample_id": 1,
+      "configuration_sha256": "8280ee3584036909c5cb71ef574c26b9b32180e98380906cba5e5255d39efc8d",
+      "simulation_seed": 100,
+      "case_count": 3000
+    }
+  ]
+}

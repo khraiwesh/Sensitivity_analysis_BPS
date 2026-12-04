@@ -1,0 +1,31 @@
+{
+  "scope": "Historical experiment-plan source fingerprints compared with the standalone Configuration G source. The fingerprints cover only the files recorded in each plan, not every file in the corresponding historical project.",
+  "comparisons": [
+    {
+      "dataset": "Sepsis",
+      "status": "match",
+      "detail": "The recorded pipeline fingerprint matches the current corrected source."
+    },
+    {
+      "dataset": "CallCenter",
+      "status": "match",
+      "detail": "The recorded pipeline fingerprint matches the current corrected source."
+    },
+    {
+      "dataset": "BPIC 2012",
+      "status": "partial_mismatch",
+      "detail": "Five recorded source files differ from the current source."
+    },
+    {
+      "dataset": "ACR",
+      "status": "partial_mismatch",
+      "detail": "Only three files were fingerprinted in the historical plan; two of those differ from the current source."
+    },
+    {
+      "dataset": "BPIC 2017",
+      "status": "partial_mismatch",
+      "detail": "Only three files were fingerprinted in the historical plan; two of those differ from the current source."
+    }
+  ],
+  "reproducibility_conclusion": "Do not claim that all historical campaigns ran identical source code. Source fingerprints are limited to the recorded plan files; see the technical report and archive manifest for the known artifact gaps."
+}

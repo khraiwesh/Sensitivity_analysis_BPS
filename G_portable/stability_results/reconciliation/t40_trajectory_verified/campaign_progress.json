@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "plan_sha256": "073751f4b5280da3d65d461cbad0375f6ff27c45f2bd7b5a197a46ccef77d068",
+  "new_pairs": 4048,
+  "smoke_pairs_reused": 2,
+  "bpic_pairs_reused": 1905,
+  "datasets": {
+    "BPIC_2012": {
+      "verified_cached_pairs": 1905
+    },
+    "Sepsis": {
+      "new_pairs": 2069,
+      "smoke_pairs_reused": 1
+    },
+    "CallCenter": {
+      "new_pairs": 1979,
+      "smoke_pairs_reused": 1
+    }
+  },
+  "executor_script_sha256": "157281a4adcf5b7944cf4f8334b58c88aa5e925c072a647dd7d79be29b363830",
+  "elapsed_seconds": 53050.79599999997,
+  "resources_final": {
+    "free_disk_bytes": 50875813888,
+    "available_memory_bytes": 6933639168
+  }
+}

@@ -1,0 +1,5 @@
+dataset,morris_seed,diagnostic,resource_quantity_baseline_total,resource_quantity_realized_levels,resource_quantity_level_count,resource_quantity_median_relative_change,resource_quantity_max_relative_change,zero_quantity_samples,gateway_reference_delta,gateway_aitchison_step,gateway_ilr_coefficient,calendar_count,same_calendar_status_count,same_realized_level_list_count,same_names
+ACR,100,resource_quantity,561.0,"[561, 598, 636, 673]",4.0,0.0659536541889483,0.1996434937611408,140.0,0.5999999999999999,0.23,0.3833333333333334,,,,
+ACR,200,resource_quantity,561.0,"[561, 598, 636, 673]",4.0,0.0659536541889483,0.1996434937611408,122.0,0.6,0.23,0.3833333333333333,,,,
+ACR,100_vs_200,arrival_calendar_coverage,,,,,,,,,,1.0,1.0,1.0,True
+ACR,100_vs_200,resources_calendar_coverage,,,,,,,,,,561.0,561.0,561.0,True

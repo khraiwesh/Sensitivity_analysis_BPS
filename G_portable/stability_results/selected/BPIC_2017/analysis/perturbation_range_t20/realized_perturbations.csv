@@ -1,0 +1,248 @@
+dataset,profile,group,measure,morris_steps,mean_absolute_step,median_absolute_step,maximum_absolute_step
+BPIC_2017,medium,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.333333333333334,13.333333333333346
+BPIC_2017,medium,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.45258292977982,13.79310344827586,14.81481481481483
+BPIC_2017,medium,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.33333333333334,13.333333333333352
+BPIC_2017,medium,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.35700347936167,13.348164627363747,14.81481481481484
+BPIC_2017,medium,Resource Calendars,weekly_scheduled_hours_step,20,1199.35,1187.0,1338.0
+BPIC_2017,medium,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,14.065321918611469,13.92048786208514,15.69133341151636
+BPIC_2017,medium,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,14.518263928616069,13.931924882629108,16.187099413609708
+BPIC_2017,medium,Arrival Calendar,weekly_scheduled_hours_step,20,11.0,11.0,11.0
+BPIC_2017,medium,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.253012048192767,13.25301204819277,13.25301204819277
+BPIC_2017,medium,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,15.139820668053,15.27777777777778,16.417910447761194
+BPIC_2017,medium,Resource Numbers,resource_quantity_step,20,14.0,14.0,14.0
+BPIC_2017,medium,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.333333333333334,13.333333333333334,13.333333333333334
+BPIC_2017,medium,Resource Numbers,weekly_resource_hours_step,20,1017.5,1022.0,1118.0
+BPIC_2017,medium,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,11.932684414213677,11.985457957077518,13.111293538172864
+BPIC_2017,medium,Resource Numbers,proportion_resource_entries_modified,20,0.1333333333333333,0.1333333333333333,0.1333333333333333
+BPIC_2017,medium,Gateways,mean_gateway_aitchison_distance,20,0.2299999999999999,0.2299999999999999,0.23
+BPIC_2017,medium,Gateways,mean_gateway_total_variation_distance,20,0.0490880611699397,0.0478776771917822,0.052189035790789
+BPIC_2017,medium,Gateways,mean_absolute_branch_probability_change,20,0.0469537976408119,0.0457960390530091,0.049919947278146
+BPIC_2017,medium,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+BPIC_2017,TRD_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,6.66666666666669,6.666666666666695,6.666666666666695
+BPIC_2017,TRD_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,6.687061267134702,6.779661016949183,7.017543859649139
+BPIC_2017,TRD_low,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.33333333333334,13.333333333333352
+BPIC_2017,TRD_low,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.35700347936167,13.348164627363747,14.81481481481484
+BPIC_2017,TRD_low,Resource Calendars,weekly_scheduled_hours_step,20,1199.35,1187.0,1338.0
+BPIC_2017,TRD_low,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,14.065321918611469,13.92048786208514,15.69133341151636
+BPIC_2017,TRD_low,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,14.518263928616069,13.931924882629108,16.187099413609708
+BPIC_2017,TRD_low,Arrival Calendar,weekly_scheduled_hours_step,20,11.0,11.0,11.0
+BPIC_2017,TRD_low,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.253012048192767,13.25301204819277,13.25301204819277
+BPIC_2017,TRD_low,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,15.139820668053,15.27777777777778,16.417910447761194
+BPIC_2017,TRD_low,Resource Numbers,resource_quantity_step,20,14.0,14.0,14.0
+BPIC_2017,TRD_low,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.333333333333334,13.333333333333334,13.333333333333334
+BPIC_2017,TRD_low,Resource Numbers,weekly_resource_hours_step,20,1017.5,1022.0,1118.0
+BPIC_2017,TRD_low,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,11.932684414213677,11.985457957077518,13.111293538172864
+BPIC_2017,TRD_low,Resource Numbers,proportion_resource_entries_modified,20,0.1333333333333333,0.1333333333333333,0.1333333333333333
+BPIC_2017,TRD_low,Gateways,mean_gateway_aitchison_distance,20,0.2299999999999999,0.2299999999999999,0.23
+BPIC_2017,TRD_low,Gateways,mean_gateway_total_variation_distance,20,0.0490880611699397,0.0478776771917822,0.052189035790789
+BPIC_2017,TRD_low,Gateways,mean_absolute_branch_probability_change,20,0.0469537976408119,0.0457960390530091,0.049919947278146
+BPIC_2017,TRD_low,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+BPIC_2017,TRD_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,20.000000000000007,20.00000000000001,20.00000000000001
+BPIC_2017,TRD_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,20.35549231134102,21.052631578947388,23.529411764705884
+BPIC_2017,TRD_high,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.33333333333334,13.333333333333352
+BPIC_2017,TRD_high,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.35700347936167,13.348164627363747,14.81481481481484
+BPIC_2017,TRD_high,Resource Calendars,weekly_scheduled_hours_step,20,1199.35,1187.0,1338.0
+BPIC_2017,TRD_high,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,14.065321918611469,13.92048786208514,15.69133341151636
+BPIC_2017,TRD_high,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,14.518263928616069,13.931924882629108,16.187099413609708
+BPIC_2017,TRD_high,Arrival Calendar,weekly_scheduled_hours_step,20,11.0,11.0,11.0
+BPIC_2017,TRD_high,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.253012048192767,13.25301204819277,13.25301204819277
+BPIC_2017,TRD_high,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,15.139820668053,15.27777777777778,16.417910447761194
+BPIC_2017,TRD_high,Resource Numbers,resource_quantity_step,20,14.0,14.0,14.0
+BPIC_2017,TRD_high,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.333333333333334,13.333333333333334,13.333333333333334
+BPIC_2017,TRD_high,Resource Numbers,weekly_resource_hours_step,20,1017.5,1022.0,1118.0
+BPIC_2017,TRD_high,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,11.932684414213677,11.985457957077518,13.111293538172864
+BPIC_2017,TRD_high,Resource Numbers,proportion_resource_entries_modified,20,0.1333333333333333,0.1333333333333333,0.1333333333333333
+BPIC_2017,TRD_high,Gateways,mean_gateway_aitchison_distance,20,0.2299999999999999,0.2299999999999999,0.23
+BPIC_2017,TRD_high,Gateways,mean_gateway_total_variation_distance,20,0.0490880611699397,0.0478776771917822,0.052189035790789
+BPIC_2017,TRD_high,Gateways,mean_absolute_branch_probability_change,20,0.0469537976408119,0.0457960390530091,0.049919947278146
+BPIC_2017,TRD_high,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+BPIC_2017,AD_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.333333333333334,13.333333333333346
+BPIC_2017,AD_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.45258292977982,13.79310344827586,14.81481481481483
+BPIC_2017,AD_low,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,6.66666666666667,6.66666666666667,6.66666666666667
+BPIC_2017,AD_low,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,6.664052926611243,6.668519033064743,7.017543859649127
+BPIC_2017,AD_low,Resource Calendars,weekly_scheduled_hours_step,20,1199.35,1187.0,1338.0
+BPIC_2017,AD_low,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,14.065321918611469,13.92048786208514,15.69133341151636
+BPIC_2017,AD_low,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,14.518263928616069,13.931924882629108,16.187099413609708
+BPIC_2017,AD_low,Arrival Calendar,weekly_scheduled_hours_step,20,11.0,11.0,11.0
+BPIC_2017,AD_low,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.253012048192767,13.25301204819277,13.25301204819277
+BPIC_2017,AD_low,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,15.139820668053,15.27777777777778,16.417910447761194
+BPIC_2017,AD_low,Resource Numbers,resource_quantity_step,20,14.0,14.0,14.0
+BPIC_2017,AD_low,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.333333333333334,13.333333333333334,13.333333333333334
+BPIC_2017,AD_low,Resource Numbers,weekly_resource_hours_step,20,1017.5,1022.0,1118.0
+BPIC_2017,AD_low,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,11.932684414213677,11.985457957077518,13.111293538172864
+BPIC_2017,AD_low,Resource Numbers,proportion_resource_entries_modified,20,0.1333333333333333,0.1333333333333333,0.1333333333333333
+BPIC_2017,AD_low,Gateways,mean_gateway_aitchison_distance,20,0.2299999999999999,0.2299999999999999,0.23
+BPIC_2017,AD_low,Gateways,mean_gateway_total_variation_distance,20,0.0490880611699397,0.0478776771917822,0.052189035790789
+BPIC_2017,AD_low,Gateways,mean_absolute_branch_probability_change,20,0.0469537976408119,0.0457960390530091,0.049919947278146
+BPIC_2017,AD_low,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+BPIC_2017,AD_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.333333333333334,13.333333333333346
+BPIC_2017,AD_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.45258292977982,13.79310344827586,14.81481481481483
+BPIC_2017,AD_high,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,20.0,20.0,20.0
+BPIC_2017,AD_high,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,20.13140267548666,20.050125313283203,23.52941176470588
+BPIC_2017,AD_high,Resource Calendars,weekly_scheduled_hours_step,20,1199.35,1187.0,1338.0
+BPIC_2017,AD_high,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,14.065321918611469,13.92048786208514,15.69133341151636
+BPIC_2017,AD_high,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,14.518263928616069,13.931924882629108,16.187099413609708
+BPIC_2017,AD_high,Arrival Calendar,weekly_scheduled_hours_step,20,11.0,11.0,11.0
+BPIC_2017,AD_high,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.253012048192767,13.25301204819277,13.25301204819277
+BPIC_2017,AD_high,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,15.139820668053,15.27777777777778,16.417910447761194
+BPIC_2017,AD_high,Resource Numbers,resource_quantity_step,20,14.0,14.0,14.0
+BPIC_2017,AD_high,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.333333333333334,13.333333333333334,13.333333333333334
+BPIC_2017,AD_high,Resource Numbers,weekly_resource_hours_step,20,1017.5,1022.0,1118.0
+BPIC_2017,AD_high,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,11.932684414213677,11.985457957077518,13.111293538172864
+BPIC_2017,AD_high,Resource Numbers,proportion_resource_entries_modified,20,0.1333333333333333,0.1333333333333333,0.1333333333333333
+BPIC_2017,AD_high,Gateways,mean_gateway_aitchison_distance,20,0.2299999999999999,0.2299999999999999,0.23
+BPIC_2017,AD_high,Gateways,mean_gateway_total_variation_distance,20,0.0490880611699397,0.0478776771917822,0.052189035790789
+BPIC_2017,AD_high,Gateways,mean_absolute_branch_probability_change,20,0.0469537976408119,0.0457960390530091,0.049919947278146
+BPIC_2017,AD_high,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+BPIC_2017,RC_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.333333333333334,13.333333333333346
+BPIC_2017,RC_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.45258292977982,13.79310344827586,14.81481481481483
+BPIC_2017,RC_low,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.33333333333334,13.333333333333352
+BPIC_2017,RC_low,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.35700347936167,13.348164627363747,14.81481481481484
+BPIC_2017,RC_low,Resource Calendars,weekly_scheduled_hours_step,20,614.45,627.0,688.0
+BPIC_2017,RC_low,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,7.205934091708689,7.353113639028967,8.0684883311833
+BPIC_2017,RC_low,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,7.0444098521183065,7.305213162953748,7.881773399014778
+BPIC_2017,RC_low,Arrival Calendar,weekly_scheduled_hours_step,20,11.0,11.0,11.0
+BPIC_2017,RC_low,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.253012048192767,13.25301204819277,13.25301204819277
+BPIC_2017,RC_low,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,15.139820668053,15.27777777777778,16.417910447761194
+BPIC_2017,RC_low,Resource Numbers,resource_quantity_step,20,14.0,14.0,14.0
+BPIC_2017,RC_low,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.333333333333334,13.333333333333334,13.333333333333334
+BPIC_2017,RC_low,Resource Numbers,weekly_resource_hours_step,20,1085.1,1092.0,1148.0
+BPIC_2017,RC_low,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,12.725460302568314,12.80637973495954,13.463117157265158
+BPIC_2017,RC_low,Resource Numbers,proportion_resource_entries_modified,20,0.1333333333333333,0.1333333333333333,0.1333333333333333
+BPIC_2017,RC_low,Gateways,mean_gateway_aitchison_distance,20,0.2299999999999999,0.2299999999999999,0.23
+BPIC_2017,RC_low,Gateways,mean_gateway_total_variation_distance,20,0.0490880611699397,0.0478776771917822,0.052189035790789
+BPIC_2017,RC_low,Gateways,mean_absolute_branch_probability_change,20,0.0469537976408119,0.0457960390530091,0.049919947278146
+BPIC_2017,RC_low,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+BPIC_2017,RC_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.333333333333334,13.333333333333346
+BPIC_2017,RC_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.45258292977982,13.79310344827586,14.81481481481483
+BPIC_2017,RC_high,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.33333333333334,13.333333333333352
+BPIC_2017,RC_high,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.35700347936167,13.348164627363747,14.81481481481484
+BPIC_2017,RC_high,Resource Calendars,weekly_scheduled_hours_step,20,1814.25,1832.0,1951.0
+BPIC_2017,RC_high,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,21.27653336460655,21.484695672569487,22.880262694968923
+BPIC_2017,RC_high,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,23.66580405182811,22.350784740520105,28.788384512683574
+BPIC_2017,RC_high,Arrival Calendar,weekly_scheduled_hours_step,20,11.0,11.0,11.0
+BPIC_2017,RC_high,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.253012048192767,13.25301204819277,13.25301204819277
+BPIC_2017,RC_high,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,15.139820668053,15.27777777777778,16.417910447761194
+BPIC_2017,RC_high,Resource Numbers,resource_quantity_step,20,14.0,14.0,14.0
+BPIC_2017,RC_high,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.333333333333334,13.333333333333334,13.333333333333334
+BPIC_2017,RC_high,Resource Numbers,weekly_resource_hours_step,20,949.5,952.0,1118.0
+BPIC_2017,RC_high,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,11.13521754427114,11.164536179195496,13.111293538172864
+BPIC_2017,RC_high,Resource Numbers,proportion_resource_entries_modified,20,0.1333333333333333,0.1333333333333333,0.1333333333333333
+BPIC_2017,RC_high,Gateways,mean_gateway_aitchison_distance,20,0.2299999999999999,0.2299999999999999,0.23
+BPIC_2017,RC_high,Gateways,mean_gateway_total_variation_distance,20,0.0490880611699397,0.0478776771917822,0.052189035790789
+BPIC_2017,RC_high,Gateways,mean_absolute_branch_probability_change,20,0.0469537976408119,0.0457960390530091,0.049919947278146
+BPIC_2017,RC_high,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+BPIC_2017,AC_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.333333333333334,13.333333333333346
+BPIC_2017,AC_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.45258292977982,13.79310344827586,14.81481481481483
+BPIC_2017,AC_low,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.33333333333334,13.333333333333352
+BPIC_2017,AC_low,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.35700347936167,13.348164627363747,14.81481481481484
+BPIC_2017,AC_low,Resource Calendars,weekly_scheduled_hours_step,20,1199.35,1187.0,1338.0
+BPIC_2017,AC_low,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,14.065321918611469,13.92048786208514,15.69133341151636
+BPIC_2017,AC_low,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,14.518263928616069,13.931924882629108,16.187099413609708
+BPIC_2017,AC_low,Arrival Calendar,weekly_scheduled_hours_step,20,5.45,5.0,6.0
+BPIC_2017,AC_low,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,6.566265060240964,6.024096385542169,7.228915662650603
+BPIC_2017,AC_low,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,6.978828133045001,6.410256410256411,8.0
+BPIC_2017,AC_low,Resource Numbers,resource_quantity_step,20,14.0,14.0,14.0
+BPIC_2017,AC_low,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.333333333333334,13.333333333333334,13.333333333333334
+BPIC_2017,AC_low,Resource Numbers,weekly_resource_hours_step,20,1017.5,1022.0,1118.0
+BPIC_2017,AC_low,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,11.932684414213677,11.985457957077518,13.111293538172864
+BPIC_2017,AC_low,Resource Numbers,proportion_resource_entries_modified,20,0.1333333333333333,0.1333333333333333,0.1333333333333333
+BPIC_2017,AC_low,Gateways,mean_gateway_aitchison_distance,20,0.2299999999999999,0.2299999999999999,0.23
+BPIC_2017,AC_low,Gateways,mean_gateway_total_variation_distance,20,0.0490880611699397,0.0478776771917822,0.052189035790789
+BPIC_2017,AC_low,Gateways,mean_absolute_branch_probability_change,20,0.0469537976408119,0.0457960390530091,0.049919947278146
+BPIC_2017,AC_low,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+BPIC_2017,AC_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.333333333333334,13.333333333333346
+BPIC_2017,AC_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.45258292977982,13.79310344827586,14.81481481481483
+BPIC_2017,AC_high,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.33333333333334,13.333333333333352
+BPIC_2017,AC_high,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.35700347936167,13.348164627363747,14.81481481481484
+BPIC_2017,AC_high,Resource Calendars,weekly_scheduled_hours_step,20,1199.35,1187.0,1338.0
+BPIC_2017,AC_high,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,14.065321918611469,13.92048786208514,15.69133341151636
+BPIC_2017,AC_high,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,14.518263928616069,13.931924882629108,16.187099413609708
+BPIC_2017,AC_high,Arrival Calendar,weekly_scheduled_hours_step,20,16.0,16.0,16.0
+BPIC_2017,AC_high,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,19.277108433734945,19.27710843373494,19.27710843373494
+BPIC_2017,AC_high,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,23.77939829136937,23.88059701492537,27.11864406779661
+BPIC_2017,AC_high,Resource Numbers,resource_quantity_step,20,14.0,14.0,14.0
+BPIC_2017,AC_high,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.333333333333334,13.333333333333334,13.333333333333334
+BPIC_2017,AC_high,Resource Numbers,weekly_resource_hours_step,20,1017.5,1022.0,1118.0
+BPIC_2017,AC_high,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,11.932684414213677,11.985457957077518,13.111293538172864
+BPIC_2017,AC_high,Resource Numbers,proportion_resource_entries_modified,20,0.1333333333333333,0.1333333333333333,0.1333333333333333
+BPIC_2017,AC_high,Gateways,mean_gateway_aitchison_distance,20,0.2299999999999999,0.2299999999999999,0.23
+BPIC_2017,AC_high,Gateways,mean_gateway_total_variation_distance,20,0.0490880611699397,0.0478776771917822,0.052189035790789
+BPIC_2017,AC_high,Gateways,mean_absolute_branch_probability_change,20,0.0469537976408119,0.0457960390530091,0.049919947278146
+BPIC_2017,AC_high,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+BPIC_2017,GW_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.333333333333334,13.333333333333346
+BPIC_2017,GW_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.45258292977982,13.79310344827586,14.81481481481483
+BPIC_2017,GW_low,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.33333333333334,13.333333333333352
+BPIC_2017,GW_low,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.35700347936167,13.348164627363747,14.81481481481484
+BPIC_2017,GW_low,Resource Calendars,weekly_scheduled_hours_step,20,1199.35,1187.0,1338.0
+BPIC_2017,GW_low,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,14.065321918611469,13.92048786208514,15.69133341151636
+BPIC_2017,GW_low,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,14.518263928616069,13.931924882629108,16.187099413609708
+BPIC_2017,GW_low,Arrival Calendar,weekly_scheduled_hours_step,20,11.0,11.0,11.0
+BPIC_2017,GW_low,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.253012048192767,13.25301204819277,13.25301204819277
+BPIC_2017,GW_low,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,15.139820668053,15.27777777777778,16.417910447761194
+BPIC_2017,GW_low,Resource Numbers,resource_quantity_step,20,14.0,14.0,14.0
+BPIC_2017,GW_low,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.333333333333334,13.333333333333334,13.333333333333334
+BPIC_2017,GW_low,Resource Numbers,weekly_resource_hours_step,20,1017.5,1022.0,1118.0
+BPIC_2017,GW_low,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,11.932684414213677,11.985457957077518,13.111293538172864
+BPIC_2017,GW_low,Resource Numbers,proportion_resource_entries_modified,20,0.1333333333333333,0.1333333333333333,0.1333333333333333
+BPIC_2017,GW_low,Gateways,mean_gateway_aitchison_distance,20,0.115,0.115,0.1150000000000002
+BPIC_2017,GW_low,Gateways,mean_gateway_total_variation_distance,20,0.0245363967584317,0.0237407531386463,0.0259164292107762
+BPIC_2017,GW_low,Gateways,mean_absolute_branch_probability_change,20,0.0234695968993694,0.0227085464804443,0.0247896279407425
+BPIC_2017,GW_low,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+BPIC_2017,GW_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.333333333333334,13.333333333333346
+BPIC_2017,GW_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.45258292977982,13.79310344827586,14.81481481481483
+BPIC_2017,GW_high,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.33333333333334,13.333333333333352
+BPIC_2017,GW_high,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.35700347936167,13.348164627363747,14.81481481481484
+BPIC_2017,GW_high,Resource Calendars,weekly_scheduled_hours_step,20,1199.35,1187.0,1338.0
+BPIC_2017,GW_high,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,14.065321918611469,13.92048786208514,15.69133341151636
+BPIC_2017,GW_high,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,14.518263928616069,13.931924882629108,16.187099413609708
+BPIC_2017,GW_high,Arrival Calendar,weekly_scheduled_hours_step,20,11.0,11.0,11.0
+BPIC_2017,GW_high,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.253012048192767,13.25301204819277,13.25301204819277
+BPIC_2017,GW_high,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,15.139820668053,15.27777777777778,16.417910447761194
+BPIC_2017,GW_high,Resource Numbers,resource_quantity_step,20,14.0,14.0,14.0
+BPIC_2017,GW_high,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,13.333333333333334,13.333333333333334,13.333333333333334
+BPIC_2017,GW_high,Resource Numbers,weekly_resource_hours_step,20,1017.5,1022.0,1118.0
+BPIC_2017,GW_high,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,11.932684414213677,11.985457957077518,13.111293538172864
+BPIC_2017,GW_high,Resource Numbers,proportion_resource_entries_modified,20,0.1333333333333333,0.1333333333333333,0.1333333333333333
+BPIC_2017,GW_high,Gateways,mean_gateway_aitchison_distance,20,0.4599999999999999,0.4599999999999999,0.46
+BPIC_2017,GW_high,Gateways,mean_gateway_total_variation_distance,20,0.0979912163527762,0.0970404543857849,0.1054934346326294
+BPIC_2017,GW_high,Gateways,mean_absolute_branch_probability_change,20,0.0937307286852642,0.0928213041950986,0.1009067635616455
+BPIC_2017,GW_high,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+BPIC_2017,RN_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.333333333333334,13.333333333333346
+BPIC_2017,RN_low,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.45258292977982,13.79310344827586,14.81481481481483
+BPIC_2017,RN_low,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.33333333333334,13.333333333333352
+BPIC_2017,RN_low,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.35700347936167,13.348164627363747,14.81481481481484
+BPIC_2017,RN_low,Resource Calendars,weekly_scheduled_hours_step,20,1152.6,1143.0,1217.0
+BPIC_2017,RN_low,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,13.517063445525974,13.40447988741644,14.272311481177436
+BPIC_2017,RN_low,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,14.51816126525066,13.932228181374938,16.187508851437475
+BPIC_2017,RN_low,Arrival Calendar,weekly_scheduled_hours_step,20,11.0,11.0,11.0
+BPIC_2017,RN_low,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.253012048192767,13.25301204819277,13.25301204819277
+BPIC_2017,RN_low,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,15.139820668053,15.27777777777778,16.417910447761194
+BPIC_2017,RN_low,Resource Numbers,resource_quantity_step,20,7.0,7.0,7.0
+BPIC_2017,RN_low,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,6.666666666666667,6.666666666666667,6.666666666666667
+BPIC_2017,RN_low,Resource Numbers,weekly_resource_hours_step,20,494.6,499.0,553.0
+BPIC_2017,RN_low,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,5.80039873343497,5.851999530901841,6.485282045267972
+BPIC_2017,RN_low,Resource Numbers,proportion_resource_entries_modified,20,0.0666666666666666,0.0666666666666666,0.0666666666666666
+BPIC_2017,RN_low,Gateways,mean_gateway_aitchison_distance,20,0.2299999999999999,0.2299999999999999,0.23
+BPIC_2017,RN_low,Gateways,mean_gateway_total_variation_distance,20,0.0490880611699397,0.0478776771917822,0.052189035790789
+BPIC_2017,RN_low,Gateways,mean_absolute_branch_probability_change,20,0.0469537976408119,0.0457960390530091,0.049919947278146
+BPIC_2017,RN_low,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0
+BPIC_2017,RN_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_original_baseline,20,13.33333333333334,13.333333333333334,13.333333333333346
+BPIC_2017,RN_high,Tasks and Resources Distributions,mean_expected_duration_step_percent_of_preceding_configuration,20,13.45258292977982,13.79310344827586,14.81481481481483
+BPIC_2017,RN_high,Arrival Distribution,mean_interarrival_step_percent_of_original_baseline,20,13.333333333333346,13.33333333333334,13.333333333333352
+BPIC_2017,RN_high,Arrival Distribution,mean_interarrival_step_percent_of_preceding_configuration,20,13.35700347936167,13.348164627363747,14.81481481481484
+BPIC_2017,RN_high,Resource Calendars,weekly_scheduled_hours_step,20,1241.15,1220.0,1448.0
+BPIC_2017,RN_high,Resource Calendars,weekly_hours_step_percent_of_original_baseline,20,14.555529494546732,14.307493843086666,16.981353348188108
+BPIC_2017,RN_high,Resource Calendars,weekly_hours_step_percent_of_preceding_configuration,20,14.51834656885068,13.931711773438392,16.186811728804564
+BPIC_2017,RN_high,Arrival Calendar,weekly_scheduled_hours_step,20,11.0,11.0,11.0
+BPIC_2017,RN_high,Arrival Calendar,weekly_hours_step_percent_of_original_baseline,20,13.253012048192767,13.25301204819277,13.25301204819277
+BPIC_2017,RN_high,Arrival Calendar,weekly_hours_step_percent_of_preceding_configuration,20,15.139820668053,15.27777777777778,16.417910447761194
+BPIC_2017,RN_high,Resource Numbers,resource_quantity_step,20,21.0,21.0,21.0
+BPIC_2017,RN_high,Resource Numbers,resource_quantity_step_percent_of_original_baseline,20,20.0,20.0,20.0
+BPIC_2017,RN_high,Resource Numbers,weekly_resource_hours_step,20,1540.4,1533.0,1706.0
+BPIC_2017,RN_high,Resource Numbers,weekly_resource_hours_step_percent_of_original_baseline,20,18.064970094992383,17.97818693561628,20.007036472381845
+BPIC_2017,RN_high,Resource Numbers,proportion_resource_entries_modified,20,0.2,0.2,0.2
+BPIC_2017,RN_high,Gateways,mean_gateway_aitchison_distance,20,0.2299999999999999,0.2299999999999999,0.23
+BPIC_2017,RN_high,Gateways,mean_gateway_total_variation_distance,20,0.0490880611699397,0.0478776771917822,0.052189035790789
+BPIC_2017,RN_high,Gateways,mean_absolute_branch_probability_change,20,0.0469537976408119,0.0457960390530091,0.049919947278146
+BPIC_2017,RN_high,Gateways,fraction_of_gateways_with_nonzero_change,20,1.0,1.0,1.0

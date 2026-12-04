@@ -1,0 +1,721 @@
+dataset,kpi,replication_count,group_a,group_b,pair_comparisons,strictly_ordered_pair_comparisons,strict_reversal_events,reversal_events_touching_reference_top3,reversal_events_changing_top3_membership,median_reference_pair_vs_leader_pct,median_subset_pair_vs_leader_pct,reversals_below_10pct_of_leader_in_both,near_equivalent_reversals_1pct,near_equivalent_reversals_5pct,near_equivalent_reversals_10pct,near_equivalent_reversals_20pct
+ACR,ACT,1,Arrival Calendar,Arrival Distribution,23,23,0,0,0,,,0,0,0,0,0
+ACR,ACT,1,Arrival Calendar,Gateways,23,23,8,8,3,29.04175647877565,31.905984942690413,0,0,0,1,7
+ACR,ACT,1,Arrival Calendar,Resource Calendars,23,23,0,0,0,,,0,0,0,0,0
+ACR,ACT,1,Arrival Calendar,Resource Numbers,23,23,2,2,2,28.320383078628353,23.69103676957524,0,0,0,0,0
+ACR,ACT,1,Arrival Calendar,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+ACR,ACT,1,Arrival Distribution,Gateways,23,23,0,0,0,,,0,0,0,0,0
+ACR,ACT,1,Arrival Distribution,Resource Calendars,23,23,0,0,0,,,0,0,0,0,0
+ACR,ACT,1,Arrival Distribution,Resource Numbers,23,23,3,0,0,15.766855262808106,18.829058175275133,0,0,0,0,2
+ACR,ACT,1,Arrival Distribution,Tasks and Resources Distributions,23,23,11,0,0,8.995821776143973,15.365180446945276,1,0,1,2,5
+ACR,ACT,1,Gateways,Resource Calendars,23,23,0,0,0,,,0,0,0,0,0
+ACR,ACT,1,Gateways,Resource Numbers,23,23,0,0,0,,,0,0,0,0,0
+ACR,ACT,1,Gateways,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+ACR,ACT,1,Resource Calendars,Resource Numbers,23,23,0,0,0,,,0,0,0,0,0
+ACR,ACT,1,Resource Calendars,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+ACR,ACT,1,Resource Numbers,Tasks and Resources Distributions,23,23,2,0,0,8.91057431787618,13.200254597813432,0,0,0,1,2
+ACR,ACT,2,Arrival Calendar,Arrival Distribution,43,43,0,0,0,,,0,0,0,0,0
+ACR,ACT,2,Arrival Calendar,Gateways,43,43,10,10,7,31.984635653553184,29.502804996727473,0,0,0,1,10
+ACR,ACT,2,Arrival Calendar,Resource Calendars,43,43,0,0,0,,,0,0,0,0,0
+ACR,ACT,2,Arrival Calendar,Resource Numbers,43,43,0,0,0,,,0,0,0,0,0
+ACR,ACT,2,Arrival Calendar,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+ACR,ACT,2,Arrival Distribution,Gateways,43,43,0,0,0,,,0,0,0,0,0
+ACR,ACT,2,Arrival Distribution,Resource Calendars,43,43,0,0,0,,,0,0,0,0,0
+ACR,ACT,2,Arrival Distribution,Resource Numbers,43,43,2,0,0,13.295782629253539,13.617665472198937,0,0,0,0,2
+ACR,ACT,2,Arrival Distribution,Tasks and Resources Distributions,43,43,28,0,0,8.995821776143973,12.278353916178657,1,0,0,0,11
+ACR,ACT,2,Gateways,Resource Calendars,43,43,0,0,0,,,0,0,0,0,0
+ACR,ACT,2,Gateways,Resource Numbers,43,43,0,0,0,,,0,0,0,0,0
+ACR,ACT,2,Gateways,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+ACR,ACT,2,Resource Calendars,Resource Numbers,43,43,0,0,0,,,0,0,0,0,0
+ACR,ACT,2,Resource Calendars,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+ACR,ACT,2,Resource Numbers,Tasks and Resources Distributions,43,43,2,0,0,8.91057431787618,10.977563778369264,0,0,0,2,2
+ACR,ACT,3,Arrival Calendar,Arrival Distribution,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,3,Arrival Calendar,Gateways,56,56,11,11,11,31.984635653553184,29.443326305574764,0,0,0,0,11
+ACR,ACT,3,Arrival Calendar,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,3,Arrival Calendar,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,3,Arrival Calendar,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,3,Arrival Distribution,Gateways,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,3,Arrival Distribution,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,3,Arrival Distribution,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,3,Arrival Distribution,Tasks and Resources Distributions,56,56,43,0,0,8.995821776143973,11.505693829813868,11,0,0,0,31
+ACR,ACT,3,Gateways,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,3,Gateways,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,3,Gateways,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,3,Resource Calendars,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,3,Resource Calendars,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,3,Resource Numbers,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,5,Arrival Calendar,Arrival Distribution,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,5,Arrival Calendar,Gateways,56,56,3,3,3,31.984635653553184,29.493357391642363,0,0,0,0,3
+ACR,ACT,5,Arrival Calendar,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,5,Arrival Calendar,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,5,Arrival Calendar,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,5,Arrival Distribution,Gateways,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,5,Arrival Distribution,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,5,Arrival Distribution,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,5,Arrival Distribution,Tasks and Resources Distributions,56,56,22,0,0,8.995821776143973,10.054513475193188,9,0,0,0,21
+ACR,ACT,5,Gateways,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,5,Gateways,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,5,Gateways,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,5,Resource Calendars,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,5,Resource Calendars,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,ACT,5,Resource Numbers,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,APT,1,Arrival Calendar,Arrival Distribution,23,23,10,0,0,8.892130646062713,15.147728309883446,0,0,0,3,6
+ACR,APT,1,Arrival Calendar,Gateways,23,23,0,0,0,,,0,0,0,0,0
+ACR,APT,1,Arrival Calendar,Resource Calendars,23,23,13,0,3,6.177606079832995,16.66422323983108,0,0,0,1,4
+ACR,APT,1,Arrival Calendar,Resource Numbers,23,23,1,1,1,11.857699751126368,12.639347738158804,0,0,0,0,0
+ACR,APT,1,Arrival Calendar,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+ACR,APT,1,Arrival Distribution,Gateways,23,23,0,0,0,,,0,0,0,0,0
+ACR,APT,1,Arrival Distribution,Resource Calendars,23,23,10,0,1,7.4076373471275225,17.05989547674101,0,0,0,2,3
+ACR,APT,1,Arrival Distribution,Resource Numbers,23,23,2,2,2,12.750928658117811,17.427256854580193,0,0,0,0,1
+ACR,APT,1,Arrival Distribution,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+ACR,APT,1,Gateways,Resource Calendars,23,23,0,0,0,,,0,0,0,0,0
+ACR,APT,1,Gateways,Resource Numbers,23,23,0,0,0,,,0,0,0,0,0
+ACR,APT,1,Gateways,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+ACR,APT,1,Resource Calendars,Resource Numbers,23,23,3,3,3,15.862094806045798,22.07117717908724,0,0,0,0,0
+ACR,APT,1,Resource Calendars,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+ACR,APT,1,Resource Numbers,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+ACR,APT,2,Arrival Calendar,Arrival Distribution,43,43,15,0,0,5.426770713111477,10.894447018871949,6,0,3,7,10
+ACR,APT,2,Arrival Calendar,Gateways,43,43,0,0,0,,,0,0,0,0,0
+ACR,APT,2,Arrival Calendar,Resource Calendars,43,43,23,0,1,5.365394796925167,11.059371248355884,8,0,0,8,17
+ACR,APT,2,Arrival Calendar,Resource Numbers,43,43,1,1,1,11.857699751126368,10.374749469392208,0,0,0,0,0
+ACR,APT,2,Arrival Calendar,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+ACR,APT,2,Arrival Distribution,Gateways,43,43,0,0,0,,,0,0,0,0,0
+ACR,APT,2,Arrival Distribution,Resource Calendars,43,43,20,0,1,5.426770713111477,11.170315142108016,6,0,0,8,13
+ACR,APT,2,Arrival Distribution,Resource Numbers,43,43,5,5,5,11.857699751126368,14.16781215659036,0,0,0,0,1
+ACR,APT,2,Arrival Distribution,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+ACR,APT,2,Gateways,Resource Calendars,43,43,0,0,0,,,0,0,0,0,0
+ACR,APT,2,Gateways,Resource Numbers,43,43,0,0,0,,,0,0,0,0,0
+ACR,APT,2,Gateways,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+ACR,APT,2,Resource Calendars,Resource Numbers,43,43,1,1,1,11.857699751126368,11.962706299158214,0,0,0,0,0
+ACR,APT,2,Resource Calendars,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+ACR,APT,2,Resource Numbers,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+ACR,APT,3,Arrival Calendar,Arrival Distribution,56,56,26,0,1,5.426770713111477,8.336499238930132,26,0,4,11,23
+ACR,APT,3,Arrival Calendar,Gateways,56,56,0,0,0,,,0,0,0,0,0
+ACR,APT,3,Arrival Calendar,Resource Calendars,56,56,38,0,1,5.365394796925167,8.912127077780472,35,0,0,19,32
+ACR,APT,3,Arrival Calendar,Resource Numbers,56,56,2,2,2,11.857699751126368,9.663367787898528,0,0,0,0,0
+ACR,APT,3,Arrival Calendar,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,APT,3,Arrival Distribution,Gateways,56,56,0,0,0,,,0,0,0,0,0
+ACR,APT,3,Arrival Distribution,Resource Calendars,56,56,27,0,1,5.426770713111477,8.317365917519096,24,0,0,5,16
+ACR,APT,3,Arrival Distribution,Resource Numbers,56,56,2,2,2,11.857699751126368,10.461118166229403,0,0,0,0,0
+ACR,APT,3,Arrival Distribution,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,APT,3,Gateways,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+ACR,APT,3,Gateways,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+ACR,APT,3,Gateways,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,APT,3,Resource Calendars,Resource Numbers,56,56,2,2,2,11.857699751126368,9.660536481869157,0,0,0,0,0
+ACR,APT,3,Resource Calendars,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,APT,3,Resource Numbers,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,APT,5,Arrival Calendar,Arrival Distribution,56,56,26,0,0,5.426770713111477,6.432036439972253,26,0,4,11,18
+ACR,APT,5,Arrival Calendar,Gateways,56,56,0,0,0,,,0,0,0,0,0
+ACR,APT,5,Arrival Calendar,Resource Calendars,56,56,33,0,0,5.365394796925167,6.886777137552127,33,0,0,13,28
+ACR,APT,5,Arrival Calendar,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+ACR,APT,5,Arrival Calendar,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,APT,5,Arrival Distribution,Gateways,56,56,0,0,0,,,0,0,0,0,0
+ACR,APT,5,Arrival Distribution,Resource Calendars,56,56,28,0,0,5.426770713111477,6.685702390189902,28,0,0,9,19
+ACR,APT,5,Arrival Distribution,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+ACR,APT,5,Arrival Distribution,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,APT,5,Gateways,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+ACR,APT,5,Gateways,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+ACR,APT,5,Gateways,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,APT,5,Resource Calendars,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+ACR,APT,5,Resource Calendars,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,APT,5,Resource Numbers,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,1,Arrival Calendar,Arrival Distribution,23,23,0,0,0,,,0,0,0,0,0
+ACR,AWT,1,Arrival Calendar,Gateways,23,23,3,3,1,29.028774535042185,25.368077651503658,0,0,0,0,1
+ACR,AWT,1,Arrival Calendar,Resource Calendars,23,23,0,0,0,,,0,0,0,0,0
+ACR,AWT,1,Arrival Calendar,Resource Numbers,23,23,0,0,0,,,0,0,0,0,0
+ACR,AWT,1,Arrival Calendar,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+ACR,AWT,1,Arrival Distribution,Gateways,23,23,2,2,2,19.88430568259695,21.075979787811406,0,0,0,0,0
+ACR,AWT,1,Arrival Distribution,Resource Calendars,23,23,0,0,0,,,0,0,0,0,0
+ACR,AWT,1,Arrival Distribution,Resource Numbers,23,23,4,0,0,13.197670546817065,15.331540638780647,0,0,0,0,1
+ACR,AWT,1,Arrival Distribution,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+ACR,AWT,1,Gateways,Resource Calendars,23,23,0,0,0,,,0,0,0,0,0
+ACR,AWT,1,Gateways,Resource Numbers,23,23,0,0,0,,,0,0,0,0,0
+ACR,AWT,1,Gateways,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+ACR,AWT,1,Resource Calendars,Resource Numbers,23,23,0,0,0,,,0,0,0,0,0
+ACR,AWT,1,Resource Calendars,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+ACR,AWT,1,Resource Numbers,Tasks and Resources Distributions,23,23,2,0,0,6.301223788065198,10.030207724661697,0,0,0,0,2
+ACR,AWT,2,Arrival Calendar,Arrival Distribution,43,43,0,0,0,,,0,0,0,0,0
+ACR,AWT,2,Arrival Calendar,Gateways,43,43,2,2,2,32.02428397386944,25.546091929279953,0,0,0,0,0
+ACR,AWT,2,Arrival Calendar,Resource Calendars,43,43,0,0,0,,,0,0,0,0,0
+ACR,AWT,2,Arrival Calendar,Resource Numbers,43,43,0,0,0,,,0,0,0,0,0
+ACR,AWT,2,Arrival Calendar,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+ACR,AWT,2,Arrival Distribution,Gateways,43,43,0,0,0,,,0,0,0,0,0
+ACR,AWT,2,Arrival Distribution,Resource Calendars,43,43,0,0,0,,,0,0,0,0,0
+ACR,AWT,2,Arrival Distribution,Resource Numbers,43,43,2,0,0,13.197670546817065,12.872951826608075,0,0,0,0,1
+ACR,AWT,2,Arrival Distribution,Tasks and Resources Distributions,43,43,1,0,0,8.204764755437232,8.193466589258394,1,0,0,0,0
+ACR,AWT,2,Gateways,Resource Calendars,43,43,0,0,0,,,0,0,0,0,0
+ACR,AWT,2,Gateways,Resource Numbers,43,43,0,0,0,,,0,0,0,0,0
+ACR,AWT,2,Gateways,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+ACR,AWT,2,Resource Calendars,Resource Numbers,43,43,0,0,0,,,0,0,0,0,0
+ACR,AWT,2,Resource Calendars,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+ACR,AWT,2,Resource Numbers,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+ACR,AWT,3,Arrival Calendar,Arrival Distribution,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,3,Arrival Calendar,Gateways,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,3,Arrival Calendar,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,3,Arrival Calendar,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,3,Arrival Calendar,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,3,Arrival Distribution,Gateways,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,3,Arrival Distribution,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,3,Arrival Distribution,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,3,Arrival Distribution,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,3,Gateways,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,3,Gateways,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,3,Gateways,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,3,Resource Calendars,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,3,Resource Calendars,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,3,Resource Numbers,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,5,Arrival Calendar,Arrival Distribution,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,5,Arrival Calendar,Gateways,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,5,Arrival Calendar,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,5,Arrival Calendar,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,5,Arrival Calendar,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,5,Arrival Distribution,Gateways,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,5,Arrival Distribution,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,5,Arrival Distribution,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,5,Arrival Distribution,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,5,Gateways,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,5,Gateways,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,5,Gateways,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,5,Resource Calendars,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,5,Resource Calendars,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+ACR,AWT,5,Resource Numbers,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,1,Arrival Calendar,Arrival Distribution,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,1,Arrival Calendar,Gateways,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,1,Arrival Calendar,Resource Calendars,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,1,Arrival Calendar,Resource Numbers,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,1,Arrival Calendar,Tasks and Resources Distributions,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,1,Arrival Distribution,Gateways,30,30,1,1,1,16.454760662701233,16.05789663587237,0,0,0,0,1
+BPIC_2012,ACT,1,Arrival Distribution,Resource Calendars,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,1,Arrival Distribution,Resource Numbers,30,30,1,1,1,20.363484269458215,22.117040134683492,0,0,0,0,1
+BPIC_2012,ACT,1,Arrival Distribution,Tasks and Resources Distributions,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,1,Gateways,Resource Calendars,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,1,Gateways,Resource Numbers,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,1,Gateways,Tasks and Resources Distributions,30,30,9,0,0,12.937270248683236,14.089962776781967,0,0,0,1,7
+BPIC_2012,ACT,1,Resource Calendars,Resource Numbers,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,1,Resource Calendars,Tasks and Resources Distributions,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,1,Resource Numbers,Tasks and Resources Distributions,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,2,Arrival Calendar,Arrival Distribution,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,2,Arrival Calendar,Gateways,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,2,Arrival Calendar,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,2,Arrival Calendar,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,2,Arrival Calendar,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,2,Arrival Distribution,Gateways,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,2,Arrival Distribution,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,2,Arrival Distribution,Resource Numbers,60,60,1,1,1,20.363484269458215,20.898443412712716,0,0,0,0,1
+BPIC_2012,ACT,2,Arrival Distribution,Tasks and Resources Distributions,60,60,1,1,1,17.19818362151902,15.837882903861802,0,0,0,0,1
+BPIC_2012,ACT,2,Gateways,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,2,Gateways,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,2,Gateways,Tasks and Resources Distributions,60,60,11,0,0,12.714139548107575,12.575712679183368,0,0,0,6,11
+BPIC_2012,ACT,2,Resource Calendars,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,2,Resource Calendars,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,2,Resource Numbers,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,3,Arrival Calendar,Arrival Distribution,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,3,Arrival Calendar,Gateways,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,3,Arrival Calendar,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,3,Arrival Calendar,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,3,Arrival Calendar,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,3,Arrival Distribution,Gateways,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,3,Arrival Distribution,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,3,Arrival Distribution,Resource Numbers,60,60,1,1,1,20.363484269458215,19.93225999642968,0,0,0,0,1
+BPIC_2012,ACT,3,Arrival Distribution,Tasks and Resources Distributions,60,60,1,1,1,17.19818362151902,15.72767072633449,0,0,0,0,1
+BPIC_2012,ACT,3,Gateways,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,3,Gateways,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,3,Gateways,Tasks and Resources Distributions,60,60,5,0,0,12.694464330350455,12.96593207573397,0,0,0,4,5
+BPIC_2012,ACT,3,Resource Calendars,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,3,Resource Calendars,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,ACT,3,Resource Numbers,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,1,Arrival Calendar,Arrival Distribution,30,30,11,1,4,21.936428130589245,31.08905629387577,0,0,0,3,10
+BPIC_2012,APT,1,Arrival Calendar,Gateways,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,1,Arrival Calendar,Resource Calendars,30,30,12,6,7,22.694848639734033,31.977720261049726,0,0,0,3,9
+BPIC_2012,APT,1,Arrival Calendar,Resource Numbers,30,30,4,1,1,21.46140864928057,30.52149077597211,0,0,0,1,3
+BPIC_2012,APT,1,Arrival Calendar,Tasks and Resources Distributions,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,1,Arrival Distribution,Gateways,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,1,Arrival Distribution,Resource Calendars,30,30,13,7,8,22.694848639734033,30.944800840599353,0,0,1,1,7
+BPIC_2012,APT,1,Arrival Distribution,Resource Numbers,30,30,7,2,2,21.936428130589245,28.74293735366027,0,0,0,0,3
+BPIC_2012,APT,1,Arrival Distribution,Tasks and Resources Distributions,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,1,Gateways,Resource Calendars,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,1,Gateways,Resource Numbers,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,1,Gateways,Tasks and Resources Distributions,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,1,Resource Calendars,Resource Numbers,30,30,5,4,4,24.839395820848406,32.30004419828395,0,0,0,0,4
+BPIC_2012,APT,1,Resource Calendars,Tasks and Resources Distributions,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,1,Resource Numbers,Tasks and Resources Distributions,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,2,Arrival Calendar,Arrival Distribution,60,60,22,4,11,23.487806213280614,26.037151388237913,0,0,1,5,18
+BPIC_2012,APT,2,Arrival Calendar,Gateways,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,2,Arrival Calendar,Resource Calendars,60,60,14,6,8,22.694848639734033,27.108332878109074,0,0,1,4,11
+BPIC_2012,APT,2,Arrival Calendar,Resource Numbers,60,60,10,2,2,21.46140864928057,23.612786948833094,0,0,0,3,8
+BPIC_2012,APT,2,Arrival Calendar,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,2,Arrival Distribution,Gateways,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,2,Arrival Distribution,Resource Calendars,60,60,22,12,14,22.694848639734033,26.124107007163033,0,0,1,2,18
+BPIC_2012,APT,2,Arrival Distribution,Resource Numbers,60,60,5,3,3,24.839395820848406,25.16013374103676,0,0,0,0,5
+BPIC_2012,APT,2,Arrival Distribution,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,2,Gateways,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,2,Gateways,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,2,Gateways,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,2,Resource Calendars,Resource Numbers,60,60,9,5,5,22.694848639734033,23.657788874193624,0,0,0,2,7
+BPIC_2012,APT,2,Resource Calendars,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,2,Resource Numbers,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,3,Arrival Calendar,Arrival Distribution,60,60,21,2,6,23.487806213280614,24.028163491884467,0,0,3,8,20
+BPIC_2012,APT,3,Arrival Calendar,Gateways,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,3,Arrival Calendar,Resource Calendars,60,60,13,4,5,22.658063394263444,24.667664043374277,0,0,2,5,12
+BPIC_2012,APT,3,Arrival Calendar,Resource Numbers,60,60,1,0,0,20.80596936992105,22.686143106207552,0,0,0,1,1
+BPIC_2012,APT,3,Arrival Calendar,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,3,Arrival Distribution,Gateways,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,3,Arrival Distribution,Resource Calendars,60,60,17,9,10,22.694848639734033,23.926669031782616,0,0,2,4,15
+BPIC_2012,APT,3,Arrival Distribution,Resource Numbers,60,60,1,1,1,24.839395820848406,24.604952323944552,0,0,0,0,1
+BPIC_2012,APT,3,Arrival Distribution,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,3,Gateways,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,3,Gateways,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,3,Gateways,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,3,Resource Calendars,Resource Numbers,60,60,6,3,3,21.25429209276951,21.89251184705792,0,0,0,3,5
+BPIC_2012,APT,3,Resource Calendars,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,APT,3,Resource Numbers,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,1,Arrival Calendar,Arrival Distribution,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,1,Arrival Calendar,Gateways,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,1,Arrival Calendar,Resource Calendars,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,1,Arrival Calendar,Resource Numbers,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,1,Arrival Calendar,Tasks and Resources Distributions,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,1,Arrival Distribution,Gateways,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,1,Arrival Distribution,Resource Calendars,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,1,Arrival Distribution,Resource Numbers,30,30,1,1,1,12.499263982555894,15.25873567931976,0,0,0,0,0
+BPIC_2012,AWT,1,Arrival Distribution,Tasks and Resources Distributions,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,1,Gateways,Resource Calendars,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,1,Gateways,Resource Numbers,30,30,5,0,0,4.541671053026911,6.331349067659546,5,0,0,0,0
+BPIC_2012,AWT,1,Gateways,Tasks and Resources Distributions,30,30,13,0,0,4.202823404222246,6.810034838018668,13,0,0,6,13
+BPIC_2012,AWT,1,Resource Calendars,Resource Numbers,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,1,Resource Calendars,Tasks and Resources Distributions,30,30,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,1,Resource Numbers,Tasks and Resources Distributions,30,30,4,0,0,4.427537056894984,6.663695058072322,4,0,0,0,0
+BPIC_2012,AWT,2,Arrival Calendar,Arrival Distribution,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,2,Arrival Calendar,Gateways,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,2,Arrival Calendar,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,2,Arrival Calendar,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,2,Arrival Calendar,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,2,Arrival Distribution,Gateways,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,2,Arrival Distribution,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,2,Arrival Distribution,Resource Numbers,60,60,2,2,2,12.499263982555894,12.430205232708108,0,0,0,0,2
+BPIC_2012,AWT,2,Arrival Distribution,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,2,Gateways,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,2,Gateways,Resource Numbers,60,60,3,0,0,4.073366903480977,4.251088536700723,3,0,0,0,0
+BPIC_2012,AWT,2,Gateways,Tasks and Resources Distributions,60,60,26,0,0,4.202823404222246,5.259762270141641,26,0,0,10,19
+BPIC_2012,AWT,2,Resource Calendars,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,2,Resource Calendars,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,2,Resource Numbers,Tasks and Resources Distributions,60,60,4,0,0,4.286214692902016,4.875387509355209,4,0,0,0,0
+BPIC_2012,AWT,3,Arrival Calendar,Arrival Distribution,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,3,Arrival Calendar,Gateways,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,3,Arrival Calendar,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,3,Arrival Calendar,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,3,Arrival Calendar,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,3,Arrival Distribution,Gateways,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,3,Arrival Distribution,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,3,Arrival Distribution,Resource Numbers,60,60,1,1,1,12.499263982555894,11.301501487685247,0,0,0,0,1
+BPIC_2012,AWT,3,Arrival Distribution,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,3,Gateways,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,3,Gateways,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,3,Gateways,Tasks and Resources Distributions,60,60,18,0,0,4.308780601439781,4.740289190233198,18,0,0,7,15
+BPIC_2012,AWT,3,Resource Calendars,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,3,Resource Calendars,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2012,AWT,3,Resource Numbers,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,1,Arrival Calendar,Arrival Distribution,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,1,Arrival Calendar,Gateways,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,1,Arrival Calendar,Resource Calendars,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,1,Arrival Calendar,Resource Numbers,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,1,Arrival Calendar,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,1,Arrival Distribution,Gateways,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,1,Arrival Distribution,Resource Calendars,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,1,Arrival Distribution,Resource Numbers,23,23,2,2,2,34.59845795912744,37.217906205003615,0,0,0,1,2
+BPIC_2017,ACT,1,Arrival Distribution,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,1,Gateways,Resource Calendars,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,1,Gateways,Resource Numbers,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,1,Gateways,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,1,Resource Calendars,Resource Numbers,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,1,Resource Calendars,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,1,Resource Numbers,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,2,Arrival Calendar,Arrival Distribution,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,2,Arrival Calendar,Gateways,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,2,Arrival Calendar,Resource Calendars,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,2,Arrival Calendar,Resource Numbers,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,2,Arrival Calendar,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,2,Arrival Distribution,Gateways,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,2,Arrival Distribution,Resource Calendars,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,2,Arrival Distribution,Resource Numbers,43,43,1,1,1,34.59845795912744,37.67011578099515,0,0,0,0,1
+BPIC_2017,ACT,2,Arrival Distribution,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,2,Gateways,Resource Calendars,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,2,Gateways,Resource Numbers,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,2,Gateways,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,2,Resource Calendars,Resource Numbers,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,2,Resource Calendars,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,2,Resource Numbers,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,3,Arrival Calendar,Arrival Distribution,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,3,Arrival Calendar,Gateways,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,3,Arrival Calendar,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,3,Arrival Calendar,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,3,Arrival Calendar,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,3,Arrival Distribution,Gateways,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,3,Arrival Distribution,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,3,Arrival Distribution,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,3,Arrival Distribution,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,3,Gateways,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,3,Gateways,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,3,Gateways,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,3,Resource Calendars,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,3,Resource Calendars,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,3,Resource Numbers,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,5,Arrival Calendar,Arrival Distribution,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,5,Arrival Calendar,Gateways,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,5,Arrival Calendar,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,5,Arrival Calendar,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,5,Arrival Calendar,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,5,Arrival Distribution,Gateways,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,5,Arrival Distribution,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,5,Arrival Distribution,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,5,Arrival Distribution,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,5,Gateways,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,5,Gateways,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,5,Gateways,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,5,Resource Calendars,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,5,Resource Calendars,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,ACT,5,Resource Numbers,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,1,Arrival Calendar,Arrival Distribution,23,23,6,0,0,18.919811866435573,29.378445422080723,0,0,1,4,4
+BPIC_2017,APT,1,Arrival Calendar,Gateways,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,1,Arrival Calendar,Resource Calendars,23,23,11,1,1,18.98357792565823,26.607940007240956,0,1,3,4,7
+BPIC_2017,APT,1,Arrival Calendar,Resource Numbers,23,23,2,2,2,21.56317211978832,25.423619772324145,0,0,0,0,0
+BPIC_2017,APT,1,Arrival Calendar,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,1,Arrival Distribution,Gateways,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,1,Arrival Distribution,Resource Calendars,23,23,9,0,0,18.98357792565823,28.04409880251323,0,0,0,2,5
+BPIC_2017,APT,1,Arrival Distribution,Resource Numbers,23,23,3,1,2,16.145526009026,22.465460724813898,0,0,0,0,0
+BPIC_2017,APT,1,Arrival Distribution,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,1,Gateways,Resource Calendars,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,1,Gateways,Resource Numbers,23,23,3,3,0,61.88934862931224,68.20193114389525,0,0,2,2,3
+BPIC_2017,APT,1,Gateways,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,1,Resource Calendars,Resource Numbers,23,23,3,1,2,18.230871582146683,23.661319150706923,0,0,0,0,1
+BPIC_2017,APT,1,Resource Calendars,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,1,Resource Numbers,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,2,Arrival Calendar,Arrival Distribution,43,43,12,0,0,18.919811866435573,25.252414704760284,0,1,2,6,11
+BPIC_2017,APT,2,Arrival Calendar,Gateways,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,2,Arrival Calendar,Resource Calendars,43,43,17,0,0,18.98357792565823,24.220537146419847,0,2,3,5,11
+BPIC_2017,APT,2,Arrival Calendar,Resource Numbers,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,2,Arrival Calendar,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,2,Arrival Distribution,Gateways,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,2,Arrival Distribution,Resource Calendars,43,43,15,0,0,18.98357792565823,26.50556157571799,0,0,1,4,7
+BPIC_2017,APT,2,Arrival Distribution,Resource Numbers,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,2,Arrival Distribution,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,2,Gateways,Resource Calendars,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,2,Gateways,Resource Numbers,43,43,11,11,0,61.88934862931224,64.67456471537926,0,0,7,9,11
+BPIC_2017,APT,2,Gateways,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,2,Resource Calendars,Resource Numbers,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,2,Resource Calendars,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,2,Resource Numbers,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,3,Arrival Calendar,Arrival Distribution,56,56,23,0,0,18.919811866435573,23.068457682594943,0,0,5,10,23
+BPIC_2017,APT,3,Arrival Calendar,Gateways,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,3,Arrival Calendar,Resource Calendars,56,56,38,0,0,18.98357792565823,22.487337700335015,0,2,9,14,29
+BPIC_2017,APT,3,Arrival Calendar,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,3,Arrival Calendar,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,3,Arrival Distribution,Gateways,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,3,Arrival Distribution,Resource Calendars,56,56,29,0,0,18.98357792565823,23.068457682594943,0,1,4,8,20
+BPIC_2017,APT,3,Arrival Distribution,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,3,Arrival Distribution,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,3,Gateways,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,3,Gateways,Resource Numbers,56,56,22,22,0,61.88934862931224,63.78948720693245,0,0,14,20,22
+BPIC_2017,APT,3,Gateways,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,3,Resource Calendars,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,3,Resource Calendars,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,3,Resource Numbers,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,5,Arrival Calendar,Arrival Distribution,56,56,24,0,0,18.919811866435573,20.866329554432372,0,1,12,16,24
+BPIC_2017,APT,5,Arrival Calendar,Gateways,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,5,Arrival Calendar,Resource Calendars,56,56,37,0,0,18.98357792565823,20.751473100098103,0,2,11,21,33
+BPIC_2017,APT,5,Arrival Calendar,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,5,Arrival Calendar,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,5,Arrival Distribution,Gateways,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,5,Arrival Distribution,Resource Calendars,56,56,33,0,0,18.98357792565823,20.843738089975048,0,3,11,17,31
+BPIC_2017,APT,5,Arrival Distribution,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,5,Arrival Distribution,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,5,Gateways,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,5,Gateways,Resource Numbers,56,56,15,15,0,61.88934862931224,62.153057837468474,0,0,13,15,15
+BPIC_2017,APT,5,Gateways,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,5,Resource Calendars,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,5,Resource Calendars,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,APT,5,Resource Numbers,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,1,Arrival Calendar,Arrival Distribution,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,1,Arrival Calendar,Gateways,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,1,Arrival Calendar,Resource Calendars,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,1,Arrival Calendar,Resource Numbers,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,1,Arrival Calendar,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,1,Arrival Distribution,Gateways,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,1,Arrival Distribution,Resource Calendars,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,1,Arrival Distribution,Resource Numbers,23,23,2,2,2,32.87708447308837,30.93771047218811,0,0,0,0,1
+BPIC_2017,AWT,1,Arrival Distribution,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,1,Gateways,Resource Calendars,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,1,Gateways,Resource Numbers,23,23,2,0,0,2.885404839473375,3.950213624768205,2,0,0,2,2
+BPIC_2017,AWT,1,Gateways,Tasks and Resources Distributions,23,23,9,0,0,2.299062532686048,3.883760167980146,9,0,0,0,2
+BPIC_2017,AWT,1,Resource Calendars,Resource Numbers,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,1,Resource Calendars,Tasks and Resources Distributions,23,23,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,1,Resource Numbers,Tasks and Resources Distributions,23,23,1,0,0,2.838773719494531,4.255261964016701,1,0,0,0,0
+BPIC_2017,AWT,2,Arrival Calendar,Arrival Distribution,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,2,Arrival Calendar,Gateways,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,2,Arrival Calendar,Resource Calendars,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,2,Arrival Calendar,Resource Numbers,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,2,Arrival Calendar,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,2,Arrival Distribution,Gateways,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,2,Arrival Distribution,Resource Calendars,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,2,Arrival Distribution,Resource Numbers,43,43,1,1,1,35.014801770638734,34.136423601526545,0,0,0,0,1
+BPIC_2017,AWT,2,Arrival Distribution,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,2,Gateways,Resource Calendars,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,2,Gateways,Resource Numbers,43,43,2,0,0,2.885404839473375,3.451409643113943,2,0,0,1,2
+BPIC_2017,AWT,2,Gateways,Tasks and Resources Distributions,43,43,11,0,0,1.6333067170804998,2.905892729918427,11,0,0,0,1
+BPIC_2017,AWT,2,Resource Calendars,Resource Numbers,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,2,Resource Calendars,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,2,Resource Numbers,Tasks and Resources Distributions,43,43,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,3,Arrival Calendar,Arrival Distribution,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,3,Arrival Calendar,Gateways,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,3,Arrival Calendar,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,3,Arrival Calendar,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,3,Arrival Calendar,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,3,Arrival Distribution,Gateways,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,3,Arrival Distribution,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,3,Arrival Distribution,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,3,Arrival Distribution,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,3,Gateways,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,3,Gateways,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,3,Gateways,Tasks and Resources Distributions,56,56,13,0,0,1.6333067170804998,2.298986070830728,13,0,0,0,0
+BPIC_2017,AWT,3,Resource Calendars,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,3,Resource Calendars,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,3,Resource Numbers,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,5,Arrival Calendar,Arrival Distribution,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,5,Arrival Calendar,Gateways,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,5,Arrival Calendar,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,5,Arrival Calendar,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,5,Arrival Calendar,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,5,Arrival Distribution,Gateways,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,5,Arrival Distribution,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,5,Arrival Distribution,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,5,Arrival Distribution,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,5,Gateways,Resource Calendars,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,5,Gateways,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,5,Gateways,Tasks and Resources Distributions,56,56,5,0,0,1.6333067170804998,1.854586138561004,5,0,0,0,0
+BPIC_2017,AWT,5,Resource Calendars,Resource Numbers,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,5,Resource Calendars,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+BPIC_2017,AWT,5,Resource Numbers,Tasks and Resources Distributions,56,56,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,1,Arrival Calendar,Arrival Distribution,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,1,Arrival Calendar,Gateways,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,1,Arrival Calendar,Resource Calendars,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,1,Arrival Calendar,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,1,Arrival Calendar,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,1,Arrival Distribution,Gateways,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,1,Arrival Distribution,Resource Calendars,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,1,Arrival Distribution,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,1,Arrival Distribution,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,1,Gateways,Resource Calendars,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,1,Gateways,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,1,Gateways,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,1,Resource Calendars,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,1,Resource Calendars,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,1,Resource Numbers,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,2,Arrival Calendar,Arrival Distribution,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,2,Arrival Calendar,Gateways,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,2,Arrival Calendar,Resource Calendars,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,2,Arrival Calendar,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,2,Arrival Calendar,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,2,Arrival Distribution,Gateways,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,2,Arrival Distribution,Resource Calendars,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,2,Arrival Distribution,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,2,Arrival Distribution,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,2,Gateways,Resource Calendars,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,2,Gateways,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,2,Gateways,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,2,Resource Calendars,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,2,Resource Calendars,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,ACT,2,Resource Numbers,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,1,Arrival Calendar,Arrival Distribution,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,1,Arrival Calendar,Gateways,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,1,Arrival Calendar,Resource Calendars,18,18,6,0,0,4.980603293116269,9.240779031003909,6,0,0,0,6
+CallCenter,APT,1,Arrival Calendar,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,1,Arrival Calendar,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,1,Arrival Distribution,Gateways,18,18,12,12,0,12.854500052510298,18.445919094814005,0,0,0,0,0
+CallCenter,APT,1,Arrival Distribution,Resource Calendars,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,1,Arrival Distribution,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,1,Arrival Distribution,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,1,Gateways,Resource Calendars,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,1,Gateways,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,1,Gateways,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,1,Resource Calendars,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,1,Resource Calendars,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,1,Resource Numbers,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,2,Arrival Calendar,Arrival Distribution,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,2,Arrival Calendar,Gateways,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,2,Arrival Calendar,Resource Calendars,18,18,12,0,0,4.980603293116269,6.242104445192867,12,0,0,0,12
+CallCenter,APT,2,Arrival Calendar,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,2,Arrival Calendar,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,2,Arrival Distribution,Gateways,18,18,6,6,0,12.854500052510298,12.056466953949483,0,0,0,0,0
+CallCenter,APT,2,Arrival Distribution,Resource Calendars,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,2,Arrival Distribution,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,2,Arrival Distribution,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,2,Gateways,Resource Calendars,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,2,Gateways,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,2,Gateways,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,2,Resource Calendars,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,2,Resource Calendars,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,APT,2,Resource Numbers,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,1,Arrival Calendar,Arrival Distribution,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,1,Arrival Calendar,Gateways,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,1,Arrival Calendar,Resource Calendars,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,1,Arrival Calendar,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,1,Arrival Calendar,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,1,Arrival Distribution,Gateways,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,1,Arrival Distribution,Resource Calendars,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,1,Arrival Distribution,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,1,Arrival Distribution,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,1,Gateways,Resource Calendars,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,1,Gateways,Resource Numbers,18,0,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,1,Gateways,Tasks and Resources Distributions,18,0,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,1,Resource Calendars,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,1,Resource Calendars,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,1,Resource Numbers,Tasks and Resources Distributions,18,0,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,2,Arrival Calendar,Arrival Distribution,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,2,Arrival Calendar,Gateways,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,2,Arrival Calendar,Resource Calendars,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,2,Arrival Calendar,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,2,Arrival Calendar,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,2,Arrival Distribution,Gateways,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,2,Arrival Distribution,Resource Calendars,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,2,Arrival Distribution,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,2,Arrival Distribution,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,2,Gateways,Resource Calendars,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,2,Gateways,Resource Numbers,18,0,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,2,Gateways,Tasks and Resources Distributions,18,0,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,2,Resource Calendars,Resource Numbers,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,2,Resource Calendars,Tasks and Resources Distributions,18,18,0,0,0,,,0,0,0,0,0
+CallCenter,AWT,2,Resource Numbers,Tasks and Resources Distributions,18,0,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,1,Arrival Calendar,Arrival Distribution,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,1,Arrival Calendar,Gateways,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,1,Arrival Calendar,Resource Calendars,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,1,Arrival Calendar,Resource Numbers,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,1,Arrival Calendar,Tasks and Resources Distributions,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,1,Arrival Distribution,Gateways,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,1,Arrival Distribution,Resource Calendars,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,1,Arrival Distribution,Resource Numbers,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,1,Arrival Distribution,Tasks and Resources Distributions,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,1,Gateways,Resource Calendars,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,1,Gateways,Resource Numbers,30,30,4,4,4,90.29145137940219,87.50274134530879,0,0,1,4,4
+Sepsis,ACT,1,Gateways,Tasks and Resources Distributions,30,30,5,5,5,92.21367225199667,87.50274134530879,0,0,2,5,5
+Sepsis,ACT,1,Resource Calendars,Resource Numbers,30,30,3,3,0,100.0,100.0,0,0,1,3,3
+Sepsis,ACT,1,Resource Calendars,Tasks and Resources Distributions,30,30,1,1,0,100.0,100.0,0,0,0,1,1
+Sepsis,ACT,1,Resource Numbers,Tasks and Resources Distributions,30,30,7,7,1,92.37949795693052,89.77918376917425,0,0,7,7,7
+Sepsis,ACT,2,Arrival Calendar,Arrival Distribution,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,2,Arrival Calendar,Gateways,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,2,Arrival Calendar,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,2,Arrival Calendar,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,2,Arrival Calendar,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,2,Arrival Distribution,Gateways,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,2,Arrival Distribution,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,2,Arrival Distribution,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,2,Arrival Distribution,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,2,Gateways,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,2,Gateways,Resource Numbers,60,60,3,3,3,88.20340480187386,87.18798556953897,0,0,3,3,3
+Sepsis,ACT,2,Gateways,Tasks and Resources Distributions,60,60,3,3,3,89.12340759206168,86.85790874622617,0,0,3,3,3
+Sepsis,ACT,2,Resource Calendars,Resource Numbers,60,60,1,1,0,100.0,100.0,0,0,1,1,1
+Sepsis,ACT,2,Resource Calendars,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,2,Resource Numbers,Tasks and Resources Distributions,60,60,13,13,2,92.37949795693052,90.13524006746076,0,6,13,13,13
+Sepsis,ACT,3,Arrival Calendar,Arrival Distribution,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,3,Arrival Calendar,Gateways,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,3,Arrival Calendar,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,3,Arrival Calendar,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,3,Arrival Calendar,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,3,Arrival Distribution,Gateways,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,3,Arrival Distribution,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,3,Arrival Distribution,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,3,Arrival Distribution,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,3,Gateways,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,3,Gateways,Resource Numbers,60,60,1,1,1,88.20340480187386,86.5990447295483,0,0,1,1,1
+Sepsis,ACT,3,Gateways,Tasks and Resources Distributions,60,60,1,1,1,89.12340759206168,86.5990447295483,0,0,1,1,1
+Sepsis,ACT,3,Resource Calendars,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,3,Resource Calendars,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,ACT,3,Resource Numbers,Tasks and Resources Distributions,60,60,13,13,1,92.37949795693052,90.0154734050613,0,6,13,13,13
+Sepsis,APT,1,Arrival Calendar,Arrival Distribution,30,30,11,4,4,5.989034810279191,10.21966693473061,2,0,0,2,6
+Sepsis,APT,1,Arrival Calendar,Gateways,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,APT,1,Arrival Calendar,Resource Calendars,30,30,8,0,0,5.7120491476227775,11.627677746143009,2,0,0,3,6
+Sepsis,APT,1,Arrival Calendar,Resource Numbers,30,30,11,5,5,5.912196206091084,11.139949003420718,1,0,0,0,4
+Sepsis,APT,1,Arrival Calendar,Tasks and Resources Distributions,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,APT,1,Arrival Distribution,Gateways,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,APT,1,Arrival Distribution,Resource Calendars,30,30,18,6,11,5.8851581002766,12.3660530707401,2,0,0,3,7
+Sepsis,APT,1,Arrival Distribution,Resource Numbers,30,30,9,9,9,6.905043355986276,14.199873757505518,0,0,0,1,3
+Sepsis,APT,1,Arrival Distribution,Tasks and Resources Distributions,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,APT,1,Gateways,Resource Calendars,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,APT,1,Gateways,Resource Numbers,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,APT,1,Gateways,Tasks and Resources Distributions,30,30,2,2,0,100.0,100.0,0,0,0,2,2
+Sepsis,APT,1,Resource Calendars,Resource Numbers,30,30,10,8,10,6.905043355986276,13.473630705349276,0,0,1,2,2
+Sepsis,APT,1,Resource Calendars,Tasks and Resources Distributions,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,APT,1,Resource Numbers,Tasks and Resources Distributions,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,APT,2,Arrival Calendar,Arrival Distribution,60,60,14,4,4,5.989034810279191,8.10044409545996,14,0,0,2,8
+Sepsis,APT,2,Arrival Calendar,Gateways,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,APT,2,Arrival Calendar,Resource Calendars,60,60,13,0,2,5.983423000029783,9.080180393815317,13,0,0,6,13
+Sepsis,APT,2,Arrival Calendar,Resource Numbers,60,60,8,4,6,6.40861978103868,8.324942905970117,8,0,0,0,2
+Sepsis,APT,2,Arrival Calendar,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,APT,2,Arrival Distribution,Gateways,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,APT,2,Arrival Distribution,Resource Calendars,60,60,33,12,20,5.989034810279191,9.106421587721762,29,0,9,16,25
+Sepsis,APT,2,Arrival Distribution,Resource Numbers,60,60,16,16,16,6.905043355986276,9.840654955020703,11,0,1,3,8
+Sepsis,APT,2,Arrival Distribution,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,APT,2,Gateways,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,APT,2,Gateways,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,APT,2,Gateways,Tasks and Resources Distributions,60,60,4,4,0,100.0,100.0,0,0,3,4,4
+Sepsis,APT,2,Resource Calendars,Resource Numbers,60,60,19,11,17,6.905043355986276,9.64354161462301,15,0,1,7,11
+Sepsis,APT,2,Resource Calendars,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,APT,2,Resource Numbers,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,APT,3,Arrival Calendar,Arrival Distribution,60,60,12,4,4,5.989034810279191,7.022897960105884,12,0,0,2,8
+Sepsis,APT,3,Arrival Calendar,Gateways,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,APT,3,Arrival Calendar,Resource Calendars,60,60,11,0,2,5.7120491476227775,6.757496753153309,11,0,0,7,11
+Sepsis,APT,3,Arrival Calendar,Resource Numbers,60,60,7,1,3,5.912196206091084,7.3643891874606915,7,0,0,0,4
+Sepsis,APT,3,Arrival Calendar,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,APT,3,Arrival Distribution,Gateways,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,APT,3,Arrival Distribution,Resource Calendars,60,60,27,10,15,5.989034810279191,7.282011296388538,27,0,4,11,21
+Sepsis,APT,3,Arrival Distribution,Resource Numbers,60,60,15,15,15,5.989034810279191,8.13660977861812,15,0,4,8,11
+Sepsis,APT,3,Arrival Distribution,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,APT,3,Gateways,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,APT,3,Gateways,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,APT,3,Gateways,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,APT,3,Resource Calendars,Resource Numbers,60,60,14,6,12,5.983423000029783,8.11723692173259,14,0,6,6,11
+Sepsis,APT,3,Resource Calendars,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,APT,3,Resource Numbers,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,1,Arrival Calendar,Arrival Distribution,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,1,Arrival Calendar,Gateways,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,1,Arrival Calendar,Resource Calendars,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,1,Arrival Calendar,Resource Numbers,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,1,Arrival Calendar,Tasks and Resources Distributions,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,1,Arrival Distribution,Gateways,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,1,Arrival Distribution,Resource Calendars,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,1,Arrival Distribution,Resource Numbers,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,1,Arrival Distribution,Tasks and Resources Distributions,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,1,Gateways,Resource Calendars,30,30,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,1,Gateways,Resource Numbers,30,30,4,4,4,90.12825205829766,87.08447556424245,0,0,2,4,4
+Sepsis,AWT,1,Gateways,Tasks and Resources Distributions,30,30,5,5,5,91.9343885325857,87.08447556424245,0,0,2,5,5
+Sepsis,AWT,1,Resource Calendars,Resource Numbers,30,30,3,3,0,100.0,100.0,0,0,1,3,3
+Sepsis,AWT,1,Resource Calendars,Tasks and Resources Distributions,30,30,1,1,0,100.0,100.0,0,0,0,1,1
+Sepsis,AWT,1,Resource Numbers,Tasks and Resources Distributions,30,30,7,7,1,92.2050150248572,89.48207977581872,0,1,7,7,7
+Sepsis,AWT,2,Arrival Calendar,Arrival Distribution,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,2,Arrival Calendar,Gateways,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,2,Arrival Calendar,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,2,Arrival Calendar,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,2,Arrival Calendar,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,2,Arrival Distribution,Gateways,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,2,Arrival Distribution,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,2,Arrival Distribution,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,2,Arrival Distribution,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,2,Gateways,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,2,Gateways,Resource Numbers,60,60,3,3,3,88.05148909173812,86.79755534455758,0,0,3,3,3
+Sepsis,AWT,2,Gateways,Tasks and Resources Distributions,60,60,3,3,3,88.861045449475,86.46532105960655,0,0,3,3,3
+Sepsis,AWT,2,Resource Calendars,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,2,Resource Calendars,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,2,Resource Numbers,Tasks and Resources Distributions,60,60,13,13,2,92.2050150248572,89.90315845397157,0,8,13,13,13
+Sepsis,AWT,3,Arrival Calendar,Arrival Distribution,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,3,Arrival Calendar,Gateways,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,3,Arrival Calendar,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,3,Arrival Calendar,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,3,Arrival Calendar,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,3,Arrival Distribution,Gateways,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,3,Arrival Distribution,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,3,Arrival Distribution,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,3,Arrival Distribution,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,3,Gateways,Resource Calendars,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,3,Gateways,Resource Numbers,60,60,1,1,1,88.05148909173812,86.2081097984036,0,0,1,1,1
+Sepsis,AWT,3,Gateways,Tasks and Resources Distributions,60,60,1,1,1,88.861045449475,86.2081097984036,0,0,1,1,1
+Sepsis,AWT,3,Resource Calendars,Resource Numbers,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,3,Resource Calendars,Tasks and Resources Distributions,60,60,0,0,0,,,0,0,0,0,0
+Sepsis,AWT,3,Resource Numbers,Tasks and Resources Distributions,60,60,13,13,1,92.2050150248572,89.73985582866149,0,9,13,13,13

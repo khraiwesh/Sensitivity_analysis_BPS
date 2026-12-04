@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "purpose": "Privacy-preserving derivatives; originals remain unmodified with custodian.",
+  "transformation": "Each absolute Windows path string or object key is replaced by PRIVATE_PATH_SHA256: plus SHA-256 of its UTF-8 bytes. No other JSON values are changed.",
+  "files": [
+    {
+      "path": "stability_results/experiment2_replication/data/provenance.json",
+      "path_occurrences_redacted": 329,
+      "original_sha256": "222a4430135e20dfe30a32840e7af2d38d485b97b30b2e2098b999bb82ba85f6",
+      "derivative_sha256": "2b1cbcaabb53e767c0caa7028bae2e4eeb4997c8e8df3b1c356f6b8be915522c"
+    },
+    {
+      "path": "stability_results/experiment2_replication/data/rank_reversal/provenance.json",
+      "path_occurrences_redacted": 1,
+      "original_sha256": "2e1488e4fc3185bdbbc35cfae50567f427fe3f384d0979f5439107def9e2d9a0",
+      "derivative_sha256": "2e3c70e9b956722c27761790ca95f6899e8a84d7856c3d23db5ae2ce7cc3faf0"
+    },
+    {
+      "path": "stability_results/reconciliation/t40_recovery_audit/audit_t40_occurrences_result.json",
+      "path_occurrences_redacted": 252,
+      "original_sha256": "bf2138dde9b15dffbd9f103a69c43a27235215c4d7030c3b0d296496de4d7abd",
+      "derivative_sha256": "1c4be0b79e4b751a6b74537098da1c211e5f9b1ff21f67875b3f467e1b04e222"
+    },
+    {
+      "path": "stability_results/reconciliation/t40_recovery_audit/recovery_plan_v2_20261203.json",
+      "path_occurrences_redacted": 2124,
+      "original_sha256": "073751f4b5280da3d65d461cbad0375f6ff27c45f2bd7b5a197a46ccef77d068",
+      "derivative_sha256": "63610d80145591a80a1234b15eb206a405a71279d2b150a77441627cb90e891e"
+    },
+    {
+      "path": "stability_results/reconciliation/t40_recovery_audit/smoke_CallCenter.json",
+      "path_occurrences_redacted": 1,
+      "original_sha256": "587a831d993a9e326f03e7cd7ed58007c3cd265e85a3b252edc47e6297847474",
+      "derivative_sha256": "dda72d3aa8ef8c84389acc45e5392d35e77b2b2cc238d580c099d3d674495480"
+    },
+    {
+      "path": "stability_results/reconciliation/t40_recovery_audit/smoke_Sepsis.json",
+      "path_occurrences_redacted": 1,
+      "original_sha256": "0626fafb0042e1b47af2d5994db08c5f800ec2a48a1df1e0cf28822b42bb7317",
+      "derivative_sha256": "50d2e0a230214367889ae97c9b2fc977762c38b9162c095e5075bfe785a455f3"
+    },
+    {
+      "path": "stability_results/experiment2_replication/data/input_pair_mapping.csv",
+      "path_occurrences_redacted": 17360,
+      "format": "csv pair_path column",
+      "original_sha256": "067370df8a53e410d17362f629037a7dcca0cabade13eec248794c902af6ad23",
+      "derivative_sha256": "0769d9c27d868c5c6f1f097d31849b4b5d58c90a3cde845bd7edafa1b6208a87"
+    }
+  ],
+  "documentation_derivatives": [
+    {
+      "path": "stability_results/experiment2_replication/report.md",
+      "reason": "Replace two links to omitted workspace scripts with explanatory filenames.",
+      "original_sha256": "f4597a3d72ed94c6359c0b15080973a6b8f4916a04cfec9a088187eb89fec304",
+      "derivative_sha256": "71223a086411c19184f2081d7a2347d8c6b8fa21221335aca8c757351109fa7f"
+    }
+  ]
+}

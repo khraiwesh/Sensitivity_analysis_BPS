@@ -1,0 +1,124 @@
+{
+  "status": "completed",
+  "model": "CallCenter_SIMOD",
+  "simulator": "Prosimos 2.0.6",
+  "simulation_seed": 100,
+  "sample_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "configuration_set": "saved T1 one-group G pilot: baseline plus six parameter-group perturbations",
+  "case_counts": [
+    500,
+    1000,
+    3000
+  ],
+  "workers": 2,
+  "start_iso": "2023-01-01T00:00:00+02:00",
+  "bpmn_sha256": "9ee925f8c39c6ad5d41e3721faff2884c45ded8be88fc868d012b485ee3e6be7",
+  "t20_k3_exact_dedup": "not computed; a generation-only hash attempt stalled after allocation seed 1 of 6 and was stopped before any configuration hashes were retained",
+  "t20_k3_dedup_proxy_unique_configs": [
+    570,
+    705
+  ],
+  "t20_k3_dedup_proxy_sources": {
+    "BPIC_2012": 570,
+    "BPIC_2013": 680,
+    "Production": 705,
+    "Sepsis": 630
+  },
+  "batch_results": [
+    {
+      "case_count": 500,
+      "samples": 7,
+      "workers": 2,
+      "batch_wall_seconds": 38.4,
+      "runtime_source": "Joblib completion log from the initial benchmark; all outputs revalidated after correcting timestamp parser",
+      "unique_configurations_proxy": [
+        570,
+        705
+      ],
+      "unique_pairs_proxy": [
+        1710,
+        2115
+      ],
+      "projected_t20_k3_wall_hours_proxy": [
+        2.6057142857142854,
+        3.222857142857143
+      ],
+      "projected_t20_k3_wall_hours_with_25pct_margin": [
+        3.2571428571428567,
+        4.0285714285714285
+      ]
+    },
+    {
+      "case_count": 1000,
+      "samples": 7,
+      "workers": 2,
+      "batch_wall_seconds": 38.134535200020764,
+      "mean_pair_seconds": 8.131360042865188,
+      "median_pair_seconds": 8.495539000025019,
+      "min_pair_seconds": 6.7155911000445485,
+      "max_pair_seconds": 9.013664899975993,
+      "total_pair_seconds": 56.91952030005632,
+      "unique_configurations_proxy": [
+        570,
+        705
+      ],
+      "unique_pairs_proxy": [
+        1710,
+        2115
+      ],
+      "projected_t20_k3_wall_hours_proxy": [
+        2.587700602858552,
+        3.2005770614303137
+      ],
+      "projected_t20_k3_wall_hours_with_25pct_margin": [
+        3.23462575357319,
+        4.000721326787892
+      ]
+    },
+    {
+      "case_count": 3000,
+      "samples": 7,
+      "workers": 2,
+      "batch_wall_seconds": 46.31579129997408,
+      "mean_pair_seconds": 10.355906014289108,
+      "median_pair_seconds": 10.422419400012586,
+      "min_pair_seconds": 10.052582399977837,
+      "max_pair_seconds": 10.541398799978197,
+      "total_pair_seconds": 72.49134210002376,
+      "unique_configurations_proxy": [
+        570,
+        705
+      ],
+      "unique_pairs_proxy": [
+        1710,
+        2115
+      ],
+      "projected_t20_k3_wall_hours_proxy": [
+        3.1428572667839556,
+        3.8872181983906815
+      ],
+      "projected_t20_k3_wall_hours_with_25pct_margin": [
+        3.9285715834799446,
+        4.859022747988352
+      ]
+    }
+  ],
+  "output_files": 21,
+  "failures": 0,
+  "note": "Bounded runtime benchmarks only; the full T20/K3 sensitivity campaign was not launched. The initial 500-case validation used pandas mixed-format timestamp inference and falsely flagged valid strings; all timestamps were revalidated with datetime.fromisoformat.",
+  "exact_dedup_attempt": {
+    "status": "stopped_before_completion",
+    "completed_allocation_profiles": 1,
+    "total_allocation_profiles": 6,
+    "partial_design_artifact_removed": true,
+    "effect": "no simulation/configuration methodology changes; use historical dedup proxy and recompute exact hashes before campaign execution"
+  }
+}

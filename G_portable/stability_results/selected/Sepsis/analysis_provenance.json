@@ -1,0 +1,113 @@
+{
+  "dataset": "Sepsis",
+  "status": "completed; corrected model-specific calendar implementation",
+  "sources": [
+    {
+      "path": "selected/Sepsis/analysis/T20_K3/allocation_aware_indices.csv",
+      "source_artifact": "REC/sepsis_stage1_t20_k3_20261129/analysis/allocation_aware_indices.csv",
+      "source_sha256": "a1b33c7e37e69401f2a3703693cdbfc985769ac9a395d752f94f346ab340733c",
+      "packaged_sha256": "a2ac050215765bfc8c8733634955ffec0b3eb0cb28637410dbd29c4df465571c",
+      "rows": 18
+    },
+    {
+      "path": "selected/Sepsis/analysis/T20_K3/morris_statistics.csv",
+      "source_artifact": "REC/sepsis_stage1_t20_k3_20261129/analysis/morris_statistics.csv",
+      "source_sha256": "a5bbfbe76b040dde9577d4ef250b1f4301ef5e1e8261f54a40b8f6645d6b529a",
+      "packaged_sha256": "995e52d03b319b531b749850cf21ab5c4f87b5267d4cf1ca831659a6f0c66c87",
+      "rows": 432
+    },
+    {
+      "path": "selected/Sepsis/analysis/T20_K3/provenance.csv",
+      "source_artifact": "REC/sepsis_stage1_t20_k3_20261129/analysis/provenance.csv",
+      "source_sha256": "2a84331601f240c4e12e22461b88cf8c43926bb6efb1b517d2e14500b588e3f5",
+      "packaged_sha256": "85f65afcfbf3bcf87f2c2647926c8a289847ab525e6c48d3cd2696916f02cce7",
+      "rows": 2520
+    },
+    {
+      "path": "selected/Sepsis/analysis/T20_K3/ranking_comparisons.csv",
+      "source_artifact": "REC/sepsis_stage1_t20_k3_20261129/analysis/ranking_comparisons.csv",
+      "source_sha256": "2fb7e21753658284dcc255325aea129eff92b14eb38f2d46796970680366438f",
+      "packaged_sha256": "783dc0b781a642475a252305e84637d35640d969cc7a861f9467f3f66b13816e",
+      "rows": 99
+    },
+    {
+      "path": "selected/Sepsis/analysis/T20_K3/resource_realizations.csv",
+      "source_artifact": "REC/sepsis_stage1_t20_k3_20261129/analysis/resource_realizations.csv",
+      "source_sha256": "426b4ae1ae82212b3f4bb341891beefc7b87c8e5363c93d6b8973dda43ee290e",
+      "packaged_sha256": "e105236fcc69953707e2477c19da65a9c9878e1f4b6b2565cf46e9db8ded691b",
+      "rows": 840
+    },
+    {
+      "path": "selected/Sepsis/analysis/T20_K3/summary.json",
+      "source_artifact": "REC/sepsis_stage1_t20_k3_20261129/analysis/summary.json",
+      "source_sha256": "4f56a17ea0b876b6309f32bbaa48c18cb2dc3e5bed7af493a74cca46deb24668",
+      "packaged_sha256": "4f56a17ea0b876b6309f32bbaa48c18cb2dc3e5bed7af493a74cca46deb24668",
+      "rows": null
+    },
+    {
+      "path": "selected/Sepsis/analysis/T20_K3_K5/Cg_indices.csv",
+      "source_artifact": "REC/sepsis_stage1_t20_k5_extension_20261130/analysis_k3_k5/Cg_indices.csv",
+      "source_sha256": "c344e80377222bfa114d9820ec4375e7f2b045e892a4a76a7aa669a1cdd450a7",
+      "packaged_sha256": "c878bb85bfc1aedd07579dd616604bca50a4165f9716a1bb830c217f1fabffad",
+      "rows": 36
+    },
+    {
+      "path": "selected/Sepsis/analysis/T20_K3_K5/morris_statistics.csv",
+      "source_artifact": "REC/sepsis_stage1_t20_k5_extension_20261130/analysis_k3_k5/morris_statistics.csv",
+      "source_sha256": "fa1db8a27e4cfe191a86a7b56e9b8b97b29ac6c27ecacad8ba3c44724bec01ed",
+      "packaged_sha256": "7ec97c0a4c560500447503d847c5a99dcdb6373bdfd39ceb08d66cf3d1836e80",
+      "rows": 1080
+    },
+    {
+      "path": "selected/Sepsis/analysis/T20_K3_K5/precision_screen.csv",
+      "source_artifact": "REC/sepsis_stage1_t20_k5_extension_20261130/analysis_k3_k5/precision_screen.csv",
+      "source_sha256": "e2daaf89ef09338eba4c8190b45b22b1bad0dd569c255d96a5f818c099caa2b5",
+      "packaged_sha256": "36ae88c8949a40b3e8fe875f18ac8708ac9fc10941be4152cc291ebb2df1a2f0",
+      "rows": 36
+    },
+    {
+      "path": "selected/Sepsis/analysis/T20_K3_K5/ranking_comparisons.csv",
+      "source_artifact": "REC/sepsis_stage1_t20_k5_extension_20261130/analysis_k3_k5/ranking_comparisons.csv",
+      "source_sha256": "7be1b8e3f2d4364a364fd36350aea30b535c8544291ec7f03591d0862d04700d",
+      "packaged_sha256": "fad974ce44b990cbf7ecf5e00e803c5c5edf4069390f422f0cacfbb999d1b7c5",
+      "rows": 345
+    },
+    {
+      "path": "selected/Sepsis/analysis/T20_K3_K5/simulation_se.csv",
+      "source_artifact": "REC/sepsis_stage1_t20_k5_extension_20261130/analysis_k3_k5/simulation_se.csv",
+      "source_sha256": "0d027a6a4e9d95e0a7253266a09153b8ba7f49df5a62e66e2b07f9ace800beb7",
+      "packaged_sha256": "706922c8e81c2ef6557a0561e7da71c615b10e413c14c3c9506a5aa52d784221",
+      "rows": 2520
+    },
+    {
+      "path": "selected/Sepsis/analysis/T20_K3_K5/simulation_se_summary.csv",
+      "source_artifact": "REC/sepsis_stage1_t20_k5_extension_20261130/analysis_k3_k5/simulation_se_summary.csv",
+      "source_sha256": "733e2a36fe10380701f723d23614dff14f7ee2f4a6eaa65d03f6a4834c1fc440",
+      "packaged_sha256": "252090525491282a433b083d21d5e83db45c91e3f3fecd107863aef3fc5452eb",
+      "rows": 3
+    },
+    {
+      "path": "selected/Sepsis/analysis/T20_K3_K5/stability_summary.csv",
+      "source_artifact": "REC/sepsis_stage1_t20_k5_extension_20261130/analysis_k3_k5/stability_summary.csv",
+      "source_sha256": "6c15f165cbdde57c76664d5ca3637b37170294a98b6d14c50117f79b60a7928f",
+      "packaged_sha256": "e75cbf40b965cecca1d100a8ed4b6365f7bb471dad7cad52056af2c70481ee94",
+      "rows": 6
+    },
+    {
+      "path": "selected/Sepsis/analysis/T20_K3_K5/summary.json",
+      "source_artifact": "REC/sepsis_stage1_t20_k5_extension_20261130/analysis_k3_k5/summary.json",
+      "source_sha256": "86d7c47b2d4855de9ab91218a4cedff84456feda67413ebb7b37b60802c6dc0d",
+      "packaged_sha256": "86d7c47b2d4855de9ab91218a4cedff84456feda67413ebb7b37b60802c6dc0d",
+      "rows": null
+    },
+    {
+      "path": "selected/Sepsis/allocation_aware_indices.csv",
+      "source_artifact": "REC/sepsis_stage1_t20_k3_20261129/analysis/allocation_aware_indices.csv",
+      "source_sha256": "a1b33c7e37e69401f2a3703693cdbfc985769ac9a395d752f94f346ab340733c",
+      "packaged_sha256": "a2ac050215765bfc8c8733634955ffec0b3eb0cb28637410dbd29c4df465571c",
+      "rows": 18
+    }
+  ],
+  "external_cache_namespace": "external_artifact_archive/REC/ (pair_path values in portable provenance.csv are relative to this namespace)",
+  "raw_simulation_artifacts_bundled": false
+}

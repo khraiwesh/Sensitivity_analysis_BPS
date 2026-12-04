@@ -1,0 +1,196 @@
+{
+  "configuration_g_modified": false,
+  "inputs": {
+    "case_count_group_indices": {
+      "bytes": 274822,
+      "logical_path": "recovery/exp1_current_3000_verification_20261201\\consolidated_analysis\\morris_group_indices_by_case_count.csv",
+      "sha256": "c8be58ac8becdba2475f3489ae568f13b407d4f1aa711bb39d1f5bb7916e4c85"
+    },
+    "case_count_ranking_summary": {
+      "bytes": 48161,
+      "logical_path": "recovery/exp1_current_3000_verification_20261201\\consolidated_analysis\\morris_ranking_by_case_count.csv",
+      "sha256": "72bb0443d925220714e0f46135bdc4288e1cd1e2fb0c46f9a1955ec1ab834ff6"
+    },
+    "corrected_allocation_robustness": {
+      "bytes": 23626,
+      "logical_path": "recovery/working_time_offline_audit\\corrected_robustness_analysis\\allocation_robustness.csv",
+      "sha256": "d0d9e2c85cf63929c0f0572cd2662c304192030416d90250131da215dd854d72"
+    },
+    "corrected_kpis_ACR_100": {
+      "bytes": 1167302,
+      "logical_path": "recovery/ACR\\seed100_t80\\analysis\\kpi_changes_by_sample_seed.csv",
+      "sha256": "ed7632d6019c093a87f2c8abc7bd09e5b45c439339d5bc0eafdde5281bae936a"
+    },
+    "corrected_kpis_ACR_200": {
+      "bytes": 1167324,
+      "logical_path": "G\\recovery\\ACR\\seed200_t80\\analysis\\kpi_changes_by_sample_seed.csv",
+      "sha256": "50ebfdcc52346fd7320af667026ff00ee56f5d2f757313e26a6fb28303b4ddb9"
+    },
+    "corrected_kpis_BPIC_2017_100": {
+      "bytes": 896803,
+      "logical_path": "recovery/BPIC_2017\\seed100_t80\\analysis\\kpi_changes_by_sample_seed.csv",
+      "sha256": "edd0e4c349bcc5e9aa1c6747466dac07949ddb5feb0ec7f403604571022d8905"
+    },
+    "corrected_kpis_BPIC_2017_200": {
+      "bytes": 897184,
+      "logical_path": "recovery/BPIC_2017\\seed200_t80\\analysis\\kpi_changes_by_sample_seed.csv",
+      "sha256": "e44520f5c69a95a3206de1f81fc90f3614f8fe8d8061b453c3661520dc474162"
+    },
+    "corrected_range_robustness": {
+      "bytes": 27311,
+      "logical_path": "recovery/working_time_offline_audit\\corrected_robustness_analysis\\range_robustness.csv",
+      "sha256": "3c10d81a2d4d9d27a17d96f140218537d08acc041ac510ba7a3925e1d087ca29"
+    },
+    "corrected_replication_robustness": {
+      "bytes": 4108,
+      "logical_path": "recovery/working_time_offline_audit\\corrected_robustness_analysis\\replication_robustness.csv",
+      "sha256": "9b35f6c980e33098d331e0bcde8cb155655e2f4097494e04efcd7cf925bb3daa"
+    },
+    "corrected_robustness_group_scores": {
+      "bytes": 564213,
+      "logical_path": "recovery/working_time_offline_audit\\corrected_robustness_analysis\\morris_score_comparison.csv",
+      "sha256": "08e702af12e6446f2f8e756353ebe28848a3b2105e84f05e36aaede661d03a3f"
+    },
+    "current_3000_case_count_morris_indices": {
+      "bytes": 361892,
+      "logical_path": "recovery/exp1_current_3000_verification_20261201\\analysis\\morris_indices.csv",
+      "sha256": "edc47defd5224cbd6abf7c59aed41383ee8a5b0279761000023fae695d867956"
+    },
+    "design_ACR_100": {
+      "bytes": 225269,
+      "logical_path": "G\\morris\\designs\\ACR\\morris_seed_100_T80.json",
+      "sha256": "61250108253f539a99beb9bf10bfd1b68d55a18311c988736579ae843a5cc9a0"
+    },
+    "design_ACR_200": {
+      "bytes": 221741,
+      "logical_path": "G\\morris\\designs\\ACR\\morris_seed_200_T80.json",
+      "sha256": "5da90b42117c3b14f6717d44baf7e5303c5ea6d76e5e75b0686e47b5824d7470"
+    },
+    "design_BPIC_2017_100": {
+      "bytes": 168873,
+      "logical_path": "G\\morris\\designs\\BPIC_2017\\morris_seed_100_T80.json",
+      "sha256": "b4c9fac7705a9eba3fbd12d505a754c4d4ed098eb9794c03e48e49a3a6467414"
+    },
+    "design_BPIC_2017_200": {
+      "bytes": 167235,
+      "logical_path": "G\\morris\\designs\\BPIC_2017\\morris_seed_200_T80.json",
+      "sha256": "c898a5f64fd3f97691bfe845d42cc22e65dc4ae2187ece235159f09ad251a78a"
+    },
+    "existing_convergence_against_T80": {
+      "bytes": 70448,
+      "logical_path": "recovery/seed100_vs_seed200_t80_analysis\\trajectory_convergence\\convergence_against_T80.csv",
+      "sha256": "6443015ffde0532b3891a4e04a584fe640750f7fdef6f0b5732034acf70d68ab"
+    },
+    "existing_cross_design_agreement_summary": {
+      "bytes": 4626,
+      "logical_path": "recovery/seed100_vs_seed200_t80_analysis\\trajectory_convergence\\cross_design_agreement_summary.csv",
+      "sha256": "72a4dcc2ac2b8cd360e585a2a8d606e9d9fc5537bbee2430f938063aa2ad6a36"
+    },
+    "existing_cross_design_ranking_by_trajectory_count": {
+      "bytes": 28896,
+      "logical_path": "recovery/seed100_vs_seed200_t80_analysis\\trajectory_convergence\\cross_design_ranking_by_trajectory_count.csv",
+      "sha256": "7ecea3adee326d7b78334273f1e7e3baf12e1957261a6b6c5260f0cefcd65520"
+    },
+    "existing_trajectory_convergence_summary": {
+      "bytes": 7758,
+      "logical_path": "recovery/seed100_vs_seed200_t80_analysis\\trajectory_convergence\\trajectory_convergence_summary.csv",
+      "sha256": "3cd65421a625391f7950fd691f1c50a06e77fbffd366c6cc83a0379e442107d3"
+    },
+    "packaged_combined_comparisons": {
+      "bytes": 134830,
+      "logical_path": "Configuration_G\\stability_results\\selected\\morris_kpi_robustness_comparisons.csv",
+      "sha256": "2f31858b40dd3766381e2f6eeea9ca5a6e2747e55bfa30ada4543a5612131a9f"
+    },
+    "saved_corrected_trajectory_statistics": {
+      "bytes": 177496,
+      "logical_path": "recovery/seed100_vs_seed200_t80_analysis\\trajectory_convergence\\trajectory_morris_statistics.csv",
+      "sha256": "cbc45ec4da4cf4ebad490d0d4653c53af4863910592b64609946d512015f8e64"
+    },
+    "trajectory_validation": {
+      "bytes": 3484,
+      "logical_path": "recovery/seed100_vs_seed200_t80_analysis\\trajectory_convergence\\trajectory_convergence_validation.json",
+      "sha256": "a1dcafd92cc1897b9ae67d79280181e41a7c6b16ee0c39d6a012091a84d8ef46"
+    }
+  },
+  "method": {
+    "analysis_seed": 100,
+    "num_levels": 4,
+    "num_resamples": 100,
+    "primary_estimand": "Morris analysis of per-configuration mean KPI across simulation seeds 100, 101, and 102",
+    "relative_index_change": "abs(a-b)/max(abs(a),abs(b)); zero if both are zero",
+    "rows_per_trajectory": 7,
+    "tolerance_grid": [
+      0.01,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "trajectory_counts": [
+      10,
+      20,
+      40,
+      80
+    ]
+  },
+  "outputs": {
+    "cross_design_seed_comparisons.csv": {
+      "bytes": 10549,
+      "sha256": "bac481cce297c556431a2e6a2f2e426293b0ceb7171fa5ab39bdc5f49173fb48"
+    },
+    "cross_design_seed_summary.csv": {
+      "bytes": 1147,
+      "sha256": "d10699564544a911e0f9176696bc1d1c4bc6412dd4746dd6f9c946245a69cbf0"
+    },
+    "existing_trajectory_summary_validation.csv": {
+      "bytes": 304,
+      "sha256": "8bd23beb4ea812f60fd281d67a2627d5596d265761c5d18e50bb7726c6480311"
+    },
+    "morris_kpi_robustness_comparisons_reconciled.csv": {
+      "bytes": 134547,
+      "sha256": "2753ae13f921c51af5d3976963f79c971708f6b16bc759a83ad97ed644d4a343"
+    },
+    "rebuild_reconciliation.py": {
+      "bytes": 81278,
+      "sha256": "135130488f735d1c9425032e331e907d03c4b0962af1d26db1de03619128e45a"
+    },
+    "reconstructed_mean_kpi_morris_indices.csv": {
+      "bytes": 46225,
+      "sha256": "e4ced8a2f734c5efd2d31d7cccf62e8816fba2575f53fb747d0a5166e0134a3c"
+    },
+    "report.md": {
+      "bytes": 7815,
+      "sha256": "8a4c173e402a5731ea3521d736e6625c6d8561909980d99c19f379be4695e576"
+    },
+    "saved_trajectory_index_validation.csv": {
+      "bytes": 17538,
+      "sha256": "2bde59c5cfe4601b07a7472d3e605d4367ac27e7c4edfa9e39a0aada29100cd3"
+    },
+    "trajectory_comparisons_by_dataset_kpi.csv": {
+      "bytes": 4721,
+      "sha256": "ddce39ffc9afc30fad2ef4584d5d28ebb6a37c006e5a920d91493cb969509280"
+    },
+    "trajectory_pair_reconciliation.csv": {
+      "bytes": 25580,
+      "sha256": "c1efc6399faf7db896efc69b4d8991f33d32746158d57754fecd777d5faecf5d"
+    },
+    "trajectory_stability_by_count.csv": {
+      "bytes": 639,
+      "sha256": "dfcc61196da9fb6271adb91be8a1f32c676c815d24812e534c9dea3806e4878a"
+    },
+    "trajectory_tolerance_and_tiers.csv": {
+      "bytes": 1081,
+      "sha256": "5100f2cd2507851bfd2ed82c21bb0d5544780f02b500ba43a4483d481389e781"
+    },
+    "validation_summary.json": {
+      "bytes": 3590,
+      "sha256": "14416351e1f60a80d79cb26bb153274d1d8721c82e62f134a86f2817146d28f9"
+    }
+  },
+  "scope": "Offline summary reconciliation; no simulations",
+  "simulations_launched": 0,
+  "software": {
+    "numpy": "1.26.4",
+    "salib": "1.4.7",
+    "scipy": "1.16.3"
+  }
+}

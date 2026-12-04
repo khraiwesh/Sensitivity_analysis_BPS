@@ -1,0 +1,137 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "dataset": "BPIC_2012",
+      "design": "T20",
+      "kind": "direct",
+      "allocation": 1,
+      "sample_id": 0,
+      "source_sample_id": 0,
+      "configuration_sha256": "f22aaaf48838ae66db68c4a6da4817258fb5521489cce3a80ce720557729f748",
+      "ordered_sha256": "88819c27490df55bc6c332982ccd1bd2821377a55c2f3f169fd31e553eaa9df0",
+      "source_kind": "unique"
+    },
+    {
+      "dataset": "BPIC_2012",
+      "design": "T20",
+      "kind": "deduplicated",
+      "allocation": 7,
+      "sample_id": 1,
+      "source_sample_id": 1,
+      "configuration_sha256": "31ccf627b8a0cf571c19fb223e62fdff7f36b731ef207a8ccdbda484c2084413",
+      "ordered_sha256": "f83011ce20bf4061b6fdd7474105c761323444b65d734e80e46a50f20cc7d306",
+      "source_kind": "unique"
+    },
+    {
+      "dataset": "BPIC_2012",
+      "design": "T40",
+      "kind": "direct",
+      "allocation": 1,
+      "sample_id": 140,
+      "source_sample_id": 140,
+      "configuration_sha256": "70340c568df0e3d3124ae53752efddea231d86a57cb19044720cb0025e8918ef",
+      "ordered_sha256": "8ee98aeb20bdcde11ded307f6b277d7e2a56dc06155a5683e21d2be4dc80b64c",
+      "source_kind": "unique"
+    },
+    {
+      "dataset": "BPIC_2012",
+      "design": "T40",
+      "kind": "deduplicated",
+      "allocation": 7,
+      "sample_id": 154,
+      "source_sample_id": 154,
+      "configuration_sha256": "f33942f67406bba132066049dc8709b719406c672663acf6e96762243418af5a",
+      "ordered_sha256": "8a401f32c2098b2aa7d9cc9390c54876487127c0d5a6bd11fd7570b66da4f82a",
+      "source_kind": "unique"
+    },
+    {
+      "dataset": "Sepsis",
+      "design": "T20",
+      "kind": "direct",
+      "allocation": 1,
+      "sample_id": 0,
+      "source_sample_id": 0,
+      "configuration_sha256": "470be3acc24bd25bdb3a3cba7fb2bb976fb8cdf21b7a55d8997baf4a7c8621b0",
+      "ordered_sha256": "e33be7151882ba7c51f052d711ec23eefaa7968160e1b1b64a300127f2cb504e",
+      "source_kind": "unique"
+    },
+    {
+      "dataset": "Sepsis",
+      "design": "T20",
+      "kind": "deduplicated",
+      "allocation": 7,
+      "sample_id": 0,
+      "source_sample_id": 0,
+      "configuration_sha256": "470be3acc24bd25bdb3a3cba7fb2bb976fb8cdf21b7a55d8997baf4a7c8621b0",
+      "ordered_sha256": "e33be7151882ba7c51f052d711ec23eefaa7968160e1b1b64a300127f2cb504e",
+      "source_kind": "unique"
+    },
+    {
+      "dataset": "Sepsis",
+      "design": "T40",
+      "kind": "direct",
+      "allocation": 1,
+      "sample_id": 140,
+      "source_sample_id": 140,
+      "configuration_sha256": "7af7cd9834199d90f7a586a675fc222c78eea8c60e761e131487f7c746557e58",
+      "ordered_sha256": "aeff699231d27dc349e5461fa90e020328fa3202c6649240a741f2dae805c4dd",
+      "source_kind": "unique"
+    },
+    {
+      "dataset": "Sepsis",
+      "design": "T40",
+      "kind": "deduplicated",
+      "allocation": 7,
+      "sample_id": 153,
+      "source_sample_id": 153,
+      "configuration_sha256": "08a2635ddd07f367d40bdf870ad72227e379fdcf03633a8abc7b13a32b61901a",
+      "ordered_sha256": "17af2004447ed9cde94514f7b0a15ae913a1a63d80aee06715d1f70d8452864f",
+      "source_kind": "unique"
+    },
+    {
+      "dataset": "CallCenter",
+      "design": "T20",
+      "kind": "direct",
+      "allocation": 1,
+      "sample_id": 0,
+      "source_sample_id": 0,
+      "configuration_sha256": "912da4cd1e2dbf54973a86dd7d3eb391e5a4df58bb72d7ef350242f4f57acb91",
+      "ordered_sha256": "5a06417bced9a4df6f70e585ec03b62e76c4337d687f4403d938d690c230e24d",
+      "source_kind": "unique"
+    },
+    {
+      "dataset": "CallCenter",
+      "design": "T20",
+      "kind": "deduplicated",
+      "allocation": 7,
+      "sample_id": 1,
+      "source_sample_id": 1,
+      "configuration_sha256": "8280ee3584036909c5cb71ef574c26b9b32180e98380906cba5e5255d39efc8d",
+      "ordered_sha256": "db9505a9e87990724bf4bc644c71642dbd2246105b0ca7d1770ec8397c3e9f88",
+      "source_kind": "unique"
+    },
+    {
+      "dataset": "CallCenter",
+      "design": "T40",
+      "kind": "direct",
+      "allocation": 1,
+      "sample_id": 140,
+      "source_sample_id": 140,
+      "configuration_sha256": "d4f43fe97fc4686ec8240b6e7df240a6ac37b3007df95e0fd2617112237eb717",
+      "ordered_sha256": "16a5a55dfdf61a2a5ecc013bf6120391ecbf1949aab62503fea15d48363101fc",
+      "source_kind": "unique"
+    },
+    {
+      "dataset": "CallCenter",
+      "design": "T40",
+      "kind": "deduplicated",
+      "allocation": 7,
+      "sample_id": 150,
+      "source_sample_id": 150,
+      "configuration_sha256": "2529c8c2d9849e05ecdfe0a22b3d4f67d2b7f36cbb90db107f0221f5363abc6a",
+      "ordered_sha256": "c908f3ce2409bb5cdade3cc3fa1890eb5617d463e33c8be6715a74af303b70c9",
+      "source_kind": "unique"
+    }
+  ]
+}

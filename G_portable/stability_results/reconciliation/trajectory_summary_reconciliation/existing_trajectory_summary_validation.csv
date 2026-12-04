@@ -1,0 +1,5 @@
+summary,rows_checked,mismatch_fields,mismatches_by_field,status
+convergence_against_T80_mean_kpi,36,0,{},validated
+trajectory_convergence_summary_mean_kpi,18,0,{},validated
+cross_design_ranking_by_trajectory_count_mean_kpi,18,0,{},validated
+cross_design_agreement_summary_mean_kpi,18,0,{},validated

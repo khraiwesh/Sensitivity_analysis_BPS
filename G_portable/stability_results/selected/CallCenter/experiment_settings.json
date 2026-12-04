@@ -1,0 +1,31 @@
+{
+  "purpose": "Independent validation of Configuration G; runtime and meaningful-perturbability assessment.",
+  "configuration": "G medium",
+  "morris_trajectories": 20,
+  "morris_levels": 4,
+  "morris_seed": 100,
+  "simulation_seeds": [
+    100,
+    101,
+    102
+  ],
+  "replication_count": 3,
+  "allocation_seeds": [
+    1,
+    7,
+    13,
+    29,
+    53,
+    97
+  ],
+  "cases": 3000,
+  "status": "completed",
+  "configuration_g": {
+    "trd_f": 0.2,
+    "ad_f": 0.2,
+    "rc_f": 0.2,
+    "ac_f": 0.2,
+    "gateway_aitchison_step": 0.23,
+    "resource_quantity_f": 0.2
+  }
+}

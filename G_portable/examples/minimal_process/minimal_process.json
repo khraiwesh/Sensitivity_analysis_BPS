@@ -1,0 +1,77 @@
+{
+  "arrival_time_distribution": {
+    "distribution_name": "fix",
+    "distribution_params": [{"value": 900.0}]
+  },
+  "arrival_time_calendar": [
+    {"from": "MONDAY", "to": "MONDAY", "beginTime": "09:00:00", "endTime": "17:00:00"},
+    {"from": "TUESDAY", "to": "TUESDAY", "beginTime": "09:00:00", "endTime": "17:00:00"},
+    {"from": "WEDNESDAY", "to": "WEDNESDAY", "beginTime": "09:00:00", "endTime": "17:00:00"},
+    {"from": "THURSDAY", "to": "THURSDAY", "beginTime": "09:00:00", "endTime": "17:00:00"},
+    {"from": "FRIDAY", "to": "FRIDAY", "beginTime": "09:00:00", "endTime": "17:00:00"}
+  ],
+  "gateway_branching_probabilities": [
+    {
+      "gateway_id": "Gateway_Split",
+      "probabilities": [
+        {"path_id": "Flow_Gateway_TaskA", "value": 0.6},
+        {"path_id": "Flow_Gateway_TaskB", "value": 0.4}
+      ]
+    }
+  ],
+  "resource_profiles": [
+    {
+      "id": "profile_1",
+      "name": "Profile 1",
+      "resource_list": [
+        {
+          "id": "resource_1",
+          "name": "Resource 1",
+          "amount": 2,
+          "cost_per_hour": 20,
+          "calendar": "weekday_calendar",
+          "assignedTasks": ["Task_A", "Task_B"]
+        },
+        {
+          "id": "resource_2",
+          "name": "Resource 2",
+          "amount": 2,
+          "cost_per_hour": 20,
+          "calendar": "weekday_calendar",
+          "assignedTasks": ["Task_A", "Task_B"]
+        }
+      ]
+    }
+  ],
+  "resource_calendars": [
+    {
+      "id": "weekday_calendar",
+      "name": "Weekday calendar",
+      "time_periods": [
+        {"from": "MONDAY", "to": "MONDAY", "beginTime": "09:00:00", "endTime": "17:00:00"},
+        {"from": "TUESDAY", "to": "TUESDAY", "beginTime": "09:00:00", "endTime": "17:00:00"},
+        {"from": "WEDNESDAY", "to": "WEDNESDAY", "beginTime": "09:00:00", "endTime": "17:00:00"},
+        {"from": "THURSDAY", "to": "THURSDAY", "beginTime": "09:00:00", "endTime": "17:00:00"},
+        {"from": "FRIDAY", "to": "FRIDAY", "beginTime": "09:00:00", "endTime": "17:00:00"}
+      ]
+    }
+  ],
+  "task_resource_distribution": [
+    {
+      "task_id": "Task_A",
+      "resources": [
+        {"resource_id": "resource_1", "distribution_name": "fix", "distribution_params": [{"value": 300.0}]},
+        {"resource_id": "resource_2", "distribution_name": "fix", "distribution_params": [{"value": 450.0}]}
+      ]
+    },
+    {
+      "task_id": "Task_B",
+      "resources": [
+        {"resource_id": "resource_1", "distribution_name": "fix", "distribution_params": [{"value": 600.0}]},
+        {"resource_id": "resource_2", "distribution_name": "fix", "distribution_params": [{"value": 750.0}]}
+      ]
+    }
+  ],
+  "model_type": "CRISP",
+  "granule_size": 60
+}

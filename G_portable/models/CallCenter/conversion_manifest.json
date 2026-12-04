@@ -1,0 +1,23 @@
+{
+  "model": "CallCenter_SIMOD",
+  "source_record": "https://doi.org/10.5281/zenodo.12126071",
+  "prosimos_version": "2.0.6",
+  "included_files": {
+    "bpmn": "CallCenter_SIMOD.bpmn",
+    "parameters": "CallCenter_SIMOD_parameters.json"
+  },
+  "preparation": {
+    "bpmn_unchanged_during_conversion": true,
+    "parameter_file_converted_for_prosimos_2_0_6": true,
+    "distribution_counts_by_legacy_family": {
+      "lognorm": 15642,
+      "gamma": 31284,
+      "fix": 2608
+    },
+    "current_parser_accepted_distributions": 49534
+  },
+  "sha256": {
+    "bpmn": "9ee925f8c39c6ad5d41e3721faff2884c45ded8be88fc868d012b485ee3e6be7",
+    "parameters": "94adca0b7ef07e83a22da9cd4eb75098b92c64e9331c4a3d7ccb76bbc388867b"
+  }
+}

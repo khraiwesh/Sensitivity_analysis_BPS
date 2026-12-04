@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "dataset": "BPIC_2012",
+      "allocation": 1,
+      "sample_id": 140,
+      "kind": "direct",
+      "original_configuration_sha256": "70340c568df0e3d3124ae53752efddea231d86a57cb19044720cb0025e8918ef",
+      "generated_configuration_sha256": "70340c568df0e3d3124ae53752efddea231d86a57cb19044720cb0025e8918ef",
+      "source_sample_id": 140,
+      "parser_passed": true
+    },
+    {
+      "dataset": "BPIC_2012",
+      "allocation": 7,
+      "sample_id": 154,
+      "kind": "deduplicated",
+      "original_configuration_sha256": "f33942f67406bba132066049dc8709b719406c672663acf6e96762243418af5a",
+      "generated_configuration_sha256": "f33942f67406bba132066049dc8709b719406c672663acf6e96762243418af5a",
+      "source_sample_id": 154,
+      "parser_passed": true
+    },
+    {
+      "dataset": "Sepsis",
+      "allocation": 1,
+      "sample_id": 140,
+      "kind": "direct",
+      "original_configuration_sha256": "7af7cd9834199d90f7a586a675fc222c78eea8c60e761e131487f7c746557e58",
+      "generated_configuration_sha256": "0c9f40e06852049474e94a1e53c88758a99c266b54f5e0f6536d93bfd85a448b",
+      "source_sample_id": 140,
+      "parser_passed": true
+    },
+    {
+      "dataset": "Sepsis",
+      "allocation": 7,
+      "sample_id": 153,
+      "kind": "deduplicated",
+      "original_configuration_sha256": "08a2635ddd07f367d40bdf870ad72227e379fdcf03633a8abc7b13a32b61901a",
+      "generated_configuration_sha256": "0ba7af31059ba9bb81f92ec1113ed3e62eee5b57794cab8a277ce6ea3e3d8062",
+      "source_sample_id": 153,
+      "parser_passed": true
+    },
+    {
+      "dataset": "CallCenter",
+      "allocation": 1,
+      "sample_id": 140,
+      "kind": "direct",
+      "original_configuration_sha256": "d4f43fe97fc4686ec8240b6e7df240a6ac37b3007df95e0fd2617112237eb717",
+      "generated_configuration_sha256": "d4f43fe97fc4686ec8240b6e7df240a6ac37b3007df95e0fd2617112237eb717",
+      "source_sample_id": 140,
+      "parser_passed": true
+    },
+    {
+      "dataset": "CallCenter",
+      "allocation": 7,
+      "sample_id": 150,
+      "kind": "deduplicated",
+      "original_configuration_sha256": "2529c8c2d9849e05ecdfe0a22b3d4f67d2b7f36cbb90db107f0221f5363abc6a",
+      "generated_configuration_sha256": "2529c8c2d9849e05ecdfe0a22b3d4f67d2b7f36cbb90db107f0221f5363abc6a",
+      "source_sample_id": 150,
+      "parser_passed": true
+    }
+  ]
+}

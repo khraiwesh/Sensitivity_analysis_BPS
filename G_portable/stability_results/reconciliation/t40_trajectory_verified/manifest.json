@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "plan_sha256": "073751f4b5280da3d65d461cbad0375f6ff27c45f2bd7b5a197a46ccef77d068",
+  "final_verification_sha256": "6105fb8b062017d6a8a37720767aefc9135d1d4a8779c99f17e97a29d521b18a",
+  "analysis_script_sha256": "751fe3254053fbf040440a811d22ae95aae9677436f20ebc2de7056c695e2d35",
+  "t20_reference_checks": 162,
+  "comparison_count": 54,
+  "files": {
+    "mean_responses.csv": "6211b5aa28ec01338f335c329d2341e9955921e71a8fa314fbd0358c96de481e",
+    "morris_indices.csv": "f7d266317c44dd1134da10a82fa70a18b3b2d77f9a51bc85c52380a069a8f936",
+    "ranking_comparisons.csv": "2e9ed78b7033b384999c654bf64fc1f5e68afa5f076422d72ca016beb7eade11",
+    "ranking_reversals.csv": "9986ee9bfae09f4a1012ecfc55fc8646555bd0857b035de3cade894e41e29fd7",
+    "t20_reconciliation.csv": "0600c0095d6e4c1160e3b7c1e5274bdce264fa29cbfc77331d0107c5cdbbce9a"
+  },
+  "method": "Morris on the per-configuration mean of seeds 100, 101 and 102; nested T20 and T40; four levels; 100 bootstrap resamples; analysis seed 100.",
+  "tie_policy": "Leaders include exact ties; top three includes all groups at rank <= 3; pairs tied at either endpoint are excluded from strict comparisons.",
+  "tolerances": [
+    0.01,
+    0.05,
+    0.1,
+    0.2
+  ]
+}
