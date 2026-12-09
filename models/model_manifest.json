@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "models": {
+    "ACR": {
+      "bpmn": "ACR/ConsultaDataMining201618_train.bpmn",
+      "bpmn_sha256": "c0916a00cf8c7cb5c48180907152d6d9aeef9403f02fa58f974e0f477894b7f3",
+      "bpmn_bytes": 80341,
+      "json": "ACR/ConsultaDataMining201618_train.json",
+      "json_sha256": "806f11d2185de9e442ed7beec150fef2c9c3a9d838cb968aa69c28a6033d0477",
+      "json_bytes": 344097
+    },
+    "BPIC_2017": {
+      "bpmn": "BPIC_2017/BPIC_2017_train.bpmn",
+      "bpmn_sha256": "603623db4d5c45c7c5decd8781d1c2c5fefd168c5962880c3974a7ce4f185b60",
+      "bpmn_bytes": 49395,
+      "json": "BPIC_2017/BPIC_2017_train.json",
+      "json_sha256": "95c246bd5d8ee908f211a0716bd9f6a51d6c35bc2c1286857017aa4f703f946f",
+      "json_bytes": 339620
+    },
+    "BPIC_2012": {
+      "bpmn": "BPIC_2012/BPIC_2012_train.bpmn",
+      "bpmn_sha256": "1af19d118f3b175abc4c4329b6df318bc5bc2ce8c7ca6701b1b1550c43b008b0",
+      "bpmn_bytes": 50913,
+      "json": "BPIC_2012/BPIC_2012_train.json",
+      "json_sha256": "53600ee6f88b1eb7965920ac65eb013d65beb8afefa8f672e6a1c3582e9dcc5b",
+      "json_bytes": 156635
+    },
+    "Sepsis": {
+      "bpmn": "Sepsis/Sepsis.bpmn",
+      "bpmn_sha256": "96a30c79d00012fe0af00215838c0dfafd11c2e44b519f7155617692200e52b2",
+      "bpmn_bytes": 40227,
+      "json": "Sepsis/Sepsis.json",
+      "json_sha256": "24b3a29d3b544bf0c93f2d1e9fd6eabefd0e92e8c569b4c41e4848ff60e17529",
+      "json_bytes": 43387
+    },
+    "CallCenter": {
+      "bpmn": "CallCenter/CallCenter_SIMOD.bpmn",
+      "bpmn_sha256": "9ee925f8c39c6ad5d41e3721faff2884c45ded8be88fc868d012b485ee3e6be7",
+      "bpmn_bytes": 73817,
+      "json": "CallCenter/CallCenter_SIMOD_parameters.json",
+      "json_sha256": "94adca0b7ef07e83a22da9cd4eb75098b92c64e9331c4a3d7ccb76bbc388867b",
+      "json_bytes": 23487595
+    }
+  }
+}

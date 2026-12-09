@@ -14,7 +14,7 @@ The completed Windows technical pilot used the verified historical BPIC 2012 pai
 
 The provisional full templates use three datasets, three Morris seeds and one calendar seed: nine matched dataset/seed pairs, 18 independent variant jobs, 40 trajectories and 3,000 cases. A has 2,520 configurations and B has 2,160, totaling 4,680. K1 requires 4,680 simulations and 14,040,000 requested cases; K3 requires 14,040 simulations and 42,120,000 requested cases. The full budget is not approved.
 
-The historical BPIC 2012 hashes are BPMN `1af19d118f3b175abc4c4329b6df318bc5bc2ce8c7ca6701b1b1550c43b008b0` and JSON `53600ee6f88b1eb7965920ac65eb013d65beb8afefa8f672e6a1c3582e9dcc5b`. The runner verifies the registry against the established EXP01 model fingerprints; do not substitute a different BPMN or redistribute private models without permission.
+The historical BPIC 2012 hashes are BPMN `1af19d118f3b175abc4c4329b6df318bc5bc2ce8c7ca6701b1b1550c43b008b0` and JSON `53600ee6f88b1eb7965920ac65eb013d65beb8afefa8f672e6a1c3582e9dcc5b`. The runner verifies the registry against the established EXP01 model fingerprints; do not substitute a different BPMN. A different, modified BPIC 2012 BPMN with the same file name exists in the development repository; it is not used.
 
 ## Evidence and comparisons
 

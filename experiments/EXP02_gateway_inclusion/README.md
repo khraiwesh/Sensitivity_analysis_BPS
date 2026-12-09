@@ -2,7 +2,7 @@
 
 This package prepares matched gateway-included and gateway-excluded grouped Morris jobs. See [protocol.md](protocol.md) for the design, interpretation and provisional budgets. A 26-simulation Windows technical pilot has completed. **These instructions do not authorize repeating it or running a full campaign.** Obtain separate approval first. Linux/LRZ instructions below are proposals, not validated execution.
 
-The Python 3.11 environment must satisfy the pinned standalone requirements. Create a private model registry outside the package using the existing `experiments/EXP01_independent_seeds/configs/models.template.json` format; replace placeholders with approved paths. For the pilot only BPIC_2012 is needed. The runner verifies fingerprints and will reject a different model. Use short external paths on Windows to avoid path-length failures, and never overwrite existing outputs.
+The Python 3.11 environment must satisfy the pinned standalone requirements. Use the bundled registry `models/models.json` (hash-verified; only BPIC_2012 is needed for the pilot). The runner verifies fingerprints and will reject a different model. Use short external paths on Windows to avoid path-length failures, and never overwrite existing outputs.
 
 ## Windows: prepare and preflight
 
@@ -12,7 +12,7 @@ From the standalone package root, with the verified interpreter and a private re
 $python = 'C:\path\to\validated\python.exe'
 $e = 'experiments\EXP02_gateway_inclusion'
 $root = 'C:\EXP02_pilot_NEW'
-$models = 'C:\private\models.json'
+$models = (Resolve-Path 'models\models.json').Path
 if (Test-Path $root) { throw 'Choose a new output root' }
 & $python -B "$e\prepare_jobs.py" --plan "$e\configs\pilot.json" --output "$root\jobs"
 if ($LASTEXITCODE -ne 0) { throw 'Job preparation failed' }

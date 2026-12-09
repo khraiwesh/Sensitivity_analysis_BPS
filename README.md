@@ -12,9 +12,11 @@ distribution candidate is not yet approved for redistribution.
 - `backend/`: runtime, CLI, pinned dependencies and tests.
 - `configs/`: smoke and editable experiment templates.
 - `examples/minimal_process/`: synthetic smoke model.
-- No research models or datasets are bundled. Obtain authorized model pairs
-  separately; the minimal example is synthetic and its rights remain to be
-  confirmed.
+- `models/`: the five experiment BPMN/parameter pairs (ACR, BPIC_2017,
+  BPIC_2012, Sepsis, CallCenter), a ready registry (`models.json`) and hashes
+  (`model_manifest.json`). Their redistribution rights remain to be confirmed;
+  see `LICENSES.md`. The minimal example is synthetic and its rights also
+  remain to be confirmed.
 - `scripts/lrz_job.sh`: illustrative, unverified scheduler example.
 - `package_manifest.json`: file-level SHA-256 inventory.
 - `experiments/EXP01_independent_seeds/`: seed-study plans and instructions.

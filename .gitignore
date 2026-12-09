@@ -9,7 +9,6 @@ recovery_attempts/
 preflight/
 samples/
 node_modules/
-models/
 *.parquet
 *.jsonl
 *.xlsx

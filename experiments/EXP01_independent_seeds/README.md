@@ -58,7 +58,7 @@ from the shell environment, or use a clean shell, before simulation.
 $e = "experiments\EXP01_independent_seeds"
 $id = "ACR_m100_c100"
 $out = "C:\exp01\results\$id"
-.\.venv\Scripts\python.exe -B "$e\run_experiment.py" --phase preflight --plan "C:\exp01\job-plans\$id.json" --models "C:\private\models.json" --output $out --jobs 2
+.\.venv\Scripts\python.exe -B "$e\run_experiment.py" --phase preflight --plan "C:\exp01\job-plans\$id.json" --models "models\models.json" --output $out --jobs 2
 .\.venv\Scripts\python.exe -B "$e\run_experiment.py" --phase simulate --output $out --jobs 2 --recovery
 .\.venv\Scripts\python.exe -B "$e\validate_results.py" --output $out
 ```
@@ -67,7 +67,7 @@ $out = "C:\exp01\results\$id"
 e=experiments/EXP01_independent_seeds
 id=ACR_m100_c100
 out="$HOME/exp01/results/$id"
-.venv/bin/python -B "$e/run_experiment.py" --phase preflight --plan "$HOME/exp01/job-plans/$id.json" --models "$HOME/private/models.json" --output "$out" --jobs 2
+.venv/bin/python -B "$e/run_experiment.py" --phase preflight --plan "$HOME/exp01/job-plans/$id.json" --models "models/models.json" --output "$out" --jobs 2
 .venv/bin/python -B "$e/run_experiment.py" --phase simulate --output "$out" --jobs 2 --recovery
 .venv/bin/python -B "$e/validate_results.py" --output "$out"
 ```
@@ -80,12 +80,11 @@ CPU, memory, wall-time and concurrency limits with the LRZ scheduler.
 Install Python 3.11 and dependencies following the package README. Use the
 validated Windows environment snapshot for reproducing the Windows pilot;
 Linux dependencies and LRZ execution remain unverified. Run the package tests
-and EXP01 tests before launching simulations. Obtain ACR's validated
-`ConsultaDataMining201618` BPMN/JSON pair; `ConsultationDataMining201618` is
-not the validated identifier. Place the models in a private directory outside
-the package. Copy `configs/models.template.json` to that directory, and replace
-paths with the local files, relative to the copied registry or absolute. Only
-models selected by the plan are required.
+and EXP01 tests before launching simulations. The five experiment models are
+bundled under `models/` with a ready registry, `models/models.json` (relative
+paths; hashes are verified at preflight). Use it directly with `--models`, or
+copy it elsewhere. `ConsultationDataMining201618` is not the validated ACR
+identifier. Only models selected by the plan are required.
 
 Preflight requires a fresh output directory. Keep the environment, package, model files and preflight output
 unchanged through result validation. `--baseline-dir` is optional: when omitted,
@@ -123,14 +122,14 @@ Python, installed dependencies, model files and platform throughout a job.
 
 ## Legacy pilot commands (not recoverable)
 
-From the package root, with the private model registry already prepared:
+From the package root, with the bundled model registry:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe -B -m unittest discover -s backend\tests
 .\.venv\Scripts\python.exe -B -m unittest discover -s experiments\EXP01_independent_seeds -p test_experiment.py
 $experiment = "experiments\EXP01_independent_seeds"
-$registry = "C:\private\exp01\models.json"
+$registry = "models\models.json"
 $output = "C:\private\exp01\pilot-output"
 $baseline = "C:\private\Configuration_G_Standalone_v1.0"
 .\.venv\Scripts\python.exe -B "$experiment\run_experiment.py" --phase preflight --plan "$experiment\configs\pilot.json" --models $registry --output $output --baseline-dir $baseline --jobs 2
@@ -148,7 +147,7 @@ passes.
 
 ## Linux / LRZ (proposed, unverified)
 
-From the package root, after installation and preparing an external registry:
+From the package root, after installation:
 
 ```bash
 .venv/bin/python -m pip check
@@ -156,7 +155,7 @@ From the package root, after installation and preparing an external registry:
 .venv/bin/python -B -m unittest discover -s experiments/EXP01_independent_seeds -p test_experiment.py
 E=experiments/EXP01_independent_seeds
 OUT="$HOME/private/exp01/pilot-output"
-.venv/bin/python -B "$E/run_experiment.py" --phase preflight --plan "$E/configs/pilot.json" --models "$HOME/private/exp01/models.json" --output "$OUT" --jobs 2
+.venv/bin/python -B "$E/run_experiment.py" --phase preflight --plan "$E/configs/pilot.json" --models "models/models.json" --output "$OUT" --jobs 2
 # Only after preflight and approval:
 .venv/bin/python -B "$E/run_experiment.py" --phase simulate --output "$OUT" --jobs 2
 .venv/bin/python -B "$E/validate_results.py" --output "$OUT"

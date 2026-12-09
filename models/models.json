@@ -1,0 +1,22 @@
+{
+  "ACR": {
+    "bpmn": "ACR/ConsultaDataMining201618_train.bpmn",
+    "json": "ACR/ConsultaDataMining201618_train.json"
+  },
+  "BPIC_2017": {
+    "bpmn": "BPIC_2017/BPIC_2017_train.bpmn",
+    "json": "BPIC_2017/BPIC_2017_train.json"
+  },
+  "BPIC_2012": {
+    "bpmn": "BPIC_2012/BPIC_2012_train.bpmn",
+    "json": "BPIC_2012/BPIC_2012_train.json"
+  },
+  "Sepsis": {
+    "bpmn": "Sepsis/Sepsis.bpmn",
+    "json": "Sepsis/Sepsis.json"
+  },
+  "CallCenter": {
+    "bpmn": "CallCenter/CallCenter_SIMOD.bpmn",
+    "json": "CallCenter/CallCenter_SIMOD_parameters.json"
+  }
+}

@@ -8,8 +8,8 @@
     },
     {
       "path": ".gitignore",
-      "size_bytes": 194,
-      "sha256": "884ee831805d8c6a8c57013cb1fe0a86cea4b1bfeef2aff11174aa50fc544c3f"
+      "size_bytes": 185,
+      "sha256": "5226c704aaa4b10daaa870703a85abea14c8ee99f2f3e11cf134cfee88cc6b3c"
     },
     {
       "path": "backend/app.py",
@@ -448,8 +448,8 @@
     },
     {
       "path": "experiments/EXP01_independent_seeds/README.md",
-      "size_bytes": 11917,
-      "sha256": "36061a962e1fe519f0fed043b5ceb409c8dd64f0046ef68bff33ef585b6785a5"
+      "size_bytes": 11773,
+      "sha256": "a37656b10dd74c6afa1fb678bbda974bc2726fa97544eac1a1a1cefd0e6f9e8b"
     },
     {
       "path": "experiments/EXP01_independent_seeds/run_experiment.py",
@@ -503,13 +503,13 @@
     },
     {
       "path": "experiments/EXP02_gateway_inclusion/protocol.md",
-      "size_bytes": 4256,
-      "sha256": "eefd86e4e5c82027cf60cbe4cfb7dca9da19cc1b30e6343fbe9a1c772fb22bfc"
+      "size_bytes": 4321,
+      "sha256": "977eaef72f839e1c0d3071a3596883dbc73d0c7f7390803702807672f90476f7"
     },
     {
       "path": "experiments/EXP02_gateway_inclusion/README.md",
-      "size_bytes": 5204,
-      "sha256": "dccb49b82f8f18017b0ff65a5007c2405ffafaeaad4fc3563d317d1f748500a2"
+      "size_bytes": 5095,
+      "sha256": "1c69b402b52ab223fff45e131a068ea3ce5e96086217723273dfa9d79fdae709"
     },
     {
       "path": "experiments/EXP02_gateway_inclusion/run_job.py",
@@ -528,13 +528,93 @@
     },
     {
       "path": "LICENSES.md",
-      "size_bytes": 910,
-      "sha256": "a7cdf94f87c6d129f4132b5c3506d1bd77a2acb3fe2070aba1d6e9d3d0fb58fc"
+      "size_bytes": 1352,
+      "sha256": "ec27f72e72cd35767c83df959b58eba129d0c6b85fa9156751f0b9470290e568"
+    },
+    {
+      "path": "models/ACR/ConsultaDataMining201618_train.bpmn",
+      "size_bytes": 80341,
+      "sha256": "c0916a00cf8c7cb5c48180907152d6d9aeef9403f02fa58f974e0f477894b7f3"
+    },
+    {
+      "path": "models/ACR/ConsultaDataMining201618_train.json",
+      "size_bytes": 344097,
+      "sha256": "806f11d2185de9e442ed7beec150fef2c9c3a9d838cb968aa69c28a6033d0477"
+    },
+    {
+      "path": "models/BPIC_2012/BPIC_2012_train.bpmn",
+      "size_bytes": 50913,
+      "sha256": "1af19d118f3b175abc4c4329b6df318bc5bc2ce8c7ca6701b1b1550c43b008b0"
+    },
+    {
+      "path": "models/BPIC_2012/BPIC_2012_train.json",
+      "size_bytes": 156635,
+      "sha256": "53600ee6f88b1eb7965920ac65eb013d65beb8afefa8f672e6a1c3582e9dcc5b"
+    },
+    {
+      "path": "models/BPIC_2017/BPIC_2017_train.bpmn",
+      "size_bytes": 49395,
+      "sha256": "603623db4d5c45c7c5decd8781d1c2c5fefd168c5962880c3974a7ce4f185b60"
+    },
+    {
+      "path": "models/BPIC_2017/BPIC_2017_train.json",
+      "size_bytes": 339620,
+      "sha256": "95c246bd5d8ee908f211a0716bd9f6a51d6c35bc2c1286857017aa4f703f946f"
+    },
+    {
+      "path": "models/CallCenter/CallCenter_SIMOD.bpmn",
+      "size_bytes": 73817,
+      "sha256": "9ee925f8c39c6ad5d41e3721faff2884c45ded8be88fc868d012b485ee3e6be7"
+    },
+    {
+      "path": "models/CallCenter/CallCenter_SIMOD_parameters.json",
+      "size_bytes": 23487595,
+      "sha256": "94adca0b7ef07e83a22da9cd4eb75098b92c64e9331c4a3d7ccb76bbc388867b"
+    },
+    {
+      "path": "models/CallCenter/conversion_manifest.json",
+      "size_bytes": 746,
+      "sha256": "15d26641dc9db1258c4ce64e9e3f71c36f1beee6f07f6b872c66fa377cf59d01"
+    },
+    {
+      "path": "models/CallCenter/LICENSE",
+      "size_bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "models/CallCenter/NOTICE.md",
+      "size_bytes": 871,
+      "sha256": "e4a93817b301871d87e3acfe5e77410564c3313a43acc07bd5e3b470d046a3a4"
+    },
+    {
+      "path": "models/model_manifest.json",
+      "size_bytes": 1816,
+      "sha256": "f17a20f27854e259862669c9ff68e37f9afa4e36c714cb96439704a4591e7dbc"
+    },
+    {
+      "path": "models/models.json",
+      "size_bytes": 569,
+      "sha256": "269d658326a450efd6fd63a783700754cff2b7a583ed605c1006b04efc842fea"
+    },
+    {
+      "path": "models/README.md",
+      "size_bytes": 1082,
+      "sha256": "5694d24f922699394fd7c6ec872fa0447c34d84c3fd564c443e78c3b8f541297"
+    },
+    {
+      "path": "models/Sepsis/Sepsis.bpmn",
+      "size_bytes": 40227,
+      "sha256": "96a30c79d00012fe0af00215838c0dfafd11c2e44b519f7155617692200e52b2"
+    },
+    {
+      "path": "models/Sepsis/Sepsis.json",
+      "size_bytes": 43387,
+      "sha256": "24b3a29d3b544bf0c93f2d1e9fd6eabefd0e92e8c569b4c41e4848ff60e17529"
     },
     {
       "path": "README.md",
-      "size_bytes": 10120,
-      "sha256": "eb6f22862724161bf3fbd16001c8d65b134f10b8895405e07aeb4c78f5ff85fa"
+      "size_bytes": 10286,
+      "sha256": "7a1ce6d9e6eec656621912eb40923f6cce30c22fe289914b896ef1312b49c851"
     },
     {
       "path": "scripts/build_manifest.py",
