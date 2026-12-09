@@ -1,0 +1,23 @@
+{
+  "name": "EXP02_full_k3_provisional",
+  "datasets": ["BPIC_2012", "BPIC_2017", "ACR"],
+  "morris_seeds": [100, 200, 300],
+  "calendar_seeds": [100],
+  "cases": 3000,
+  "trajectories": 40,
+  "levels": 4,
+  "replications": 3,
+  "completion_diagnostics": true,
+  "resource_allocation_seed": 7,
+  "simulation_seed": 100,
+  "max_workers": 2,
+  "kpis": ["cycle_time", "processing_time", "waiting_time"],
+  "configuration_g": {
+    "trd_f": 0.2,
+    "ad_f": 0.2,
+    "rc_f": 0.2,
+    "ac_f": 0.2,
+    "gateway_aitchison_step": 0.23,
+    "resource_quantity_f": 0.2
+  }
+}

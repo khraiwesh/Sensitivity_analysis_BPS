@@ -1,0 +1,14 @@
+{
+  "ACR": {
+    "bpmn": "replace-with-path/ConsultaDataMining201618_train.bpmn",
+    "json": "replace-with-path/ConsultaDataMining201618_train.json"
+  },
+  "BPIC_2017": {
+    "bpmn": "replace-with-path/BPIC_2017_train.bpmn",
+    "json": "replace-with-path/BPIC_2017_train.json"
+  },
+  "BPIC_2012": {
+    "bpmn": "replace-with-verified-paper-matching/BPIC_2012_train.bpmn",
+    "json": "replace-with-verified-paper-matching/BPIC_2012_train.json"
+  }
+}

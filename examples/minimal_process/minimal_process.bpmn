@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             id="Definitions_Minimal"
+             targetNamespace="https://example.org/configuration-g">
+  <process id="MinimalProcess" name="Minimal Configuration G Process" isExecutable="true">
+    <startEvent id="StartEvent" name="Start">
+      <outgoing>Flow_Start_Gateway</outgoing>
+    </startEvent>
+    <exclusiveGateway id="Gateway_Split" name="Choose task" gatewayDirection="Diverging">
+      <incoming>Flow_Start_Gateway</incoming>
+      <outgoing>Flow_Gateway_TaskA</outgoing>
+      <outgoing>Flow_Gateway_TaskB</outgoing>
+    </exclusiveGateway>
+    <task id="Task_A" name="Task A">
+      <incoming>Flow_Gateway_TaskA</incoming>
+      <outgoing>Flow_TaskA_Join</outgoing>
+    </task>
+    <task id="Task_B" name="Task B">
+      <incoming>Flow_Gateway_TaskB</incoming>
+      <outgoing>Flow_TaskB_Join</outgoing>
+    </task>
+    <exclusiveGateway id="Gateway_Join" name="Join" gatewayDirection="Converging">
+      <incoming>Flow_TaskA_Join</incoming>
+      <incoming>Flow_TaskB_Join</incoming>
+      <outgoing>Flow_Join_End</outgoing>
+    </exclusiveGateway>
+    <endEvent id="EndEvent" name="End">
+      <incoming>Flow_Join_End</incoming>
+    </endEvent>
+    <sequenceFlow id="Flow_Start_Gateway" sourceRef="StartEvent" targetRef="Gateway_Split"/>
+    <sequenceFlow id="Flow_Gateway_TaskA" sourceRef="Gateway_Split" targetRef="Task_A"/>
+    <sequenceFlow id="Flow_Gateway_TaskB" sourceRef="Gateway_Split" targetRef="Task_B"/>
+    <sequenceFlow id="Flow_TaskA_Join" sourceRef="Task_A" targetRef="Gateway_Join"/>
+    <sequenceFlow id="Flow_TaskB_Join" sourceRef="Task_B" targetRef="Gateway_Join"/>
+    <sequenceFlow id="Flow_Join_End" sourceRef="Gateway_Join" targetRef="EndEvent"/>
+  </process>
+</definitions>

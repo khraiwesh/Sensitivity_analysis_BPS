@@ -1,0 +1,17 @@
+{
+  "ACR": {
+    "identifier": "ConsultaDataMining201618",
+    "bpmn_sha256": "c0916a00cf8c7cb5c48180907152d6d9aeef9403f02fa58f974e0f477894b7f3",
+    "json_sha256": "806f11d2185de9e442ed7beec150fef2c9c3a9d838cb968aa69c28a6033d0477"
+  },
+  "BPIC_2017": {
+    "identifier": "BPIC_2017",
+    "bpmn_sha256": "603623db4d5c45c7c5decd8781d1c2c5fefd168c5962880c3974a7ce4f185b60",
+    "json_sha256": "95c246bd5d8ee908f211a0716bd9f6a51d6c35bc2c1286857017aa4f703f946f"
+  },
+  "BPIC_2012": {
+    "identifier": "BPIC_2012 paper-matching model",
+    "bpmn_sha256": "1af19d118f3b175abc4c4329b6df318bc5bc2ce8c7ca6701b1b1550c43b008b0",
+    "json_sha256": "53600ee6f88b1eb7965920ac65eb013d65beb8afefa8f672e6a1c3582e9dcc5b"
+  }
+}
