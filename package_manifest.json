@@ -33,8 +33,8 @@
     },
     {
       "path": "backend/run_configuration_g.py",
-      "size_bytes": 12550,
-      "sha256": "23ba429e28f6a46b112c1931eebf1eba0f8830a59f5e74b916c7b60f0435ee6f"
+      "size_bytes": 12760,
+      "sha256": "f0379bd4934b22620235c941d698c1aa6d7c532f296e81c4b6ab8836f2832573"
     },
     {
       "path": "backend/src/sensitivity_analysis/__init__.py",
@@ -198,8 +198,8 @@
     },
     {
       "path": "backend/src/simulation_pipeline/run_simulation_pipeline.py",
-      "size_bytes": 26210,
-      "sha256": "873409391baafb8caee7667704254274b7d7dfb7ece7c9af69d1654dbf469e2d"
+      "size_bytes": 26226,
+      "sha256": "ad4bef411966689aa429acd960b4a6252127957de8a6db8c212f1848312b5226"
     },
     {
       "path": "backend/src/simulation_pipeline/sampling/__init__.py",
@@ -228,8 +228,13 @@
     },
     {
       "path": "backend/src/simulation_pipeline/sampling/run_sampling.py",
-      "size_bytes": 7432,
-      "sha256": "f54e60768de5e76c03dd961c82ffc6b720d5dfd5ff026e775eba7cd386501de7"
+      "size_bytes": 8083,
+      "sha256": "8ecd0fac42b290c3bfb486077bb1a27ba645ac20af477059bb06e3163f240f1c"
+    },
+    {
+      "path": "backend/src/simulation_pipeline/sampling/sobol_gateway_projection.py",
+      "size_bytes": 2598,
+      "sha256": "a2cba115fa534c348212977626b9a1656b81ffacc6f85ee146195d415b7315fe"
     },
     {
       "path": "backend/src/simulation_pipeline/sampling/sobol_sampling.py",
@@ -263,8 +268,8 @@
     },
     {
       "path": "backend/src/simulation_pipeline/simulation/recovery_records.py",
-      "size_bytes": 10353,
-      "sha256": "f0a2dc29a1da04e39aca8d1c37fa66d8587f8fd5c085d59ca45c42f5b6e51413"
+      "size_bytes": 15021,
+      "sha256": "c1251c986b9b5adf9423360aed27c61f65d1673ec05b19cf32b5f3cee26a85d5"
     },
     {
       "path": "backend/src/simulation_pipeline/simulation/simulate_samples.py",
@@ -290,6 +295,11 @@
       "path": "backend/tests/test_configuration_g_sobol.py",
       "size_bytes": 11303,
       "sha256": "0791e5ab5173496cd24e84082af6c1f20c38a39c16d55521ec4541e736e687bb"
+    },
+    {
+      "path": "backend/tests/test_exp03_sobol_projection.py",
+      "size_bytes": 5776,
+      "sha256": "31914e5297b0428b7e5a92e24bf52608464d968f6d1d306e8f435b150f4ad1c3"
     },
     {
       "path": "backend/tests/test_gateway_projection.py",
@@ -353,8 +363,8 @@
     },
     {
       "path": "backend/tests/test_standalone_runner.py",
-      "size_bytes": 6855,
-      "sha256": "b9668e84cad6d6f79f44f32cfcb991c805e87cce2b78520122a1ee06ccedcd67"
+      "size_bytes": 7306,
+      "sha256": "edab0aebd48a6c788db9651d6ea625aa75499eb0c59594d2aec2f72390145f87"
     },
     {
       "path": "configs/quick_smoke.json",
@@ -527,6 +537,151 @@
       "sha256": "8c7e5e05914d4654265f8b5ea7fe8b5d0b8266a3de0d627b8149eb02f4694c3e"
     },
     {
+      "path": "experiments/EXP03_morris_vs_sobol/budget.py",
+      "size_bytes": 3854,
+      "sha256": "78e86153c157d26cb5359824760bf6c8b902c9c9f74b7bc6e1e35edbf2dee524"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/campaign_analysis.py",
+      "size_bytes": 22344,
+      "sha256": "f888ba5918291a3fdc6d9547c684665601bd0bc81e0e29efbe4bf51de1854f91"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/compare_jobs.py",
+      "size_bytes": 18918,
+      "sha256": "043def43bca23da7031918fe52c6c3852a9ecb0d33bb7328adc2fe76b13a1379"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/comparison_metrics.py",
+      "size_bytes": 3777,
+      "sha256": "6daccbda4368b8b46db8bc07d647a6e84ab007092b9f9214fa4c1bb86c1bc28d"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/consolidate_campaign.py",
+      "size_bytes": 26221,
+      "sha256": "1cca088e10df50f3b60782074a6e5b4dda52256cab14d725f9c6d925d47b26aa"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/full_four_datasets_k1.template.json",
+      "size_bytes": 625,
+      "sha256": "98f3249bc113d22ad775bb9649b574062b7f584c87380dfa7b980ed94b208304"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/full_four_datasets_k3.template.json",
+      "size_bytes": 625,
+      "sha256": "cceda5f03fb399defd84208a287b6c2fecc87cf2d8a63e217b36cbe13c08f474"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/historical_exp02.py",
+      "size_bytes": 12367,
+      "sha256": "c028a0c8446cca4f090ee4be3ea4c2e253419dade6a68c62db7b9dcbb9799e86"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/lrz_job.sh",
+      "size_bytes": 1391,
+      "sha256": "b378299c46b85310bde14b655741400acbfee3bc8805cd8a9a144c8e18bcaa28"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/pilot_sobol.json",
+      "size_bytes": 520,
+      "sha256": "9ce5f85be287fcaf7acab44872665df30c66c221f8673c409cd3b91df3f6fbfc"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/prepare_extension.py",
+      "size_bytes": 10898,
+      "sha256": "00427767ee8bbd8584dadf24bfafa3b233f62f2f65e9992a80ea55aa2ba5bf15"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/prepare_jobs.py",
+      "size_bytes": 7832,
+      "sha256": "306337595d39a0c2304c933aadbbcd3bb6ae5983b766a39345d61ab3db673b28"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/protocol.md",
+      "size_bytes": 3242,
+      "sha256": "3a2d74cf7a604450b282825e9f29c76684e80669e488a9e3827039652ed55de8"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/README.md",
+      "size_bytes": 944,
+      "sha256": "021f4f88390de0d0149bc3995acbc4fb8123e5a9d2b4d5d85f73c9a22d8cdd33"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/reuse_procedure.md",
+      "size_bytes": 1741,
+      "sha256": "c950ebb07fa111e089cc91b8224b07d3ba7bd653e7060fe13b334c85bbbddc65"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/run_job.py",
+      "size_bytes": 25237,
+      "sha256": "d2cf87f83d76777a24efb77e9caaac497553762c8a0c34db5f9cef5058ed1be2"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/sobol_four_datasets_n32.template.json",
+      "size_bytes": 562,
+      "sha256": "fdacdff0c702fa3f568425ec8c81eb5520e040cf450b53ffe16341caa13002a9"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/sobol_initial_bpic2012_n16.template.json",
+      "size_bytes": 522,
+      "sha256": "4dbb480bf6439d93b06e5562bc70fe9841deacc61fe36ed4e97e094c81071db0"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/sobol_server_validation_bpic2012_n4.template.json",
+      "size_bytes": 520,
+      "sha256": "9ce5f85be287fcaf7acab44872665df30c66c221f8673c409cd3b91df3f6fbfc"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/test_campaign_analysis.py",
+      "size_bytes": 13340,
+      "sha256": "35e6a173caeb9edd65cd73a1a8cdc6e3b8ef6e9a609f7a2bb2f2ee152fd4420d"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/test_compare_jobs.py",
+      "size_bytes": 8071,
+      "sha256": "ab1505d6554861f9bcaa490c6180c108debb37d131d1afdc6169aa45d0791aa0"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/test_comparison_metrics.py",
+      "size_bytes": 2699,
+      "sha256": "098d2b86c1e4a513dd0e21dc92960840cb5952e993547df2cdd4648f200ce07f"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/test_consolidate_campaign.py",
+      "size_bytes": 12506,
+      "sha256": "d2e61f9b8f81e594dc25a2c143b0be07c272659ab04b057f5ebb9cee844218d1"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/test_historical_exp02.py",
+      "size_bytes": 9139,
+      "sha256": "20c932243eb2d52c80d9c80d0c142e54e724caefb6cad19d6ea723c559b12265"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/test_incremental_samples.py",
+      "size_bytes": 24431,
+      "sha256": "02fa5d753780e11dde614fa95d2bf5256f3259570408e07f251627e9a7a37811"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/test_jobs.py",
+      "size_bytes": 11398,
+      "sha256": "75adb5a07bf003cd1f671156ddf86d88ed575f3b990df9fd968c1ebe3ea08285"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/test_recovery_exp03.py",
+      "size_bytes": 26131,
+      "sha256": "d81057e0908009daceea34268fc30ad58214857c52499fbd0a17e0d47f03058e"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/validate_matched_design.py",
+      "size_bytes": 2970,
+      "sha256": "3f4b03dd44a4d5204da92aa28848f90757f386c2b167cc72a7e8be6a8681d849"
+    },
+    {
+      "path": "experiments/EXP03_morris_vs_sobol/validate_preflight_pairs.py",
+      "size_bytes": 3232,
+      "sha256": "3d4e78bece8170ac78d35c712ae366ee18fb6670c370bb9c2174e34c4c57e1ca"
+    },
+    {
       "path": "LICENSES.md",
       "size_bytes": 1352,
       "sha256": "ec27f72e72cd35767c83df959b58eba129d0c6b85fa9156751f0b9470290e568"
@@ -613,8 +768,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 10286,
-      "sha256": "7a1ce6d9e6eec656621912eb40923f6cce30c22fe289914b896ef1312b49c851"
+      "size_bytes": 10894,
+      "sha256": "c18bd86aeb17f08cf113359a9b6ec83123e5bca50f511bb1203d6ca7579a63fd"
     },
     {
       "path": "scripts/build_manifest.py",
@@ -630,6 +785,11 @@
       "path": "scripts/no_simulation_guard/sitecustomize.py",
       "size_bytes": 484,
       "sha256": "347189630ae2a806ad5460cb26bbca22d63b0b565ab0c22d60ec4d2188b0dfb6"
+    },
+    {
+      "path": "STUDENT_GUIDE.md",
+      "size_bytes": 13518,
+      "sha256": "efd184ca6285bda91b561cfe138f32318a5e7a7ca86e60b4d3ce0ede89d54d31"
     }
   ]
 }

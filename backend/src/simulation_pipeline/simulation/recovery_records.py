@@ -144,18 +144,30 @@ def validate_result(result, sample_id, cases, require_diagnostics):
                 raise ValueError(f"Inconsistent {metric} zero-count diagnostics")
 
 
-def read_record(path, identity):
+def read_record(path, identity, _seen=None, _expected_file_sha256=None):
     path = Path(path)
-    record = json.loads(path.read_text(encoding="utf-8"))
+    if _seen is None:
+        _seen = set()
+    resolved = path.resolve()
+    if resolved in _seen or len(_seen) >= 64:
+        raise ValueError("Recovery reference cycle or excessive reference depth")
+    _seen.add(resolved)
+    _require_resident(path)
+    content = path.read_bytes()
+    if _expected_file_sha256 is not None and hashlib.sha256(content).hexdigest() != _expected_file_sha256:
+        raise ValueError("Extension source record checksum differs")
+    record = json.loads(content)
     if not isinstance(record, dict):
         raise ValueError("Invalid recovery record")
-    if record.get("schema_version") != 1 or record.get("status") != "completed":
-        raise ValueError("Incomplete recovery record")
     payload = record.get("payload")
     if not isinstance(payload, dict):
         raise ValueError("Invalid recovery payload")
     if record.get("sha256") != digest(payload):
         raise ValueError("Recovery record integrity check failed")
+    if record.get("schema_version") == 2 and record.get("status") == "referenced":
+        return _read_reference(payload, identity, _seen)
+    if record.get("schema_version") != 1 or record.get("status") != "completed":
+        raise ValueError("Incomplete recovery record")
     if payload["identity"] != identity:
         raise ValueError("Recovery record inputs are incompatible")
     if not isinstance(payload.get("runtime_seconds"), (int, float)) or not math.isfinite(payload["runtime_seconds"]) or payload["runtime_seconds"] < 0:
@@ -165,6 +177,72 @@ def read_record(path, identity):
     validate_result(payload["result"], identity["sample_id"], identity["requested_cases"],
                     identity["completion_diagnostics"])
     return payload
+
+
+def _require_resident(path):
+    attributes = getattr(Path(path).stat(), "st_file_attributes", 0)
+    if attributes & (0x1000 | 0x40000 | 0x400000):
+        raise ValueError(f"Refusing to read an offline recovery file: {path}")
+
+
+def _read_reference(payload, identity, seen):
+    if payload.get("identity_sha256") != digest(identity):
+        raise ValueError("Recovery reference inputs are incompatible")
+    ledger_path = Path(payload["ledger_path"])
+    _require_resident(ledger_path)
+    ledger_bytes = ledger_path.read_bytes()
+    if hashlib.sha256(ledger_bytes).hexdigest() != payload["ledger_sha256"]:
+        raise ValueError("Extension ledger integrity check failed")
+    ledger = json.loads(ledger_bytes)
+    if ledger.get("schema_version") != 1 or ledger.get("kind") != "exp03-sample-extension":
+        raise ValueError("Invalid extension ledger")
+    source_base, target_base = ledger["source_identity"], ledger["target_identity"]
+    dynamic = {"sample_id", "configuration_sha256", "replication", "simulation_seed",
+               "requested_cases", "starting_at", "completion_diagnostics"}
+    if {key: value for key, value in identity.items() if key not in dynamic} != target_base:
+        raise ValueError("Extension target identity differs from ledger")
+    allowed = {"sample_size", "design_sha256", "preflight_sha256", "job_sha256", "manifest_sha256"}
+    if ({key: value for key, value in source_base.items() if key not in allowed} !=
+            {key: value for key, value in target_base.items() if key not in allowed}
+            or source_base["sample_size"] >= target_base["sample_size"]):
+        raise ValueError("Extension source identity is incompatible")
+    sample = payload["source_sample_id"]
+    replication = identity["replication"]
+    if (sample != identity["sample_id"] or payload["target_sample_id"] != sample
+            or payload["replication"] != replication or sample not in range(ledger["source_samples"])
+            or replication not in range(1, ledger["source_replications"] + 1)
+            or identity["requested_cases"] != ledger["cases"]
+            or identity["starting_at"] != ledger["starting_at"]
+            or identity["completion_diagnostics"] is not True):
+        raise ValueError("Extension sample or replication identity differs")
+    source_identity = sample_identity(
+        {"identity": source_base}, sample, identity["configuration_sha256"], replication,
+        identity["simulation_seed"], identity["requested_cases"], identity["starting_at"], True,
+    )
+    source_path = Path(ledger["source_directory"]) / f"replication_{replication}" / f"sample_{sample}.json"
+    original = read_record(source_path, source_identity, seen, payload["source_record_sha256"])
+    validate_result(original["result"], identity["sample_id"], identity["requested_cases"], True)
+    return {"identity": identity, "result": original["result"],
+            "runtime_seconds": original["runtime_seconds"]}
+
+
+def write_reference(path, identity, ledger_path, source_record_sha256):
+    path, ledger_path = Path(path), Path(ledger_path).resolve()
+    payload = {"identity_sha256": digest(identity), "ledger_path": str(ledger_path),
+               "ledger_sha256": hashlib.sha256(ledger_path.read_bytes()).hexdigest(),
+               "source_sample_id": identity["sample_id"], "target_sample_id": identity["sample_id"],
+               "replication": identity["replication"], "source_record_sha256": source_record_sha256}
+    record = {"schema_version": 2, "status": "referenced",
+              "payload": payload, "sha256": digest(payload)}
+    with exclusive_lock(path.with_suffix(".lock")):
+        if path.exists():
+            if json.loads(path.read_text(encoding="utf-8")) != record:
+                raise ValueError(f"Existing extension reference differs: {path}")
+            read_record(path, identity)
+            return False
+        atomic_json(path, record)
+        read_record(path, identity)
+        return True
 
 
 def sample_identity(context, sample_id, configuration_hash, replication, simulation_seed,

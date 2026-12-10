@@ -70,8 +70,14 @@ class StandaloneRunnerConfigTests(unittest.TestCase):
         for invalid in (["TRD"], shared + ["GW", "GW"], shared + ["unknown"]):
             with self.subTest(groups=invalid), self.assertRaisesRegex(ValueError, "parameter_groups"):
                 self.load_config(parameter_groups=invalid)
-        with self.assertRaisesRegex(ValueError, "only for matched Morris"):
+        config = self.load_config(parameter_groups=shared, method="sobol", n_samples=16,
+                                  gateway_reference_morris_delta=0.6)
+        self.assertEqual(config["parameter_groups"], shared)
+        with self.assertRaisesRegex(ValueError, "first/total"):
             self.load_config(parameter_groups=shared, method="sobol", n_samples=16,
+                             calc_second_order=True, gateway_reference_morris_delta=0.6)
+        with self.assertRaisesRegex(ValueError, "power of two"):
+            self.load_config(parameter_groups=shared, method="sobol", n_samples=6,
                              gateway_reference_morris_delta=0.6)
 
     def test_calendar_seed_is_forwarded_without_changing_other_seeds(self):

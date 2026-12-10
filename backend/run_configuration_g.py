@@ -75,8 +75,8 @@ def _load_config(path: Path) -> dict[str, Any]:
         required_groups, required_groups | {"GW"}
     ):
         raise ValueError("parameter_groups must contain TRD, AD, RC, AC and RN, optionally GW.")
-    if "GW" not in groups and method != "morris":
-        raise ValueError("Gateway exclusion is supported only for matched Morris designs.")
+    if "GW" not in groups and method == "sobol" and config.get("calc_second_order", False):
+        raise ValueError("Gateway Sobol projection supports first/total order only.")
     config["parameter_groups"] = groups
 
     if not isinstance(config["cases_list"], list) or not config["cases_list"]:
@@ -125,6 +125,8 @@ def _load_config(path: Path) -> dict[str, Any]:
             raise ValueError("num_levels must be at least four.")
     else:
         config["n_samples"] = _positive_int(config.get("n_samples"), "n_samples")
+        if "GW" not in groups and config["n_samples"] & (config["n_samples"] - 1):
+            raise ValueError("Projected Sobol base sample size must be a power of two.")
         delta = config.get("gateway_reference_morris_delta")
         if delta is None:
             raise ValueError(

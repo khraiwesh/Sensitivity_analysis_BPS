@@ -6,6 +6,7 @@ from src.simulation_pipeline.sampling.merge_parameter_tables import merge_parame
 from src.simulation_pipeline.sampling.sobol_sampling import sobol_sampling
 from src.simulation_pipeline.sampling.morris_sampling import morris_sampling
 from src.simulation_pipeline.sampling.gateway_projection import project_without_gateway
+from src.simulation_pipeline.sampling.sobol_gateway_projection import project_sobol_without_gateway
 from src.simulation_pipeline.configuration_g import (
     ConfigurationGMagnitudes,
     prepare_gateway_ilr_parameters,
@@ -111,8 +112,13 @@ def run_sampling(
             )
         if "gateways" not in parameter_tables:
             raise ValueError("Configuration G requires gateway parameters.")
-        if not is_gateway and is_sobol:
-            raise ValueError("Gateway exclusion is supported only for matched Morris designs.")
+        if not is_gateway and is_sobol and calc_second_order:
+            raise ValueError("Gateway Sobol projection supports first/total order only.")
+        if not is_gateway and is_sobol and (
+            isinstance(n_samples, bool) or not isinstance(n_samples, int)
+            or n_samples < 1 or n_samples & (n_samples - 1)
+        ):
+            raise ValueError("Projected Sobol base sample size must be a power of two.")
         if configuration_g is None:
             raise ValueError("Configuration G requires explicit group magnitudes.")
         if not isinstance(configuration_g, ConfigurationGMagnitudes):
@@ -163,9 +169,14 @@ def run_sampling(
         )
 
     if configuration_mode == "G" and not is_gateway:
-        problem, sensitivity_analysis_samples, retained = project_without_gateway(
-            problem, sensitivity_analysis_samples, num_levels
-        )
+        if is_sobol:
+            problem, sensitivity_analysis_samples, retained = project_sobol_without_gateway(
+                problem, sensitivity_analysis_samples, calc_second_order=calc_second_order
+            )
+        else:
+            problem, sensitivity_analysis_samples, retained = project_without_gateway(
+                problem, sensitivity_analysis_samples, num_levels
+            )
         shared_rows = merged_parameters["type"].astype(str).ne("gateway").to_numpy()
         simulation_samples = simulation_samples[retained][:, shared_rows]
         merged_parameters = merged_parameters.loc[shared_rows].reset_index(drop=True)

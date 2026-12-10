@@ -224,8 +224,8 @@ def run_simulation_pipeline(
                 "Configuration G requires grouped sampling with TRD, AD, "
                 "RC, AC, and resource numbers enabled."
             )
-        if not is_gateway and is_sobol:
-            raise ValueError("Gateway exclusion is supported only for matched Morris designs.")
+        if not is_gateway and is_sobol and calc_second_order:
+            raise ValueError("Gateway Sobol projection supports first/total order only.")
         if is_sobol and gateway_reference_morris_delta is None:
             raise ValueError(
                 "Configuration G Sobol sampling requires the persisted reference "

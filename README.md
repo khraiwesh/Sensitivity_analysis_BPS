@@ -1,6 +1,6 @@
 # Configuration G: portable command-line tool
 
-This package runs the reference Configuration G grouped Morris sensitivity
+This package runs Configuration G grouped Morris and Sobol sensitivity
 analysis with Prosimos 2.0.6. It reads a BPMN/Prosimos JSON model pair,
 creates grouped perturbations, runs replicated simulations and computes
 process KPI sensitivity results. No frontend or original repository is needed.
@@ -12,15 +12,20 @@ distribution candidate is not yet approved for redistribution.
 - `backend/`: runtime, CLI, pinned dependencies and tests.
 - `configs/`: smoke and editable experiment templates.
 - `examples/minimal_process/`: synthetic smoke model.
-- `models/`: the five experiment BPMN/parameter pairs (ACR, BPIC_2017,
-  BPIC_2012, Sepsis, CallCenter), a ready registry (`models.json`) and hashes
+- `models/`: five BPMN/parameter pairs (ACR, BPIC_2017, BPIC_2012, Sepsis,
+  CallCenter), a ready registry (`models.json`) and hashes
   (`model_manifest.json`). Their redistribution rights remain to be confirmed;
-  see `LICENSES.md`. The minimal example is synthetic and its rights also
-  remain to be confirmed.
+  see `LICENSES.md`. CallCenter remains available as a model but is excluded
+  from the EXP03 campaign. The minimal example is synthetic and its rights
+  also remain to be confirmed.
 - `scripts/lrz_job.sh`: illustrative, unverified scheduler example.
 - `package_manifest.json`: file-level SHA-256 inventory.
 - `experiments/EXP01_independent_seeds/`: seed-study plans and instructions.
 - `experiments/EXP02_gateway_inclusion/`: matched gateway-study plans and instructions.
+- `experiments/EXP03_morris_vs_sobol/`: Morris/Sobol jobs, recovery, comparison
+  and consolidated reporting for ACR, BPIC_2012, BPIC_2017 and Sepsis.
+- `STUDENT_GUIDE.md`: installation, guarded testing, job execution, recovery
+  and result handoff instructions.
 
 ## Prerequisites and installation
 
@@ -38,11 +43,12 @@ Windows PowerShell:
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
 .\.venv\Scripts\python.exe -m pip check
-$env:PYTHONPATH = (Resolve-Path 'scripts\no_simulation_guard').Path
+$env:PYTHONPATH = (Resolve-Path 'scripts\no_simulation_guard').Path + ';' + (Resolve-Path 'backend').Path
 $env:SIMULATION_GUARD_MARKER = Join-Path $env:TEMP 'configuration-g-guard.txt'
 .\.venv\Scripts\python.exe -B -m unittest discover -s backend\tests
 .\.venv\Scripts\python.exe -B -m unittest discover -s experiments\EXP01_independent_seeds -p test_experiment.py
 .\.venv\Scripts\python.exe -B -m unittest discover -s experiments\EXP02_gateway_inclusion -p test_exp02.py
+.\.venv\Scripts\python.exe -B -m unittest discover -s experiments\EXP03_morris_vs_sobol -p 'test_*.py'
 ```
 
 Linux:
@@ -51,11 +57,12 @@ Linux:
 python3.11 -m venv .venv
 .venv/bin/python -m pip install -r backend/requirements.txt
 .venv/bin/python -m pip check
-export PYTHONPATH="$PWD/scripts/no_simulation_guard"
+export PYTHONPATH="$PWD/scripts/no_simulation_guard:$PWD/backend${PYTHONPATH:+:$PYTHONPATH}"
 export SIMULATION_GUARD_MARKER="${TMPDIR:-/tmp}/configuration-g-guard.txt"
 .venv/bin/python -B -m unittest discover -s backend/tests
 .venv/bin/python -B -m unittest discover -s experiments/EXP01_independent_seeds -p test_experiment.py
 .venv/bin/python -B -m unittest discover -s experiments/EXP02_gateway_inclusion -p test_exp02.py
+.venv/bin/python -B -m unittest discover -s experiments/EXP03_morris_vs_sobol -p 'test_*.py'
 ```
 
 Check command exit statuses and whether the marker was created. The guard
