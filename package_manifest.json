@@ -438,8 +438,8 @@
     },
     {
       "path": "experiments/EXP01_independent_seeds/model_fingerprints.json",
-      "size_bytes": 728,
-      "sha256": "1ed718c72b5591d5109167e5a516c43160fbb1a69b8eb5742283a0b935fe2def"
+      "size_bytes": 953,
+      "sha256": "42d00d866c16ae253f750cfe6b19cd8671b417a894f9e3df58e692ad4fee9927"
     },
     {
       "path": "experiments/EXP01_independent_seeds/protocol.md",
