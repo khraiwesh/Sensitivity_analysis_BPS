@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "format": "exp03_recovery_job",
+  "source_package": "/absolute/path/to/original-exp03-package",
+  "source_python": "/absolute/path/to/original-exp03-python",
+  "jobs_manifest": "/absolute/path/to/exp03-jobs/jobs.json",
+  "job_id": "BPIC_2012_morris_s100_with_gateway"
+}

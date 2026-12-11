@@ -1,0 +1,15 @@
+{
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "dataset": "BPIC_2012",
+  "morris_groups": ["TRD", "RC", "GW", "AD", "AC"],
+  "include_all_rn_interventions": true,
+  "trajectories": 1,
+  "cases": 100,
+  "replications": 1,
+  "morris_sampling_seed": 100,
+  "calendar_seed": 100,
+  "simulation_seed": 100,
+  "max_workers": 2,
+  "batch_size": 2,
+  "expected_assignments": {"TRD": 192, "RC": 48, "GW": 12, "AD": 2, "AC": 2, "RN": 48, "total": 304}
+}

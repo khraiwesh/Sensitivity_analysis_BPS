@@ -1,0 +1,29 @@
+{
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "datasets": ["ACR", "BPIC_2012", "BPIC_2017", "Sepsis"],
+  "morris_groups": ["TRD", "RC", "GW", "AD", "AC"],
+  "resource_number_method": "paired_individual_interventions",
+  "cases": 3000,
+  "initial_trajectories": 16,
+  "candidate_trajectories": [32, 64, 128],
+  "morris_levels": 4,
+  "morris_sampling_seeds": [100, 200, 300],
+  "calendar_seed": 100,
+  "simulation_seeds_k1": [100],
+  "simulation_seeds_k3": [100, 101, 102],
+  "starting_at": "2023-01-01T00:00:00+02:00",
+  "simulator": "Prosimos",
+  "simulator_version": "2.0.6",
+  "configuration_g": {
+    "trd_f": 0.2,
+    "ad_f": 0.2,
+    "rc_f": 0.2,
+    "ac_f": 0.2,
+    "gateway_aitchison_step": 0.23,
+    "resource_quantity_f": 0.2,
+    "resource_allocation_seed": 7
+  },
+  "kpis": ["ACT", "APT", "AWT"],
+  "max_workers": 2,
+  "batch_size": 2
+}
