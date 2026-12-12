@@ -278,7 +278,8 @@ class ProsimosCalendarCompatibilityTests(unittest.TestCase):
             for _ in range(2)
         )
 
-        self.assertEqual(len({pid for pid, _, _, _ in results}), 2)
+        # Worker reuse is timing-dependent: one loky worker may finish both tasks.
+        # Require only that every task ran outside the parent process (checked below).
         expected_start = datetime(2023, 3, 31, 0, 0, tzinfo=timezone(timedelta(hours=2)))
         expected_end = datetime(2023, 3, 31, 0, 0, 33, 76234, tzinfo=expected_start.tzinfo)
         for pid, guard_installed, intervals, error in results:

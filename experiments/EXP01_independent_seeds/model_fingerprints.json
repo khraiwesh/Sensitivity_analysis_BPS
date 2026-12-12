@@ -13,5 +13,10 @@
     "identifier": "BPIC_2012 paper-matching model",
     "bpmn_sha256": "1af19d118f3b175abc4c4329b6df318bc5bc2ce8c7ca6701b1b1550c43b008b0",
     "json_sha256": "53600ee6f88b1eb7965920ac65eb013d65beb8afefa8f672e6a1c3582e9dcc5b"
+  },
+  "Sepsis": {
+    "identifier": "Sepsis",
+    "bpmn_sha256": "96a30c79d00012fe0af00215838c0dfafd11c2e44b519f7155617692200e52b2",
+    "json_sha256": "24b3a29d3b544bf0c93f2d1e9fd6eabefd0e92e8c569b4c41e4848ff60e17529"
   }
 }
