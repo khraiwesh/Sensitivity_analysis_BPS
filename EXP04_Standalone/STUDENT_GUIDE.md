@@ -2,12 +2,21 @@
 
 ## Status and scope
 
-No server pilot or scientific campaign is authorized by this package. Obtain
-the supervisor's separate approval before executing any simulation. The
-package has only been checked on Windows; a Linux installation, the server
-pilot, and its join diagnostics remain unverified. Confirm permission to copy
+No new simulations or scientific campaign are authorized by this package.
+Obtain the supervisor's separate approval before executing any simulation.
+Loran completed a Linux pilot using published commit `c936d30`; this corrected
+revision has not yet been validated on Linux. Confirm permission to copy
 the models to the intended server; their presence here does not establish
 redistribution rights. Do not copy this package into an EXP01--03 installation.
+
+For this correction, keep the published `c936d30` package and its outputs
+unchanged. Copy the complete corrected `EXP04_Standalone` into a separate
+directory, then perform the guarded checks below against that directory.
+Keep the corrected pilot reanalysis and other results outside the package.
+Record the corrected manifest hash and dependency check; do not start a new
+simulation merely to update reports. After offline checks, validate the
+POSIX symlink test and EXP03 import on Linux, and request approval for the
+bounded paired comparison. Report any failure before proceeding to T16.
 
 EXP04 varies individual TRD, RC, GW, AD and AC parameters in separate,
 conditional Morris designs, with all other groups at baseline. Positive fixed
@@ -91,7 +100,8 @@ For BPIC_2012 require status `verified` and `checked_cases=100`; stop on
 missing, incomplete or unsupported diagnostics. This checks recorded required
 joins and split arcs for end-reaching cases, **not** absence of residual tokens,
 correct loop multiplicity or all semantics of unsupported graph structures.
-Existing pilot records do not contain this diagnostic. Record all gateway and
+The earlier Windows v1 pilot records do not contain this diagnostic; Loran's
+published-version Linux pilot does. Record all gateway and
 frequency warnings; compare loop counts against the original event logs and
 model before treating repetitions as failures.
 
@@ -133,6 +143,23 @@ Exhaustive individual Morris and RN analysis does not require
 `--screening-results`; without compatible screening, hierarchical evaluation
 is reported as pending.
 
+The corrected offline analysis uses the SALib unit-interval elementary-effect
+denominator: the actual sampled percentile step is 0.6, but the signed
+analysis denominator is `0.6 / (0.95 - 0.05) = 2/3`. Earlier `c936d30`
+reports used 0.6 and reported effects and Morris indices 10/9 as large.
+Rerun analysis into a **new** report directory; never overwrite the original
+reports. No simulations are needed for reanalysis. The reports retain
+`input_delta`, add `normalized_input_delta`, and record reporting method
+`exp04-reporting-v2-normalized-morris`. Relative rankings are unchanged by
+uniform rescaling, although a fixed absolute near-tie tolerance can produce
+different classifications.
+
+The correction changes analysis output and the package fingerprint, not the
+execution or design identity. Published v2 pilot records were successfully
+reanalyzed offline; keep the original records and reports and verify recovery
+on the server before resuming. Do not mix the corrected and old reports
+without recording their analysis versions.
+
 The standalone execution identity is `exp04-bounded-execution-v2-join-diagnostics`.
 It intentionally does not reuse older v1 EXP04 recovery records, including the
 Windows pilot. Keep those records with their original development environment.
@@ -151,6 +178,11 @@ the read-only importer does not lock the source.
 The source Python must contain the versions recorded by the job and be able to
 run the EXP04 no-simulation guard. Do not copy EXP04 files into the source
 package or edit its manifest to force acceptance.
+Specify the virtual environment's interpreter path itself, for example
+`/path/to/exp03-venv/bin/python`, even when it is a symlink. Do not replace it
+with its resolved base-interpreter path. The corrected importer preserves this
+path and checks it by executing the guarded worker. Its POSIX symlink
+regression and actual EXP03 import must still be validated on Loran's server.
 
 Copy `configs/exp03_screening_import.example.json` outside the source package
 and replace all placeholders with the actual absolute paths and job ID. Then:
@@ -186,6 +218,15 @@ executions is unverified, so exact combined savings remain undefined.
 No historical result has yet been established compatible end-to-end. Validate
 real completed campaign results and obtain scientific approval before using
 hierarchical results for claims.
+
+## Paired execution-equivalence validation
+
+The separately documented paired check in
+`experiments/EXP04_paired_validation.md`
+is preparation only. Run it only after explicit approval and only with a
+verified original Configuration G package and a single identical dependency
+environment. Record its full output before deciding whether EXP04 is ready for
+T16. It does not modify EXP01--03 or establish equivalence until executed.
 
 ## Corrected computational budget and report storage
 

@@ -19,6 +19,7 @@ from scipy.stats import rankdata, spearmanr, t as student_t
 from src.simulation_pipeline.individual_parameter_analysis import (
     MORRIS_LEVELS,
     SUPPORTED_DATASETS,
+    _BOUNDS,
 )
 from src.simulation_pipeline.individual_parameter_execution import (
     CONFIGURATION_GENERATOR_VERSION,
@@ -32,6 +33,8 @@ from src.simulation_pipeline.simulation.recovery_records import digest, read_rec
 MORRIS_GROUPS = ("TRD", "RC", "GW", "AD", "AC")
 ALL_GROUPS = (*MORRIS_GROUPS, "RN")
 REPORT_VERSION = 2
+REPORTING_IMPLEMENTATION_VERSION = "exp04-reporting-v2-normalized-morris"
+MORRIS_EFFECT_NORMALIZATION = "unit_interval"
 BOOTSTRAP_CONFIDENCE = 0.95
 _VIEW_METADATA_FIELDS = (
     "analysis_view_id",
@@ -57,6 +60,9 @@ _VIEW_METADATA_FIELDS = (
     "configuration_g",
     "parameter_ids",
     "morris_indices_applicable",
+    "morris_effect_normalization",
+    "morris_sample_bounds",
+    "reporting_implementation_version",
 )
 _SCREENING_ROW_METADATA_FIELDS = (
     "screening_source_experiment",
@@ -653,7 +659,8 @@ def _ee_tensor(samples: np.ndarray, outputs: np.ndarray) -> tuple[np.ndarray, np
             dy = shaped_y[trajectory_index, edge_index + 1] - shaped_y[
                 trajectory_index, edge_index
             ]
-            effects[trajectory_index, factor] = dy / dx[factor]
+            normalized_delta = dx[factor] / (_BOUNDS[1] - _BOUNDS[0])
+            effects[trajectory_index, factor] = dy / normalized_delta
             edge_changes[trajectory_index, factor] = dy
     return effects, edge_changes
 
@@ -838,6 +845,9 @@ def _base_provenance(view: MorrisView | RNView) -> dict[str, Any]:
                 "design_scope_sha256": identity.get("design_scope_sha256"),
                 "configuration_g": view.scope.get("configuration_g"),
                 "parameter_ids": list(view.parameter_ids),
+                "morris_effect_normalization": MORRIS_EFFECT_NORMALIZATION,
+                "morris_sample_bounds": list(_BOUNDS),
+                "reporting_implementation_version": REPORTING_IMPLEMENTATION_VERSION,
             }
         )
     else:
@@ -991,11 +1001,14 @@ def _analysis_rows(
                     np.flatnonzero(np.abs(after - before) > 1e-12)[0]
                 )
                 dx = float(after[changed_parameter] - before[changed_parameter])
+                normalized_dx = dx / (_BOUNDS[1] - _BOUNDS[0])
                 dy_by_replication = (
                     output_by_replication[after_index]
                     - output_by_replication[before_index]
                 )
-                signed_by_replication = dy_by_replication / dx
+                signed_by_replication = effects[
+                    trajectory_index, changed_parameter, :
+                ]
                 for replication_index, simulation_seed in enumerate(
                     view.simulation_seeds
                 ):
@@ -1009,6 +1022,7 @@ def _analysis_rows(
                             "sample_from": before_index,
                             "sample_to": after_index,
                             "input_delta": dx,
+                            "normalized_input_delta": normalized_dx,
                             "kpi_delta": float(dy_by_replication[replication_index]),
                             "signed_elementary_effect": float(
                                 signed_by_replication[replication_index]
@@ -1039,6 +1053,7 @@ def _analysis_rows(
                         "sample_from": before_index,
                         "sample_to": after_index,
                         "input_delta": dx,
+                        "normalized_input_delta": normalized_dx,
                         "kpi_delta": float(np.mean(dy_by_replication)),
                         "signed_elementary_effect": float(
                             np.mean(signed_by_replication)
@@ -3005,6 +3020,9 @@ def analyze_exp04_store(
         "schema_version": REPORT_VERSION,
         "experiment": "EXP04",
         "analysis_method": "offline_individual_morris_and_hierarchical_evaluation",
+        "reporting_implementation_version": REPORTING_IMPLEMENTATION_VERSION,
+        "morris_effect_normalization": MORRIS_EFFECT_NORMALIZATION,
+        "morris_sample_bounds": list(_BOUNDS),
         "simulations_executed": False,
         "store_dir": str(store),
         "output_dir": str(output),

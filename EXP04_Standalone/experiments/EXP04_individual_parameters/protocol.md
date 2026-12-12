@@ -80,7 +80,8 @@ each gateway.
 
 All Morris designs use four levels, SALib percentile bounds `[0.05, 0.95]`,
 sampling seeds 100, 200, and 300, and candidate trajectory sizes T=16, 32, 64,
-and 128. For four levels, the normalized elementary step is 0.6.
+and 128. For four levels, the sampled percentile-coordinate step is 0.6;
+the corresponding unit-interval analysis step is 2/3.
 
 * **TRD and AD:** Use the existing Configuration G scale transform. For the
   medium setting `f=0.2`, each sampled percentile maps affinely to a multiplier
@@ -410,7 +411,7 @@ pre-specified JSON mapping in each KPI's output units and pass it with
 `--impact-thresholds .\impact_thresholds.json`, for example
 `{"ACT": 2.0, "APT": 1.0, "AWT": 1.0}` only if those units and values are
 scientifically justified. The decision-relevant impact measure is mean
-absolute observed KPI change across the normalized Morris edge (step 0.6);
+absolute observed KPI change across the sampled Morris edge (step 0.6);
 it is separate from `mu_star`. The same KPI-unit threshold is applied to RN's
 paired absolute KPI changes. Without a threshold, coverage is explicitly
 unclassified.
@@ -418,16 +419,30 @@ unclassified.
 ### Statistics and comparisons
 
 For each persisted design edge, the signed effect is
-`(KPI_after - KPI_before) / (x_after - x_before)`. The denominator is read
-from the ordered sample matrix and checked to be the four-level normalized
-step `+/-0.6`; each trajectory must change each individual factor exactly
+`(KPI_after - KPI_before) / ((x_after - x_before) / (0.95 - 0.05))`.
+The signed sampled-coordinate difference is checked to be `+/-0.6` and the
+unit-interval denominator is therefore `+/-2/3`, matching SALib's four-level
+Morris convention. Each trajectory changes each individual factor exactly
 once. `mu`, `mu_star`, and sample `sigma` (`ddof=1`) are calculated over
 trajectories using the mean KPI over independent simulation replications.
-Per-replication estimates and signed effects are also retained. No further
-input-range multiplier or output-range normalization is applied to `mu_star`.
+Per-replication estimates and signed effects are also retained. No output-range
+normalization is applied to `mu_star`. The actual `input_delta` remains in
+the signed-effect reports alongside `normalized_input_delta`; view metadata
+and the analysis summary identify the reporting method.
+
+Published commit `c936d30` divided by the sampled step 0.6 instead, making
+its effects, indices, sigma and confidence limits 10/9 of corrected values
+for the same KPI changes. Reanalysis needs no new simulations and must use a
+new report directory. Raw KPI-step impacts and RN effects are unchanged.
+Uniform scaling preserves mathematical rankings and relative tolerances, but
+a fixed absolute near-tie tolerance may classify ties differently. Reporting
+schema remains v2; `exp04-reporting-v2-normalized-morris` identifies this
+analysis implementation and distinguishes it from earlier v2 reports.
 
 The 95% percentile bootstrap resamples whole trajectories and, for K>1,
 independent simulation replications. With K=1 it resamples trajectories only.
+This bootstrap interval is not SALib's confidence-interval algorithm, even
+though the elementary-effect normalization agrees with SALib.
 For T=1, `sigma` and the bootstrap interval are undefined and are recorded as
 such. Analysis rejects bad array shapes/order, non-finite KPIs, mismatched
 model/settings/configuration hashes, and missing or corrupt simulation
@@ -541,8 +556,9 @@ estimates represent separate reports; they do not imply that nested T views
 can be combined without extra storage. See the standalone student guide for
 the calculation and substantial exclusions.
 
-Synthetic examples exercised a known linear Morris response (`mu=mu_star=2`,
-`sigma=0`, bootstrap CI `[2,2]`), an undefined T=1 interval, RN paired changes,
+Synthetic examples exercise a linear response with slope 2 in percentile
+coordinates (`mu=mu_star=1.8`, `sigma=0`, bootstrap CI `[1.8,1.8]`),
+an undefined T=1 interval, RN paired changes,
 near/exact ties, source-setting mismatch rejection, bad RN-pair rejection,
 deterministic report bytes, and unique-cost accounting across KPI unions.
 One intentionally duplicated synthetic fixture yielded 12 exhaustive unique
@@ -683,3 +699,12 @@ unresolved when an exact tie crosses the cutoff. Exact cross-experiment cost
 overlap remains unverified. Representative synthetic source-format fixtures
 do not establish compatibility of any real campaign; scientific integration
 remains pending validation of completed runs.
+
+The importer preserves the declared virtual-environment Python symlink rather
+than resolving it to a base interpreter; the guarded reconstruction worker
+verifies simulator dependencies at runtime. The package and source-manifest
+paths remain resolved and their existing integrity checks are unchanged.
+POSIX server validation and integration of real campaign results remain
+pending. The separately prepared paired execution-equivalence validation is
+described in `../EXP04_paired_validation.md`; no paired simulations have
+been run by this correction.

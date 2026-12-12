@@ -10,6 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
+from SALib.analyze import morris as salib_morris
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPOSITORY_ROOT / "backend"))
@@ -21,6 +22,7 @@ from src.simulation_pipeline.individual_parameter_execution import (
     _array_sha256,
 )
 from src.simulation_pipeline.individual_parameter_reporting import (
+    _bootstrap_mu_star_matrix,
     _load_screening_documents,
     _rank_rows,
     _validate_screening_document,
@@ -546,12 +548,12 @@ class Exp04ReportingTests(unittest.TestCase):
             bootstrap_resamples=200,
             bootstrap_seed=17,
         )
-        self.assertAlmostEqual(rows[0]["mu"], 2.0)
-        self.assertAlmostEqual(rows[0]["mu_star"], 2.0)
+        self.assertAlmostEqual(rows[0]["mu"], 1.8)
+        self.assertAlmostEqual(rows[0]["mu_star"], 1.8)
         self.assertAlmostEqual(rows[0]["sigma"], 0.0)
         self.assertAlmostEqual(rows[0]["mean_absolute_step_impact"], 1.2)
-        self.assertAlmostEqual(rows[0]["mu_star_ci_low"], 2.0)
-        self.assertAlmostEqual(rows[0]["mu_star_ci_high"], 2.0)
+        self.assertAlmostEqual(rows[0]["mu_star_ci_low"], 1.8)
+        self.assertAlmostEqual(rows[0]["mu_star_ci_high"], 1.8)
         again = calculate_morris_statistics(
             samples,
             outputs,
@@ -560,6 +562,41 @@ class Exp04ReportingTests(unittest.TestCase):
             bootstrap_seed=17,
         )
         self.assertEqual(rows, again)
+
+    def test_normalized_effects_match_salib_in_both_directions(self):
+        samples = np.asarray([
+            [0.05, 0.05], [0.65, 0.05], [0.65, 0.65],
+            [0.95, 0.95], [0.35, 0.95], [0.35, 0.35],
+            [0.35, 0.05], [0.95, 0.05], [0.95, 0.65],
+        ])
+        outputs = 3 + 2 * samples[:, 0] + samples[:, 1] + 3 * samples[:, 0] * samples[:, 1]
+        problem = {
+            "num_vars": 2,
+            "names": ["x", "z"],
+            "groups": ["x", "z"],
+            "bounds": [[0.05, 0.95], [0.05, 0.95]],
+        }
+        expected = salib_morris.analyze(
+            problem, samples, outputs, num_levels=4, seed=17
+        )
+        actual = calculate_morris_statistics(
+            samples, outputs, ["x", "z"], bootstrap_resamples=200,
+            bootstrap_seed=17,
+        )
+        for index, row in enumerate(actual):
+            for name in ("mu", "mu_star", "sigma"):
+                self.assertAlmostEqual(row[name], float(expected[name][index]))
+            self.assertLessEqual(row["mu_star_ci_low"], row["mu_star"])
+            self.assertGreaterEqual(row["mu_star_ci_high"], row["mu_star"])
+        physical_coordinate_effects = np.asarray([
+            [[2.15], [2.95]], [[4.85], [2.05]], [[2.15], [3.85]],
+        ])
+        previous_intervals = _bootstrap_mu_star_matrix(
+            physical_coordinate_effects, resamples=200, seed=17
+        )
+        for index, row in enumerate(actual):
+            self.assertAlmostEqual(row["mu_star_ci_low"], 0.9 * previous_intervals[index][0])
+            self.assertAlmostEqual(row["mu_star_ci_high"], 0.9 * previous_intervals[index][1])
 
     def test_single_trajectory_preserves_undefined_sigma_and_interval(self):
         rows = calculate_morris_statistics(
@@ -661,9 +698,25 @@ class Exp04ReportingTests(unittest.TestCase):
                 and row["kpi"] == "ACT"
                 and row["index_scope"] == "mean_over_simulation_replications"
             )
-            self.assertAlmostEqual(trd_act["mu"], 1.0)
-            self.assertAlmostEqual(trd_act["mu_star"], 1.0)
+            self.assertAlmostEqual(trd_act["mu"], 0.9)
+            self.assertAlmostEqual(trd_act["mu_star"], 0.9)
             self.assertAlmostEqual(trd_act["mean_absolute_step_impact"], 0.6)
+            self.assertEqual(trd_act["morris_effect_normalization"], "unit_interval")
+            self.assertEqual(trd_act["morris_sample_bounds"], [0.05, 0.95])
+            self.assertEqual(
+                summary["reporting_implementation_version"],
+                "exp04-reporting-v2-normalized-morris",
+            )
+            effect = next(
+                row for row in _read_report(output, "signed_elementary_effects")
+                if row["group"] == "TRD" and row["kpi"] == "ACT"
+            )
+            self.assertAlmostEqual(abs(effect["input_delta"]), 0.6)
+            self.assertAlmostEqual(abs(effect["normalized_input_delta"]), 2 / 3)
+            self.assertAlmostEqual(
+                effect["signed_elementary_effect"],
+                effect["kpi_delta"] / effect["normalized_input_delta"],
+            )
             self.assertEqual(
                 trd_act["parameter_ids"], ["TRD:synthetic-parameter"]
             )

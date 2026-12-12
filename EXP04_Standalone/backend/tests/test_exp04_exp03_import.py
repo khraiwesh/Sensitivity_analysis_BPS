@@ -9,9 +9,12 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import venv
 from unittest.mock import patch
 
-from src.simulation_pipeline.exp03_screening_import import import_exp03
+from src.simulation_pipeline.exp03_screening_import import (
+    _source_python_path, import_exp03,
+)
 from src.simulation_pipeline.individual_parameter_reporting import (
     analyze_exp04_store, read_exp04_json_report,
 )
@@ -24,6 +27,62 @@ SOURCE = os.environ.get("EXP03_SOURCE_PACKAGE")
 
 def _sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+class Exp03InterpreterPathTests(unittest.TestCase):
+    def test_interpreter_path_keeps_relative_venv_location(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            self.assertEqual(
+                _source_python_path(base, str(Path("venv") / "bin" / "python")),
+                (base / "venv" / "bin" / "python").absolute(),
+            )
+            with self.assertRaisesRegex(ValueError, "missing Python interpreter"):
+                _source_python_path(base, "")
+
+    def test_import_passes_venv_path_instead_of_resolved_base_interpreter(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary).resolve()
+            interpreter = base / "venv" / "bin" / "python"
+            descriptor = base / "screening.json"
+            descriptor.write_text(json.dumps({
+                "schema_version": 1, "format": "exp03_recovery_job",
+                "source_package": str(base / "package"),
+                "source_python": str(interpreter),
+                "jobs_manifest": str(base / "jobs.json"), "job_id": "job",
+            }), encoding="utf-8")
+            original_resolve = Path.resolve
+
+            def simulated_symlink_resolution(path, *args, **kwargs):
+                if path == interpreter:
+                    return base / "base-python"
+                return original_resolve(path, *args, **kwargs)
+
+            failed = subprocess.CompletedProcess([], 1, stdout="", stderr="sentinel")
+            with patch.object(Path, "resolve", autospec=True,
+                              side_effect=simulated_symlink_resolution), \
+                 patch("src.simulation_pipeline.exp03_screening_import._verify_source_before_execution"), \
+                 patch("src.simulation_pipeline.exp03_screening_import.subprocess.run",
+                       return_value=failed) as run:
+                with self.assertRaisesRegex(ValueError, "sentinel"):
+                    import_exp03(descriptor)
+            self.assertEqual(run.call_args.args[0][0], str(interpreter))
+
+    @unittest.skipUnless(os.name == "posix", "Requires a POSIX symlinked venv.")
+    def test_symlinked_venv_interpreter_runs_in_its_own_environment(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            environment = base / "venv"
+            venv.EnvBuilder(symlinks=True, with_pip=False).create(environment)
+            executable = environment / "bin" / "python"
+            self.assertTrue(executable.is_symlink())
+            selected = _source_python_path(base, str(executable.relative_to(base)))
+            self.assertNotEqual(selected, selected.resolve())
+            process = subprocess.run(
+                [str(selected), "-c", "import sys; print(sys.prefix)"],
+                capture_output=True, text=True, check=True,
+            )
+            self.assertEqual(Path(process.stdout.strip()).resolve(), environment.resolve())
 
 
 @unittest.skipUnless(SOURCE, "Set EXP03_SOURCE_PACKAGE to the original EXP03 source package.")

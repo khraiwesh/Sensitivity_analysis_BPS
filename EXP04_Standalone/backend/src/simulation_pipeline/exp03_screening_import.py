@@ -58,6 +58,13 @@ def _source_path(base: Path, value: Any) -> Path:
     return (path if path.is_absolute() else base / path).resolve()
 
 
+def _source_python_path(base: Path, value: Any) -> Path:
+    if not isinstance(value, str) or not value:
+        raise ValueError("EXP03 import descriptor contains a missing Python interpreter.")
+    path = Path(value)
+    return (path if path.is_absolute() else base / path).absolute()
+
+
 def _verify_source_before_execution(package: Path, manifest: Path, job_id: str) -> None:
     jobs = json.loads(manifest.read_text(encoding="utf-8"))
     entries = [item for item in jobs["jobs"] if item.get("id") == job_id]
@@ -243,7 +250,7 @@ def import_exp03(descriptor_path: Path) -> dict[str, Any]:
         raise ValueError("Only EXP03 recovery-job import descriptors are supported.")
     base = descriptor_path.parent
     package = _source_path(base, descriptor.get("source_package"))
-    python = _source_path(base, descriptor.get("source_python"))
+    python = _source_python_path(base, descriptor.get("source_python"))
     manifest = _source_path(base, descriptor.get("jobs_manifest"))
     job_id = descriptor.get("job_id")
     if not isinstance(job_id, str) or not job_id:
@@ -261,10 +268,13 @@ def import_exp03(descriptor_path: Path) -> dict[str, Any]:
             "PYTHONDONTWRITEBYTECODE": "1",
             "PYTHONNOUSERSITE": "1",
         })
-        process = subprocess.run(
-            [str(python), "-B", str(worker), str(package), str(manifest), job_id, str(result_path)],
-            capture_output=True, text=True, env=environment, check=False,
-        )
+        try:
+            process = subprocess.run(
+                [str(python), "-B", str(worker), str(package), str(manifest), job_id, str(result_path)],
+                capture_output=True, text=True, env=environment, check=False,
+            )
+        except OSError as error:
+            raise ValueError(f"Cannot execute EXP03 Python interpreter {python}: {error}") from error
         if marker.exists():
             raise RuntimeError("EXP03 screening reconstruction attempted a simulation.")
         if process.returncode:
