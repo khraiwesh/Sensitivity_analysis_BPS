@@ -1,0 +1,28 @@
+
+[tasks_resources] Fixed/Unsupported distributions found BEFORE filtering:
+{
+  "analysis_id": "cb9a7dfd442fb0bc6c812ee5ff343ce02329667b6ac74f718516121b5c0853b6",
+  "analysis_view": "~/exp04-results/bpic2012-server-pilot/analysis_views/cb9a7dfd442fb0bc6c812ee5ff343ce02329667b6ac74f718516121b5c0853b6",
+  "state": "complete",
+  "configuration_count": 2,
+  "replication_count": 1,
+  "expected_simulation_assignments": 2,
+  "completion_validation_errors": [],
+  "execution_summary": {
+    "configuration_rows_processed": 2,
+    "unique_configurations_scheduled": 2,
+    "executed_replications": 2,
+    "reused_replications": 0,
+    "failed_replications": 0,
+    "invalidated_records": 0,
+    "simulated_runtime_seconds": 1.7485773390217219,
+    "reused_record_runtime_seconds": 0.0,
+    "new_recovery_record_bytes": 14855,
+    "peak_traced_python_heap_bytes": 2857594,
+    "elapsed_wall_seconds": 2.066416975983884,
+    "view_storage_bytes": 14364
+  },
+  "kpi_arrays": "~/exp04-results/bpic2012-server-pilot/analysis_views/cb9a7dfd442fb0bc6c812ee5ff343ce02329667b6ac74f718516121b5c0853b6/kpi_arrays.npz",
+  "group": "AC",
+  "view_key": "cb9a7dfd442fb0bc6c812ee5ff343ce02329667b6ac74f718516121b5c0853b6"
+}

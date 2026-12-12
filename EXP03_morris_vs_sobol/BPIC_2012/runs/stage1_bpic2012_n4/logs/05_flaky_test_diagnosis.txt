@@ -1,0 +1,7 @@
+rerun 1: OK
+rerun 2: OK
+rerun 3: OK
+rerun 4: OK
+rerun 5: OK
+worker PIDs: 2 | all in workers: True | guard installed: True | intervals correct: True | sentinel error seen: True
+== GUARD OK

@@ -1,0 +1,73 @@
+== BATCH START 2026-12-11 16:00:51 UTC
+9ec6516 Add EXP03 Morris-Sobol workflow to standalone package
+601897085720f20c10aecef0bb8d61017e4a965c3afc57f4a3c73657205d7315  ~/exp03-runs/lrz_job_exp03_lf.sh
+c42acd4e29a28c0d5c4b1f426ebdd95a871eb962a433b27bfce908a52ff59c43  ~/exp03-runs/plans/bpic2012_s100_n128.json
+4c796dc54e777f45e3014455c59181567de4037672067f933888b0dbb5e4461d  ~/exp03-runs/plans/bpic2012_s100_n32.json
+da538b14be0e0712c3e90ed749cd67e7a388308a56a6aae6f3ec10fc62f26dfd  ~/exp03-runs/plans/bpic2012_s100_n64.json
+a21009fb4a4a61b38fc7ff6324b9e3e7c721dd8ca372299970205258232fa264  ~/exp03-runs/plans/pilots_acr_bpic2017_s100_n16.json
+== PREPARE stage3_pilots_acr_bpic2017_n16: Prepared 4 independent jobs.
+== PREFLIGHT stage3_pilots_acr_bpic2017_n16 ACR with passed
+== PREFLIGHT stage3_pilots_acr_bpic2017_n16 ACR without passed
+== PAIR stage3_pilots_acr_bpic2017_n16 ACR: {"six_group_configurations":128,"five_group_configurations":112,"matched_shared_configurations":112,"gateway_baseline_exact":true}
+== START stage3_pilots_acr_bpic2017_n16 ACR_sobol_s100_with_gateway 16:02:52 UTC
+== END stage3_pilots_acr_bpic2017_n16 ACR_sobol_s100_with_gateway wall=296s {'status': 'finished', 'scheduled': 128, 'reused': 0, 'newly_executed': 128, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage3_pilots_acr_bpic2017_n16 ACR_sobol_s100_without_gateway 16:07:48 UTC
+== END stage3_pilots_acr_bpic2017_n16 ACR_sobol_s100_without_gateway wall=270s {'status': 'finished', 'scheduled': 112, 'reused': 0, 'newly_executed': 112, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== PREFLIGHT stage3_pilots_acr_bpic2017_n16 BPIC_2017 with passed
+== PREFLIGHT stage3_pilots_acr_bpic2017_n16 BPIC_2017 without passed
+== PAIR stage3_pilots_acr_bpic2017_n16 BPIC_2017: {"six_group_configurations":128,"five_group_configurations":112,"matched_shared_configurations":112,"gateway_baseline_exact":true}
+== START stage3_pilots_acr_bpic2017_n16 BPIC_2017_sobol_s100_with_gateway 16:12:59 UTC
+== END stage3_pilots_acr_bpic2017_n16 BPIC_2017_sobol_s100_with_gateway wall=307s {'status': 'finished', 'scheduled': 128, 'reused': 0, 'newly_executed': 128, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage3_pilots_acr_bpic2017_n16 BPIC_2017_sobol_s100_without_gateway 16:18:06 UTC
+== END stage3_pilots_acr_bpic2017_n16 BPIC_2017_sobol_s100_without_gateway wall=270s {'status': 'finished', 'scheduled': 112, 'reused': 0, 'newly_executed': 112, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== PREPARE stage4_bpic2012_n32: Prepared 2 independent jobs.
+== PREFLIGHT stage4_bpic2012_n32 BPIC_2012 with passed
+== PREFLIGHT stage4_bpic2012_n32 BPIC_2012 without passed
+== PAIR stage4_bpic2012_n32 BPIC_2012: {"six_group_configurations":256,"five_group_configurations":224,"matched_shared_configurations":224,"gateway_baseline_exact":true}
+== EXTENSION stage2_bpic2012_n16 -> stage4_bpic2012_n32 BPIC_2012_sobol_s100_with_gateway: Prepared 128 verified recovery references.
+== EXTENSION stage2_bpic2012_n16 -> stage4_bpic2012_n32 BPIC_2012_sobol_s100_without_gateway: Prepared 112 verified recovery references.
+== START stage4_bpic2012_n32 BPIC_2012_sobol_s100_with_gateway 16:23:38 UTC
+== END stage4_bpic2012_n32 BPIC_2012_sobol_s100_with_gateway wall=332s {'status': 'finished', 'scheduled': 256, 'reused': 128, 'newly_executed': 128, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage4_bpic2012_n32 BPIC_2012_sobol_s100_without_gateway 16:29:10 UTC
+== END stage4_bpic2012_n32 BPIC_2012_sobol_s100_without_gateway wall=292s {'status': 'finished', 'scheduled': 224, 'reused': 112, 'newly_executed': 112, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== PREPARE stage4_bpic2012_n64: Prepared 2 independent jobs.
+== PREFLIGHT stage4_bpic2012_n64 BPIC_2012 with passed
+== PREFLIGHT stage4_bpic2012_n64 BPIC_2012 without passed
+== PAIR stage4_bpic2012_n64 BPIC_2012: {"six_group_configurations":512,"five_group_configurations":448,"matched_shared_configurations":448,"gateway_baseline_exact":true}
+== EXTENSION stage4_bpic2012_n32 -> stage4_bpic2012_n64 BPIC_2012_sobol_s100_with_gateway: Prepared 256 verified recovery references.
+== EXTENSION stage4_bpic2012_n32 -> stage4_bpic2012_n64 BPIC_2012_sobol_s100_without_gateway: Prepared 224 verified recovery references.
+== START stage4_bpic2012_n64 BPIC_2012_sobol_s100_with_gateway 16:35:33 UTC
+== END stage4_bpic2012_n64 BPIC_2012_sobol_s100_with_gateway wall=649s {'status': 'finished', 'scheduled': 512, 'reused': 256, 'newly_executed': 256, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage4_bpic2012_n64 BPIC_2012_sobol_s100_without_gateway 16:46:22 UTC
+== END stage4_bpic2012_n64 BPIC_2012_sobol_s100_without_gateway wall=565s {'status': 'finished', 'scheduled': 448, 'reused': 224, 'newly_executed': 224, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== PREPARE stage4_bpic2012_n128: Prepared 2 independent jobs.
+== PREFLIGHT stage4_bpic2012_n128 BPIC_2012 with passed
+== PREFLIGHT stage4_bpic2012_n128 BPIC_2012 without passed
+== PAIR stage4_bpic2012_n128 BPIC_2012: {"six_group_configurations":1024,"five_group_configurations":896,"matched_shared_configurations":896,"gateway_baseline_exact":true}
+== EXTENSION stage4_bpic2012_n64 -> stage4_bpic2012_n128 BPIC_2012_sobol_s100_with_gateway: Prepared 512 verified recovery references.
+== EXTENSION stage4_bpic2012_n64 -> stage4_bpic2012_n128 BPIC_2012_sobol_s100_without_gateway: Prepared 448 verified recovery references.
+== START stage4_bpic2012_n128 BPIC_2012_sobol_s100_with_gateway 16:58:26 UTC
+== END stage4_bpic2012_n128 BPIC_2012_sobol_s100_with_gateway wall=1287s {'status': 'finished', 'scheduled': 1024, 'reused': 512, 'newly_executed': 512, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage4_bpic2012_n128 BPIC_2012_sobol_s100_without_gateway 17:19:54 UTC
+== END stage4_bpic2012_n128 BPIC_2012_sobol_s100_without_gateway wall=1123s {'status': 'finished', 'scheduled': 896, 'reused': 448, 'newly_executed': 448, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== DISK
+1.1G	~/exp03-runs/stage3_pilots_acr_bpic2017_n16
+674M	~/exp03-runs/stage4_bpic2012_n128
+169M	~/exp03-runs/stage4_bpic2012_n32
+338M	~/exp03-runs/stage4_bpic2012_n64
+/dev/vda1        97G   17G   81G  17% /
+== PEAK MEMORY (MB)
+system_used_peak=1544 python_rss_peak=1322
+== WALLTIME
+stage,job,scheduled,reused,newly_executed,wall_seconds
+stage3_pilots_acr_bpic2017_n16,ACR_sobol_s100_with_gateway,128,0,128,296
+stage3_pilots_acr_bpic2017_n16,ACR_sobol_s100_without_gateway,112,0,112,270
+stage3_pilots_acr_bpic2017_n16,BPIC_2017_sobol_s100_with_gateway,128,0,128,307
+stage3_pilots_acr_bpic2017_n16,BPIC_2017_sobol_s100_without_gateway,112,0,112,270
+stage4_bpic2012_n32,BPIC_2012_sobol_s100_with_gateway,256,128,128,332
+stage4_bpic2012_n32,BPIC_2012_sobol_s100_without_gateway,224,112,112,292
+stage4_bpic2012_n64,BPIC_2012_sobol_s100_with_gateway,512,256,256,649
+stage4_bpic2012_n64,BPIC_2012_sobol_s100_without_gateway,448,224,224,565
+stage4_bpic2012_n128,BPIC_2012_sobol_s100_with_gateway,1024,512,512,1287
+stage4_bpic2012_n128,BPIC_2012_sobol_s100_without_gateway,896,448,448,1123
+== ALL DONE 2026-12-11 17:38:37 UTC

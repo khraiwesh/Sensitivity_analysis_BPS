@@ -1,0 +1,28 @@
+Validating ACR generation...
+  TRD: checked 3 representative configs of 453 T1 candidates.
+  RC: checked 3 representative configs of 558 T1 candidates.
+  GW: checked 3 representative configs of 19 T1 candidates.
+  AD: checked 2 representative configs of 2 T1 candidates.
+  AC: checked 2 representative configs of 2 T1 candidates.
+  RN: checked 562 configurations.
+Validating BPIC_2012 generation...
+  TRD: checked 3 representative configs of 192 T1 candidates.
+  RC: checked 3 representative configs of 48 T1 candidates.
+  GW: checked 3 representative configs of 12 T1 candidates.
+  AD: checked 2 representative configs of 2 T1 candidates.
+  AC: checked 2 representative configs of 2 T1 candidates.
+  RN: checked 48 configurations.
+Validating BPIC_2017 generation...
+  TRD: checked 3 representative configs of 433 T1 candidates.
+  RC: checked 3 representative configs of 106 T1 candidates.
+  GW: checked 3 representative configs of 13 T1 candidates.
+  AD: checked 2 representative configs of 2 T1 candidates.
+  AC: checked 2 representative configs of 2 T1 candidates.
+  RN: checked 106 configurations.
+Validating Sepsis generation...
+  TRD: checked 3 representative configs of 56 T1 candidates.
+  RC: checked 3 representative configs of 26 T1 candidates.
+  GW: checked 3 representative configs of 25 T1 candidates.
+  AD: checked 2 representative configs of 2 T1 candidates.
+  AC: checked 2 representative configs of 2 T1 candidates.
+  RN: checked 26 configurations.

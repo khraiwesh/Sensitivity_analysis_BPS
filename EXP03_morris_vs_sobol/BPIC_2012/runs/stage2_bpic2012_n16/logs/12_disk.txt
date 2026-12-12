@@ -1,0 +1,3 @@
+47M	~/exp03-runs/stage2_bpic2012_n16/outputs/BPIC_2012_sobol_s100_with_gateway
+41M	~/exp03-runs/stage2_bpic2012_n16/outputs/BPIC_2012_sobol_s100_without_gateway
+system_used_peak=916 python_rss_peak=969

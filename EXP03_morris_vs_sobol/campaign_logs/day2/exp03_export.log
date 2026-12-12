@@ -1,0 +1,25 @@
+No broken requirements found.
+== EXPORT stage2_bpic2012_n16 BPIC_2012_sobol_s100_with_gateway: ok
+No broken requirements found.
+== EXPORT stage2_bpic2012_n16 BPIC_2012_sobol_s100_without_gateway: ok
+No broken requirements found.
+== EXPORT stage3_pilots_acr_bpic2017_n16 ACR_sobol_s100_with_gateway: ok
+No broken requirements found.
+== EXPORT stage3_pilots_acr_bpic2017_n16 ACR_sobol_s100_without_gateway: ok
+No broken requirements found.
+== EXPORT stage3_pilots_acr_bpic2017_n16 BPIC_2017_sobol_s100_with_gateway: ok
+No broken requirements found.
+== EXPORT stage3_pilots_acr_bpic2017_n16 BPIC_2017_sobol_s100_without_gateway: ok
+No broken requirements found.
+== EXPORT stage4_bpic2012_n128 BPIC_2012_sobol_s100_with_gateway: ok
+No broken requirements found.
+== EXPORT stage4_bpic2012_n128 BPIC_2012_sobol_s100_without_gateway: ok
+No broken requirements found.
+== EXPORT stage4_bpic2012_n32 BPIC_2012_sobol_s100_with_gateway: ok
+No broken requirements found.
+== EXPORT stage4_bpic2012_n32 BPIC_2012_sobol_s100_without_gateway: ok
+No broken requirements found.
+== EXPORT stage4_bpic2012_n64 BPIC_2012_sobol_s100_with_gateway: ok
+No broken requirements found.
+== EXPORT stage4_bpic2012_n64 BPIC_2012_sobol_s100_without_gateway: ok
+== WROTE ~/exp03-runs/exports/exp03_sobol_export_20261212T125041Z.json (12 jobs, 0 errors)

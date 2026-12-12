@@ -1,0 +1,11 @@
+stage,job,scheduled,reused,newly_executed,wall_seconds
+stage3_pilots_acr_bpic2017_n16,ACR_sobol_s100_with_gateway,128,0,128,296
+stage3_pilots_acr_bpic2017_n16,ACR_sobol_s100_without_gateway,112,0,112,270
+stage3_pilots_acr_bpic2017_n16,BPIC_2017_sobol_s100_with_gateway,128,0,128,307
+stage3_pilots_acr_bpic2017_n16,BPIC_2017_sobol_s100_without_gateway,112,0,112,270
+stage4_bpic2012_n32,BPIC_2012_sobol_s100_with_gateway,256,128,128,332
+stage4_bpic2012_n32,BPIC_2012_sobol_s100_without_gateway,224,112,112,292
+stage4_bpic2012_n64,BPIC_2012_sobol_s100_with_gateway,512,256,256,649
+stage4_bpic2012_n64,BPIC_2012_sobol_s100_without_gateway,448,224,224,565
+stage4_bpic2012_n128,BPIC_2012_sobol_s100_with_gateway,1024,512,512,1287
+stage4_bpic2012_n128,BPIC_2012_sobol_s100_without_gateway,896,448,448,1123

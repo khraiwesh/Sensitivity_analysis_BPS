@@ -1,0 +1,7 @@
+Fri Dec 11 14:48:17 UTC 2026
+               total        used        free      shared  buff/cache   available
+Mem:            17Gi       315Mi       3.0Gi       4.0Mi        14Gi        16Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda1        97G   15G   83G  15% /
+ 14:48:17 up 2 days, 32 min,  4 users,  load average: 0.00, 0.00, 0.00

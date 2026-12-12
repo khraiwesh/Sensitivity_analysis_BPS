@@ -1,0 +1,6 @@
+1.1G	~/exp03-runs/stage3_pilots_acr_bpic2017_n16
+674M	~/exp03-runs/stage4_bpic2012_n128
+169M	~/exp03-runs/stage4_bpic2012_n32
+338M	~/exp03-runs/stage4_bpic2012_n64
+/dev/vda1        97G   17G   81G  17% /
+system_used_peak=1544 python_rss_peak=1322

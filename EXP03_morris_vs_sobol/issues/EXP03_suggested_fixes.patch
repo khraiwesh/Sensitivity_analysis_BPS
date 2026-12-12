@@ -1,0 +1,157 @@
+From 8feef6a122e9ae577c0121e5c57c3c43bb22a663 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@example.com>
+Date: Fri, 11 Dec 2026 15:30:44 +0100
+Subject: [PATCH] EXP03: add Sepsis model fingerprint; fix flaky loky worker
+ test; LF line endings for EXP03 launcher
+
+---
+ .../tests/test_prosimos_calendar_compat.py    |  3 +-
+ .../model_fingerprints.json                   |  5 ++
+ experiments/EXP03_morris_vs_sobol/lrz_job.sh  | 70 +++++++++----------
+ package_manifest.json                         | 12 ++--
+ 4 files changed, 48 insertions(+), 42 deletions(-)
+
+diff --git a/backend/tests/test_prosimos_calendar_compat.py b/backend/tests/test_prosimos_calendar_compat.py
+index 589053c..d6ec28e 100644
+--- a/backend/tests/test_prosimos_calendar_compat.py
++++ b/backend/tests/test_prosimos_calendar_compat.py
+@@ -278,7 +278,8 @@ class ProsimosCalendarCompatibilityTests(unittest.TestCase):
+             for _ in range(2)
+         )
+ 
+-        self.assertEqual(len({pid for pid, _, _, _ in results}), 2)
++        # Worker reuse is timing-dependent: one loky worker may finish both tasks.
++        # Require only that every task ran outside the parent process (checked below).
+         expected_start = datetime(2023, 3, 31, 0, 0, tzinfo=timezone(timedelta(hours=2)))
+         expected_end = datetime(2023, 3, 31, 0, 0, 33, 76234, tzinfo=expected_start.tzinfo)
+         for pid, guard_installed, intervals, error in results:
+diff --git a/experiments/EXP01_independent_seeds/model_fingerprints.json b/experiments/EXP01_independent_seeds/model_fingerprints.json
+index 93d259f..5a455f0 100644
+--- a/experiments/EXP01_independent_seeds/model_fingerprints.json
++++ b/experiments/EXP01_independent_seeds/model_fingerprints.json
+@@ -13,5 +13,10 @@
+     "identifier": "BPIC_2012 paper-matching model",
+     "bpmn_sha256": "1af19d118f3b175abc4c4329b6df318bc5bc2ce8c7ca6701b1b1550c43b008b0",
+     "json_sha256": "53600ee6f88b1eb7965920ac65eb013d65beb8afefa8f672e6a1c3582e9dcc5b"
++  },
++  "Sepsis": {
++    "identifier": "Sepsis",
++    "bpmn_sha256": "96a30c79d00012fe0af00215838c0dfafd11c2e44b519f7155617692200e52b2",
++    "json_sha256": "24b3a29d3b544bf0c93f2d1e9fd6eabefd0e92e8c569b4c41e4848ff60e17529"
+   }
+ }
+diff --git a/experiments/EXP03_morris_vs_sobol/lrz_job.sh b/experiments/EXP03_morris_vs_sobol/lrz_job.sh
+index 9a6bb45..48e40b4 100644
+--- a/experiments/EXP03_morris_vs_sobol/lrz_job.sh
++++ b/experiments/EXP03_morris_vs_sobol/lrz_job.sh
+@@ -1,35 +1,35 @@
+-#!/usr/bin/env bash
+-# Proposed template only; validate scheduler, environment and storage on Linux.
+-#SBATCH --job-name=exp03
+-#SBATCH --cpus-per-task=2
+-#SBATCH --mem=8G
+-#SBATCH --time=04:00:00
+-
+-set -euo pipefail
+-: "${PACKAGE:?Set PACKAGE to the standalone package path}"
+-: "${MANIFEST:?Set MANIFEST to the Linux-generated EXP03 jobs.json}"
+-: "${JOB_ID:?Set JOB_ID from that manifest}"
+-: "${PHASE:?Set PHASE to preflight or simulate}"
+-PYTHON="${PYTHON:-$PACKAGE/.venv/bin/python}"
+-WORKERS="${WORKERS:-${SLURM_CPUS_PER_TASK:-2}}"
+-if [[ -n "${SLURM_CPUS_PER_TASK:-}" && "$WORKERS" -gt "$SLURM_CPUS_PER_TASK" ]]; then
+-    echo "WORKERS exceeds the scheduler CPU allocation" >&2
+-    exit 1
+-fi
+-case "$PHASE" in
+-    preflight) ;;
+-    simulate)
+-        if [[ "${APPROVE_SIMULATION:-}" != "YES" ]]; then
+-            echo "Simulation requires explicit separate approval" >&2
+-            exit 1
+-        fi
+-        ;;
+-    *) echo "Invalid PHASE" >&2; exit 1 ;;
+-esac
+-ARGS=(--manifest "$MANIFEST" --job-id "$JOB_ID" --phase "$PHASE" --workers "$WORKERS")
+-if [[ "$PHASE" == "simulate" ]]; then
+-    ARGS+=(--recovery)
+-    if [[ -n "${REPLICATIONS:-}" ]]; then ARGS+=(--replications "$REPLICATIONS"); fi
+-fi
+-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONNOUSERSITE=1
+-"$PYTHON" -B "$PACKAGE/experiments/EXP03_morris_vs_sobol/run_job.py" "${ARGS[@]}"
++#!/usr/bin/env bash
++# Proposed template only; validate scheduler, environment and storage on Linux.
++#SBATCH --job-name=exp03
++#SBATCH --cpus-per-task=2
++#SBATCH --mem=8G
++#SBATCH --time=04:00:00
++
++set -euo pipefail
++: "${PACKAGE:?Set PACKAGE to the standalone package path}"
++: "${MANIFEST:?Set MANIFEST to the Linux-generated EXP03 jobs.json}"
++: "${JOB_ID:?Set JOB_ID from that manifest}"
++: "${PHASE:?Set PHASE to preflight or simulate}"
++PYTHON="${PYTHON:-$PACKAGE/.venv/bin/python}"
++WORKERS="${WORKERS:-${SLURM_CPUS_PER_TASK:-2}}"
++if [[ -n "${SLURM_CPUS_PER_TASK:-}" && "$WORKERS" -gt "$SLURM_CPUS_PER_TASK" ]]; then
++    echo "WORKERS exceeds the scheduler CPU allocation" >&2
++    exit 1
++fi
++case "$PHASE" in
++    preflight) ;;
++    simulate)
++        if [[ "${APPROVE_SIMULATION:-}" != "YES" ]]; then
++            echo "Simulation requires explicit separate approval" >&2
++            exit 1
++        fi
++        ;;
++    *) echo "Invalid PHASE" >&2; exit 1 ;;
++esac
++ARGS=(--manifest "$MANIFEST" --job-id "$JOB_ID" --phase "$PHASE" --workers "$WORKERS")
++if [[ "$PHASE" == "simulate" ]]; then
++    ARGS+=(--recovery)
++    if [[ -n "${REPLICATIONS:-}" ]]; then ARGS+=(--replications "$REPLICATIONS"); fi
++fi
++export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONNOUSERSITE=1
++"$PYTHON" -B "$PACKAGE/experiments/EXP03_morris_vs_sobol/run_job.py" "${ARGS[@]}"
+diff --git a/package_manifest.json b/package_manifest.json
+index 4a90a9a..c6f9441 100644
+--- a/package_manifest.json
++++ b/package_manifest.json
+@@ -318,8 +318,8 @@
+     },
+     {
+       "path": "backend/tests/test_prosimos_calendar_compat.py",
+-      "size_bytes": 10402,
+-      "sha256": "18df8991ddaaf6387060f7b441cbea2a333aab43a1577336ce833a10ead2c844"
++      "size_bytes": 10505,
++      "sha256": "b455508fcf0cef4afc2520fcfe9b0624eaaf90c461c21a6d77591a055ac199fd"
+     },
+     {
+       "path": "backend/tests/test_prosimos_diagnostics.py",
+@@ -448,8 +448,8 @@
+     },
+     {
+       "path": "experiments/EXP01_independent_seeds/model_fingerprints.json",
+-      "size_bytes": 728,
+-      "sha256": "1ed718c72b5591d5109167e5a516c43160fbb1a69b8eb5742283a0b935fe2def"
++      "size_bytes": 953,
++      "sha256": "42d00d866c16ae253f750cfe6b19cd8671b417a894f9e3df58e692ad4fee9927"
+     },
+     {
+       "path": "experiments/EXP01_independent_seeds/protocol.md",
+@@ -578,8 +578,8 @@
+     },
+     {
+       "path": "experiments/EXP03_morris_vs_sobol/lrz_job.sh",
+-      "size_bytes": 1391,
+-      "sha256": "b378299c46b85310bde14b655741400acbfee3bc8805cd8a9a144c8e18bcaa28"
++      "size_bytes": 1356,
++      "sha256": "601897085720f20c10aecef0bb8d61017e4a965c3afc57f4a3c73657205d7315"
+     },
+     {
+       "path": "experiments/EXP03_morris_vs_sobol/pilot_sobol.json",
+-- 
+2.43.0
+

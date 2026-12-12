@@ -1,0 +1,235 @@
+== DAY2 START 2026-12-12 12:50:41 UTC
+== EXP03 BATCH3 CONSOLE (last 25 lines)
+== START stage4_bpic2012_n128 BPIC_2012_sobol_s100_with_gateway 16:58:26 UTC
+== END stage4_bpic2012_n128 BPIC_2012_sobol_s100_with_gateway wall=1287s {'status': 'finished', 'scheduled': 1024, 'reused': 512, 'newly_executed': 512, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage4_bpic2012_n128 BPIC_2012_sobol_s100_without_gateway 17:19:54 UTC
+== END stage4_bpic2012_n128 BPIC_2012_sobol_s100_without_gateway wall=1123s {'status': 'finished', 'scheduled': 896, 'reused': 448, 'newly_executed': 448, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== DISK
+1.1G	~/exp03-runs/stage3_pilots_acr_bpic2017_n16
+674M	~/exp03-runs/stage4_bpic2012_n128
+169M	~/exp03-runs/stage4_bpic2012_n32
+338M	~/exp03-runs/stage4_bpic2012_n64
+/dev/vda1        97G   17G   81G  17% /
+== PEAK MEMORY (MB)
+system_used_peak=1544 python_rss_peak=1322
+== WALLTIME
+stage,job,scheduled,reused,newly_executed,wall_seconds
+stage3_pilots_acr_bpic2017_n16,ACR_sobol_s100_with_gateway,128,0,128,296
+stage3_pilots_acr_bpic2017_n16,ACR_sobol_s100_without_gateway,112,0,112,270
+stage3_pilots_acr_bpic2017_n16,BPIC_2017_sobol_s100_with_gateway,128,0,128,307
+stage3_pilots_acr_bpic2017_n16,BPIC_2017_sobol_s100_without_gateway,112,0,112,270
+stage4_bpic2012_n32,BPIC_2012_sobol_s100_with_gateway,256,128,128,332
+stage4_bpic2012_n32,BPIC_2012_sobol_s100_without_gateway,224,112,112,292
+stage4_bpic2012_n64,BPIC_2012_sobol_s100_with_gateway,512,256,256,649
+stage4_bpic2012_n64,BPIC_2012_sobol_s100_without_gateway,448,224,224,565
+stage4_bpic2012_n128,BPIC_2012_sobol_s100_with_gateway,1024,512,512,1287
+stage4_bpic2012_n128,BPIC_2012_sobol_s100_without_gateway,896,448,448,1123
+== ALL DONE 2026-12-11 17:38:37 UTC
+== EXP03 WALLTIME
+stage,job,scheduled,reused,newly_executed,wall_seconds
+stage3_pilots_acr_bpic2017_n16,ACR_sobol_s100_with_gateway,128,0,128,296
+stage3_pilots_acr_bpic2017_n16,ACR_sobol_s100_without_gateway,112,0,112,270
+stage3_pilots_acr_bpic2017_n16,BPIC_2017_sobol_s100_with_gateway,128,0,128,307
+stage3_pilots_acr_bpic2017_n16,BPIC_2017_sobol_s100_without_gateway,112,0,112,270
+stage4_bpic2012_n32,BPIC_2012_sobol_s100_with_gateway,256,128,128,332
+stage4_bpic2012_n32,BPIC_2012_sobol_s100_without_gateway,224,112,112,292
+stage4_bpic2012_n64,BPIC_2012_sobol_s100_with_gateway,512,256,256,649
+stage4_bpic2012_n64,BPIC_2012_sobol_s100_without_gateway,448,224,224,565
+stage4_bpic2012_n128,BPIC_2012_sobol_s100_with_gateway,1024,512,512,1287
+stage4_bpic2012_n128,BPIC_2012_sobol_s100_without_gateway,896,448,448,1123
+== EXP03 DISK
+1.1G	~/exp03-runs/stage3_pilots_acr_bpic2017_n16
+674M	~/exp03-runs/stage4_bpic2012_n128
+169M	~/exp03-runs/stage4_bpic2012_n32
+338M	~/exp03-runs/stage4_bpic2012_n64
+/dev/vda1        97G   17G   81G  17% /
+system_used_peak=1544 python_rss_peak=1322
+== EXP03 PROCESSES RUNNING: 0
+== EXP03 EXPORT stages: stage2_bpic2012_n16 stage3_pilots_acr_bpic2017_n16 stage4_bpic2012_n128 stage4_bpic2012_n32 stage4_bpic2012_n64 
+== EXPORT stage2_bpic2012_n16 BPIC_2012_sobol_s100_with_gateway: ok
+== EXPORT stage2_bpic2012_n16 BPIC_2012_sobol_s100_without_gateway: ok
+== EXPORT stage3_pilots_acr_bpic2017_n16 ACR_sobol_s100_with_gateway: ok
+== EXPORT stage3_pilots_acr_bpic2017_n16 ACR_sobol_s100_without_gateway: ok
+== EXPORT stage3_pilots_acr_bpic2017_n16 BPIC_2017_sobol_s100_with_gateway: ok
+== EXPORT stage3_pilots_acr_bpic2017_n16 BPIC_2017_sobol_s100_without_gateway: ok
+== EXPORT stage4_bpic2012_n128 BPIC_2012_sobol_s100_with_gateway: ok
+== EXPORT stage4_bpic2012_n128 BPIC_2012_sobol_s100_without_gateway: ok
+== EXPORT stage4_bpic2012_n32 BPIC_2012_sobol_s100_with_gateway: ok
+== EXPORT stage4_bpic2012_n32 BPIC_2012_sobol_s100_without_gateway: ok
+== EXPORT stage4_bpic2012_n64 BPIC_2012_sobol_s100_with_gateway: ok
+== EXPORT stage4_bpic2012_n64 BPIC_2012_sobol_s100_without_gateway: ok
+== WROTE ~/exp03-runs/exports/exp03_sobol_export_20261212T125041Z.json (12 jobs, 0 errors)
+== EXP03 EXPORT exit=0 (76s)
+f6bdf05a34bde502fe9a94f6c8bd805f801e28644f40ea93bee6dea6d5a8f9a8  ~/exp03-runs/exports/exp03_sobol_export_20261212T125041Z.json
+== EXP04 SETUP 12:51:57 UTC
+== EXP04 COMMIT: c936d30 Add EXP04 standalone individual parameter sensitivity analysis | branch head: c936d30 Add EXP04 standalone individual parameter sensitivity analysis
+== EXP04 package copy identical to commit
+Using CPython 3.11.18
+Creating virtual environment with seed packages at: venvs/exp04
+ + packaging==26.4
+ + pip==26.3.1
+ + setuptools==84.2.1
+ + wheel==0.48.0
+Activate with: source venvs/exp04/bin/activate
+Python 3.11.18
+No broken requirements found.
+Verified 77 package files.
+All pinned package versions match.
+== EXP04 GENERATION PREFLIGHT ok (22s)
+== EXP04 TESTS exit=0: Ran 35 tests in 12.183s OK (skipped=1)
+== EXP04 DIAG TESTS exit=0: Ran 5 tests in 0.083s 
+== EXP04 PREFLIGHT PASSED
+== EXP04 PILOT first START 12:53:18 UTC
+== EXP04 PILOT first exit=0 wall=184s
+Verified 77 package files.
+All pinned package versions match.
+Pilot finished. Inspect diagnostics, recovery reuse, and reports before acceptance.
+== EXP04 STORE BYTES after first: 10552710
+== EXP04 PILOT recovery_rerun START 12:56:22 UTC
+== EXP04 PILOT recovery_rerun exit=0 wall=31s
+Verified 77 package files.
+All pinned package versions match.
+Pilot finished. Inspect diagnostics, recovery reuse, and reports before acceptance.
+== EXP04 STORE BYTES after recovery_rerun: 17443194
+== EXP04 PEAK MEMORY MB system_used=627 python_rss=595
+== EXP04 ATTEMPT LOG TAILS
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.11WeI4YQ/AC.log
+  "kpi_arrays": "~/exp04-results/bpic2012-server-pilot/analysis_views/cb9a7dfd442fb0bc6c812ee5ff343ce02329667b6ac74f718516121b5c0853b6/kpi_arrays.npz",
+  "group": "AC",
+  "view_key": "cb9a7dfd442fb0bc6c812ee5ff343ce02329667b6ac74f718516121b5c0853b6"
+}
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.11WeI4YQ/AC.time.log
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.11WeI4YQ/AD.log
+  "kpi_arrays": "~/exp04-results/bpic2012-server-pilot/analysis_views/4f03a50aebb5f686ad5d4b86e5e5fdd38c41efaf7434b8fcb28e1a8d9dedeb9b/kpi_arrays.npz",
+  "group": "AD",
+  "view_key": "4f03a50aebb5f686ad5d4b86e5e5fdd38c41efaf7434b8fcb28e1a8d9dedeb9b"
+}
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.11WeI4YQ/AD.time.log
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.11WeI4YQ/GW.log
+  "kpi_arrays": "~/exp04-results/bpic2012-server-pilot/analysis_views/b8ed5c225ac9a6f454a4445e0b673de37ca2e47948e08a0d7463049f6eda8c04/kpi_arrays.npz",
+  "group": "GW",
+  "view_key": "b8ed5c225ac9a6f454a4445e0b673de37ca2e47948e08a0d7463049f6eda8c04"
+}
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.11WeI4YQ/GW.time.log
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.11WeI4YQ/RC.log
+  "kpi_arrays": "~/exp04-results/bpic2012-server-pilot/analysis_views/61a619658fd8edfa48f923c80ba709b59c59332256bc33f3bdea8bc26d9d7f41/kpi_arrays.npz",
+  "group": "RC",
+  "view_key": "61a619658fd8edfa48f923c80ba709b59c59332256bc33f3bdea8bc26d9d7f41"
+}
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.11WeI4YQ/RC.time.log
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.11WeI4YQ/RN.log
+  "group": "RN",
+  "morris_indices_applicable": false,
+  "intervention_count": 47
+}
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.11WeI4YQ/RN.time.log
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.11WeI4YQ/TRD.log
+  "kpi_arrays": "~/exp04-results/bpic2012-server-pilot/analysis_views/22e5c12d0fbc7ac1728182798cbc2cab5b02471b2d87ad5c9e50736e2bcb41ff/kpi_arrays.npz",
+  "group": "TRD",
+  "view_key": "22e5c12d0fbc7ac1728182798cbc2cab5b02471b2d87ad5c9e50736e2bcb41ff"
+}
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.11WeI4YQ/TRD.time.log
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.11WeI4YQ/analysis.log
+  "screening_provenance": [],
+  "simulations_executed": false,
+  "store_dir": "~/exp04-results/bpic2012-server-pilot"
+}
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.11WeI4YQ/analysis.time.log
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.A1Sdv6C4/AC.log
+  "kpi_arrays": "~/exp04-results/bpic2012-server-pilot/analysis_views/cb9a7dfd442fb0bc6c812ee5ff343ce02329667b6ac74f718516121b5c0853b6/kpi_arrays.npz",
+  "group": "AC",
+  "view_key": "cb9a7dfd442fb0bc6c812ee5ff343ce02329667b6ac74f718516121b5c0853b6"
+}
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.A1Sdv6C4/AC.time.log
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.A1Sdv6C4/AD.log
+  "kpi_arrays": "~/exp04-results/bpic2012-server-pilot/analysis_views/4f03a50aebb5f686ad5d4b86e5e5fdd38c41efaf7434b8fcb28e1a8d9dedeb9b/kpi_arrays.npz",
+  "group": "AD",
+  "view_key": "4f03a50aebb5f686ad5d4b86e5e5fdd38c41efaf7434b8fcb28e1a8d9dedeb9b"
+}
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.A1Sdv6C4/AD.time.log
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.A1Sdv6C4/GW.log
+  "kpi_arrays": "~/exp04-results/bpic2012-server-pilot/analysis_views/b8ed5c225ac9a6f454a4445e0b673de37ca2e47948e08a0d7463049f6eda8c04/kpi_arrays.npz",
+  "group": "GW",
+  "view_key": "b8ed5c225ac9a6f454a4445e0b673de37ca2e47948e08a0d7463049f6eda8c04"
+}
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.A1Sdv6C4/GW.time.log
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.A1Sdv6C4/RC.log
+  "kpi_arrays": "~/exp04-results/bpic2012-server-pilot/analysis_views/61a619658fd8edfa48f923c80ba709b59c59332256bc33f3bdea8bc26d9d7f41/kpi_arrays.npz",
+  "group": "RC",
+  "view_key": "61a619658fd8edfa48f923c80ba709b59c59332256bc33f3bdea8bc26d9d7f41"
+}
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.A1Sdv6C4/RC.time.log
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.A1Sdv6C4/RN.log
+  "group": "RN",
+  "morris_indices_applicable": false,
+  "intervention_count": 47
+}
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.A1Sdv6C4/RN.time.log
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.A1Sdv6C4/TRD.log
+  "kpi_arrays": "~/exp04-results/bpic2012-server-pilot/analysis_views/22e5c12d0fbc7ac1728182798cbc2cab5b02471b2d87ad5c9e50736e2bcb41ff/kpi_arrays.npz",
+  "group": "TRD",
+  "view_key": "22e5c12d0fbc7ac1728182798cbc2cab5b02471b2d87ad5c9e50736e2bcb41ff"
+}
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.A1Sdv6C4/TRD.time.log
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.A1Sdv6C4/analysis.log
+  "screening_provenance": [],
+  "simulations_executed": false,
+  "store_dir": "~/exp04-results/bpic2012-server-pilot"
+}
+-- ~/exp04-results/bpic2012-server-pilot/logs/pilot.A1Sdv6C4/analysis.time.log
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

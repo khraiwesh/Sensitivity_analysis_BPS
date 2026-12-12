@@ -1,0 +1,2 @@
+experiments/EXP03_morris_vs_sobol/lrz_job.sh: line 7: $'\r': command not found
+experiments/EXP03_morris_vs_sobol/lrz_job.sh: line 8: set: pipefail: invalid option name
