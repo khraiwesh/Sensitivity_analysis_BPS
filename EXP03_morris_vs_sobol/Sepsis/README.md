@@ -7,5 +7,5 @@ Cause: the Sepsis model contains inclusive (OR) joins inside cycles, and Prosimo
 token remains anywhere structurally upstream of it, so cases deadlock; the activities "ER Triage" and "IV Liquid"
 never occur. The indices in `exports/` therefore describe a simulation artefact and must not be interpreted.
 All Sepsis experiments are suspended while the model is investigated
-(evidence: `../reports/EXP03_batch4_part1_results_2026-12-12.md`; investigation report to be added to `../reports/`). The fixes themselves do not change simulation results
+(evidence: `../reports/EXP03_batch4_part1_results_2026-12-12.md`; investigation and recommendation: `../reports/Sepsis_investigation_2026-12-13.md`). The fixes themselves do not change simulation results
 (`../BPIC_2012/runs/fixes_regression_bpic2012_n16`: identical to stage2).
