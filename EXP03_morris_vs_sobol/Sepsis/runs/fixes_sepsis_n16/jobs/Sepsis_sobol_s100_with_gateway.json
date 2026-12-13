@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "Sepsis_sobol_s100_with_gateway",
+  "dataset": "Sepsis",
+  "method": "sobol",
+  "variant": "with_gateway",
+  "parameter_groups": [
+    "TRD",
+    "AD",
+    "RC",
+    "AC",
+    "RN",
+    "GW"
+  ],
+  "sampling_seed": 100,
+  "calendar_seed": 100,
+  "resource_allocation_seed": 7,
+  "simulation_seed": 100,
+  "cases": 3000,
+  "replications": 1,
+  "max_workers": 2,
+  "completion_diagnostics": true,
+  "kpis": [
+    "cycle_time",
+    "processing_time",
+    "waiting_time"
+  ],
+  "configuration_g": {
+    "trd_f": 0.2,
+    "ad_f": 0.2,
+    "rc_f": 0.2,
+    "ac_f": 0.2,
+    "gateway_aitchison_step": 0.23,
+    "resource_quantity_f": 0.2
+  },
+  "sample_size": 16,
+  "morris_levels": null,
+  "gateway_reference_morris_delta": 0.6,
+  "expected_configurations": 128,
+  "expected_simulations": 128,
+  "model": {
+    "identifier": "Sepsis",
+    "bpmn": "~/exp03-package-fixes/models/Sepsis/Sepsis.bpmn",
+    "bpmn_sha256": "96a30c79d00012fe0af00215838c0dfafd11c2e44b519f7155617692200e52b2",
+    "json": "~/exp03-package-fixes/models/Sepsis/Sepsis.json",
+    "json_sha256": "24b3a29d3b544bf0c93f2d1e9fd6eabefd0e92e8c569b4c41e4848ff60e17529"
+  },
+  "output_dir": "~/exp03-runs/fixes_sepsis_n16/outputs/Sepsis_sobol_s100_with_gateway"
+}

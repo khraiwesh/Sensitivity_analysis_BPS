@@ -9,7 +9,7 @@ This branch holds results only (no code changes). It is updated after every run 
 
 ## Status
 
-Last update 2026-12-12. Completed: BPIC 2012 N4–N128, ACR and BPIC 2017 N16, EXP04 pilot. Running (batch 4): storage check, regression check of the fixes branch, Sepsis N16, BPIC 2012 N256–N1024.
+Last update 2026-12-13. Completed: BPIC 2012 N4–N1024 (seed 100), ACR and BPIC 2017 N16, regression check of the fixes branch (identical), storage test, EXP04 pilot. Sepsis: results invalid, experiments suspended (see EXP03_morris_vs_sobol/Sepsis/README.md).
 
 ## Layout
 

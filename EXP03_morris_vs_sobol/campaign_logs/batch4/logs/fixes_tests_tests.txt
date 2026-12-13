@@ -1,0 +1,885 @@
+.................................[CHUNK 1/1] /tmp/tmpfwno8683/samples.json (1 samples) TOTAL_CASES=1 RUN=1
+[OK] Finished chunk 1/1 [run_1]
+ process_chunk_00001.csv: +1 rows
+ Totals so far -> process:1 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=1 RUN=1 finished in 0.00 min (0.0 s)
+
+All chunks written to: /tmp/tmpfwno8683/results/sim_results_1_cases/run_1
+
+[CHUNK 1/1] /tmp/tmpfwno8683/samples.json (1 samples) TOTAL_CASES=1 RUN=2
+[OK] Finished chunk 1/1 [run_2]
+ process_chunk_00001.csv: +1 rows
+ Totals so far -> process:1 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=1 RUN=2 finished in 0.00 min (0.0 s)
+
+All chunks written to: /tmp/tmpfwno8683/results/sim_results_1_cases/run_2
+
+All runs complete for TOTAL_CASES=1. Root: /tmp/tmpfwno8683/results/sim_results_1_cases
+
+Warning: Could not parse BPMN file at missing.bpmn: [Errno 2] No such file or directory: 'missing.bpmn'
+Will use task IDs instead of task names.
+
+[tasks_resources] Fixed/Unsupported distributions found BEFORE filtering:
+  - fix: 1/1 (100.0%)
+
+Warning: Could not parse BPMN file at missing.bpmn: [Errno 2] No such file or directory: 'missing.bpmn'
+Will use task IDs instead of task names.
+
+[tasks_resources] Fixed/Unsupported distributions found BEFORE filtering:
+[arrival_distribution] Found 'fix' arrival distribution with value=24.0. It will be excluded from sensitivity analysis because fixed values cannot be perturbed.
+Saved all configuration input to /tmp/tmp3qf6iyek/m100_c200/allocation_seed_7\user_config.json
+
+[tasks_resources] Fixed/Unsupported distributions found BEFORE filtering:
+[extract_tasks_resources] Warning written to /tmp/tmp3qf6iyek/m100_c200/allocation_seed_7/extract_tasks_resources_warning.txt
+
+Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
+Chunk 1/7 [0-5]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                      [AChunks:  14%|█▍        | 1/7 [00:00<00:00,  6.31it/s]
+Chunk 2/7 [6-11]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                       [AChunks:  29%|██▊       | 2/7 [00:00<00:00,  6.64it/s]
+Chunk 3/7 [12-17]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [AChunks:  43%|████▎     | 3/7 [00:00<00:00,  7.02it/s]
+Chunk 4/7 [18-23]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [AChunks:  57%|█████▋    | 4/7 [00:00<00:00,  7.33it/s]
+Chunk 5/7 [24-29]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [A
+Chunk 6/7 [30-35]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [AChunks:  86%|████████▌ | 6/7 [00:00<00:00,  8.64it/s]
+Chunk 7/7 [36-41]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [AChunks: 100%|██████████| 7/7 [00:00<00:00,  8.21it/s]
+[OK] Wrote 7 JSON files.
+First/last files: /tmp/tmp3qf6iyek/m100_c200/allocation_seed_7/samples/samples_morris_00000_00005.json ... /tmp/tmp3qf6iyek/m100_c200/allocation_seed_7/samples/samples_morris_00036_00041.json
+Saved all configuration input to /tmp/tmp3qf6iyek/m200_c200/allocation_seed_7\user_config.json
+
+[tasks_resources] Fixed/Unsupported distributions found BEFORE filtering:
+[extract_tasks_resources] Warning written to /tmp/tmp3qf6iyek/m200_c200/allocation_seed_7/extract_tasks_resources_warning.txt
+
+Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
+Chunk 1/7 [0-5]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                      [A
+Chunk 2/7 [6-11]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                       [AChunks:  29%|██▊       | 2/7 [00:00<00:00, 10.22it/s]
+Chunk 3/7 [12-17]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [A
+Chunk 4/7 [18-23]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [AChunks:  57%|█████▋    | 4/7 [00:00<00:00, 10.21it/s]
+Chunk 5/7 [24-29]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [A
+Chunk 6/7 [30-35]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [AChunks:  86%|████████▌ | 6/7 [00:00<00:00, 10.21it/s]
+Chunk 7/7 [36-41]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [AChunks: 100%|██████████| 7/7 [00:00<00:00, 10.20it/s]
+[OK] Wrote 7 JSON files.
+First/last files: /tmp/tmp3qf6iyek/m200_c200/allocation_seed_7/samples/samples_morris_00000_00005.json ... /tmp/tmp3qf6iyek/m200_c200/allocation_seed_7/samples/samples_morris_00036_00041.json
+Saved all configuration input to /tmp/tmp3qf6iyek/m100_c300/allocation_seed_7\user_config.json
+
+[tasks_resources] Fixed/Unsupported distributions found BEFORE filtering:
+[extract_tasks_resources] Warning written to /tmp/tmp3qf6iyek/m100_c300/allocation_seed_7/extract_tasks_resources_warning.txt
+
+Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
+Chunk 1/7 [0-5]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                      [AChunks:  14%|█▍        | 1/7 [00:00<00:00,  9.86it/s]
+Chunk 2/7 [6-11]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                       [A
+Chunk 3/7 [12-17]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [AChunks:  43%|████▎     | 3/7 [00:00<00:00,  9.90it/s]
+Chunk 4/7 [18-23]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [AChunks:  57%|█████▋    | 4/7 [00:00<00:00,  9.91it/s]
+Chunk 5/7 [24-29]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [A
+Chunk 6/7 [30-35]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [AChunks:  86%|████████▌ | 6/7 [00:00<00:00, 10.07it/s]
+Chunk 7/7 [36-41]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [AChunks: 100%|██████████| 7/7 [00:00<00:00, 10.01it/s]
+[OK] Wrote 7 JSON files.
+First/last files: /tmp/tmp3qf6iyek/m100_c300/allocation_seed_7/samples/samples_morris_00000_00005.json ... /tmp/tmp3qf6iyek/m100_c300/allocation_seed_7/samples/samples_morris_00036_00041.json
+Saved all configuration input to /tmp/tmp3qf6iyek/m100_c100/allocation_seed_7\user_config.json
+
+[tasks_resources] Fixed/Unsupported distributions found BEFORE filtering:
+[extract_tasks_resources] Warning written to /tmp/tmp3qf6iyek/m100_c100/allocation_seed_7/extract_tasks_resources_warning.txt
+
+Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
+Chunk 1/7 [0-5]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                      [A
+Chunk 2/7 [6-11]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                       [AChunks:  29%|██▊       | 2/7 [00:00<00:00, 10.01it/s]
+Chunk 3/7 [12-17]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [A
+Chunk 4/7 [18-23]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [AChunks:  57%|█████▋    | 4/7 [00:00<00:00, 10.09it/s]
+Chunk 5/7 [24-29]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [A
+Chunk 6/7 [30-35]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [AChunks:  86%|████████▌ | 6/7 [00:00<00:00, 10.13it/s]
+Chunk 7/7 [36-41]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [AChunks: 100%|██████████| 7/7 [00:00<00:00, 10.05it/s]
+[OK] Wrote 7 JSON files.
+First/last files: /tmp/tmp3qf6iyek/m100_c100/allocation_seed_7/samples/samples_morris_00000_00005.json ... /tmp/tmp3qf6iyek/m100_c100/allocation_seed_7/samples/samples_morris_00036_00041.json
+Saved all configuration input to /tmp/tmp3qf6iyek/legacy/allocation_seed_7\user_config.json
+
+[tasks_resources] Fixed/Unsupported distributions found BEFORE filtering:
+[extract_tasks_resources] Warning written to /tmp/tmp3qf6iyek/legacy/allocation_seed_7/extract_tasks_resources_warning.txt
+
+Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
+Chunk 1/7 [0-5]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                      [AChunks:  14%|█▍        | 1/7 [00:00<00:00,  9.72it/s]
+Chunk 2/7 [6-11]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                       [AChunks:  29%|██▊       | 2/7 [00:00<00:00,  9.86it/s]
+Chunk 3/7 [12-17]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [AChunks:  43%|████▎     | 3/7 [00:00<00:00,  9.92it/s]
+Chunk 4/7 [18-23]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [A
+Chunk 5/7 [24-29]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [AChunks:  71%|███████▏  | 5/7 [00:00<00:00, 10.00it/s]
+Chunk 6/7 [30-35]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [A
+Chunk 7/7 [36-41]:   0%|          | 0/6 [00:00<?, ?it/s][A
+                                                        [AChunks: 100%|██████████| 7/7 [00:00<00:00, 10.07it/s]Chunks: 100%|██████████| 7/7 [00:00<00:00, 10.01it/s]
+...........[OK] Wrote 7 JSON files.
+First/last files: /tmp/tmp3qf6iyek/legacy/allocation_seed_7/samples/samples_morris_00000_00005.json ... /tmp/tmp3qf6iyek/legacy/allocation_seed_7/samples/samples_morris_00036_00041.json
+Sensitivity-analysis config saved to /tmp/tmp_nx7fh7q/morris_results/user_config.json
+
+Morris first order results saved to /tmp/tmp_nx7fh7q/morris_results/morris_first_order.json
+
+Morris first order results saved to /tmp/tmp_nx7fh7q/morris_results/morris_first_order.xlsx
+
+...................~/exp03-package-fixes/backend/run_configuration_g.py:232: RuntimeWarning: Configuration G calendar perturbations have fewer than two distinct reduced integer levels for: ['Arrival Calendar']. See /tmp/tmp4sx2ddqe/preflight/allocation_seed_7/configuration_g_diagnostics.json for details.
+  pipeline_summary = run_simulation_pipeline(
+~/exp03-package-fixes/backend/run_configuration_g.py:232: RuntimeWarning: Configuration G resource-quantity perturbations realize 2 distinct total amount levels; 4 were requested. See /tmp/tmp4sx2ddqe/preflight/allocation_seed_7/configuration_g_diagnostics.json for details.
+  pipeline_summary = run_simulation_pipeline(
+Saved all configuration input to /tmp/tmp4sx2ddqe/preflight/allocation_seed_7\user_config.json
+
+[tasks_resources] Fixed/Unsupported distributions found BEFORE filtering:
+[extract_tasks_resources] Warning written to /tmp/tmp4sx2ddqe/preflight/allocation_seed_7/extract_tasks_resources_warning.txt
+
+Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
+Chunk 1/7 [0-1]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                      [A
+Chunk 2/7 [2-3]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                      [AChunks:  29%|██▊       | 2/7 [00:00<00:00, 12.01it/s]
+Chunk 3/7 [4-5]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                      [A
+Chunk 4/7 [6-7]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                      [AChunks:  57%|█████▋    | 4/7 [00:00<00:00, 12.92it/s]
+Chunk 5/7 [8-9]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                      [A
+Chunk 6/7 [10-11]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                        [AChunks:  86%|████████▌ | 6/7 [00:00<00:00, 13.27it/s]
+Chunk 7/7 [12-13]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                        [AChunks: 100%|██████████| 7/7 [00:00<00:00, 13.15it/s]
+~/exp03-package-fixes/backend/run_configuration_g.py:232: RuntimeWarning: Configuration G calendar perturbations have fewer than two distinct reduced integer levels for: ['Arrival Calendar']. See /tmp/tmp4sx2ddqe/initial/allocation_seed_7/configuration_g_diagnostics.json for details.
+  pipeline_summary = run_simulation_pipeline(
+~/exp03-package-fixes/backend/run_configuration_g.py:232: RuntimeWarning: Configuration G resource-quantity perturbations realize 2 distinct total amount levels; 4 were requested. See /tmp/tmp4sx2ddqe/initial/allocation_seed_7/configuration_g_diagnostics.json for details.
+  pipeline_summary = run_simulation_pipeline(
+[OK] Wrote 7 JSON files.
+First/last files: /tmp/tmp4sx2ddqe/preflight/allocation_seed_7/samples/samples_morris_00000_00001.json ... /tmp/tmp4sx2ddqe/preflight/allocation_seed_7/samples/samples_morris_00012_00013.json
+Saved all configuration input to /tmp/tmp4sx2ddqe/initial/allocation_seed_7\user_config.json
+
+[tasks_resources] Fixed/Unsupported distributions found BEFORE filtering:
+[extract_tasks_resources] Warning written to /tmp/tmp4sx2ddqe/initial/allocation_seed_7/extract_tasks_resources_warning.txt
+
+Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
+Chunk 1/7 [0-1]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                      [A
+Chunk 2/7 [2-3]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                      [AChunks:  29%|██▊       | 2/7 [00:00<00:00, 12.75it/s]
+Chunk 3/7 [4-5]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                      [A
+Chunk 4/7 [6-7]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                      [AChunks:  57%|█████▋    | 4/7 [00:00<00:00, 13.19it/s]
+Chunk 5/7 [8-9]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                      [A
+Chunk 6/7 [10-11]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                        [AChunks:  86%|████████▌ | 6/7 [00:00<00:00, 13.40it/s]
+Chunk 7/7 [12-13]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                        [AChunks: 100%|██████████| 7/7 [00:00<00:00, 13.28it/s]
+[OK] Wrote 7 JSON files.
+First/last files: /tmp/tmp4sx2ddqe/initial/allocation_seed_7/samples/samples_morris_00000_00001.json ... /tmp/tmp4sx2ddqe/initial/allocation_seed_7/samples/samples_morris_00012_00013.json
+Using simulator: mock
+
+Found 7 chunks.
+
+First/last: /tmp/tmp4sx2ddqe/initial/allocation_seed_7/samples/samples_morris_00000_00001.json ... /tmp/tmp4sx2ddqe/initial/allocation_seed_7/samples/samples_morris_00012_00013.json 
+
+Expected total intended samples (from chunk filenames): 14
+
+[CHUNK 1/7] /tmp/tmp4sx2ddqe/initial/allocation_seed_7/samples/samples_morris_00000_00001.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 1/7 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 1/7 [run_1]
+ process_chunk_00001.parquet: +6 rows
+ Totals so far -> process:6 tasks:0 resources:0 cases:0
+
+[CHUNK 2/7] /tmp/tmp4sx2ddqe/initial/allocation_seed_7/samples/samples_morris_00002_00003.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 2/7 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 2/7 [run_1]
+ process_chunk_00002.parquet: +6 rows
+ Totals so far -> process:12 tasks:0 resources:0 cases:0
+
+[CHUNK 3/7] /tmp/tmp4sx2ddqe/initial/allocation_seed_7/samples/samples_morris_00004_00005.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 3/7 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 3/7 [run_1]
+ process_chunk_00003.parquet: +6 rows
+ Totals so far -> process:18 tasks:0 resources:0 cases:0
+
+[CHUNK 4/7] /tmp/tmp4sx2ddqe/initial/allocation_seed_7/samples/samples_morris_00006_00007.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 4/7 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 4/7 [run_1]
+ process_chunk_00004.parquet: +6 rows
+ Totals so far -> process:24 tasks:0 resources:0 cases:0
+
+[CHUNK 5/7] /tmp/tmp4sx2ddqe/initial/allocation_seed_7/samples/samples_morris_00008_00009.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 5/7 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 5/7 [run_1]
+ process_chunk_00005.parquet: +6 rows
+ Totals so far -> process:30 tasks:0 resources:0 cases:0
+
+[CHUNK 6/7] /tmp/tmp4sx2ddqe/initial/allocation_seed_7/samples/samples_morris_00010_00011.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 6/7 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 6/7 [run_1]
+ process_chunk_00006.parquet: +6 rows
+ Totals so far -> process:36 tasks:0 resources:0 cases:0
+
+[CHUNK 7/7] /tmp/tmp4sx2ddqe/initial/allocation_seed_7/samples/samples_morris_00012_00013.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 7/7 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A~/exp03-package-fixes/backend/run_configuration_g.py:232: RuntimeWarning: Configuration G calendar perturbations have fewer than two distinct reduced integer levels for: ['Arrival Calendar']. See /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/configuration_g_diagnostics.json for details.
+  pipeline_summary = run_simulation_pipeline(
+~/exp03-package-fixes/backend/run_configuration_g.py:232: RuntimeWarning: Configuration G resource-quantity perturbations realize 2 distinct total amount levels; 4 were requested. See /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/configuration_g_diagnostics.json for details.
+  pipeline_summary = run_simulation_pipeline(
+[OK] Finished chunk 7/7 [run_1]
+ process_chunk_00007.parquet: +6 rows
+ Totals so far -> process:42 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=1 finished in 0.01 min (0.5 s)
+
+All chunks written to: /tmp/tmp4sx2ddqe/initial/allocation_seed_7/simulation_results/sim_results_2_cases/run_1
+
+All runs complete for TOTAL_CASES=2. Root: /tmp/tmp4sx2ddqe/initial/allocation_seed_7/simulation_results/sim_results_2_cases
+
+[INFO] Merging runs for /tmp/tmp4sx2ddqe/initial/allocation_seed_7/simulation_results/sim_results_2_cases
+
+[OK] Averaged KPIs for 2 cases -> /tmp/tmp4sx2ddqe/initial/allocation_seed_7/sensitivity_analysis_inputs/run_avg_2_cases (cases:0, process:42, resources:0, tasks:0)
+
+SA configuration saved to: /tmp/tmp4sx2ddqe/initial/allocation_seed_7/sensitivity_analysis_inputs/sa_config.json
+
+Sensitivity-analysis config saved to /tmp/tmp4sx2ddqe/initial/allocation_seed_7/sensitivity_analysis_cycle_time_avg/user_config.json
+
+Morris first order results saved to /tmp/tmp4sx2ddqe/initial/allocation_seed_7/sensitivity_analysis_cycle_time_avg/morris_first_order.json
+
+Morris first order results saved to /tmp/tmp4sx2ddqe/initial/allocation_seed_7/sensitivity_analysis_cycle_time_avg/morris_first_order.xlsx
+
+Sensitivity-analysis config saved to /tmp/tmp4sx2ddqe/initial/allocation_seed_7/sensitivity_analysis_processing_time_avg/user_config.json
+
+Morris first order results saved to /tmp/tmp4sx2ddqe/initial/allocation_seed_7/sensitivity_analysis_processing_time_avg/morris_first_order.json
+
+Morris first order results saved to /tmp/tmp4sx2ddqe/initial/allocation_seed_7/sensitivity_analysis_processing_time_avg/morris_first_order.xlsx
+
+Sensitivity-analysis config saved to /tmp/tmp4sx2ddqe/initial/allocation_seed_7/sensitivity_analysis_waiting_time_avg/user_config.json
+
+Morris first order results saved to /tmp/tmp4sx2ddqe/initial/allocation_seed_7/sensitivity_analysis_waiting_time_avg/morris_first_order.json
+
+Morris first order results saved to /tmp/tmp4sx2ddqe/initial/allocation_seed_7/sensitivity_analysis_waiting_time_avg/morris_first_order.xlsx
+
+Saved all configuration input to /tmp/tmp4sx2ddqe/incremental/allocation_seed_7\user_config.json
+
+[tasks_resources] Fixed/Unsupported distributions found BEFORE filtering:
+[extract_tasks_resources] Warning written to /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/extract_tasks_resources_warning.txt
+
+Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
+Chunk 1/7 [0-1]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                      [A
+Chunk 2/7 [2-3]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                      [AChunks:  29%|██▊       | 2/7 [00:00<00:00, 12.62it/s]
+Chunk 3/7 [4-5]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                      [A
+Chunk 4/7 [6-7]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                      [AChunks:  57%|█████▋    | 4/7 [00:00<00:00, 12.89it/s]
+Chunk 5/7 [8-9]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                      [A
+Chunk 6/7 [10-11]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                        [AChunks:  86%|████████▌ | 6/7 [00:00<00:00, 12.73it/s]
+Chunk 7/7 [12-13]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                        [AChunks: 100%|██████████| 7/7 [00:00<00:00, 12.46it/s]
+[OK] Wrote 7 JSON files.
+First/last files: /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00000_00001.json ... /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00012_00013.json
+Using simulator: mock
+
+Found 7 chunks.
+
+First/last: /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00000_00001.json ... /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00012_00013.json 
+
+Expected total intended samples (from chunk filenames): 14
+
+[CHUNK 1/7] /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00000_00001.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 1/7 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 1/7 [run_1]
+ process_chunk_00001.parquet: +6 rows
+ Totals so far -> process:6 tasks:0 resources:0 cases:0
+
+[CHUNK 2/7] /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00002_00003.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 2/7 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 2/7 [run_1]
+ process_chunk_00002.parquet: +6 rows
+ Totals so far -> process:12 tasks:0 resources:0 cases:0
+
+[CHUNK 3/7] /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00004_00005.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 3/7 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 3/7 [run_1]
+ process_chunk_00003.parquet: +6 rows
+ Totals so far -> process:18 tasks:0 resources:0 cases:0
+
+[CHUNK 4/7] /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00006_00007.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 4/7 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 4/7 [run_1]
+ process_chunk_00004.parquet: +6 rows
+ Totals so far -> process:24 tasks:0 resources:0 cases:0
+
+[CHUNK 5/7] /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00008_00009.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 5/7 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 5/7 [run_1]
+ process_chunk_00005.parquet: +6 rows
+ Totals so far -> process:30 tasks:0 resources:0 cases:0
+
+[CHUNK 6/7] /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00010_00011.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 6/7 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 6/7 [run_1]
+ process_chunk_00006.parquet: +6 rows
+ Totals so far -> process:36 tasks:0 resources:0 cases:0
+
+[CHUNK 7/7] /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00012_00013.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 7/7 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 7/7 [run_1]
+ process_chunk_00007.parquet: +6 rows
+ Totals so far -> process:42 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=1 finished in 0.01 min (0.5 s)
+
+All chunks written to: /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/simulation_results/sim_results_2_cases/run_1
+
+[CHUNK 1/7] /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00000_00001.json (2 samples) TOTAL_CASES=2 RUN=2
+
+Simulating chunk 1/7 @ 2 cases (run 2):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 1/7 [run_2]
+ process_chunk_00001.parquet: +6 rows
+ Totals so far -> process:6 tasks:0 resources:0 cases:0
+
+[CHUNK 2/7] /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00002_00003.json (2 samples) TOTAL_CASES=2 RUN=2
+
+Simulating chunk 2/7 @ 2 cases (run 2):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 2/7 [run_2]
+ process_chunk_00002.parquet: +6 rows
+ Totals so far -> process:12 tasks:0 resources:0 cases:0
+
+[CHUNK 3/7] /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00004_00005.json (2 samples) TOTAL_CASES=2 RUN=2
+
+Simulating chunk 3/7 @ 2 cases (run 2):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 3/7 [run_2]
+ process_chunk_00003.parquet: +6 rows
+ Totals so far -> process:18 tasks:0 resources:0 cases:0
+
+[CHUNK 4/7] /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00006_00007.json (2 samples) TOTAL_CASES=2 RUN=2
+
+Simulating chunk 4/7 @ 2 cases (run 2):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 4/7 [run_2]
+ process_chunk_00004.parquet: +6 rows
+ Totals so far -> process:24 tasks:0 resources:0 cases:0
+
+[CHUNK 5/7] /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00008_00009.json (2 samples) TOTAL_CASES=2 RUN=2
+
+Simulating chunk 5/7 @ 2 cases (run 2):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 5/7 [run_2]
+ process_chunk_00005.parquet: +6 rows
+ Totals so far -> process:30 tasks:0 resources:0 cases:0
+
+[CHUNK 6/7] /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00010_00011.json (2 samples) TOTAL_CASES=2 RUN=2
+
+Simulating chunk 6/7 @ 2 cases (run 2):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 6/7 [run_2]
+ process_chunk_00006.parquet: +6 rows
+ Totals so far -> process:36 tasks:0 resources:0 cases:0
+
+[CHUNK 7/7] /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00012_00013.json (2 samples) TOTAL_CASES=2 RUN=2
+
+Simulating chunk 7/7 @ 2 cases (run 2):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 7/7 [run_2]
+ process_chunk_00007.parquet: +6 rows
+ Totals so far -> process:42 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=2 finished in 0.01 min (0.5 s)
+
+All chunks written to: /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/simulation_results/sim_results_2_cases/run_2
+
+[CHUNK 1/7] /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00000_00001.json (2 samples) TOTAL_CASES=2 RUN=3
+
+Simulating chunk 1/7 @ 2 cases (run 3):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 1/7 [run_3]
+ process_chunk_00001.parquet: +6 rows
+ Totals so far -> process:6 tasks:0 resources:0 cases:0
+
+[CHUNK 2/7] /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00002_00003.json (2 samples) TOTAL_CASES=2 RUN=3
+
+Simulating chunk 2/7 @ 2 cases (run 3):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 2/7 [run_3]
+ process_chunk_00002.parquet: +6 rows
+ Totals so far -> process:12 tasks:0 resources:0 cases:0
+
+[CHUNK 3/7] /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00004_00005.json (2 samples) TOTAL_CASES=2 RUN=3
+
+Simulating chunk 3/7 @ 2 cases (run 3):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 3/7 [run_3]
+ process_chunk_00003.parquet: +6 rows
+ Totals so far -> process:18 tasks:0 resources:0 cases:0
+
+[CHUNK 4/7] /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00006_00007.json (2 samples) TOTAL_CASES=2 RUN=3
+
+Simulating chunk 4/7 @ 2 cases (run 3):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 4/7 [run_3]
+ process_chunk_00004.parquet: +6 rows
+ Totals so far -> process:24 tasks:0 resources:0 cases:0
+
+[CHUNK 5/7] /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00008_00009.json (2 samples) TOTAL_CASES=2 RUN=3
+
+Simulating chunk 5/7 @ 2 cases (run 3):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 5/7 [run_3]
+ process_chunk_00005.parquet: +6 rows
+ Totals so far -> process:30 tasks:0 resources:0 cases:0
+
+[CHUNK 6/7] /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00010_00011.json (2 samples) TOTAL_CASES=2 RUN=3
+
+Simulating chunk 6/7 @ 2 cases (run 3):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 6/7 [run_3]
+ process_chunk_00006.parquet: +6 rows
+ Totals so far -> process:36 tasks:0 resources:0 cases:0
+
+[CHUNK 7/7] /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/samples/samples_morris_00012_00013.json (2 samples) TOTAL_CASES=2 RUN=3
+
+Simulating chunk 7/7 @ 2 cases (run 3):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A~/exp03-package-fixes/backend/run_configuration_g.py:232: RuntimeWarning: Configuration G calendar perturbations have fewer than two distinct reduced integer levels for: ['Arrival Calendar']. See /tmp/tmp4sx2ddqe/joint/allocation_seed_7/configuration_g_diagnostics.json for details.
+  pipeline_summary = run_simulation_pipeline(
+~/exp03-package-fixes/backend/run_configuration_g.py:232: RuntimeWarning: Configuration G resource-quantity perturbations realize 2 distinct total amount levels; 4 were requested. See /tmp/tmp4sx2ddqe/joint/allocation_seed_7/configuration_g_diagnostics.json for details.
+  pipeline_summary = run_simulation_pipeline(
+[OK] Finished chunk 7/7 [run_3]
+ process_chunk_00007.parquet: +6 rows
+ Totals so far -> process:42 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=3 finished in 0.01 min (0.5 s)
+
+All chunks written to: /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/simulation_results/sim_results_2_cases/run_3
+
+All runs complete for TOTAL_CASES=2. Root: /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/simulation_results/sim_results_2_cases
+
+[INFO] Merging runs for /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/simulation_results/sim_results_2_cases
+
+[OK] Averaged KPIs for 2 cases -> /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/sensitivity_analysis_inputs/run_avg_2_cases (cases:0, process:42, resources:0, tasks:0)
+
+SA configuration saved to: /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/sensitivity_analysis_inputs/sa_config.json
+
+Sensitivity-analysis config saved to /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/sensitivity_analysis_cycle_time_avg/user_config.json
+
+Morris first order results saved to /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/sensitivity_analysis_cycle_time_avg/morris_first_order.json
+
+Morris first order results saved to /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/sensitivity_analysis_cycle_time_avg/morris_first_order.xlsx
+
+Sensitivity-analysis config saved to /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/sensitivity_analysis_processing_time_avg/user_config.json
+
+Morris first order results saved to /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/sensitivity_analysis_processing_time_avg/morris_first_order.json
+
+Morris first order results saved to /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/sensitivity_analysis_processing_time_avg/morris_first_order.xlsx
+
+Sensitivity-analysis config saved to /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/sensitivity_analysis_waiting_time_avg/user_config.json
+
+Morris first order results saved to /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/sensitivity_analysis_waiting_time_avg/morris_first_order.json
+
+Morris first order results saved to /tmp/tmp4sx2ddqe/incremental/allocation_seed_7/sensitivity_analysis_waiting_time_avg/morris_first_order.xlsx
+
+Saved all configuration input to /tmp/tmp4sx2ddqe/joint/allocation_seed_7\user_config.json
+
+[tasks_resources] Fixed/Unsupported distributions found BEFORE filtering:
+[extract_tasks_resources] Warning written to /tmp/tmp4sx2ddqe/joint/allocation_seed_7/extract_tasks_resources_warning.txt
+
+Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
+Chunk 1/7 [0-1]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                      [A
+Chunk 2/7 [2-3]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                      [AChunks:  29%|██▊       | 2/7 [00:00<00:00, 12.84it/s]
+Chunk 3/7 [4-5]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                      [A
+Chunk 4/7 [6-7]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                      [AChunks:  57%|█████▋    | 4/7 [00:00<00:00, 13.22it/s]
+Chunk 5/7 [8-9]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                      [A
+Chunk 6/7 [10-11]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                        [AChunks:  86%|████████▌ | 6/7 [00:00<00:00, 13.26it/s]
+Chunk 7/7 [12-13]:   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                        [AChunks: 100%|██████████| 7/7 [00:00<00:00, 13.25it/s]
+[OK] Wrote 7 JSON files.
+First/last files: /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00000_00001.json ... /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00012_00013.json
+Using simulator: mock
+
+Found 7 chunks.
+
+First/last: /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00000_00001.json ... /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00012_00013.json 
+
+Expected total intended samples (from chunk filenames): 14
+
+[CHUNK 1/7] /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00000_00001.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 1/7 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 1/7 [run_1]
+ process_chunk_00001.parquet: +6 rows
+ Totals so far -> process:6 tasks:0 resources:0 cases:0
+
+[CHUNK 2/7] /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00002_00003.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 2/7 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 2/7 [run_1]
+ process_chunk_00002.parquet: +6 rows
+ Totals so far -> process:12 tasks:0 resources:0 cases:0
+
+[CHUNK 3/7] /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00004_00005.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 3/7 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 3/7 [run_1]
+ process_chunk_00003.parquet: +6 rows
+ Totals so far -> process:18 tasks:0 resources:0 cases:0
+
+[CHUNK 4/7] /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00006_00007.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 4/7 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 4/7 [run_1]
+ process_chunk_00004.parquet: +6 rows
+ Totals so far -> process:24 tasks:0 resources:0 cases:0
+
+[CHUNK 5/7] /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00008_00009.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 5/7 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 5/7 [run_1]
+ process_chunk_00005.parquet: +6 rows
+ Totals so far -> process:30 tasks:0 resources:0 cases:0
+
+[CHUNK 6/7] /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00010_00011.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 6/7 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 6/7 [run_1]
+ process_chunk_00006.parquet: +6 rows
+ Totals so far -> process:36 tasks:0 resources:0 cases:0
+
+[CHUNK 7/7] /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00012_00013.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 7/7 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 7/7 [run_1]
+ process_chunk_00007.parquet: +6 rows
+ Totals so far -> process:42 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=1 finished in 0.01 min (0.5 s)
+
+All chunks written to: /tmp/tmp4sx2ddqe/joint/allocation_seed_7/simulation_results/sim_results_2_cases/run_1
+
+[CHUNK 1/7] /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00000_00001.json (2 samples) TOTAL_CASES=2 RUN=2
+
+Simulating chunk 1/7 @ 2 cases (run 2):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 1/7 [run_2]
+ process_chunk_00001.parquet: +6 rows
+ Totals so far -> process:6 tasks:0 resources:0 cases:0
+
+[CHUNK 2/7] /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00002_00003.json (2 samples) TOTAL_CASES=2 RUN=2
+
+Simulating chunk 2/7 @ 2 cases (run 2):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 2/7 [run_2]
+ process_chunk_00002.parquet: +6 rows
+ Totals so far -> process:12 tasks:0 resources:0 cases:0
+
+[CHUNK 3/7] /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00004_00005.json (2 samples) TOTAL_CASES=2 RUN=2
+
+Simulating chunk 3/7 @ 2 cases (run 2):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 3/7 [run_2]
+ process_chunk_00003.parquet: +6 rows
+ Totals so far -> process:18 tasks:0 resources:0 cases:0
+
+[CHUNK 4/7] /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00006_00007.json (2 samples) TOTAL_CASES=2 RUN=2
+
+Simulating chunk 4/7 @ 2 cases (run 2):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 4/7 [run_2]
+ process_chunk_00004.parquet: +6 rows
+ Totals so far -> process:24 tasks:0 resources:0 cases:0
+
+[CHUNK 5/7] /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00008_00009.json (2 samples) TOTAL_CASES=2 RUN=2
+
+Simulating chunk 5/7 @ 2 cases (run 2):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 5/7 [run_2]
+ process_chunk_00005.parquet: +6 rows
+ Totals so far -> process:30 tasks:0 resources:0 cases:0
+
+[CHUNK 6/7] /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00010_00011.json (2 samples) TOTAL_CASES=2 RUN=2
+
+Simulating chunk 6/7 @ 2 cases (run 2):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 6/7 [run_2]
+ process_chunk_00006.parquet: +6 rows
+ Totals so far -> process:36 tasks:0 resources:0 cases:0
+
+[CHUNK 7/7] /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00012_00013.json (2 samples) TOTAL_CASES=2 RUN=2
+
+Simulating chunk 7/7 @ 2 cases (run 2):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 7/7 [run_2]
+ process_chunk_00007.parquet: +6 rows
+ Totals so far -> process:42 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=2 finished in 0.01 min (0.6 s)
+
+All chunks written to: /tmp/tmp4sx2ddqe/joint/allocation_seed_7/simulation_results/sim_results_2_cases/run_2
+
+[CHUNK 1/7] /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00000_00001.json (2 samples) TOTAL_CASES=2 RUN=3
+
+Simulating chunk 1/7 @ 2 cases (run 3):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 1/7 [run_3]
+ process_chunk_00001.parquet: +6 rows
+ Totals so far -> process:6 tasks:0 resources:0 cases:0
+
+[CHUNK 2/7] /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00002_00003.json (2 samples) TOTAL_CASES=2 RUN=3
+
+Simulating chunk 2/7 @ 2 cases (run 3):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 2/7 [run_3]
+ process_chunk_00002.parquet: +6 rows
+ Totals so far -> process:12 tasks:0 resources:0 cases:0
+
+[CHUNK 3/7] /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00004_00005.json (2 samples) TOTAL_CASES=2 RUN=3
+
+Simulating chunk 3/7 @ 2 cases (run 3):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 3/7 [run_3]
+ process_chunk_00003.parquet: +6 rows
+ Totals so far -> process:18 tasks:0 resources:0 cases:0
+
+[CHUNK 4/7] /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00006_00007.json (2 samples) TOTAL_CASES=2 RUN=3
+
+Simulating chunk 4/7 @ 2 cases (run 3):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 4/7 [run_3]
+ process_chunk_00004.parquet: +6 rows
+ Totals so far -> process:24 tasks:0 resources:0 cases:0
+
+[CHUNK 5/7] /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00008_00009.json (2 samples) TOTAL_CASES=2 RUN=3
+
+Simulating chunk 5/7 @ 2 cases (run 3):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 5/7 [run_3]
+ process_chunk_00005.parquet: +6 rows
+ Totals so far -> process:30 tasks:0 resources:0 cases:0
+
+[CHUNK 6/7] /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00010_00011.json (2 samples) TOTAL_CASES=2 RUN=3
+
+Simulating chunk 6/7 @ 2 cases (run 3):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 6/7 [run_3]
+ process_chunk_00006.parquet: +6 rows
+ Totals so far -> process:36 tasks:0 resources:0 cases:0
+
+[CHUNK 7/7] /tmp/tmp4sx2ddqe/joint/allocation_seed_7/samples/samples_morris_00012_00013.json (2 samples) TOTAL_CASES=2 RUN=3
+
+Simulating chunk 7/7 @ 2 cases (run 3):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A..........[OK] Finished chunk 7/7 [run_3]
+ process_chunk_00007.parquet: +6 rows
+ Totals so far -> process:42 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=3 finished in 0.01 min (0.6 s)
+
+All chunks written to: /tmp/tmp4sx2ddqe/joint/allocation_seed_7/simulation_results/sim_results_2_cases/run_3
+
+All runs complete for TOTAL_CASES=2. Root: /tmp/tmp4sx2ddqe/joint/allocation_seed_7/simulation_results/sim_results_2_cases
+
+[INFO] Merging runs for /tmp/tmp4sx2ddqe/joint/allocation_seed_7/simulation_results/sim_results_2_cases
+
+[OK] Averaged KPIs for 2 cases -> /tmp/tmp4sx2ddqe/joint/allocation_seed_7/sensitivity_analysis_inputs/run_avg_2_cases (cases:0, process:42, resources:0, tasks:0)
+
+SA configuration saved to: /tmp/tmp4sx2ddqe/joint/allocation_seed_7/sensitivity_analysis_inputs/sa_config.json
+
+Sensitivity-analysis config saved to /tmp/tmp4sx2ddqe/joint/allocation_seed_7/sensitivity_analysis_cycle_time_avg/user_config.json
+
+Morris first order results saved to /tmp/tmp4sx2ddqe/joint/allocation_seed_7/sensitivity_analysis_cycle_time_avg/morris_first_order.json
+
+Morris first order results saved to /tmp/tmp4sx2ddqe/joint/allocation_seed_7/sensitivity_analysis_cycle_time_avg/morris_first_order.xlsx
+
+Sensitivity-analysis config saved to /tmp/tmp4sx2ddqe/joint/allocation_seed_7/sensitivity_analysis_processing_time_avg/user_config.json
+
+Morris first order results saved to /tmp/tmp4sx2ddqe/joint/allocation_seed_7/sensitivity_analysis_processing_time_avg/morris_first_order.json
+
+Morris first order results saved to /tmp/tmp4sx2ddqe/joint/allocation_seed_7/sensitivity_analysis_processing_time_avg/morris_first_order.xlsx
+
+Sensitivity-analysis config saved to /tmp/tmp4sx2ddqe/joint/allocation_seed_7/sensitivity_analysis_waiting_time_avg/user_config.json
+
+Morris first order results saved to /tmp/tmp4sx2ddqe/joint/allocation_seed_7/sensitivity_analysis_waiting_time_avg/morris_first_order.json
+
+Morris first order results saved to /tmp/tmp4sx2ddqe/joint/allocation_seed_7/sensitivity_analysis_waiting_time_avg/morris_first_order.xlsx
+
+[CHUNK 1/1] /tmp/tmp9_ftaxwh/samples.json (14 samples) TOTAL_CASES=2 RUN=1
+[OK] Finished chunk 1/1 [run_1]
+ process_chunk_00001.parquet: +42 rows
+ Totals so far -> process:42 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=1 finished in 0.00 min (0.2 s)
+
+All chunks written to: /tmp/tmp9_ftaxwh/initial/sim_results_2_cases/run_1
+
+All runs complete for TOTAL_CASES=2. Root: /tmp/tmp9_ftaxwh/initial/sim_results_2_cases
+
+[CHUNK 1/1] /tmp/tmp9_ftaxwh/samples.json (14 samples) TOTAL_CASES=2 RUN=1
+[OK] Finished chunk 1/1 [run_1]
+ process_chunk_00001.parquet: +42 rows
+ Totals so far -> process:42 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=1 finished in 0.00 min (0.1 s)
+
+All chunks written to: /tmp/tmp9_ftaxwh/incremental/sim_results_2_cases/run_1
+
+[CHUNK 1/1] /tmp/tmp9_ftaxwh/samples.json (14 samples) TOTAL_CASES=2 RUN=2
+[OK] Finished chunk 1/1 [run_2]
+ process_chunk_00001.parquet: +42 rows
+ Totals so far -> process:42 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=2 finished in 0.00 min (0.2 s)
+
+All chunks written to: /tmp/tmp9_ftaxwh/incremental/sim_results_2_cases/run_2
+
+[CHUNK 1/1] /tmp/tmp9_ftaxwh/samples.json (14 samples) TOTAL_CASES=2 RUN=3
+[OK] Finished chunk 1/1 [run_3]
+ process_chunk_00001.parquet: +42 rows
+ Totals so far -> process:42 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=3 finished in 0.00 min (0.2 s)
+
+All chunks written to: /tmp/tmp9_ftaxwh/incremental/sim_results_2_cases/run_3
+
+All runs complete for TOTAL_CASES=2. Root: /tmp/tmp9_ftaxwh/incremental/sim_results_2_cases
+
+[CHUNK 1/1] /tmp/tmp9_ftaxwh/samples.json (14 samples) TOTAL_CASES=2 RUN=1
+[OK] Finished chunk 1/1 [run_1]
+ process_chunk_00001.parquet: +42 rows
+ Totals so far -> process:42 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=1 finished in 0.00 min (0.2 s)
+
+All chunks written to: /tmp/tmp9_ftaxwh/joint/sim_results_2_cases/run_1
+
+[CHUNK 1/1] /tmp/tmp9_ftaxwh/samples.json (14 samples) TOTAL_CASES=2 RUN=2
+[OK] Finished chunk 1/1 [run_2]
+ process_chunk_00001.parquet: +42 rows
+ Totals so far -> process:42 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=2 finished in 0.00 min (0.3 s)
+
+All chunks written to: /tmp/tmp9_ftaxwh/joint/sim_results_2_cases/run_2
+
+[CHUNK 1/1] /tmp/tmp9_ftaxwh/samples.json (14 samples) TOTAL_CASES=2 RUN=3
+[OK] Finished chunk 1/1 [run_3]
+ process_chunk_00001.parquet: +42 rows
+ Totals so far -> process:42 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=3 finished in 0.00 min (0.2 s)
+
+All chunks written to: /tmp/tmp9_ftaxwh/joint/sim_results_2_cases/run_3
+
+All runs complete for TOTAL_CASES=2. Root: /tmp/tmp9_ftaxwh/joint/sim_results_2_cases
+
+[INFO] Merging runs for /tmp/tmp9_ftaxwh/incremental/sim_results_2_cases
+
+[OK] Averaged KPIs for 2 cases -> /tmp/tmp9_ftaxwh/incremental-analysis/run_avg_2_cases (cases:0, process:42, resources:0, tasks:0)
+
+[INFO] Merging runs for /tmp/tmp9_ftaxwh/joint/sim_results_2_cases
+
+[OK] Averaged KPIs for 2 cases -> /tmp/tmp9_ftaxwh/joint-analysis/run_avg_2_cases (cases:0, process:42, resources:0, tasks:0)
+
+[CHUNK 1/1] /tmp/tmp_8sz9kmf/samples.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 1/1 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A[OK] Finished chunk 1/1 [run_1]
+ process_chunk_00001.parquet: +6 rows
+ Totals so far -> process:6 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=1 finished in 0.00 min (0.1 s)
+
+All chunks written to: /tmp/tmp_8sz9kmf/initial/sim_results_2_cases/run_1
+
+All runs complete for TOTAL_CASES=2. Root: /tmp/tmp_8sz9kmf/initial/sim_results_2_cases
+
+[CHUNK 1/1] /tmp/tmp_8sz9kmf/samples.json (2 samples) TOTAL_CASES=2 RUN=1
+
+Simulating chunk 1/1 @ 2 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                             [A..............[OK] Finished chunk 1/1 [run_1]
+ process_chunk_00001.parquet: +6 rows
+ Totals so far -> process:6 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=1 finished in 0.00 min (0.1 s)
+
+All chunks written to: /tmp/tmp_8sz9kmf/recovered/sim_results_2_cases/run_1
+
+All runs complete for TOTAL_CASES=2. Root: /tmp/tmp_8sz9kmf/recovered/sim_results_2_cases
+
+[CHUNK 1/1] /tmp/tmpb9me2itm/samples_morris_00000_00000.json (1 samples) TOTAL_CASES=3 RUN=1
+[OK] Finished chunk 1/1 [run_1]
+ process_chunk_00001.csv: +6 rows
+ Totals so far -> process:6 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=3 RUN=1 finished in 0.00 min (0.1 s)
+
+All chunks written to: /tmp/tmpb9me2itm/results/sim_results_3_cases/run_1
+
+All runs complete for TOTAL_CASES=3. Root: /tmp/tmpb9me2itm/results/sim_results_3_cases
+
+[RESUME] Skipping completed chunk 1/1 for run 1.
+[TIME] TOTAL_CASES=3 RUN=1 finished in 0.00 min (0.0 s)
+
+All chunks written to: /tmp/tmpb9me2itm/results/sim_results_3_cases/run_1
+
+All runs complete for TOTAL_CASES=3. Root: /tmp/tmpb9me2itm/results/sim_results_3_cases
+
+[CHUNK 1/1] /tmp/tmpi31m7340/samples.json (2 samples) TOTAL_CASES=10 RUN=1
+
+Simulating chunk 1/1 @ 10 cases (run 1):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                              [A[OK] Finished chunk 1/1 [run_1]
+ process_chunk_00001.parquet: +2 rows
+ Totals so far -> process:2 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=10 RUN=1 finished in 0.00 min (0.1 s)
+
+All chunks written to: /tmp/tmpi31m7340/results/sim_results_10_cases/run_1
+
+[CHUNK 1/1] /tmp/tmpi31m7340/samples.json (2 samples) TOTAL_CASES=10 RUN=2
+
+Simulating chunk 1/1 @ 10 cases (run 2):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                              [A[OK] Finished chunk 1/1 [run_2]
+ process_chunk_00001.parquet: +2 rows
+ Totals so far -> process:2 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=10 RUN=2 finished in 0.00 min (0.0 s)
+
+All chunks written to: /tmp/tmpi31m7340/results/sim_results_10_cases/run_2
+
+[CHUNK 1/1] /tmp/tmpi31m7340/samples.json (2 samples) TOTAL_CASES=10 RUN=3
+
+Simulating chunk 1/1 @ 10 cases (run 3):   0%|          | 0/2 [00:00<?, ?it/s][A
+                                                                              [A...............
+----------------------------------------------------------------------
+Ran 102 tests in 17.214s
+
+OK
+[OK] Finished chunk 1/1 [run_3]
+ process_chunk_00001.parquet: +2 rows
+ Totals so far -> process:2 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=10 RUN=3 finished in 0.00 min (0.0 s)
+
+All chunks written to: /tmp/tmpi31m7340/results/sim_results_10_cases/run_3
+
+All runs complete for TOTAL_CASES=10. Root: /tmp/tmpi31m7340/results/sim_results_10_cases
+

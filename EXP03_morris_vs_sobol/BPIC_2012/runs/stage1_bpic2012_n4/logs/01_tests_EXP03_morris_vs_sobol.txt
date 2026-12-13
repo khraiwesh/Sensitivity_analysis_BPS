@@ -1,457 +1,198 @@
 .......................sssss.........~/exp03-package/backend/run_configuration_g.py:232: RuntimeWarning: Configuration G resource-quantity perturbations realize 3 distinct total amount levels; 4 were requested. See /tmp/exp03_recovery_test_wuz0iu4e/real-job-4/recovery_attempts/c25a1bd43170409ba842bec1fa624679/output/allocation_seed_7/configuration_g_diagnostics.json for details.
   pipeline_summary = run_simulation_pipeline(
-
-Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
-
-Chunk 1/7 [0-3]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                      [A
-Chunks:  14%|█▍        | 1/7 [00:00<00:00,  8.63it/s]
-
-Chunk 2/7 [4-7]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                      [A
-Chunks:  29%|██▊       | 2/7 [00:00<00:00,  8.33it/s]
-
-Chunk 3/7 [8-11]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                       [A
-Chunks:  43%|████▎     | 3/7 [00:00<00:00,  8.52it/s]
-
-Chunk 4/7 [12-15]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  57%|█████▋    | 4/7 [00:00<00:00,  9.02it/s]
-
-Chunk 5/7 [16-19]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-
-Chunk 6/7 [20-23]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  86%|████████▌ | 6/7 [00:00<00:00,  9.85it/s]
-
-Chunk 7/7 [24-27]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks: 100%|██████████| 7/7 [00:00<00:00,  9.54it/s]
+Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
+Chunk 1/7 [0-3]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                      [AChunks:  14%|█▍        | 1/7 [00:00<00:00,  8.63it/s]
+Chunk 2/7 [4-7]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                      [AChunks:  29%|██▊       | 2/7 [00:00<00:00,  8.33it/s]
+Chunk 3/7 [8-11]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                       [AChunks:  43%|████▎     | 3/7 [00:00<00:00,  8.52it/s]
+Chunk 4/7 [12-15]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  57%|█████▋    | 4/7 [00:00<00:00,  9.02it/s]
+Chunk 5/7 [16-19]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [A
+Chunk 6/7 [20-23]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  86%|████████▌ | 6/7 [00:00<00:00,  9.85it/s]
+Chunk 7/7 [24-27]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks: 100%|██████████| 7/7 [00:00<00:00,  9.54it/s]
 ~/exp03-package/backend/run_configuration_g.py:232: RuntimeWarning: Configuration G resource-quantity perturbations realize 3 distinct total amount levels; 4 were requested. See /tmp/exp03_recovery_test_wuz0iu4e/real-job-8/recovery_attempts/b411d4292e3f4326a287071adde8865d/output/allocation_seed_7/configuration_g_diagnostics.json for details.
   pipeline_summary = run_simulation_pipeline(
-
-Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
-
-Chunk 1/7 [0-7]:   0%|          | 0/8 [00:00<?, ?it/s][A
-
-                                                      [A
-Chunks:  14%|█▍        | 1/7 [00:00<00:00,  6.75it/s]
-
-Chunk 2/7 [8-15]:   0%|          | 0/8 [00:00<?, ?it/s][A
-
-                                                       [A
-Chunks:  29%|██▊       | 2/7 [00:00<00:00,  6.82it/s]
-
-Chunk 3/7 [16-23]:   0%|          | 0/8 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  43%|████▎     | 3/7 [00:00<00:00,  6.81it/s]
-
-Chunk 4/7 [24-31]:   0%|          | 0/8 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  57%|█████▋    | 4/7 [00:00<00:00,  6.30it/s]
-
-Chunk 5/7 [32-39]:   0%|          | 0/8 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  71%|███████▏  | 5/7 [00:00<00:00,  6.10it/s]
-
-Chunk 6/7 [40-47]:   0%|          | 0/8 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  86%|████████▌ | 6/7 [00:00<00:00,  5.91it/s]
-
-Chunk 7/7 [48-55]:   0%|          | 0/8 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks: 100%|██████████| 7/7 [00:01<00:00,  5.81it/s]
-Chunks: 100%|██████████| 7/7 [00:01<00:00,  6.09it/s]
+Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
+Chunk 1/7 [0-7]:   0%|          | 0/8 [00:00<?, ?it/s][A
+                                                      [AChunks:  14%|█▍        | 1/7 [00:00<00:00,  6.75it/s]
+Chunk 2/7 [8-15]:   0%|          | 0/8 [00:00<?, ?it/s][A
+                                                       [AChunks:  29%|██▊       | 2/7 [00:00<00:00,  6.82it/s]
+Chunk 3/7 [16-23]:   0%|          | 0/8 [00:00<?, ?it/s][A
+                                                        [AChunks:  43%|████▎     | 3/7 [00:00<00:00,  6.81it/s]
+Chunk 4/7 [24-31]:   0%|          | 0/8 [00:00<?, ?it/s][A
+                                                        [AChunks:  57%|█████▋    | 4/7 [00:00<00:00,  6.30it/s]
+Chunk 5/7 [32-39]:   0%|          | 0/8 [00:00<?, ?it/s][A
+                                                        [AChunks:  71%|███████▏  | 5/7 [00:00<00:00,  6.10it/s]
+Chunk 6/7 [40-47]:   0%|          | 0/8 [00:00<?, ?it/s][A
+                                                        [AChunks:  86%|████████▌ | 6/7 [00:00<00:00,  5.91it/s]
+Chunk 7/7 [48-55]:   0%|          | 0/8 [00:00<?, ?it/s][A
+                                                        [AChunks: 100%|██████████| 7/7 [00:01<00:00,  5.81it/s]Chunks: 100%|██████████| 7/7 [00:01<00:00,  6.09it/s]
 ~/exp03-package/backend/run_configuration_g.py:232: RuntimeWarning: Configuration G resource-quantity perturbations realize 3 distinct total amount levels; 4 were requested. See /tmp/exp03_recovery_test_wuz0iu4e/real-joint-output/allocation_seed_7/configuration_g_diagnostics.json for details.
   pipeline_summary = run_simulation_pipeline(
-
-Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
-
-Chunk 1/7 [0-7]:   0%|          | 0/8 [00:00<?, ?it/s][A
-
-                                                      [A
-Chunks:  14%|█▍        | 1/7 [00:00<00:00,  6.62it/s]
-
-Chunk 2/7 [8-15]:   0%|          | 0/8 [00:00<?, ?it/s][A
-
-                                                       [A
-Chunks:  29%|██▊       | 2/7 [00:00<00:00,  6.66it/s]
-
-Chunk 3/7 [16-23]:   0%|          | 0/8 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  43%|████▎     | 3/7 [00:00<00:00,  6.68it/s]
-
-Chunk 4/7 [24-31]:   0%|          | 0/8 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  57%|█████▋    | 4/7 [00:00<00:00,  6.70it/s]
-
-Chunk 5/7 [32-39]:   0%|          | 0/8 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  71%|███████▏  | 5/7 [00:00<00:00,  6.49it/s]
-
-Chunk 6/7 [40-47]:   0%|          | 0/8 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  86%|████████▌ | 6/7 [00:00<00:00,  6.20it/s]
-
-Chunk 7/7 [48-55]:   0%|          | 0/8 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks: 100%|██████████| 7/7 [00:01<00:00,  6.03it/s]
-Chunks: 100%|██████████| 7/7 [00:01<00:00,  6.30it/s]
+Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
+Chunk 1/7 [0-7]:   0%|          | 0/8 [00:00<?, ?it/s][A
+                                                      [AChunks:  14%|█▍        | 1/7 [00:00<00:00,  6.62it/s]
+Chunk 2/7 [8-15]:   0%|          | 0/8 [00:00<?, ?it/s][A
+                                                       [AChunks:  29%|██▊       | 2/7 [00:00<00:00,  6.66it/s]
+Chunk 3/7 [16-23]:   0%|          | 0/8 [00:00<?, ?it/s][A
+                                                        [AChunks:  43%|████▎     | 3/7 [00:00<00:00,  6.68it/s]
+Chunk 4/7 [24-31]:   0%|          | 0/8 [00:00<?, ?it/s][A
+                                                        [AChunks:  57%|█████▋    | 4/7 [00:00<00:00,  6.70it/s]
+Chunk 5/7 [32-39]:   0%|          | 0/8 [00:00<?, ?it/s][A
+                                                        [AChunks:  71%|███████▏  | 5/7 [00:00<00:00,  6.49it/s]
+Chunk 6/7 [40-47]:   0%|          | 0/8 [00:00<?, ?it/s][A
+                                                        [AChunks:  86%|████████▌ | 6/7 [00:00<00:00,  6.20it/s]
+Chunk 7/7 [48-55]:   0%|          | 0/8 [00:00<?, ?it/s][A
+                                                        [AChunks: 100%|██████████| 7/7 [00:01<00:00,  6.03it/s]Chunks: 100%|██████████| 7/7 [00:01<00:00,  6.30it/s]
 ................~/exp03-package/backend/run_configuration_g.py:232: RuntimeWarning: Configuration G resource-quantity perturbations realize 3 distinct total amount levels; 4 were requested. See /tmp/exp03_recovery_test_sh4m8c7c/pipeline-6/pre/allocation_seed_7/configuration_g_diagnostics.json for details.
   pipeline_summary = run_simulation_pipeline(
-
-Chunks:   0%|          | 0/8 [00:00<?, ?it/s]
-
-Chunk 1/8 [0-3]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                      [A
-Chunks:  12%|█▎        | 1/8 [00:00<00:00,  8.81it/s]
-
-Chunk 2/8 [4-7]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                      [A
-Chunks:  25%|██▌       | 2/8 [00:00<00:00,  9.16it/s]
-
-Chunk 3/8 [8-11]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                       [A
-Chunks:  38%|███▊      | 3/8 [00:00<00:00,  9.47it/s]
-
-Chunk 4/8 [12-15]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  50%|█████     | 4/8 [00:00<00:00,  9.57it/s]
-
-Chunk 5/8 [16-19]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  62%|██████▎   | 5/8 [00:00<00:00,  9.60it/s]
-
-Chunk 6/8 [20-23]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  75%|███████▌  | 6/8 [00:00<00:00,  9.62it/s]
-
-Chunk 7/8 [24-27]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  88%|████████▊ | 7/8 [00:00<00:00,  9.70it/s]
-
-Chunk 8/8 [28-31]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks: 100%|██████████| 8/8 [00:00<00:00,  9.68it/s]
-Chunks: 100%|██████████| 8/8 [00:00<00:00,  9.56it/s]
+Chunks:   0%|          | 0/8 [00:00<?, ?it/s]
+Chunk 1/8 [0-3]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                      [AChunks:  12%|█▎        | 1/8 [00:00<00:00,  8.81it/s]
+Chunk 2/8 [4-7]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                      [AChunks:  25%|██▌       | 2/8 [00:00<00:00,  9.16it/s]
+Chunk 3/8 [8-11]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                       [AChunks:  38%|███▊      | 3/8 [00:00<00:00,  9.47it/s]
+Chunk 4/8 [12-15]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  50%|█████     | 4/8 [00:00<00:00,  9.57it/s]
+Chunk 5/8 [16-19]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  62%|██████▎   | 5/8 [00:00<00:00,  9.60it/s]
+Chunk 6/8 [20-23]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  75%|███████▌  | 6/8 [00:00<00:00,  9.62it/s]
+Chunk 7/8 [24-27]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  88%|████████▊ | 7/8 [00:00<00:00,  9.70it/s]
+Chunk 8/8 [28-31]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks: 100%|██████████| 8/8 [00:00<00:00,  9.68it/s]Chunks: 100%|██████████| 8/8 [00:00<00:00,  9.56it/s]
 ~/exp03-package/backend/run_configuration_g.py:232: RuntimeWarning: Configuration G resource-quantity perturbations realize 3 distinct total amount levels; 4 were requested. See /tmp/exp03_recovery_test_sh4m8c7c/pipeline-6/recovery_attempts/56a20031e576425d91466d305f8b356f/output/allocation_seed_7/configuration_g_diagnostics.json for details.
   pipeline_summary = run_simulation_pipeline(
-
-Chunks:   0%|          | 0/8 [00:00<?, ?it/s]
-
-Chunk 1/8 [0-3]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                      [A
-Chunks:  12%|█▎        | 1/8 [00:00<00:00,  9.29it/s]
-
-Chunk 2/8 [4-7]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                      [A
-Chunks:  25%|██▌       | 2/8 [00:00<00:00,  9.39it/s]
-
-Chunk 3/8 [8-11]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                       [A
-Chunks:  38%|███▊      | 3/8 [00:00<00:00,  9.34it/s]
-
-Chunk 4/8 [12-15]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  50%|█████     | 4/8 [00:00<00:00,  9.37it/s]
-
-Chunk 5/8 [16-19]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  62%|██████▎   | 5/8 [00:00<00:00,  9.35it/s]
-
-Chunk 6/8 [20-23]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  75%|███████▌  | 6/8 [00:00<00:00,  9.35it/s]
-
-Chunk 7/8 [24-27]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  88%|████████▊ | 7/8 [00:00<00:00,  9.38it/s]
-
-Chunk 8/8 [28-31]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks: 100%|██████████| 8/8 [00:00<00:00,  9.38it/s]
-Chunks: 100%|██████████| 8/8 [00:00<00:00,  9.36it/s]
+Chunks:   0%|          | 0/8 [00:00<?, ?it/s]
+Chunk 1/8 [0-3]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                      [AChunks:  12%|█▎        | 1/8 [00:00<00:00,  9.29it/s]
+Chunk 2/8 [4-7]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                      [AChunks:  25%|██▌       | 2/8 [00:00<00:00,  9.39it/s]
+Chunk 3/8 [8-11]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                       [AChunks:  38%|███▊      | 3/8 [00:00<00:00,  9.34it/s]
+Chunk 4/8 [12-15]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  50%|█████     | 4/8 [00:00<00:00,  9.37it/s]
+Chunk 5/8 [16-19]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  62%|██████▎   | 5/8 [00:00<00:00,  9.35it/s]
+Chunk 6/8 [20-23]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  75%|███████▌  | 6/8 [00:00<00:00,  9.35it/s]
+Chunk 7/8 [24-27]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  88%|████████▊ | 7/8 [00:00<00:00,  9.38it/s]
+Chunk 8/8 [28-31]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks: 100%|██████████| 8/8 [00:00<00:00,  9.38it/s]Chunks: 100%|██████████| 8/8 [00:00<00:00,  9.36it/s]
 ~/exp03-package/backend/run_configuration_g.py:232: RuntimeWarning: Configuration G resource-quantity perturbations realize 3 distinct total amount levels; 4 were requested. See /tmp/exp03_recovery_test_sh4m8c7c/pipeline-6/recovery_attempts/8463e44186cb40baad6d66f5f37d99dd/output/allocation_seed_7/configuration_g_diagnostics.json for details.
   pipeline_summary = run_simulation_pipeline(
-
-Chunks:   0%|          | 0/8 [00:00<?, ?it/s]
-
-Chunk 1/8 [0-3]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                      [A
-Chunks:  12%|█▎        | 1/8 [00:00<00:00,  9.39it/s]
-
-Chunk 2/8 [4-7]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                      [A
-Chunks:  25%|██▌       | 2/8 [00:00<00:00,  9.44it/s]
-
-Chunk 3/8 [8-11]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                       [A
-Chunks:  38%|███▊      | 3/8 [00:00<00:00,  9.46it/s]
-
-Chunk 4/8 [12-15]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  50%|█████     | 4/8 [00:00<00:00,  9.55it/s]
-
-Chunk 5/8 [16-19]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  62%|██████▎   | 5/8 [00:00<00:00,  9.44it/s]
-
-Chunk 6/8 [20-23]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  75%|███████▌  | 6/8 [00:00<00:00,  9.52it/s]
-
-Chunk 7/8 [24-27]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  88%|████████▊ | 7/8 [00:00<00:00,  9.57it/s]
-
-Chunk 8/8 [28-31]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks: 100%|██████████| 8/8 [00:00<00:00,  9.62it/s]
-Chunks: 100%|██████████| 8/8 [00:00<00:00,  9.54it/s]
+Chunks:   0%|          | 0/8 [00:00<?, ?it/s]
+Chunk 1/8 [0-3]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                      [AChunks:  12%|█▎        | 1/8 [00:00<00:00,  9.39it/s]
+Chunk 2/8 [4-7]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                      [AChunks:  25%|██▌       | 2/8 [00:00<00:00,  9.44it/s]
+Chunk 3/8 [8-11]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                       [AChunks:  38%|███▊      | 3/8 [00:00<00:00,  9.46it/s]
+Chunk 4/8 [12-15]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  50%|█████     | 4/8 [00:00<00:00,  9.55it/s]
+Chunk 5/8 [16-19]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  62%|██████▎   | 5/8 [00:00<00:00,  9.44it/s]
+Chunk 6/8 [20-23]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  75%|███████▌  | 6/8 [00:00<00:00,  9.52it/s]
+Chunk 7/8 [24-27]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  88%|████████▊ | 7/8 [00:00<00:00,  9.57it/s]
+Chunk 8/8 [28-31]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks: 100%|██████████| 8/8 [00:00<00:00,  9.62it/s]Chunks: 100%|██████████| 8/8 [00:00<00:00,  9.54it/s]
 ~/exp03-package/backend/run_configuration_g.py:232: RuntimeWarning: Configuration G resource-quantity perturbations realize 3 distinct total amount levels; 4 were requested. See /tmp/exp03_recovery_test_sh4m8c7c/pipeline-joint-6/recovery_attempts/00d3a2ed440146858841a929cefb745c/output/allocation_seed_7/configuration_g_diagnostics.json for details.
   pipeline_summary = run_simulation_pipeline(
-
-Chunks:   0%|          | 0/8 [00:00<?, ?it/s]
-
-Chunk 1/8 [0-3]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                      [A
-Chunks:  12%|█▎        | 1/8 [00:00<00:00,  9.29it/s]
-
-Chunk 2/8 [4-7]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                      [A
-Chunks:  25%|██▌       | 2/8 [00:00<00:00,  9.37it/s]
-
-Chunk 3/8 [8-11]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                       [A
-Chunks:  38%|███▊      | 3/8 [00:00<00:00,  9.37it/s]
-
-Chunk 4/8 [12-15]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  50%|█████     | 4/8 [00:00<00:00,  9.30it/s]
-
-Chunk 5/8 [16-19]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  62%|██████▎   | 5/8 [00:00<00:00,  9.37it/s]
-
-Chunk 6/8 [20-23]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  75%|███████▌  | 6/8 [00:00<00:00,  9.40it/s]
-
-Chunk 7/8 [24-27]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  88%|████████▊ | 7/8 [00:00<00:00,  9.42it/s]
-
-Chunk 8/8 [28-31]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks: 100%|██████████| 8/8 [00:00<00:00,  9.53it/s]
-Chunks: 100%|██████████| 8/8 [00:00<00:00,  9.43it/s]
+Chunks:   0%|          | 0/8 [00:00<?, ?it/s]
+Chunk 1/8 [0-3]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                      [AChunks:  12%|█▎        | 1/8 [00:00<00:00,  9.29it/s]
+Chunk 2/8 [4-7]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                      [AChunks:  25%|██▌       | 2/8 [00:00<00:00,  9.37it/s]
+Chunk 3/8 [8-11]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                       [AChunks:  38%|███▊      | 3/8 [00:00<00:00,  9.37it/s]
+Chunk 4/8 [12-15]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  50%|█████     | 4/8 [00:00<00:00,  9.30it/s]
+Chunk 5/8 [16-19]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  62%|██████▎   | 5/8 [00:00<00:00,  9.37it/s]
+Chunk 6/8 [20-23]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  75%|███████▌  | 6/8 [00:00<00:00,  9.40it/s]
+Chunk 7/8 [24-27]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  88%|████████▊ | 7/8 [00:00<00:00,  9.42it/s]
+Chunk 8/8 [28-31]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks: 100%|██████████| 8/8 [00:00<00:00,  9.53it/s]Chunks: 100%|██████████| 8/8 [00:00<00:00,  9.43it/s]
 ~/exp03-package/backend/run_configuration_g.py:232: RuntimeWarning: Configuration G resource-quantity perturbations realize 3 distinct total amount levels; 4 were requested. See /tmp/exp03_recovery_test_sh4m8c7c/pipeline-5/pre/allocation_seed_7/configuration_g_diagnostics.json for details.
   pipeline_summary = run_simulation_pipeline(
-
-Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
-
-Chunk 1/7 [0-3]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                      [A
-
-Chunk 2/7 [4-7]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                      [A
-Chunks:  29%|██▊       | 2/7 [00:00<00:00, 10.57it/s]
-
-Chunk 3/7 [8-11]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                       [A
-
-Chunk 4/7 [12-15]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  57%|█████▋    | 4/7 [00:00<00:00,  9.57it/s]
-
-Chunk 5/7 [16-19]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  71%|███████▏  | 5/7 [00:00<00:00,  9.09it/s]
-
-Chunk 6/7 [20-23]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  86%|████████▌ | 6/7 [00:00<00:00,  8.92it/s]
-
-Chunk 7/7 [24-27]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks: 100%|██████████| 7/7 [00:00<00:00,  8.71it/s]
-Chunks: 100%|██████████| 7/7 [00:00<00:00,  9.04it/s]
+Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
+Chunk 1/7 [0-3]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                      [A
+Chunk 2/7 [4-7]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                      [AChunks:  29%|██▊       | 2/7 [00:00<00:00, 10.57it/s]
+Chunk 3/7 [8-11]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                       [A
+Chunk 4/7 [12-15]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  57%|█████▋    | 4/7 [00:00<00:00,  9.57it/s]
+Chunk 5/7 [16-19]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  71%|███████▏  | 5/7 [00:00<00:00,  9.09it/s]
+Chunk 6/7 [20-23]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  86%|████████▌ | 6/7 [00:00<00:00,  8.92it/s]
+Chunk 7/7 [24-27]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks: 100%|██████████| 7/7 [00:00<00:00,  8.71it/s]Chunks: 100%|██████████| 7/7 [00:00<00:00,  9.04it/s]
 ~/exp03-package/backend/run_configuration_g.py:232: RuntimeWarning: Configuration G resource-quantity perturbations realize 3 distinct total amount levels; 4 were requested. See /tmp/exp03_recovery_test_sh4m8c7c/pipeline-5/recovery_attempts/3e29165fd6ff4c049884f981dc32d3bf/output/allocation_seed_7/configuration_g_diagnostics.json for details.
   pipeline_summary = run_simulation_pipeline(
-
-Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
-
-Chunk 1/7 [0-3]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                      [A
-Chunks:  14%|█▍        | 1/7 [00:00<00:00,  8.41it/s]
-
-Chunk 2/7 [4-7]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                      [A
-Chunks:  29%|██▊       | 2/7 [00:00<00:00,  8.55it/s]
-
-Chunk 3/7 [8-11]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                       [A
-Chunks:  43%|████▎     | 3/7 [00:00<00:00,  8.64it/s]
-
-Chunk 4/7 [12-15]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-
-Chunk 5/7 [16-19]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  71%|███████▏  | 5/7 [00:00<00:00,  9.70it/s]
-
-Chunk 6/7 [20-23]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-
-Chunk 7/7 [24-27]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks: 100%|██████████| 7/7 [00:00<00:00, 10.08it/s]
-Chunks: 100%|██████████| 7/7 [00:00<00:00,  9.66it/s]
+Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
+Chunk 1/7 [0-3]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                      [AChunks:  14%|█▍        | 1/7 [00:00<00:00,  8.41it/s]
+Chunk 2/7 [4-7]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                      [AChunks:  29%|██▊       | 2/7 [00:00<00:00,  8.55it/s]
+Chunk 3/7 [8-11]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                       [AChunks:  43%|████▎     | 3/7 [00:00<00:00,  8.64it/s]
+Chunk 4/7 [12-15]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [A
+Chunk 5/7 [16-19]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  71%|███████▏  | 5/7 [00:00<00:00,  9.70it/s]
+Chunk 6/7 [20-23]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [A
+Chunk 7/7 [24-27]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks: 100%|██████████| 7/7 [00:00<00:00, 10.08it/s]Chunks: 100%|██████████| 7/7 [00:00<00:00,  9.66it/s]
 ~/exp03-package/backend/run_configuration_g.py:232: RuntimeWarning: Configuration G resource-quantity perturbations realize 3 distinct total amount levels; 4 were requested. See /tmp/exp03_recovery_test_sh4m8c7c/pipeline-5/recovery_attempts/c2c2bb119ac0449ba007bcd7a10d8fb8/output/allocation_seed_7/configuration_g_diagnostics.json for details.
   pipeline_summary = run_simulation_pipeline(
-
-Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
-
-Chunk 1/7 [0-3]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                      [A
-Chunks:  14%|█▍        | 1/7 [00:00<00:00,  7.50it/s]
-
-Chunk 2/7 [4-7]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                      [A
-Chunks:  29%|██▊       | 2/7 [00:00<00:00,  7.53it/s]
-
-Chunk 3/7 [8-11]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                       [A
-Chunks:  43%|████▎     | 3/7 [00:00<00:00,  7.38it/s]
-
-Chunk 4/7 [12-15]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  57%|█████▋    | 4/7 [00:00<00:00,  7.73it/s]
-
-Chunk 5/7 [16-19]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  71%|███████▏  | 5/7 [00:00<00:00,  8.21it/s]
-
-Chunk 6/7 [20-23]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  86%|████████▌ | 6/7 [00:00<00:00,  8.01it/s]
-
-Chunk 7/7 [24-27]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks: 100%|██████████| 7/7 [00:00<00:00,  7.86it/s]
-Chunks: 100%|██████████| 7/7 [00:00<00:00,  7.81it/s]
+Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
+Chunk 1/7 [0-3]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                      [AChunks:  14%|█▍        | 1/7 [00:00<00:00,  7.50it/s]
+Chunk 2/7 [4-7]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                      [AChunks:  29%|██▊       | 2/7 [00:00<00:00,  7.53it/s]
+Chunk 3/7 [8-11]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                       [AChunks:  43%|████▎     | 3/7 [00:00<00:00,  7.38it/s]
+Chunk 4/7 [12-15]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  57%|█████▋    | 4/7 [00:00<00:00,  7.73it/s]
+Chunk 5/7 [16-19]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  71%|███████▏  | 5/7 [00:00<00:00,  8.21it/s]
+Chunk 6/7 [20-23]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  86%|████████▌ | 6/7 [00:00<00:00,  8.01it/s]
+Chunk 7/7 [24-27]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks: 100%|██████████| 7/7 [00:00<00:00,  7.86it/s]Chunks: 100%|██████████| 7/7 [00:00<00:00,  7.81it/s]
 ~/exp03-package/backend/run_configuration_g.py:232: RuntimeWarning: Configuration G resource-quantity perturbations realize 3 distinct total amount levels; 4 were requested. See /tmp/exp03_recovery_test_sh4m8c7c/pipeline-joint-5/recovery_attempts/c46b5200bd434afd909eba242e8b34b2/output/allocation_seed_7/configuration_g_diagnostics.json for details.
   pipeline_summary = run_simulation_pipeline(
-
-Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
-
-Chunk 1/7 [0-3]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                      [A
-Chunks:  14%|█▍        | 1/7 [00:00<00:00,  6.87it/s]
-
-Chunk 2/7 [4-7]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                      [A
-Chunks:  29%|██▊       | 2/7 [00:00<00:00,  6.60it/s]
-
-Chunk 3/7 [8-11]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                       [A
-Chunks:  43%|████▎     | 3/7 [00:00<00:00,  6.49it/s]
-
-Chunk 4/7 [12-15]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  57%|█████▋    | 4/7 [00:00<00:00,  6.83it/s]
-
-Chunk 5/7 [16-19]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  71%|███████▏  | 5/7 [00:00<00:00,  7.05it/s]
-
-Chunk 6/7 [20-23]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks:  86%|████████▌ | 6/7 [00:00<00:00,  7.00it/s]
-
-Chunk 7/7 [24-27]:   0%|          | 0/4 [00:00<?, ?it/s][A
-
-                                                        [A
-Chunks: 100%|██████████| 7/7 [00:01<00:00,  7.14it/s]
-Chunks: 100%|██████████| 7/7 [00:01<00:00,  6.96it/s]
+Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
+Chunk 1/7 [0-3]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                      [AChunks:  14%|█▍        | 1/7 [00:00<00:00,  6.87it/s]
+Chunk 2/7 [4-7]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                      [AChunks:  29%|██▊       | 2/7 [00:00<00:00,  6.60it/s]
+Chunk 3/7 [8-11]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                       [AChunks:  43%|████▎     | 3/7 [00:00<00:00,  6.49it/s]
+Chunk 4/7 [12-15]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  57%|█████▋    | 4/7 [00:00<00:00,  6.83it/s]
+Chunk 5/7 [16-19]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  71%|███████▏  | 5/7 [00:00<00:00,  7.05it/s]
+Chunk 6/7 [20-23]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks:  86%|████████▌ | 6/7 [00:00<00:00,  7.00it/s]
+Chunk 7/7 [24-27]:   0%|          | 0/4 [00:00<?, ?it/s][A
+                                                        [AChunks: 100%|██████████| 7/7 [00:01<00:00,  7.14it/s]Chunks: 100%|██████████| 7/7 [00:01<00:00,  6.96it/s]
 ..
 ----------------------------------------------------------------------
 Ran 55 tests in 89.943s

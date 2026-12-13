@@ -1,0 +1,9 @@
+No broken requirements found.
+== EXPORT fixes_regression_bpic2012_n16 BPIC_2012_sobol_s100_with_gateway: ok
+No broken requirements found.
+== EXPORT fixes_regression_bpic2012_n16 BPIC_2012_sobol_s100_without_gateway: ok
+No broken requirements found.
+== EXPORT fixes_sepsis_n16 Sepsis_sobol_s100_with_gateway: ok
+No broken requirements found.
+== EXPORT fixes_sepsis_n16 Sepsis_sobol_s100_without_gateway: ok
+== WROTE ~/exp03-runs/exports/exp03_fixes_export_20261212T203501Z.json (4 jobs, 0 errors)

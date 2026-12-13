@@ -82,9 +82,9 @@ the newest file in `reports/`. Convergence tables: `<DATASET>/convergence/`.
 | stage2_bpic2012_n16 | BPIC 2012 | 16 | 128 / 112 | |
 | stage3_pilots_acr_bpic2017_n16 | ACR, BPIC 2017 | 16 | 128 / 112 each | cost pilots |
 | stage4_bpic2012_n32, n64, n128 | BPIC 2012 | 32, 64, 128 | 256/224, 512/448, 1,024/896 | nested extensions of the previous stage |
-| stage5_bpic2012_n256, n512, n1024 | BPIC 2012 | 256, 512, 1,024 | 2,048/1,792, 4,096/3,584, 8,192/7,168 | batch 4 (see batch status) |
-| fixes_regression_bpic2012_n16 | BPIC 2012 | 16 | 128 / 112 | fixes branch; must equal stage2 exactly |
-| fixes_sepsis_n16 | Sepsis | 16 | 128 / 112 | fixes branch; cost pilot |
+| stage5_bpic2012_n256, n512, n1024 | BPIC 2012 | 256, 512, 1,024 | 2,048/1,792, 4,096/3,584, 8,192/7,168 | batch 4, nested extensions |
+| fixes_regression_bpic2012_n16 | BPIC 2012 | 16 | 128 / 112 | fixes branch; identical to stage2 (all 240 samples) |
+| fixes_sepsis_n16 | Sepsis | 16 | 128 / 112 | fixes branch; INVALID (0.2% of cases reach the end, see Sepsis/README.md) |
 
 Each stage folder under `<DATASET>/runs/` has, where available: `logs/`, `jobs/` (job definitions and
 manifest) and `outputs/<job>/` (execution summary, preflight summary, design and simulation settings).
@@ -109,6 +109,18 @@ Files in `BPIC_2012/server_pilot_2026-12-12/`:
 PENDING = {
     "Sepsis": "# Sepsis\n\nRuns with the fixes branch (`fixes_sepsis_n16`) after the regression check in batch 4.\n",
 }
+SEPSIS_INVALID = """# Sepsis — results NOT valid (experiments suspended)
+
+`runs/fixes_sepsis_n16` (fixes branch a0d0259, N16, both variants) ran without errors, but only 761 of 384,000
+(with gateways) and 687 of 336,000 (without) simulated cases reach the process end event (0.2%). The unchanged
+Sepsis model shows the same (about 1 of 500 cases), while ACR, BPIC 2012 and BPIC 2017 complete every case.
+Cause: the Sepsis model contains inclusive (OR) joins inside cycles, and Prosimos fires an OR-join only when no
+token remains anywhere structurally upstream of it, so cases deadlock; the activities "ER Triage" and "IV Liquid"
+never occur. The indices in `exports/` therefore describe a simulation artefact and must not be interpreted.
+All Sepsis experiments are suspended while the model is investigated
+(evidence: `../reports/EXP03_batch4_part1_results_2026-12-12.md`; investigation report to be added to `../reports/`). The fixes themselves do not change simulation results
+(`../BPIC_2012/runs/fixes_regression_bpic2012_n16`: identical to stage2).
+"""
 
 
 def main():
@@ -188,6 +200,7 @@ def main():
             split_exports.append([str(exp), E3])
         for csv in sorted((b4 / "conv").glob("*.csv")) if (b4 / "conv").exists() else []:
             split_csv.append([str(csv), E3, "convergence"])
+        texts["EXP03_morris_vs_sobol/Sepsis/README.md"] = SEPSIS_INVALID
     else:
         texts["EXP03_morris_vs_sobol/Sepsis/README.md"] = PENDING["Sepsis"]
     Path(a.out).write_text(json.dumps({"copies": copies, "split_exports": split_exports, "split_csv": split_csv,

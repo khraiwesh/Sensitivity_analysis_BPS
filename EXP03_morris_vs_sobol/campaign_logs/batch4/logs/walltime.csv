@@ -1,0 +1,11 @@
+stage,job,scheduled,reused,newly_executed,wall_seconds
+fixes_regression_bpic2012_n16,BPIC_2012_sobol_s100_with_gateway,128,0,128,333
+fixes_regression_bpic2012_n16,BPIC_2012_sobol_s100_without_gateway,112,0,112,277
+fixes_sepsis_n16,Sepsis_sobol_s100_with_gateway,128,0,128,545
+fixes_sepsis_n16,Sepsis_sobol_s100_without_gateway,112,0,112,483
+stage5_bpic2012_n256,BPIC_2012_sobol_s100_with_gateway,2048,1024,1024,2565
+stage5_bpic2012_n256,BPIC_2012_sobol_s100_without_gateway,1792,896,896,2243
+stage5_bpic2012_n512,BPIC_2012_sobol_s100_with_gateway,4096,2048,2048,5082
+stage5_bpic2012_n512,BPIC_2012_sobol_s100_without_gateway,3584,1792,1792,4438
+stage5_bpic2012_n1024,BPIC_2012_sobol_s100_with_gateway,8192,4096,4096,10159
+stage5_bpic2012_n1024,BPIC_2012_sobol_s100_without_gateway,7168,3584,3584,8871

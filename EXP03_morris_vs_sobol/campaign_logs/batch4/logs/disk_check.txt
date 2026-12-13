@@ -1,0 +1,83 @@
+### date
+Sat Dec 12 20:00:50 UTC 2026
+### df -hT
+Filesystem     Type   Size  Used Avail Use% Mounted on
+tmpfs          tmpfs  1.8G  1.1M  1.8G   1% /run
+/dev/vda1      ext4    97G   18G   80G  19% /
+tmpfs          tmpfs  8.8G     0  8.8G   0% /dev/shm
+tmpfs          tmpfs  5.0M     0  5.0M   0% /run/lock
+/dev/vda15     vfat   105M  6.1M   99M   6% /boot/efi
+tmpfs          tmpfs  1.8G  4.0K  1.8G   1% /run/user/1002
+### df -h home tmp
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda1        97G   18G   80G  19% /
+/dev/vda1        97G   18G   80G  19% /
+### lsblk
+NAME      SIZE TYPE FSTYPE   MOUNTPOINT
+loop0    61.9M loop squashfs /snap/core20/1405
+loop1    79.9M loop squashfs /snap/lxd/22923
+loop2      74M loop squashfs /snap/core22/3177
+loop3    32.5M loop squashfs /snap/snapd/28332
+loop4   116.7M loop squashfs /snap/lxd/41628
+vda       200G disk          
+├─vda1   99.9G part ext4     /
+├─vda14     4M part          
+└─vda15   106M part vfat     /boot/efi
+### /proc/partitions
+major minor  #blocks  name
+
+   7        0      63380 loop0
+   7        1      81868 loop1
+   7        2      75820 loop2
+   7        3      33292 loop3
+   7        4     119548 loop4
+ 252        0  209715200 vda
+ 252        1  104743919 vda1
+ 252       14       4096 vda14
+ 252       15     108544 vda15
+### findmnt --real
+TARGET              SOURCE     FSTYPE   OPTIONS
+/                   /dev/vda1  ext4     rw,relatime,discard,errors=remount-ro
+├─/snap/core20/1405 /dev/loop0 squashfs ro,nodev,relatime,errors=continue
+├─/snap/lxd/22923   /dev/loop1 squashfs ro,nodev,relatime,errors=continue
+├─/boot/efi         /dev/vda15 vfat     rw,relatime,fmask=0077,dmask=0077,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro
+├─/snap/snapd/28332 /dev/loop3 squashfs ro,nodev,relatime,errors=continue
+├─/snap/core22/3177 /dev/loop2 squashfs ro,nodev,relatime,errors=continue
+└─/snap/lxd/41628   /dev/loop4 squashfs ro,nodev,relatime,errors=continue
+### network/remote mounts
+fusectl on /sys/fs/fuse/connections type fusectl (rw,nosuid,nodev,noexec,relatime)
+### /etc/fstab
+LABEL=cloudimg-rootfs	/	 ext4	discard,errors=remount-ro	0 1
+LABEL=UEFI	/boot/efi	vfat	umask=0077	0 1
+### candidate folders
+ls: cannot access '/data': No such file or directory
+ls: cannot access '/scratch': No such file or directory
+ls: cannot access '/dss': No such file or directory
+/media:
+total 8
+drwxr-xr-x  2 root root 4096 Apr 23  2022 .
+drwxr-xr-x 19 root root 4096 Dec  9 14:15 ..
+
+/mnt:
+total 8
+drwxr-xr-x  2 root root 4096 Apr 23  2022 .
+drwxr-xr-x 19 root root 4096 Dec  9 14:15 ..
+
+/srv:
+total 8
+drwxr-xr-x  2 root root 4096 Apr 23  2022 .
+drwxr-xr-x 19 root root 4096 Dec  9 14:15 ..
+### quota
+~/exp03-runs/run_batch4.sh: line 95: quota: command not found
+quota command not available
+### disk usage of home folders
+36K	~/exp03_logs_stage1_stage2.tar.gz
+1.3M	~/day2_results.tar.gz
+2.1M	~/EXP04_Standalone
+20M	~/exp04-results
+89M	~/exp04-src
+1023M	~/venvs
+1.1G	~/exp03-package
+2.4G	~/exp03-runs
+### OpenStack metadata (devices and availability zone only)
+{'devices': [], 'availability_zone': 'nova'}

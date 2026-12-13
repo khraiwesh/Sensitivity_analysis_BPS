@@ -48,7 +48,8 @@ def sanitize_file(path):
     if path.suffix not in TEXT_SUFFIXES:
         return 0
     try:
-        text = path.read_text(encoding="utf-8")
+        with open(path, encoding="utf-8", newline="") as f:  # keep line endings (incl. bare CR) unchanged
+            text = f.read()
     except UnicodeDecodeError:
         return 0
     count = 0
@@ -56,7 +57,8 @@ def sanitize_file(path):
         text, n = pattern.subn(repl, text)
         count += n
     if count:
-        path.write_text(text, encoding="utf-8")
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(text)
     return count
 
 

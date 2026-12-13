@@ -1,0 +1,53 @@
+Saved all configuration input to ~/exp03-runs/fixes_sepsis_n16/outputs/Sepsis_sobol_s100_without_gateway/preflight/allocation_seed_7\user_config.json
+
+[tasks_resources] Fixed/Unsupported distributions found BEFORE filtering:
+[extract_tasks_resources] Warning written to ~/exp03-runs/fixes_sepsis_n16/outputs/Sepsis_sobol_s100_without_gateway/preflight/allocation_seed_7/extract_tasks_resources_warning.txt
+
+Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
+Chunk 1/7 [0-15]:   0%|          | 0/16 [00:00<?, ?it/s][A
+Chunk 1/7 [0-15]:  12%|█▎        | 2/16 [00:00<00:03,  3.76it/s][A
+Chunk 1/7 [0-15]:  44%|████▍     | 7/16 [00:00<00:00, 13.19it/s][A
+Chunk 1/7 [0-15]:  75%|███████▌  | 12/16 [00:00<00:00, 21.20it/s][A
+                                                                 [AChunks:  14%|█▍        | 1/7 [00:01<00:06,  1.09s/it]
+Chunk 2/7 [16-31]:   0%|          | 0/16 [00:00<?, ?it/s][A
+Chunk 2/7 [16-31]:  31%|███▏      | 5/16 [00:00<00:00, 36.06it/s][A
+Chunk 2/7 [16-31]:  62%|██████▎   | 10/16 [00:00<00:00, 40.20it/s][A
+Chunk 2/7 [16-31]:  94%|█████████▍| 15/16 [00:00<00:00, 40.56it/s][A
+                                                                  [AChunks:  29%|██▊       | 2/7 [00:01<00:04,  1.24it/s]
+Chunk 3/7 [32-47]:   0%|          | 0/16 [00:00<?, ?it/s][A
+Chunk 3/7 [32-47]:  31%|███▏      | 5/16 [00:00<00:00, 34.35it/s][A
+Chunk 3/7 [32-47]:  69%|██████▉   | 11/16 [00:00<00:00, 40.39it/s][A
+                                                                  [AChunks:  43%|████▎     | 3/7 [00:02<00:02,  1.41it/s]
+Chunk 4/7 [48-63]:   0%|          | 0/16 [00:00<?, ?it/s][A
+Chunk 4/7 [48-63]:  31%|███▏      | 5/16 [00:00<00:00, 38.24it/s][A
+Chunk 4/7 [48-63]:  69%|██████▉   | 11/16 [00:00<00:00, 42.45it/s][A
+                                                                  [AChunks:  57%|█████▋    | 4/7 [00:02<00:01,  1.52it/s]
+Chunk 5/7 [64-79]:   0%|          | 0/16 [00:00<?, ?it/s][A
+Chunk 5/7 [64-79]:  31%|███▏      | 5/16 [00:00<00:00, 38.20it/s][A
+Chunk 5/7 [64-79]:  62%|██████▎   | 10/16 [00:00<00:00, 42.05it/s][A
+Chunk 5/7 [64-79]:  94%|█████████▍| 15/16 [00:00<00:00, 42.20it/s][A
+                                                                  [AChunks:  71%|███████▏  | 5/7 [00:03<00:01,  1.56it/s]
+Chunk 6/7 [80-95]:   0%|          | 0/16 [00:00<?, ?it/s][A
+Chunk 6/7 [80-95]:  25%|██▌       | 4/16 [00:00<00:00, 37.40it/s][A
+Chunk 6/7 [80-95]:  56%|█████▋    | 9/16 [00:00<00:00, 37.74it/s][A
+Chunk 6/7 [80-95]:  88%|████████▊ | 14/16 [00:00<00:00, 42.00it/s][A
+                                                                  [AChunks:  86%|████████▌ | 6/7 [00:04<00:00,  1.58it/s]
+Chunk 7/7 [96-111]:   0%|          | 0/16 [00:00<?, ?it/s][A
+Chunk 7/7 [96-111]:  31%|███▏      | 5/16 [00:00<00:00, 30.80it/s][A
+Chunk 7/7 [96-111]:  62%|██████▎   | 10/16 [00:00<00:00, 38.97it/s][A
+Chunk 7/7 [96-111]:  94%|█████████▍| 15/16 [00:00<00:00, 39.23it/s][A
+                                                                   [AChunks: 100%|██████████| 7/7 [00:04<00:00,  1.58it/s]Chunks: 100%|██████████| 7/7 [00:04<00:00,  1.48it/s]
+[OK] Wrote 7 JSON files.
+First/last files: ~/exp03-runs/fixes_sepsis_n16/outputs/Sepsis_sobol_s100_without_gateway/preflight/allocation_seed_7/samples/samples_sobol_00000_00015.json ... ~/exp03-runs/fixes_sepsis_n16/outputs/Sepsis_sobol_s100_without_gateway/preflight/allocation_seed_7/samples/samples_sobol_00096_00111.json
+{
+  "dataset": "Sepsis",
+  "method": "sobol",
+  "generate_only": true,
+  "allocation_runs": [
+    {
+      "allocation_seed": 7,
+      "run_dir": "~/exp03-runs/fixes_sepsis_n16/outputs/Sepsis_sobol_s100_without_gateway/preflight/allocation_seed_7",
+      "pipeline": "Configuration generation completed without running simulations. Sampled JSON files and sampling design were written to '~/exp03-runs/fixes_sepsis_n16/outputs/Sepsis_sobol_s100_without_gateway/preflight/allocation_seed_7'."
+    }
+  ]
+}

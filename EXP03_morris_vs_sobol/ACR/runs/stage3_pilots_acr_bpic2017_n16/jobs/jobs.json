@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "a21009fb4a4a61b38fc7ff6324b9e3e7c721dd8ca372299970205258232fa264",
+  "registry_sha256": "269d658326a450efd6fd63a783700754cff2b7a583ed605c1006b04efc842fea",
+  "jobs": [
+    {
+      "id": "ACR_sobol_s100_with_gateway",
+      "path": "ACR_sobol_s100_with_gateway.json",
+      "sha256": "7e0e55416abcba9467cc92e9070042fe82102a1935388a9fda7bf8dbe2bf3653"
+    },
+    {
+      "id": "ACR_sobol_s100_without_gateway",
+      "path": "ACR_sobol_s100_without_gateway.json",
+      "sha256": "2c627305e589f28fbf93f49cf95fdeb34a7cf34297fc484c0ab1dab061cf3978"
+    },
+    {
+      "id": "BPIC_2017_sobol_s100_with_gateway",
+      "path": "BPIC_2017_sobol_s100_with_gateway.json",
+      "sha256": "8fc54831a57c57bb3a9b0c4beda60aaa333bb1b0c87d9fe65b94386c0d8e018f"
+    },
+    {
+      "id": "BPIC_2017_sobol_s100_without_gateway",
+      "path": "BPIC_2017_sobol_s100_without_gateway.json",
+      "sha256": "b32e1d804fbfa96d9d6f05573038273339ce557c2ed75f37fa74e0c3491d5907"
+    }
+  ]
+}

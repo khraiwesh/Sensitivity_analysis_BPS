@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "~/exp03-package/experiments/EXP03_morris_vs_sobol/prepare_extension.py", line 174, in <module>
+    main()
+  File "~/exp03-package/experiments/EXP03_morris_vs_sobol/prepare_extension.py", line 169, in main
+    result = prepare(args.source_manifest, args.source_job_id, args.target_manifest, args.target_job_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/exp03-package/experiments/EXP03_morris_vs_sobol/prepare_extension.py", line 73, in prepare
+    require_local(path)
+  File "~/exp03-package/experiments/EXP03_morris_vs_sobol/prepare_jobs.py", line 23, in require_local
+    attributes = getattr(Path(path).stat(), "st_file_attributes", 0)
+                         ^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1013, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '~/exp03-runs/storage_test/n4/outputs/BPIC_2012_sobol_s100_with_gateway/preflight/allocation_seed_7/user_config.json'

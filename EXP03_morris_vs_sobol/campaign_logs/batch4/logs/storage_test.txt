@@ -1,0 +1,23 @@
+== STORAGE TEST A (scratch: ~/exp03-runs/storage_test) 20:00:50 UTC
+== STORAGE TEST A done 20:03:57 UTC
+== STORAGE TEST B (real ACR N16 with-gateway folders, read-only) 20:03:57 UTC
+{
+  "verify_while_archived": "fails as expected: ERROR FileNotFoundError(2, 'No such file or directory')",
+  "n4_archive_bytes": "1715110",
+  "real_extract_seconds": "3",
+  "n4_first_run": "finished 32 0 32 0 0 0 | finished 28 0 28 0 0 0",
+  "real_archive_seconds": "3",
+  "real_original_bytes": "510148536",
+  "n4_original_bytes": "21305943",
+  "real_restore_byte_identical": "yes (187 files)",
+  "restore_byte_identical": "yes (sha256sum -c of every file)",
+  "extension_from_restored_n4_to_n8": "finished 64 32 32 0 0 0 | finished 56 28 28 0 0 0",
+  "recovery_rerun_after_restore": "finished 32 32 0 0 0 0 | finished 28 28 0 0 0 0",
+  "real_archive_bytes": "13385644",
+  "verify_after_restore": "identical indices, KPIs and diagnostics",
+  "extension_after_second_restore": "passed",
+  "extension_while_source_archived": "fails as expected: FileNotFoundError: [Errno 2] No such file or directory: '~/exp03-runs/storage_test/n4/outputs/BPIC_2012_sobol_s100_with_gateway/preflight/allocation_s",
+  "verify_later_stage_while_source_archived": "passed (identical export)",
+  "status": "completed"
+}
+== STORAGE TEST END 20:04:09 UTC

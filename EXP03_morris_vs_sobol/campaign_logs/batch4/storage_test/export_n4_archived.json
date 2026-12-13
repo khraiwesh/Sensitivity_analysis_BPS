@@ -1,0 +1,17 @@
+{
+ "schema_version": 1,
+ "exported_utc": "2026-12-12T20:01:49Z",
+ "jobs": [],
+ "errors": [
+  {
+   "stage": "n4",
+   "job_id": "BPIC_2012_sobol_s100_with_gateway",
+   "error": "FileNotFoundError(2, 'No such file or directory')"
+  },
+  {
+   "stage": "n4",
+   "job_id": "BPIC_2012_sobol_s100_without_gateway",
+   "error": "FileNotFoundError(2, 'No such file or directory')"
+  }
+ ]
+}

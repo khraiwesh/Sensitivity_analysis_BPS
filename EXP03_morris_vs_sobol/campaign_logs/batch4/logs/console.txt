@@ -1,0 +1,195 @@
+== BATCH4 START 2026-12-12 20:00:50 UTC
+9ec6516 Add EXP03 Morris-Sobol workflow to standalone package
+601897085720f20c10aecef0bb8d61017e4a965c3afc57f4a3c73657205d7315  ~/exp03-runs/lrz_job_exp03_lf.sh
+== STEP 0 disk check 20:00:50 UTC
+### lsblk
+NAME      SIZE TYPE FSTYPE   MOUNTPOINT
+loop0    61.9M loop squashfs /snap/core20/1405
+loop1    79.9M loop squashfs /snap/lxd/22923
+loop2      74M loop squashfs /snap/core22/3177
+loop3    32.5M loop squashfs /snap/snapd/28332
+loop4   116.7M loop squashfs /snap/lxd/41628
+vda       200G disk          
+├─vda1   99.9G part ext4     /
+├─vda14     4M part          
+└─vda15   106M part vfat     /boot/efi
+### /proc/partitions
+major minor  #blocks  name
+== STEP 1 storage validation 20:00:50 UTC
+== STORAGE TEST A (scratch: ~/exp03-runs/storage_test) 20:00:50 UTC
+== STORAGE TEST A done 20:03:57 UTC
+== STORAGE TEST B (real ACR N16 with-gateway folders, read-only) 20:03:57 UTC
+{
+  "verify_while_archived": "fails as expected: ERROR FileNotFoundError(2, 'No such file or directory')",
+  "n4_archive_bytes": "1715110",
+  "real_extract_seconds": "3",
+  "n4_first_run": "finished 32 0 32 0 0 0 | finished 28 0 28 0 0 0",
+  "real_archive_seconds": "3",
+  "real_original_bytes": "510148536",
+  "n4_original_bytes": "21305943",
+  "real_restore_byte_identical": "yes (187 files)",
+  "restore_byte_identical": "yes (sha256sum -c of every file)",
+  "extension_from_restored_n4_to_n8": "finished 64 32 32 0 0 0 | finished 56 28 28 0 0 0",
+  "recovery_rerun_after_restore": "finished 32 32 0 0 0 0 | finished 28 28 0 0 0 0",
+  "real_archive_bytes": "13385644",
+  "verify_after_restore": "identical indices, KPIs and diagnostics",
+  "extension_after_second_restore": "passed",
+  "extension_while_source_archived": "fails as expected: FileNotFoundError: [Errno 2] No such file or directory: '~/exp03-runs/storage_test/n4/outputs/BPIC_2012_sobol_s100_with_gateway/preflight/allocation_s",
+  "verify_later_stage_while_source_archived": "passed (identical export)",
+  "status": "completed"
+}
+== STORAGE TEST END 20:04:09 UTC
+== STEP 2 fixes package 20:04:09 UTC
+a0d0259010d30fafe050ebf21d8df7609825a7f0 Loran Pllana EXP03: add Sepsis model fingerprint; fix flaky loky test; LF launcher
+9ec6516930eef2eb96448707a7721d325afa8e15 khraiwesh Add EXP03 Morris-Sobol workflow to standalone package
+No broken requirements found.
+Python build identical: 3.11.18 (main, Dec  1 2026, 15:54:26) [Clang 23.1.3 ]
+installed packages identical to the 9ec6516 environment (pip freeze --all, incl. pip/setuptools/wheel)
+package manifest: ebdb75b976f692888575e17311cabf4eb9b8564dfc4b30a9e495103203ea1e05
+tests experiments/EXP01_independent_seeds: 
+tests experiments/EXP02_gateway_inclusion: OK
+tests experiments/EXP03_morris_vs_sobol: OK (skipped=5)
+tests backend/tests: 
+== fixes setup: passed
+== STEP 3 regression 20:06:50 UTC
+== PREPARE fixes_regression_bpic2012_n16: Prepared 2 independent jobs.
+== PREFLIGHT fixes_regression_bpic2012_n16 BPIC_2012 with passed
+== PREFLIGHT fixes_regression_bpic2012_n16 BPIC_2012 without passed
+== PAIR fixes_regression_bpic2012_n16 BPIC_2012: {"six_group_configurations":128,"five_group_configurations":112,"matched_shared_configurations":112,"gateway_baseline_exact":true}
+== START fixes_regression_bpic2012_n16 BPIC_2012_sobol_s100_with_gateway 20:07:18 UTC
+== END fixes_regression_bpic2012_n16 BPIC_2012_sobol_s100_with_gateway wall=333s {'status': 'finished', 'scheduled': 128, 'reused': 0, 'newly_executed': 128, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START fixes_regression_bpic2012_n16 BPIC_2012_sobol_s100_without_gateway 20:12:51 UTC
+== END fixes_regression_bpic2012_n16 BPIC_2012_sobol_s100_without_gateway wall=277s {'status': 'finished', 'scheduled': 112, 'reused': 0, 'newly_executed': 112, 'failed': 0, 'invalidated': 0, 'pending': 0}
+job settings and model hashes identical: True
+{
+  "reference": "BPIC_2012_sobol_s100_with_gateway",
+  "candidate": "BPIC_2012_sobol_s100_with_gateway",
+  "samples_reference": 128,
+  "samples_candidate": 128,
+  "samples_compared": 128,
+  "preflight_configuration_hashes_identical": true,
+  "identical": true,
+  "mismatch_count": 0,
+  "first_mismatches": []
+}
+job settings and model hashes identical: True
+{
+  "reference": "BPIC_2012_sobol_s100_without_gateway",
+  "candidate": "BPIC_2012_sobol_s100_without_gateway",
+  "samples_reference": 112,
+  "samples_candidate": 112,
+  "samples_compared": 112,
+  "preflight_configuration_hashes_identical": true,
+  "identical": true,
+  "mismatch_count": 0,
+  "first_mismatches": []
+}
+== regression: identical
+== STEP 4 Sepsis N16 20:17:28 UTC
+== PREPARE fixes_sepsis_n16: Prepared 2 independent jobs.
+== PREFLIGHT fixes_sepsis_n16 Sepsis with passed
+== PREFLIGHT fixes_sepsis_n16 Sepsis without passed
+== PAIR fixes_sepsis_n16 Sepsis: {"six_group_configurations":128,"five_group_configurations":112,"matched_shared_configurations":112,"gateway_baseline_exact":true}
+== START fixes_sepsis_n16 Sepsis_sobol_s100_with_gateway 20:17:53 UTC
+== END fixes_sepsis_n16 Sepsis_sobol_s100_with_gateway wall=545s {'status': 'finished', 'scheduled': 128, 'reused': 0, 'newly_executed': 128, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START fixes_sepsis_n16 Sepsis_sobol_s100_without_gateway 20:26:58 UTC
+== END fixes_sepsis_n16 Sepsis_sobol_s100_without_gateway wall=483s {'status': 'finished', 'scheduled': 112, 'reused': 0, 'newly_executed': 112, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== Sepsis N16: completed
+No broken requirements found.
+== EXPORT fixes_sepsis_n16 Sepsis_sobol_s100_without_gateway: ok
+== WROTE ~/exp03-runs/exports/exp03_fixes_export_20261212T203501Z.json (4 jobs, 0 errors)
+== STEP 5 part-1 results
+disk_check=done
+fixes_export=done
+fixes_setup=passed
+regression=identical
+sepsis_n16=completed
+storage_test=passed
+88M	~/exp03-runs/fixes_regression_bpic2012_n16
+71M	~/exp03-runs/fixes_sepsis_n16
+-rw-rw-r-- 1 <user> <user> 127777 Dec 12 20:35 ~/batch4_part1_results.tar.gz
+== STEP 6 ladder 20:35:11 UTC
+/dev/vda1        97G   19G   78G  20% /
+1b1ed163e7678422e21fd5ce1dc3e5035dec200dde172ac28048aa69ea08341c  ~/exp03-runs/plans/bpic2012_s100_n1024.json
+c42acd4e29a28c0d5c4b1f426ebdd95a871eb962a433b27bfce908a52ff59c43  ~/exp03-runs/plans/bpic2012_s100_n128.json
+9d50ebde2481cf206ec6e18539be2afbe855bd16636dedf77dc315cb1dfd116e  ~/exp03-runs/plans/bpic2012_s100_n256.json
+4c796dc54e777f45e3014455c59181567de4037672067f933888b0dbb5e4461d  ~/exp03-runs/plans/bpic2012_s100_n32.json
+b881a85849d563b1c25bad65e1d97bedc526158e7171dac968dc269a45db4b5d  ~/exp03-runs/plans/bpic2012_s100_n512.json
+da538b14be0e0712c3e90ed749cd67e7a388308a56a6aae6f3ec10fc62f26dfd  ~/exp03-runs/plans/bpic2012_s100_n64.json
+== PREPARE stage5_bpic2012_n256: Prepared 2 independent jobs.
+== PREFLIGHT stage5_bpic2012_n256 BPIC_2012 with passed
+== PREFLIGHT stage5_bpic2012_n256 BPIC_2012 without passed
+== PAIR stage5_bpic2012_n256 BPIC_2012: {"six_group_configurations":2048,"five_group_configurations":1792,"matched_shared_configurations":1792,"gateway_baseline_exact":true}
+== EXTENSION stage4_bpic2012_n128 -> stage5_bpic2012_n256 BPIC_2012_sobol_s100_with_gateway: Prepared 1024 verified recovery references.
+== EXTENSION stage4_bpic2012_n128 -> stage5_bpic2012_n256 BPIC_2012_sobol_s100_without_gateway: Prepared 896 verified recovery references.
+== START stage5_bpic2012_n256 BPIC_2012_sobol_s100_with_gateway 20:40:02 UTC
+== END stage5_bpic2012_n256 BPIC_2012_sobol_s100_with_gateway wall=2565s {'status': 'finished', 'scheduled': 2048, 'reused': 1024, 'newly_executed': 1024, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage5_bpic2012_n256 BPIC_2012_sobol_s100_without_gateway 21:22:47 UTC
+== END stage5_bpic2012_n256 BPIC_2012_sobol_s100_without_gateway wall=2243s {'status': 'finished', 'scheduled': 1792, 'reused': 896, 'newly_executed': 896, 'failed': 0, 'invalidated': 0, 'pending': 0}
+1.4G	~/exp03-runs/stage5_bpic2012_n256
+/dev/vda1        97G   21G   77G  21% /
+== PREPARE stage5_bpic2012_n512: Prepared 2 independent jobs.
+== PREFLIGHT stage5_bpic2012_n512 BPIC_2012 with passed
+== PREFLIGHT stage5_bpic2012_n512 BPIC_2012 without passed
+== PAIR stage5_bpic2012_n512 BPIC_2012: {"six_group_configurations":4096,"five_group_configurations":3584,"matched_shared_configurations":3584,"gateway_baseline_exact":true}
+== EXTENSION stage5_bpic2012_n256 -> stage5_bpic2012_n512 BPIC_2012_sobol_s100_with_gateway: Prepared 2048 verified recovery references.
+== EXTENSION stage5_bpic2012_n256 -> stage5_bpic2012_n512 BPIC_2012_sobol_s100_without_gateway: Prepared 1792 verified recovery references.
+== START stage5_bpic2012_n512 BPIC_2012_sobol_s100_with_gateway 22:09:10 UTC
+== END stage5_bpic2012_n512 BPIC_2012_sobol_s100_with_gateway wall=5082s {'status': 'finished', 'scheduled': 4096, 'reused': 2048, 'newly_executed': 2048, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage5_bpic2012_n512 BPIC_2012_sobol_s100_without_gateway 23:33:52 UTC
+== END stage5_bpic2012_n512 BPIC_2012_sobol_s100_without_gateway wall=4438s {'status': 'finished', 'scheduled': 3584, 'reused': 1792, 'newly_executed': 1792, 'failed': 0, 'invalidated': 0, 'pending': 0}
+2.7G	~/exp03-runs/stage5_bpic2012_n512
+/dev/vda1        97G   23G   74G  24% /
+== PREPARE stage5_bpic2012_n1024: Prepared 2 independent jobs.
+== PREFLIGHT stage5_bpic2012_n1024 BPIC_2012 with passed
+== PREFLIGHT stage5_bpic2012_n1024 BPIC_2012 without passed
+== PAIR stage5_bpic2012_n1024 BPIC_2012: {"six_group_configurations":8192,"five_group_configurations":7168,"matched_shared_configurations":7168,"gateway_baseline_exact":true}
+== EXTENSION stage5_bpic2012_n512 -> stage5_bpic2012_n1024 BPIC_2012_sobol_s100_with_gateway: Prepared 4096 verified recovery references.
+== EXTENSION stage5_bpic2012_n512 -> stage5_bpic2012_n1024 BPIC_2012_sobol_s100_without_gateway: Prepared 3584 verified recovery references.
+== START stage5_bpic2012_n1024 BPIC_2012_sobol_s100_with_gateway 01:05:31 UTC
+== END stage5_bpic2012_n1024 BPIC_2012_sobol_s100_with_gateway wall=10159s {'status': 'finished', 'scheduled': 8192, 'reused': 4096, 'newly_executed': 4096, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage5_bpic2012_n1024 BPIC_2012_sobol_s100_without_gateway 03:54:50 UTC
+== END stage5_bpic2012_n1024 BPIC_2012_sobol_s100_without_gateway wall=8871s {'status': 'finished', 'scheduled': 7168, 'reused': 3584, 'newly_executed': 3584, 'failed': 0, 'invalidated': 0, 'pending': 0}
+5.3G	~/exp03-runs/stage5_bpic2012_n1024
+/dev/vda1        97G   29G   69G  29% /
+== STEP 7 export 06:22:41 UTC
+export stages: stage2_bpic2012_n16 stage3_pilots_acr_bpic2017_n16 stage4_bpic2012_n32 stage4_bpic2012_n64 stage4_bpic2012_n128 stage5_bpic2012_n256 stage5_bpic2012_n512 stage5_bpic2012_n1024
+== EXPORT OK de6aed07ffe3ace3fa5c5a62a5319dd527c28cf52e5cc3830d5130df9f25bcd4  ~/exp03-runs/exports/exp03_sobol_export_20261213T062241Z.json
+No broken requirements found.
+== EXPORT stage5_bpic2012_n1024 BPIC_2012_sobol_s100_without_gateway: ok
+== WROTE ~/exp03-runs/exports/exp03_sobol_export_20261213T062241Z.json (18 jobs, 0 errors)
+== DISK
+23M	~/exp03-runs/stage1_bpic2012_n4
+88M	~/exp03-runs/stage2_bpic2012_n16
+1.1G	~/exp03-runs/stage3_pilots_acr_bpic2017_n16
+674M	~/exp03-runs/stage4_bpic2012_n128
+169M	~/exp03-runs/stage4_bpic2012_n32
+338M	~/exp03-runs/stage4_bpic2012_n64
+5.3G	~/exp03-runs/stage5_bpic2012_n1024
+1.4G	~/exp03-runs/stage5_bpic2012_n256
+2.7G	~/exp03-runs/stage5_bpic2012_n512
+88M	~/exp03-runs/fixes_regression_bpic2012_n16
+71M	~/exp03-runs/fixes_sepsis_n16
+/dev/vda1        97G   29G   69G  29% /
+== PEAK MEMORY (MB)
+system_used_peak=7437 python_rss_peak=7246
+== WALLTIME
+stage,job,scheduled,reused,newly_executed,wall_seconds
+fixes_regression_bpic2012_n16,BPIC_2012_sobol_s100_with_gateway,128,0,128,333
+fixes_regression_bpic2012_n16,BPIC_2012_sobol_s100_without_gateway,112,0,112,277
+fixes_sepsis_n16,Sepsis_sobol_s100_with_gateway,128,0,128,545
+fixes_sepsis_n16,Sepsis_sobol_s100_without_gateway,112,0,112,483
+stage5_bpic2012_n256,BPIC_2012_sobol_s100_with_gateway,2048,1024,1024,2565
+stage5_bpic2012_n256,BPIC_2012_sobol_s100_without_gateway,1792,896,896,2243
+stage5_bpic2012_n512,BPIC_2012_sobol_s100_with_gateway,4096,2048,2048,5082
+stage5_bpic2012_n512,BPIC_2012_sobol_s100_without_gateway,3584,1792,1792,4438
+stage5_bpic2012_n1024,BPIC_2012_sobol_s100_with_gateway,8192,4096,4096,10159
+stage5_bpic2012_n1024,BPIC_2012_sobol_s100_without_gateway,7168,3584,3584,8871
+== BATCH4 END 2026-12-13 06:29:30 UTC — ladder completed
+disk_check=done
+fixes_export=done
+fixes_setup=passed
+ladder=completed
+regression=identical
+sepsis_n16=completed
+storage_test=passed

@@ -1,0 +1,11 @@
+{
+  "reference": "BPIC_2012_sobol_s100_without_gateway",
+  "candidate": "BPIC_2012_sobol_s100_without_gateway",
+  "samples_reference": 112,
+  "samples_candidate": 112,
+  "samples_compared": 112,
+  "preflight_configuration_hashes_identical": true,
+  "identical": true,
+  "mismatch_count": 0,
+  "first_mismatches": []
+}

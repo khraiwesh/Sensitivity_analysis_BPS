@@ -1,0 +1,19 @@
+1.4G	~/exp03-runs/stage5_bpic2012_n256
+/dev/vda1        97G   21G   77G  21% /
+2.7G	~/exp03-runs/stage5_bpic2012_n512
+/dev/vda1        97G   23G   74G  24% /
+5.3G	~/exp03-runs/stage5_bpic2012_n1024
+/dev/vda1        97G   29G   69G  29% /
+23M	~/exp03-runs/stage1_bpic2012_n4
+88M	~/exp03-runs/stage2_bpic2012_n16
+1.1G	~/exp03-runs/stage3_pilots_acr_bpic2017_n16
+674M	~/exp03-runs/stage4_bpic2012_n128
+169M	~/exp03-runs/stage4_bpic2012_n32
+338M	~/exp03-runs/stage4_bpic2012_n64
+5.3G	~/exp03-runs/stage5_bpic2012_n1024
+1.4G	~/exp03-runs/stage5_bpic2012_n256
+2.7G	~/exp03-runs/stage5_bpic2012_n512
+88M	~/exp03-runs/fixes_regression_bpic2012_n16
+71M	~/exp03-runs/fixes_sepsis_n16
+/dev/vda1        97G   29G   69G  29% /
+system_used_peak=7437 python_rss_peak=7246

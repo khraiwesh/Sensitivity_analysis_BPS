@@ -1,0 +1,5 @@
+No broken requirements found.
+== EXPORT n8 BPIC_2012_sobol_s100_with_gateway: ok
+No broken requirements found.
+== EXPORT n8 BPIC_2012_sobol_s100_without_gateway: ok
+== WROTE ~/exp03-runs/storage_test/export_n8_source_archived.json (2 jobs, 0 errors)

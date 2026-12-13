@@ -1,0 +1,531 @@
+{
+ "schema_version": 1,
+ "exported_utc": "2026-12-12T20:01:53Z",
+ "jobs": [
+  {
+   "job_id": "BPIC_2012_sobol_s100_with_gateway",
+   "dataset": "BPIC_2012",
+   "variant": "with_gateway",
+   "method": "sobol",
+   "sampling_seed": 100,
+   "N": 4,
+   "groups": [
+    "TRD",
+    "AD",
+    "RC",
+    "AC",
+    "RN",
+    "GW"
+   ],
+   "cases": 100,
+   "configurations": 32,
+   "replications": 1,
+   "job_sha256": "6756f449ea55b6e50bdb35da2997fe7f6abd707a4bd3a5417efdaf0f91a384bd",
+   "manifest_sha256": "ddb6d29e0529afb599a5f268c8a980acc9986dd6f01706f544c4c5ee748a7171",
+   "preflight_sha256": "a72d9a522cd5ebcc2976dd7dfbbb942b4207261d50694f79159195bb641b416d",
+   "execution_sha256": "47954f8ae19617fa4328ec3bb9222b4767a975e514673a433cb4e12d02c22ed1",
+   "design_sha256": "29278c99d4698e8e848f10ad9e0f1e1e64b2d156ad92a29415c84d3de70ec197",
+   "execution_counts": {
+    "scheduled": 32,
+    "reused": 0,
+    "newly_executed": 32,
+    "failed": 0,
+    "invalidated": 0
+   },
+   "execution_wall_seconds": 9.616912460012827,
+   "simulation_runtime_seconds_sum": 7.6178097138763405,
+   "diagnostics": {
+    "generated_cases": 3200,
+    "cases_reaching_end": 3200,
+    "cases_not_reaching_end": 0,
+    "warning_count": 352,
+    "loop_warning_count": 0,
+    "execution_issue_count": 563,
+    "runtime_seconds": 7.6178097138763405
+   },
+   "analysis": {
+    "cycle_time": {
+     "S1": {
+      "Arrival Distribution": -0.11577273836373728,
+      "Resource Numbers": 0.9456789356071644,
+      "Tasks and Resources Distributions": 0.23047563141647312,
+      "Gateways": -0.0014409395111816329,
+      "Resource Calendars": -0.03408763044667654,
+      "Arrival Calendar": 0.0
+     },
+     "S1_conf": {
+      "Arrival Distribution": 1.9488674913992199,
+      "Resource Numbers": 5.5359034540704855,
+      "Tasks and Resources Distributions": 2.060029576629508,
+      "Gateways": 1.4138509215019675,
+      "Resource Calendars": 0.42945878685931554,
+      "Arrival Calendar": 0.0
+     },
+     "ST": {
+      "Arrival Distribution": 0.8606202969996392,
+      "Resource Numbers": 0.8192361282396924,
+      "Tasks and Resources Distributions": 0.38860485367245007,
+      "Gateways": 0.039751983880375125,
+      "Resource Calendars": 0.0030126577748812947,
+      "Arrival Calendar": 0.0
+     },
+     "ST_conf": {
+      "Arrival Distribution": 15.785855631511838,
+      "Resource Numbers": 6.563134515843849,
+      "Tasks and Resources Distributions": 3.6300671243100218,
+      "Gateways": 0.3205655629554612,
+      "Resource Calendars": 0.03690091874516197,
+      "Arrival Calendar": 0.0
+     },
+     "ST_minus_S1": {
+      "Arrival Distribution": 0.9763930353633764,
+      "Resource Numbers": -0.12644280736747204,
+      "Tasks and Resources Distributions": 0.15812922225597695,
+      "Gateways": 0.04119292339155676,
+      "Resource Calendars": 0.03710028822155783,
+      "Arrival Calendar": 0.0
+     }
+    },
+    "processing_time": {
+     "S1": {
+      "Tasks and Resources Distributions": -1.6919394359890458,
+      "Arrival Distribution": -1.348401294874106,
+      "Resource Numbers": -1.250492067232277,
+      "Gateways": -0.6256202958498445,
+      "Resource Calendars": -0.02202396533705887,
+      "Arrival Calendar": 0.0
+     },
+     "S1_conf": {
+      "Tasks and Resources Distributions": 3.246118329862885,
+      "Arrival Distribution": 2.411075283278366,
+      "Resource Numbers": 1.817942432302196,
+      "Gateways": 1.3207242310692509,
+      "Resource Calendars": 0.23456535350060834,
+      "Arrival Calendar": 0.0
+     },
+     "ST": {
+      "Tasks and Resources Distributions": 2.873367511160652,
+      "Arrival Distribution": 1.4610946138251952,
+      "Resource Numbers": 1.055384421843007,
+      "Gateways": 0.8666483419354855,
+      "Resource Calendars": 0.054502383144286216,
+      "Arrival Calendar": 0.0
+     },
+     "ST_conf": {
+      "Tasks and Resources Distributions": 1.62132124881167,
+      "Arrival Distribution": 1.9084460133152876,
+      "Resource Numbers": 1.2199408832541276,
+      "Gateways": 1.6027958105180184,
+      "Resource Calendars": 0.1217787004395897,
+      "Arrival Calendar": 0.0
+     },
+     "ST_minus_S1": {
+      "Tasks and Resources Distributions": 4.565306947149698,
+      "Arrival Distribution": 2.809495908699301,
+      "Resource Numbers": 2.305876489075284,
+      "Gateways": 1.49226863778533,
+      "Resource Calendars": 0.07652634848134508,
+      "Arrival Calendar": 0.0
+     }
+    },
+    "waiting_time": {
+     "S1": {
+      "Arrival Distribution": -0.28483883698729406,
+      "Resource Numbers": 0.5983637902530514,
+      "Tasks and Resources Distributions": 0.1542061944890209,
+      "Gateways": 0.008568265485429518,
+      "Resource Calendars": -0.0019645480497547806,
+      "Arrival Calendar": 0.0
+     },
+     "S1_conf": {
+      "Arrival Distribution": 10.30881525799986,
+      "Resource Numbers": 6.6515279226688815,
+      "Tasks and Resources Distributions": 5.963355535649861,
+      "Gateways": 0.212705139704261,
+      "Resource Calendars": 0.08409929567258306,
+      "Arrival Calendar": 0.0
+     },
+     "ST": {
+      "Arrival Distribution": 0.7352252485455114,
+      "Resource Numbers": 0.3730440144698576,
+      "Tasks and Resources Distributions": 0.18884124133751973,
+      "Gateways": 0.00021568817621634592,
+      "Resource Calendars": 0.00013246239966686833,
+      "Arrival Calendar": 0.0
+     },
+     "ST_conf": {
+      "Arrival Distribution": 34.40450436885258,
+      "Resource Numbers": 6.562786669910843,
+      "Tasks and Resources Distributions": 10.20164610857912,
+      "Gateways": 0.011745513439991872,
+      "Resource Calendars": 0.006353737485928803,
+      "Arrival Calendar": 0.0
+     },
+     "ST_minus_S1": {
+      "Arrival Distribution": 1.0200640855328054,
+      "Resource Numbers": -0.22531977578319384,
+      "Tasks and Resources Distributions": 0.03463504684849883,
+      "Gateways": -0.008352577309213172,
+      "Resource Calendars": 0.002097010449421649,
+      "Arrival Calendar": 0.0
+     }
+    }
+   },
+   "kpi_avg_by_sample": {
+    "cycle_time": [
+     4991.995902110001,
+     5063.558389860001,
+     3953.272016340002,
+     4991.995902110001,
+     5019.709154150001,
+     4371.216735010001,
+     4313.057446680002,
+     5339.896738759999,
+     5021.851157430003,
+     5076.373306999999,
+     4149.003360979999,
+     5021.851157430003,
+     4986.0225614300025,
+     2354.608799880001,
+     4955.78479807,
+     5373.876647830002,
+     7832.525389549996,
+     8188.232878570001,
+     8997.411894280001,
+     7832.525389549996,
+     7832.525389549996,
+     6990.314637699999,
+     9423.309587989997,
+     6884.258328840002,
+     4640.624900670002,
+     5140.16306817,
+     5387.4017465199995,
+     4640.624900670002,
+     4805.131361670001,
+     4311.84001548,
+     2422.26579904,
+     4461.874993049999
+    ],
+    "processing_time": [
+     2550.969836730001,
+     2650.15992311,
+     1990.4072196,
+     2550.969836730001,
+     2613.9032845900015,
+     2446.09380424,
+     2332.8588243599997,
+     2813.1438220499986,
+     2281.5933476300006,
+     2372.8945114000003,
+     2857.5093421999995,
+     2281.5933476300006,
+     2230.8532382999997,
+     2294.4218546200004,
+     2270.098446430001,
+     2758.7684866500003,
+     2297.69168683,
+     2628.18365798,
+     3054.7952896499996,
+     2297.69168683,
+     2297.69168683,
+     3011.90037479,
+     2872.1050667400004,
+     2107.6273601899993,
+     2722.004815749999,
+     3243.1208525000006,
+     3043.9345973599998,
+     2722.004815749999,
+     2858.22150662,
+     2332.9584206600002,
+     2393.0811272100004,
+     2470.6747309999996
+    ],
+    "waiting_time": [
+     2502.7142019899993,
+     2482.7665430300003,
+     2012.0730908700002,
+     2502.7142019899993,
+     2471.90069459,
+     1959.1447550499997,
+     2033.10541846,
+     2572.17540232,
+     2784.1622913300002,
+     2737.6165188300006,
+     1380.9806181499998,
+     2784.1622913300002,
+     2803.7721428,
+     109.40387761999995,
+     2767.2424862800003,
+     2665.9161550300005,
+     5711.373368669999,
+     5729.301565020001,
+     6100.352156480001,
+     5711.373368669999,
+     5711.373368669999,
+     4166.006415590001,
+     6745.822602360002,
+     4917.720156099999,
+     1977.9617836,
+     1978.8566527700002,
+     2385.8637780199997,
+     1977.9617836,
+     1998.9087997399993,
+     2020.9401861599995,
+     53.98419859,
+     2053.07618987
+    ]
+   },
+   "export_seconds": 1.5,
+   "stage": "n4"
+  },
+  {
+   "job_id": "BPIC_2012_sobol_s100_without_gateway",
+   "dataset": "BPIC_2012",
+   "variant": "without_gateway",
+   "method": "sobol",
+   "sampling_seed": 100,
+   "N": 4,
+   "groups": [
+    "TRD",
+    "AD",
+    "RC",
+    "AC",
+    "RN"
+   ],
+   "cases": 100,
+   "configurations": 28,
+   "replications": 1,
+   "job_sha256": "0300a6992a9620486acd7b49bd0ea3bc2fc111e6658a1d63f4696fca4c3f3375",
+   "manifest_sha256": "ddb6d29e0529afb599a5f268c8a980acc9986dd6f01706f544c4c5ee748a7171",
+   "preflight_sha256": "fec65d679dec74046f511a437e4de0961504b62ecfcb5ceaea14d3a988da0f10",
+   "execution_sha256": "f84f7ca8df028c5901183900a550e5c27f745b2553641e13a9055acbf9d868cc",
+   "design_sha256": "eb8a0828c3648bc35c12ef5960b5ad03b32914a20274584b5572ec24a819d2b2",
+   "execution_counts": {
+    "scheduled": 28,
+    "reused": 0,
+    "newly_executed": 28,
+    "failed": 0,
+    "invalidated": 0
+   },
+   "execution_wall_seconds": 8.55808186600916,
+   "simulation_runtime_seconds_sum": 6.783430240990128,
+   "diagnostics": {
+    "generated_cases": 2800,
+    "cases_reaching_end": 2800,
+    "cases_not_reaching_end": 0,
+    "warning_count": 308,
+    "loop_warning_count": 0,
+    "execution_issue_count": 534,
+    "runtime_seconds": 6.783430240990128
+   },
+   "analysis": {
+    "cycle_time": {
+     "S1": {
+      "Resource Numbers": 0.06725688226713442,
+      "Arrival Distribution": -0.3050204512667042,
+      "Tasks and Resources Distributions": 0.039527415269146514,
+      "Resource Calendars": -0.05190964247169473,
+      "Arrival Calendar": 0.0
+     },
+     "S1_conf": {
+      "Resource Numbers": 5.796007911332061,
+      "Arrival Distribution": 0.7716190290540401,
+      "Tasks and Resources Distributions": 2.0704303087043243,
+      "Resource Calendars": 1.263541807221404,
+      "Arrival Calendar": 0.0
+     },
+     "ST": {
+      "Resource Numbers": 0.7320280894468976,
+      "Arrival Distribution": 0.556363689056412,
+      "Tasks and Resources Distributions": 0.0999103369431954,
+      "Resource Calendars": 0.08782266839439516,
+      "Arrival Calendar": 0.0
+     },
+     "ST_conf": {
+      "Resource Numbers": 16.449014391917913,
+      "Arrival Distribution": 0.606768085369403,
+      "Tasks and Resources Distributions": 1.8579852948402733,
+      "Resource Calendars": 1.577224269255308,
+      "Arrival Calendar": 0.0
+     },
+     "ST_minus_S1": {
+      "Resource Numbers": 0.6647712071797631,
+      "Arrival Distribution": 0.8613841403231162,
+      "Tasks and Resources Distributions": 0.060382921674048885,
+      "Resource Calendars": 0.1397323108660899,
+      "Arrival Calendar": 0.0
+     }
+    },
+    "processing_time": {
+     "S1": {
+      "Tasks and Resources Distributions": -0.46163685142993477,
+      "Arrival Distribution": -0.2684912011011921,
+      "Resource Numbers": -0.1753601412269541,
+      "Resource Calendars": -0.05581361558001523,
+      "Arrival Calendar": 0.0
+     },
+     "S1_conf": {
+      "Tasks and Resources Distributions": 2.0266053238952675,
+      "Arrival Distribution": 1.6290966209618423,
+      "Resource Numbers": 0.7960335999436068,
+      "Resource Calendars": 0.47323677777532097,
+      "Arrival Calendar": 0.0
+     },
+     "ST": {
+      "Tasks and Resources Distributions": 1.6838856665042463,
+      "Arrival Distribution": 0.9769951970241675,
+      "Resource Numbers": 0.24014559749848974,
+      "Resource Calendars": 0.03671175157207657,
+      "Arrival Calendar": 0.0
+     },
+     "ST_conf": {
+      "Tasks and Resources Distributions": 2.341701261018865,
+      "Arrival Distribution": 2.2658604113062775,
+      "Resource Numbers": 0.3816719608608436,
+      "Resource Calendars": 0.0716474337519358,
+      "Arrival Calendar": 0.0
+     },
+     "ST_minus_S1": {
+      "Tasks and Resources Distributions": 2.145522517934181,
+      "Arrival Distribution": 1.2454863981253597,
+      "Resource Numbers": 0.41550573872544383,
+      "Resource Calendars": 0.0925253671520918,
+      "Arrival Calendar": 0.0
+     }
+    },
+    "waiting_time": {
+     "S1": {
+      "Resource Numbers": -0.2084345334397811,
+      "Arrival Distribution": -0.2186683251761276,
+      "Resource Calendars": -0.15236375048843556,
+      "Tasks and Resources Distributions": -0.07827164985769702,
+      "Arrival Calendar": 0.0
+     },
+     "S1_conf": {
+      "Resource Numbers": 9.049724702486401,
+      "Arrival Distribution": 1.664503434340419,
+      "Resource Calendars": 4.83508660797244,
+      "Tasks and Resources Distributions": 1.4674456821690678,
+      "Arrival Calendar": 0.0
+     },
+     "ST": {
+      "Resource Numbers": 0.5498777872153356,
+      "Arrival Distribution": 0.5144193588972512,
+      "Resource Calendars": 0.06985564303475512,
+      "Tasks and Resources Distributions": 0.038482887208759906,
+      "Arrival Calendar": 0.0
+     },
+     "ST_conf": {
+      "Resource Numbers": 8.744854067619523,
+      "Arrival Distribution": 0.4455819155566895,
+      "Resource Calendars": 2.1042900299794853,
+      "Tasks and Resources Distributions": 0.5130926299329692,
+      "Arrival Calendar": 0.0
+     },
+     "ST_minus_S1": {
+      "Resource Numbers": 0.7583123206551168,
+      "Arrival Distribution": 0.7330876840733789,
+      "Resource Calendars": 0.2222193935231907,
+      "Tasks and Resources Distributions": 0.11675453706645693,
+      "Arrival Calendar": 0.0
+     }
+    }
+   },
+   "kpi_avg_by_sample": {
+    "cycle_time": [
+     5243.143152250002,
+     4768.31140843,
+     5243.143152250002,
+     5198.482993650001,
+     4758.76912029,
+     6724.598543579997,
+     5332.67251934,
+     4926.827533739998,
+     5459.46808092,
+     4926.827533739998,
+     4646.954008400001,
+     4973.21455434,
+     3387.69218719,
+     5146.709070250001,
+     7679.905805760001,
+     8042.7298463299985,
+     7679.905805760001,
+     7679.905805760001,
+     5853.568083989999,
+     7867.44516603,
+     6106.690895940002,
+     4637.802573500001,
+     4529.1758955800005,
+     4637.802573500001,
+     5340.178587810002,
+     4886.551937000003,
+     5065.322244470001,
+     5143.469478090002
+    ],
+    "processing_time": [
+     3223.4493442600015,
+     2328.0397269200007,
+     3223.4493442600015,
+     3215.7142704800003,
+     2337.41235397,
+     3508.06353239,
+     2957.7272946899993,
+     2224.8646719700005,
+     2762.2318732700014,
+     2224.8646719700005,
+     2067.1719408899994,
+     2580.1009967600007,
+     2570.40913005,
+     2389.65000412,
+     2188.9534742299993,
+     3127.021035450001,
+     2188.9534742299993,
+     2188.9534742299993,
+     2620.3349871400005,
+     2333.2737896899994,
+     2854.6856454699987,
+     2689.88495672,
+     2598.9403913499996,
+     2689.88495672,
+     2554.926467509999,
+     2915.1398626900004,
+     2442.9745723700007,
+     3178.4073225900006
+    ],
+    "waiting_time": [
+     2087.9916024499994,
+     2465.3261467199995,
+     2087.9916024499994,
+     2058.2591612399997,
+     2472.81539521,
+     3311.6962148700004,
+     2421.2628616999996,
+     2761.0610720300006,
+     2729.81585137,
+     2761.0610720300006,
+     2626.14577714,
+     2428.947377,
+     871.71571851,
+     2822.50177322,
+     5613.08296998,
+     5117.273299159999,
+     5613.08296998,
+     5613.08296998,
+     3388.3835962900007,
+     5642.94548407,
+     3409.2340015899986,
+     1999.78424729,
+     1979.0588308500003,
+     1999.78424729,
+     2829.33662261,
+     2021.8709387599997,
+     2706.3159667299997,
+     2016.5077254999994
+    ]
+   },
+   "export_seconds": 1.51,
+   "stage": "n4"
+  }
+ ],
+ "errors": []
+}

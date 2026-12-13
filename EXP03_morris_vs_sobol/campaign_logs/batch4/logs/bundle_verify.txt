@@ -1,0 +1,6 @@
+~/exp03-runs/exp03_branches.bundle is okay
+The bundle contains these 2 refs:
+a0d0259010d30fafe050ebf21d8df7609825a7f0 refs/heads/configuration-g-standalone-v1.1-fixes
+8deb86ba9530bd0c72eda76785055b09b09db460 refs/heads/exp03-exp04-results
+The bundle requires this ref:
+9ec6516930eef2eb96448707a7721d325afa8e15 

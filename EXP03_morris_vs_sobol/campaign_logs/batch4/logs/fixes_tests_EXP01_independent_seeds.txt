@@ -1,0 +1,90 @@
+.Recoverable execution ACR m100_c100
+[CHUNK 1/1] /tmp/tmpkct4xfzh/pre/allocation_seed_7/samples/samples_morris_00000_00006.json (7 samples) TOTAL_CASES=2 RUN=1
+[OK] Finished chunk 1/1 [run_1]
+ process_chunk_00001.parquet: +21 rows
+ Totals so far -> process:21 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=1 finished in 0.00 min (0.2 s)
+
+All chunks written to: /tmp/tmpkct4xfzh/recovery_attempts/d2d65ece3ab8439681b1f9832e017e37/ACR/m100_c100/output/allocation_seed_7/simulation_results/sim_results_2_cases/run_1
+
+All runs complete for TOTAL_CASES=2. Root: /tmp/tmpkct4xfzh/recovery_attempts/d2d65ece3ab8439681b1f9832e017e37/ACR/m100_c100/output/allocation_seed_7/simulation_results/sim_results_2_cases
+
+Recoverable execution ACR m100_c100
+.[CHUNK 1/1] /tmp/tmpkct4xfzh/pre/allocation_seed_7/samples/samples_morris_00000_00006.json (7 samples) TOTAL_CASES=2 RUN=1
+[OK] Finished chunk 1/1 [run_1]
+ process_chunk_00001.parquet: +21 rows
+ Totals so far -> process:21 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=1 finished in 0.00 min (0.1 s)
+
+All chunks written to: /tmp/tmpkct4xfzh/recovery_attempts/8e54d33346a34e6e82e64abc7e85ba45/ACR/m100_c100/output/allocation_seed_7/simulation_results/sim_results_2_cases/run_1
+
+[CHUNK 1/1] /tmp/tmpkct4xfzh/pre/allocation_seed_7/samples/samples_morris_00000_00006.json (7 samples) TOTAL_CASES=2 RUN=2
+[OK] Finished chunk 1/1 [run_2]
+ process_chunk_00001.parquet: +21 rows
+ Totals so far -> process:21 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=2 finished in 0.00 min (0.1 s)
+
+All chunks written to: /tmp/tmpkct4xfzh/recovery_attempts/8e54d33346a34e6e82e64abc7e85ba45/ACR/m100_c100/output/allocation_seed_7/simulation_results/sim_results_2_cases/run_2
+
+[CHUNK 1/1] /tmp/tmpkct4xfzh/pre/allocation_seed_7/samples/samples_morris_00000_00006.json (7 samples) TOTAL_CASES=2 RUN=3
+[OK] Finished chunk 1/1 [run_3]
+ process_chunk_00001.parquet: +21 rows
+ Totals so far -> process:21 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=3 finished in 0.00 min (0.1 s)
+
+All chunks written to: /tmp/tmpkct4xfzh/recovery_attempts/8e54d33346a34e6e82e64abc7e85ba45/ACR/m100_c100/output/allocation_seed_7/simulation_results/sim_results_2_cases/run_3
+
+All runs complete for TOTAL_CASES=2. Root: /tmp/tmpkct4xfzh/recovery_attempts/8e54d33346a34e6e82e64abc7e85ba45/ACR/m100_c100/output/allocation_seed_7/simulation_results/sim_results_2_cases
+
+Recoverable execution ACR m100_c100
+[CHUNK 1/1] /tmp/tmp0zwk90fj/pre/allocation_seed_7/samples/samples_morris_00000_00005.json (6 samples) TOTAL_CASES=2 RUN=1
+[OK] Finished chunk 1/1 [run_1]
+ process_chunk_00001.parquet: +18 rows
+ Totals so far -> process:18 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=1 finished in 0.00 min (0.2 s)
+
+All chunks written to: /tmp/tmp0zwk90fj/recovery_attempts/6c7b642dd9aa493baa514f7016cf2c85/ACR/m100_c100/output/allocation_seed_7/simulation_results/sim_results_2_cases/run_1
+
+All runs complete for TOTAL_CASES=2. Root: /tmp/tmp0zwk90fj/recovery_attempts/6c7b642dd9aa493baa514f7016cf2c85/ACR/m100_c100/output/allocation_seed_7/simulation_results/sim_results_2_cases
+
+Recoverable execution ACR m100_c100
+...No broken requirements found.
+.....
+----------------------------------------------------------------------
+Ran 10 tests in 4.737s
+
+OK
+[CHUNK 1/1] /tmp/tmp0zwk90fj/pre/allocation_seed_7/samples/samples_morris_00000_00005.json (6 samples) TOTAL_CASES=2 RUN=1
+[OK] Finished chunk 1/1 [run_1]
+ process_chunk_00001.parquet: +18 rows
+ Totals so far -> process:18 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=1 finished in 0.00 min (0.1 s)
+
+All chunks written to: /tmp/tmp0zwk90fj/recovery_attempts/ad1d470dbe64443a86e82a6ebcae334d/ACR/m100_c100/output/allocation_seed_7/simulation_results/sim_results_2_cases/run_1
+
+[CHUNK 1/1] /tmp/tmp0zwk90fj/pre/allocation_seed_7/samples/samples_morris_00000_00005.json (6 samples) TOTAL_CASES=2 RUN=2
+[OK] Finished chunk 1/1 [run_2]
+ process_chunk_00001.parquet: +18 rows
+ Totals so far -> process:18 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=2 finished in 0.00 min (0.2 s)
+
+All chunks written to: /tmp/tmp0zwk90fj/recovery_attempts/ad1d470dbe64443a86e82a6ebcae334d/ACR/m100_c100/output/allocation_seed_7/simulation_results/sim_results_2_cases/run_2
+
+[CHUNK 1/1] /tmp/tmp0zwk90fj/pre/allocation_seed_7/samples/samples_morris_00000_00005.json (6 samples) TOTAL_CASES=2 RUN=3
+[OK] Finished chunk 1/1 [run_3]
+ process_chunk_00001.parquet: +18 rows
+ Totals so far -> process:18 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=2 RUN=3 finished in 0.00 min (0.2 s)
+
+All chunks written to: /tmp/tmp0zwk90fj/recovery_attempts/ad1d470dbe64443a86e82a6ebcae334d/ACR/m100_c100/output/allocation_seed_7/simulation_results/sim_results_2_cases/run_3
+
+All runs complete for TOTAL_CASES=2. Root: /tmp/tmp0zwk90fj/recovery_attempts/ad1d470dbe64443a86e82a6ebcae334d/ACR/m100_c100/output/allocation_seed_7/simulation_results/sim_results_2_cases
+
