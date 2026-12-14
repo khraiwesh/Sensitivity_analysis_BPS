@@ -1,0 +1,13 @@
+test_deterministic_configs_and_shared_byte_inputs (backend.tests.test_exp04_paired_validation.PairedValidationPreparationTests.test_deterministic_configs_and_shared_byte_inputs) ... ok
+test_live_runs_refuse_an_inherited_no_simulation_guard (backend.tests.test_exp04_paired_validation.PairedValidationPreparationTests.test_live_runs_refuse_an_inherited_no_simulation_guard) ... ok
+test_live_runs_require_two_explicit_approval_flags_before_work (backend.tests.test_exp04_paired_validation.PairedValidationPreparationTests.test_live_runs_require_two_explicit_approval_flags_before_work) ... ok
+test_outputs_inside_package_are_rejected (backend.tests.test_exp04_paired_validation.PairedValidationPreparationTests.test_outputs_inside_package_are_rejected) ... ok
+test_published_dependency_lock_differences_are_explicit (backend.tests.test_exp04_paired_validation.PairedValidationPreparationTests.test_published_dependency_lock_differences_are_explicit) ... ok
+test_same_process_results_compare_common_metrics_without_overclaiming (backend.tests.test_exp04_paired_validation.PairedValidationPreparationTests.test_same_process_results_compare_common_metrics_without_overclaiming) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.655s
+
+OK
+
+[tasks_resources] Fixed/Unsupported distributions found BEFORE filtering:

@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "prepared_only": true,
+  "simulations_executed": false,
+  "dataset": "ACR",
+  "dataset_count": 1,
+  "configuration_count": 7,
+  "configuration_names": [
+    "baseline",
+    "TRD",
+    "AD",
+    "RC",
+    "AC",
+    "GW",
+    "RN"
+  ],
+  "pair_count": 7,
+  "requested_cases": 100,
+  "simulation_seed": 100,
+  "sampling_seed": 100,
+  "calendar_seed": 100,
+  "start": "2023-01-01T00:00:00+02:00",
+  "replications": 1,
+  "expected_simulation_invocations": 14,
+  "requested_case_executions": 1400,
+  "model_json_sha256": "806f11d2185de9e442ed7beec150fef2c9c3a9d838cb968aa69c28a6033d0477",
+  "model_bpmn_sha256": "c0916a00cf8c7cb5c48180907152d6d9aeef9403f02fa58f974e0f477894b7f3",
+  "source_configuration_sha256": "806f11d2185de9e442ed7beec150fef2c9c3a9d838cb968aa69c28a6033d0477",
+  "multi_positive_gateway_id": "node_8cf76206-90dc-49d6-9e82-e2311fa18f78",
+  "configuration_g": {
+    "trd_f": 0.2,
+    "ad_f": 0.2,
+    "rc_f": 0.2,
+    "ac_f": 0.2,
+    "gateway_aitchison_step": 0.23,
+    "resource_quantity_f": 0.2,
+    "resource_allocation_seed": 7
+  },
+  "generation_api": {
+    "load_dataset": "generate_exp04.load_dataset",
+    "individual": "build_individual_morris_design + generate_individual_morris_configuration",
+    "rn": "iter_resource_number_intervention_configurations",
+    "morris_sample": "first changed row from deterministic T=1 design; configuration generation only"
+  },
+  "provenance": {
+    "base_commit": "c936d30624ecb8a660dc8da05d56faf021b7453a",
+    "published_manifest_sha256": "3789ec258ac50cea991256970389d2d6d8fc82579bc54be4342c78d1269a40f0",
+    "manifest_sha256": "52c882b8241849e2f4821b8746f87ce2a883b74d76fb5fefd9f84720dcaa9466",
+    "verified_files": {
+      "backend/src/simulation_pipeline/simulation/prosimos_simulator.py": "dd0989308781b6d5b89e8794dd7af7e8a36a1b1bb2e3f4d489d7ab3299b65b03",
+      "backend/src/simulation_pipeline/simulation/simulate_samples.py": "d89a9b5d0618a8fd1d92081f75aa66599b99c74207582e542ccc8f3d81e40894",
+      "backend/src/simulation_pipeline/individual_parameter_analysis.py": "f3c80abad0fe8a5e7fd8b3d94b1e2a2de8da781b92d03010ed2f36a964bc233a",
+      "backend/src/simulation_pipeline/individual_parameter_execution.py": "0716f3df6899cf04112688be8b60a55620e6b5f6c99cfd44d23aa9aee18c4eea",
+      "experiments/EXP04_individual_parameters/generate_exp04.py": "8172688915e5a232c189862e434c3eb4404c9f843c50c548202654a90915d6fc",
+      "models/model_manifest.json": "f17a20f27854e259862669c9ff68e37f9afa4e36c714cb96439704a4591e7dbc",
+      "backend/requirements-lock.txt": "064e596550e4b1cf49c93ae472ef220fee7b4c95ed6252ee55ee352394d67979"
+    }
+  },
+  "runtime_versions_at_preparation": {
+    "prosimos": "2.0.6",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3"
+  },
+  "cases": [
+    {
+      "case_name": "baseline",
+      "configuration_path": "~/exp04-validation-v2/paired/prepared/configurations/baseline.json",
+      "configuration_sha256": "806f11d2185de9e442ed7beec150fef2c9c3a9d838cb968aa69c28a6033d0477",
+      "model_path": "~/exp04-validation-v2/paired/prepared/models/ConsultaDataMining201618_train.bpmn",
+      "model_sha256": "c0916a00cf8c7cb5c48180907152d6d9aeef9403f02fa58f974e0f477894b7f3",
+      "metadata": {
+        "kind": "unmodified source-model configuration"
+      }
+    },
+    {
+      "case_name": "TRD",
+      "configuration_path": "~/exp04-validation-v2/paired/prepared/configurations/TRD.json",
+      "configuration_sha256": "623f93e6795c201cc4c5a033c8f49df9629398abd786eebab61a6fd6e54725bf",
+      "model_path": "~/exp04-validation-v2/paired/prepared/models/ConsultaDataMining201618_train.bpmn",
+      "model_sha256": "c0916a00cf8c7cb5c48180907152d6d9aeef9403f02fa58f974e0f477894b7f3",
+      "metadata": {
+        "kind": "first deterministic changed Morris configuration",
+        "group": "TRD",
+        "sampling_seed": 100,
+        "calendar_seed": 100,
+        "trajectory_count": 1,
+        "sample_index": 0,
+        "medium_configuration_g": {
+          "trd_f": 0.2,
+          "ad_f": 0.2,
+          "rc_f": 0.2,
+          "ac_f": 0.2,
+          "gateway_aitchison_step": 0.23,
+          "resource_quantity_f": 0.2,
+          "resource_allocation_seed": 7
+        }
+      }
+    },
+    {
+      "case_name": "AD",
+      "configuration_path": "~/exp04-validation-v2/paired/prepared/configurations/AD.json",
+      "configuration_sha256": "7d295e959b5b718e9aafbc42976456b0ae4c89331c2d8b8b3de639c7bdbc76a5",
+      "model_path": "~/exp04-validation-v2/paired/prepared/models/ConsultaDataMining201618_train.bpmn",
+      "model_sha256": "c0916a00cf8c7cb5c48180907152d6d9aeef9403f02fa58f974e0f477894b7f3",
+      "metadata": {
+        "kind": "first deterministic changed Morris configuration",
+        "group": "AD",
+        "sampling_seed": 100,
+        "calendar_seed": 100,
+        "trajectory_count": 1,
+        "sample_index": 0,
+        "medium_configuration_g": {
+          "trd_f": 0.2,
+          "ad_f": 0.2,
+          "rc_f": 0.2,
+          "ac_f": 0.2,
+          "gateway_aitchison_step": 0.23,
+          "resource_quantity_f": 0.2,
+          "resource_allocation_seed": 7
+        }
+      }
+    },
+    {
+      "case_name": "RC",
+      "configuration_path": "~/exp04-validation-v2/paired/prepared/configurations/RC.json",
+      "configuration_sha256": "25d7d618828d326fcbd367a8ed8f40f6c5b276fa28d2b18402c6a3c1002b2eab",
+      "model_path": "~/exp04-validation-v2/paired/prepared/models/ConsultaDataMining201618_train.bpmn",
+      "model_sha256": "c0916a00cf8c7cb5c48180907152d6d9aeef9403f02fa58f974e0f477894b7f3",
+      "metadata": {
+        "kind": "first deterministic changed Morris configuration",
+        "group": "RC",
+        "sampling_seed": 100,
+        "calendar_seed": 100,
+        "trajectory_count": 1,
+        "sample_index": 0,
+        "medium_configuration_g": {
+          "trd_f": 0.2,
+          "ad_f": 0.2,
+          "rc_f": 0.2,
+          "ac_f": 0.2,
+          "gateway_aitchison_step": 0.23,
+          "resource_quantity_f": 0.2,
+          "resource_allocation_seed": 7
+        }
+      }
+    },
+    {
+      "case_name": "AC",
+      "configuration_path": "~/exp04-validation-v2/paired/prepared/configurations/AC.json",
+      "configuration_sha256": "7805126926868164a0de99d242249eb1b68fa4311a6f8a3515e44604ac5befc8",
+      "model_path": "~/exp04-validation-v2/paired/prepared/models/ConsultaDataMining201618_train.bpmn",
+      "model_sha256": "c0916a00cf8c7cb5c48180907152d6d9aeef9403f02fa58f974e0f477894b7f3",
+      "metadata": {
+        "kind": "first deterministic changed Morris configuration",
+        "group": "AC",
+        "sampling_seed": 100,
+        "calendar_seed": 100,
+        "trajectory_count": 1,
+        "sample_index": 1,
+        "medium_configuration_g": {
+          "trd_f": 0.2,
+          "ad_f": 0.2,
+          "rc_f": 0.2,
+          "ac_f": 0.2,
+          "gateway_aitchison_step": 0.23,
+          "resource_quantity_f": 0.2,
+          "resource_allocation_seed": 7
+        }
+      }
+    },
+    {
+      "case_name": "GW",
+      "configuration_path": "~/exp04-validation-v2/paired/prepared/configurations/GW.json",
+      "configuration_sha256": "c100794684f87eb65a836dcedc0898ea84ace66592fdf8e8d343dca940c0198f",
+      "model_path": "~/exp04-validation-v2/paired/prepared/models/ConsultaDataMining201618_train.bpmn",
+      "model_sha256": "c0916a00cf8c7cb5c48180907152d6d9aeef9403f02fa58f974e0f477894b7f3",
+      "metadata": {
+        "kind": "first deterministic changed Morris configuration",
+        "group": "GW",
+        "sampling_seed": 100,
+        "calendar_seed": 100,
+        "trajectory_count": 1,
+        "sample_index": 0,
+        "medium_configuration_g": {
+          "trd_f": 0.2,
+          "ad_f": 0.2,
+          "rc_f": 0.2,
+          "ac_f": 0.2,
+          "gateway_aitchison_step": 0.23,
+          "resource_quantity_f": 0.2,
+          "resource_allocation_seed": 7
+        },
+        "multi_positive_gateway_id": "node_8cf76206-90dc-49d6-9e82-e2311fa18f78"
+      }
+    },
+    {
+      "case_name": "RN",
+      "configuration_path": "~/exp04-validation-v2/paired/prepared/configurations/RN.json",
+      "configuration_sha256": "58d299c533b0f30b538de7c8850f7eeb7e7b7672e294da5ff0a0ead2212745db",
+      "model_path": "~/exp04-validation-v2/paired/prepared/models/ConsultaDataMining201618_train.bpmn",
+      "model_sha256": "c0916a00cf8c7cb5c48180907152d6d9aeef9403f02fa58f974e0f477894b7f3",
+      "metadata": {
+        "config_id": "intervention_Resource_Number_1",
+        "parameter_id": "Resource Number 1",
+        "resource_id": "1",
+        "baseline_config_id": "baseline",
+        "analysis_method": "paired_capacity_intervention",
+        "simulation_seeds": [
+          100
+        ],
+        "additional_instances": 1,
+        "morris_indices_applicable": false,
+        "kind": "first deterministic paired resource-number intervention",
+        "simulation_seed": 100,
+        "calendar_seed": 100
+      }
+    }
+  ],
+  "limitations": [
+    "No simulation was executed during preparation.",
+    "A T=1 sample is used only to deterministically generate representative configurations; it is not an EXP04 scientific design.",
+    "The live check enables the existing per-case diagnostic capture; residual tokens are not measured."
+  ]
+}

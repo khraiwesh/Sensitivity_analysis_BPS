@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "sample_id": 0,
+  "configuration_sha256": "623f93e6795c201cc4c5a033c8f49df9629398abd786eebab61a6fd6e54725bf",
+  "simulation_seed": 100,
+  "total_cases": 100,
+  "case_rows": 100,
+  "event_rows": 708,
+  "validation_errors": [],
+  "files": {
+    "cases.parquet": {
+      "sha256": "188318fdaef31babc3b9c5751bc5db069b11e511b5d67cd2760e346da5e9b67d",
+      "bytes": 17252,
+      "rows": 100
+    },
+    "events.parquet": {
+      "sha256": "9b509b74112d943a0109e62a2dfcbc634ac254673ea903bc1d091cc74bb11075",
+      "bytes": 42963,
+      "rows": 708
+    }
+  }
+}

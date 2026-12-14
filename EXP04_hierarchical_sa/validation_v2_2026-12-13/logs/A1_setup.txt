@@ -1,0 +1,1 @@
+EXP04 corrected package ~/EXP04_Standalone_v2 @ 7305bb72c0d12109ec0fce3206377b08ba5a4468; EXP03 clean source ~/published-exp03-9ec6516 @ 9ec6516930eef2eb96448707a7721d325afa8e15; python Python 3.11.18 (main, Dec  1 2026, 15:54:26) [Clang 23.1.3 ]

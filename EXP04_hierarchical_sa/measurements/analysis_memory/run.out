@@ -1,0 +1,5 @@
+ana T1 exit=0 wall=1797239989.881739451 peakMB=187 report_bytes=6763492
+run GW T16 exit=0
+run RC T16 exit=0
+ana T16 exit=0 wall=1797240444.037938894 peakMB=235 report_bytes=16435646
+ANA_DONE

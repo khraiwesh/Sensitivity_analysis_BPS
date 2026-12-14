@@ -1,0 +1,28 @@
+
+[tasks_resources] Fixed/Unsupported distributions found BEFORE filtering:
+{
+  "analysis_id": "8960f254381e78af666efd1c4cfdc2af575cfa8885bb973536b91c4f0b97d475",
+  "analysis_view": "/home/claude/e04bench/store/analysis_views/8960f254381e78af666efd1c4cfdc2af575cfa8885bb973536b91c4f0b97d475",
+  "state": "complete",
+  "configuration_count": 2,
+  "replication_count": 1,
+  "expected_simulation_assignments": 2,
+  "completion_validation_errors": [],
+  "execution_summary": {
+    "configuration_rows_processed": 2,
+    "unique_configurations_scheduled": 2,
+    "executed_replications": 2,
+    "reused_replications": 0,
+    "failed_replications": 0,
+    "invalidated_records": 0,
+    "simulated_runtime_seconds": 42.74174071500002,
+    "reused_record_runtime_seconds": 0.0,
+    "new_recovery_record_bytes": 17416,
+    "peak_traced_python_heap_bytes": 77848922,
+    "elapsed_wall_seconds": 24.937803066000015,
+    "view_storage_bytes": 14076
+  },
+  "kpi_arrays": "/home/claude/e04bench/store/analysis_views/8960f254381e78af666efd1c4cfdc2af575cfa8885bb973536b91c4f0b97d475/kpi_arrays.npz",
+  "group": "AD",
+  "view_key": "8960f254381e78af666efd1c4cfdc2af575cfa8885bb973536b91c4f0b97d475"
+}

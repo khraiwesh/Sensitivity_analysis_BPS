@@ -1,0 +1,31 @@
+test_deterministic_configs_and_shared_byte_inputs (backend.tests.test_exp04_paired_validation.PairedValidationPreparationTests.test_deterministic_configs_and_shared_byte_inputs) ... ok
+test_live_runs_refuse_an_inherited_no_simulation_guard (backend.tests.test_exp04_paired_validation.PairedValidationPreparationTests.test_live_runs_refuse_an_inherited_no_simulation_guard) ... ok
+test_live_runs_require_two_explicit_approval_flags_before_work (backend.tests.test_exp04_paired_validation.PairedValidationPreparationTests.test_live_runs_require_two_explicit_approval_flags_before_work) ... ok
+test_outputs_inside_package_are_rejected (backend.tests.test_exp04_paired_validation.PairedValidationPreparationTests.test_outputs_inside_package_are_rejected) ... ok
+test_published_dependency_lock_differences_are_explicit (backend.tests.test_exp04_paired_validation.PairedValidationPreparationTests.test_published_dependency_lock_differences_are_explicit) ... ERROR
+test_same_process_results_compare_common_metrics_without_overclaiming (backend.tests.test_exp04_paired_validation.PairedValidationPreparationTests.test_same_process_results_compare_common_metrics_without_overclaiming) ... ok
+
+======================================================================
+ERROR: test_published_dependency_lock_differences_are_explicit (backend.tests.test_exp04_paired_validation.PairedValidationPreparationTests.test_published_dependency_lock_differences_are_explicit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/EXP04_Standalone_v2/backend/tests/test_exp04_paired_validation.py", line 236, in test_published_dependency_lock_differences_are_explicit
+    policy = paired.verify_dependency_locks(PACKAGE_ROOT.parent, PACKAGE_ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/EXP04_Standalone_v2/scripts/exp04_paired_validation.py", line 112, in verify_dependency_locks
+    if sha256_file(source_lock) != EXP03_LOCK_SHA256:
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/EXP04_Standalone_v2/scripts/exp04_paired_validation.py", line 72, in sha256_file
+    with path.open("rb") as source:
+         ^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '~/backend/requirements-lock.txt'
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.488s
+
+FAILED (errors=1)
+
+[tasks_resources] Fixed/Unsupported distributions found BEFORE filtering:

@@ -9,7 +9,7 @@ This branch holds results only (no code changes). It is updated after every run 
 
 ## Status
 
-Last update 2026-12-13. Completed: BPIC 2012 N4–N1024 (seed 100), ACR and BPIC 2017 N16, regression check of the fixes branch (identical), storage test, EXP04 pilot. Sepsis: results invalid, experiments suspended; investigation recommends exclusion (see EXP03_morris_vs_sobol/reports/Sepsis_investigation_2026-12-13.md).
+Last update 2026-12-14. Completed (seed 100): BPIC 2012 N4–N1024, ACR N16–N128 and BPIC 2017 N16–N512 (ACR and BPIC 2017 stopped at the memory limit of the VM; see EXP03_morris_vs_sobol/reports/EXP03_ACR_BPIC2017_report_2026-12-14.md), regression check of the fixes branch (identical), storage test. EXP04: server pilot, server validation of the corrected revision 7305bb7 (all checks passed) and full-run resource estimate (EXP04_hierarchical_sa/reports/). Sepsis is excluded from all experiments (invalid simulation model; decision 2026-12-13).
 
 ## Layout
 
@@ -18,7 +18,7 @@ EXP03_morris_vs_sobol/
   README.md                  stage overview and where to find what
   protocol/                  agreed convergence protocol (C1a, C1b, C2, C3; Nmax 1024)
   reports/                   status reports sent to Samira
-  issues/                    issue log (ISSUE-1..4) and the fix patch
+  issues/                    issue log (ISSUE-1..6) and the fix patch
   scripts/                   every script used on the server and for the evaluation
   exports/                   original export files (all datasets in one file)
   campaign_logs/             logs that cover several datasets (batch consoles, memory, wall time, disk)
@@ -27,7 +27,11 @@ EXP03_morris_vs_sobol/
     convergence/             convergence tables (per N, summary)
     runs/<stage>/            logs, job files and small job outputs of each stage
 EXP04_hierarchical_sa/
-  BPIC_2012/server_pilot_2026-12-12/   execution validation pilot (not for interpretation)
+  README.md                            what is where
+  reports/                             validation report, full-run resource estimate
+  BPIC_2012/server_pilot_2026-12-12/   execution validation pilot, code c936d30 (not for interpretation)
+  validation_v2_2026-12-13/            server validation of the corrected revision 7305bb7
+  measurements/                        local disk/memory measurements for the full-run estimate
 SHA256SUMS                   checksum of every file in this branch
 ```
 
@@ -39,7 +43,9 @@ SHA256SUMS                   checksum of every file in this branch
 - Sepsis and the regression check: branch `configuration-g-standalone-v1.1-fixes` (commit `a0d0259`,
   manifest `ebdb75b976f692888575e17311cabf4eb9b8564dfc4b30a9e495103203ea1e05`) = 9ec6516 plus the fixes for
   ISSUE-1..3. Stages run with it are named `fixes_*`.
-- EXP04 pilot: branch `configuration-g-exp04-standalone`, commit `c936d30`.
+- EXP04 pilot: branch `configuration-g-exp04-standalone`, commit `c936d30`; corrected revision (Morris
+  normalization, Linux importer, paired validation) commit `7305bb7`; standalone test fix: branch
+  `exp04-standalone-test-fix`, commit `66bb2a6` (test and test fixture only).
 - Fixed settings (EXP03): Prosimos, Configuration G, 3,000 cases, sampling seed 100, calendar seed 100,
   resource-allocation seed 7, simulation seed 100, K1, KPIs cycle time (ACT), processing time (APT),
   waiting time (AWT), with- and without-gateway variants, 2 workers.

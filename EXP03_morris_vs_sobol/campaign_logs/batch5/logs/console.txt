@@ -1,0 +1,194 @@
+== BATCH5 START 2026-12-13 14:43:24 UTC
+/dev/vda1       194G   29G  166G  15% /
+               total        used        free      shared  buff/cache   available
+Mem:           17994         334        4849           4       12810       17271
+== PART A EXP04 validation 14:43:24 UTC
+EXP04 corrected package ~/EXP04_Standalone_v2 @ 7305bb72c0d12109ec0fce3206377b08ba5a4468; EXP03 clean source ~/published-exp03-9ec6516 @ 9ec6516930eef2eb96448707a7721d325afa8e15; python Python 3.11.18 (main, Dec  1 2026, 15:54:26) [Clang 23.1.3 ]
+A2 generation_preflight exit=0: 
+A2 pip_check exit=0: No broken requirements found. 
+A2 tests_completion exit=0: Ran 5 tests in 0.061s OK 
+A2 tests_exp04 exit=1: Ran 45 tests in 102.935s FAILED (errors=1) 
+A2 tests_paired exit=1: Ran 6 tests in 2.488s FAILED (errors=1) 
+A2 tests_paired_in_checkout exit=0: Ran 6 tests in 2.655s OK 
+A2 verify_package exit=0: Verified 80 package files. All pinned package versions match. 
+A3 wall 31 s
+All pinned package versions match.
+Pilot finished. Inspect diagnostics, recovery reuse, and reports before acceptance.
+new attempt: ~/exp04-validation-v2/pilot_store_copy/logs/pilot.MGycLqVe
+TRD executed [0] reused [192]
+RC executed [0] reused [47]
+GW executed [0] reused [12]
+AD executed [0] reused [2]
+AC executed [0] reused [2]
+RN executed [0] reused [48]
+TOTAL_EXECUTED 0
+  "simulations_executed": false,
+  "store_dir": "~/exp04-validation-v2/pilot_store_copy"
+}
+  "simulations_executed": false,
+  "store_dir": "~/exp04-validation-v2/pilot_store_copy"
+}
+    "The live check enables the existing per-case diagnostic capture; residual tokens are not measured."
+  ]
+}
+A5 compare wall 25 s
+  "completed": true,
+  "accepted_pair_count": 7,
+  "all_pairs_accepted": true,
+A1_setup=ok
+A2_tests=passed (lock-layout test passes only in the repository checkout)
+A3_original_store_unchanged=yes
+A3_recovery=finished
+A3_zero_new_simulations=yes
+A4_import_with=ok
+A4_import_without=ok
+A5_all_pairs_accepted=yes
+A5_compare=ok
+A5_prepare=ok
+-rw-rw-r-- 1 <user> <user> 3550032 Dec 13 14:47 ~/batch5_partA_exp04_validation.tar.gz
+== PART B 14:47:18 UTC
+/dev/vda1       194G   29G  166G  15% /
+== LADDER ACR: N 32 64 128 14:47:18 UTC
+== PREPARE stage6_acr_n32: Prepared 2 independent jobs.
+== PREFLIGHT stage6_acr_n32 ACR with passed
+== PREFLIGHT stage6_acr_n32 ACR without passed
+== PAIR stage6_acr_n32 ACR: {"six_group_configurations":256,"five_group_configurations":224,"matched_shared_configurations":224,"gateway_baseline_exact":true}
+== EXTENSION stage3_pilots_acr_bpic2017_n16 -> stage6_acr_n32 ACR_sobol_s100_with_gateway: Prepared 128 verified recovery references.
+== EXTENSION stage3_pilots_acr_bpic2017_n16 -> stage6_acr_n32 ACR_sobol_s100_without_gateway: Prepared 112 verified recovery references.
+== START stage6_acr_n32 ACR_sobol_s100_with_gateway 14:52:14 UTC
+== END stage6_acr_n32 ACR_sobol_s100_with_gateway wall=394s peak_system_mb=2291 {'status': 'finished', 'scheduled': 256, 'reused': 128, 'newly_executed': 128, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage6_acr_n32 ACR_sobol_s100_without_gateway 14:58:48 UTC
+== END stage6_acr_n32 ACR_sobol_s100_without_gateway wall=350s peak_system_mb=3068 {'status': 'finished', 'scheduled': 224, 'reused': 112, 'newly_executed': 112, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage6_acr_n32 done: stage size 1.8G, peak system memory 3068 MB
+/dev/vda1       194G   31G  164G  16% /
+== PREPARE stage6_acr_n64: Prepared 2 independent jobs.
+== PREFLIGHT stage6_acr_n64 ACR with passed
+== PREFLIGHT stage6_acr_n64 ACR without passed
+== PAIR stage6_acr_n64 ACR: {"six_group_configurations":512,"five_group_configurations":448,"matched_shared_configurations":448,"gateway_baseline_exact":true}
+== EXTENSION stage6_acr_n32 -> stage6_acr_n64 ACR_sobol_s100_with_gateway: Prepared 256 verified recovery references.
+== EXTENSION stage6_acr_n32 -> stage6_acr_n64 ACR_sobol_s100_without_gateway: Prepared 224 verified recovery references.
+== START stage6_acr_n64 ACR_sobol_s100_with_gateway 15:13:19 UTC
+== END stage6_acr_n64 ACR_sobol_s100_with_gateway wall=752s peak_system_mb=5327 {'status': 'finished', 'scheduled': 512, 'reused': 256, 'newly_executed': 256, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage6_acr_n64 ACR_sobol_s100_without_gateway 15:25:51 UTC
+== END stage6_acr_n64 ACR_sobol_s100_without_gateway wall=664s peak_system_mb=5688 {'status': 'finished', 'scheduled': 448, 'reused': 224, 'newly_executed': 224, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage6_acr_n64 done: stage size 3.6G, peak system memory 5688 MB
+/dev/vda1       194G   34G  161G  18% /
+== PREPARE stage6_acr_n128: Prepared 2 independent jobs.
+== PREFLIGHT stage6_acr_n128 ACR with passed
+== PREFLIGHT stage6_acr_n128 ACR without passed
+== PAIR stage6_acr_n128 ACR: {"six_group_configurations":1024,"five_group_configurations":896,"matched_shared_configurations":896,"gateway_baseline_exact":true}
+== EXTENSION stage6_acr_n64 -> stage6_acr_n128 ACR_sobol_s100_with_gateway: Prepared 512 verified recovery references.
+== EXTENSION stage6_acr_n64 -> stage6_acr_n128 ACR_sobol_s100_without_gateway: Prepared 448 verified recovery references.
+== START stage6_acr_n128 ACR_sobol_s100_with_gateway 15:54:13 UTC
+== END stage6_acr_n128 ACR_sobol_s100_with_gateway wall=1485s peak_system_mb=10961 {'status': 'finished', 'scheduled': 1024, 'reused': 512, 'newly_executed': 512, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage6_acr_n128 ACR_sobol_s100_without_gateway 16:18:58 UTC
+== END stage6_acr_n128 ACR_sobol_s100_without_gateway wall=1321s peak_system_mb=9885 {'status': 'finished', 'scheduled': 896, 'reused': 448, 'newly_executed': 448, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage6_acr_n128 done: stage size 7.2G, peak system memory 10961 MB
+/dev/vda1       194G   41G  153G  22% /
+== LADDER BPIC_2017: N 32 64 128 256 512 1024 16:41:00 UTC
+== PREPARE stage7_bpic2017_n32: Prepared 2 independent jobs.
+== PREFLIGHT stage7_bpic2017_n32 BPIC_2017 with passed
+== PREFLIGHT stage7_bpic2017_n32 BPIC_2017 without passed
+== PAIR stage7_bpic2017_n32 BPIC_2017: {"six_group_configurations":256,"five_group_configurations":224,"matched_shared_configurations":224,"gateway_baseline_exact":true}
+== EXTENSION stage3_pilots_acr_bpic2017_n16 -> stage7_bpic2017_n32 BPIC_2017_sobol_s100_with_gateway: Prepared 128 verified recovery references.
+== EXTENSION stage3_pilots_acr_bpic2017_n16 -> stage7_bpic2017_n32 BPIC_2017_sobol_s100_without_gateway: Prepared 112 verified recovery references.
+== START stage7_bpic2017_n32 BPIC_2017_sobol_s100_with_gateway 16:42:37 UTC
+== END stage7_bpic2017_n32 BPIC_2017_sobol_s100_with_gateway wall=347s peak_system_mb=1011 {'status': 'finished', 'scheduled': 256, 'reused': 128, 'newly_executed': 128, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage7_bpic2017_n32 BPIC_2017_sobol_s100_without_gateway 16:48:24 UTC
+== END stage7_bpic2017_n32 BPIC_2017_sobol_s100_without_gateway wall=298s peak_system_mb=995 {'status': 'finished', 'scheduled': 224, 'reused': 112, 'newly_executed': 112, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage7_bpic2017_n32 done: stage size 364M, peak system memory 1011 MB
+/dev/vda1       194G   42G  153G  22% /
+== PREPARE stage7_bpic2017_n64: Prepared 2 independent jobs.
+== PREFLIGHT stage7_bpic2017_n64 BPIC_2017 with passed
+== PREFLIGHT stage7_bpic2017_n64 BPIC_2017 without passed
+== PAIR stage7_bpic2017_n64 BPIC_2017: {"six_group_configurations":512,"five_group_configurations":448,"matched_shared_configurations":448,"gateway_baseline_exact":true}
+== EXTENSION stage7_bpic2017_n32 -> stage7_bpic2017_n64 BPIC_2017_sobol_s100_with_gateway: Prepared 256 verified recovery references.
+== EXTENSION stage7_bpic2017_n32 -> stage7_bpic2017_n64 BPIC_2017_sobol_s100_without_gateway: Prepared 224 verified recovery references.
+== START stage7_bpic2017_n64 BPIC_2017_sobol_s100_with_gateway 16:56:03 UTC
+== END stage7_bpic2017_n64 BPIC_2017_sobol_s100_with_gateway wall=655s peak_system_mb=1076 {'status': 'finished', 'scheduled': 512, 'reused': 256, 'newly_executed': 256, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage7_bpic2017_n64 BPIC_2017_sobol_s100_without_gateway 17:06:58 UTC
+== END stage7_bpic2017_n64 BPIC_2017_sobol_s100_without_gateway wall=584s peak_system_mb=1255 {'status': 'finished', 'scheduled': 448, 'reused': 224, 'newly_executed': 224, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage7_bpic2017_n64 done: stage size 727M, peak system memory 1255 MB
+/dev/vda1       194G   42G  152G  22% /
+== PREPARE stage7_bpic2017_n128: Prepared 2 independent jobs.
+== PREFLIGHT stage7_bpic2017_n128 BPIC_2017 with passed
+== PREFLIGHT stage7_bpic2017_n128 BPIC_2017 without passed
+== PAIR stage7_bpic2017_n128 BPIC_2017: {"six_group_configurations":1024,"five_group_configurations":896,"matched_shared_configurations":896,"gateway_baseline_exact":true}
+== EXTENSION stage7_bpic2017_n64 -> stage7_bpic2017_n128 BPIC_2017_sobol_s100_with_gateway: Prepared 512 verified recovery references.
+== EXTENSION stage7_bpic2017_n64 -> stage7_bpic2017_n128 BPIC_2017_sobol_s100_without_gateway: Prepared 448 verified recovery references.
+== START stage7_bpic2017_n128 BPIC_2017_sobol_s100_with_gateway 17:21:28 UTC
+== END stage7_bpic2017_n128 BPIC_2017_sobol_s100_with_gateway wall=1319s peak_system_mb=2213 {'status': 'finished', 'scheduled': 1024, 'reused': 512, 'newly_executed': 512, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage7_bpic2017_n128 BPIC_2017_sobol_s100_without_gateway 17:43:27 UTC
+== END stage7_bpic2017_n128 BPIC_2017_sobol_s100_without_gateway wall=1159s peak_system_mb=1550 {'status': 'finished', 'scheduled': 896, 'reused': 448, 'newly_executed': 448, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage7_bpic2017_n128 done: stage size 1.5G, peak system memory 2213 MB
+/dev/vda1       194G   44G  151G  23% /
+== PREPARE stage7_bpic2017_n256: Prepared 2 independent jobs.
+== PREFLIGHT stage7_bpic2017_n256 BPIC_2017 with passed
+== PREFLIGHT stage7_bpic2017_n256 BPIC_2017 without passed
+== PAIR stage7_bpic2017_n256 BPIC_2017: {"six_group_configurations":2048,"five_group_configurations":1792,"matched_shared_configurations":1792,"gateway_baseline_exact":true}
+== EXTENSION stage7_bpic2017_n128 -> stage7_bpic2017_n256 BPIC_2017_sobol_s100_with_gateway: Prepared 1024 verified recovery references.
+== EXTENSION stage7_bpic2017_n128 -> stage7_bpic2017_n256 BPIC_2017_sobol_s100_without_gateway: Prepared 896 verified recovery references.
+== START stage7_bpic2017_n256 BPIC_2017_sobol_s100_with_gateway 18:11:49 UTC
+== END stage7_bpic2017_n256 BPIC_2017_sobol_s100_with_gateway wall=2647s peak_system_mb=4395 {'status': 'finished', 'scheduled': 2048, 'reused': 1024, 'newly_executed': 1024, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage7_bpic2017_n256 BPIC_2017_sobol_s100_without_gateway 18:55:56 UTC
+== END stage7_bpic2017_n256 BPIC_2017_sobol_s100_without_gateway wall=2273s peak_system_mb=4331 {'status': 'finished', 'scheduled': 1792, 'reused': 896, 'newly_executed': 896, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage7_bpic2017_n256 done: stage size 2.9G, peak system memory 4395 MB
+/dev/vda1       194G   50G  144G  26% /
+== PREPARE stage7_bpic2017_n512: Prepared 2 independent jobs.
+== PREFLIGHT stage7_bpic2017_n512 BPIC_2017 with passed
+== PREFLIGHT stage7_bpic2017_n512 BPIC_2017 without passed
+== PAIR stage7_bpic2017_n512 BPIC_2017: {"six_group_configurations":4096,"five_group_configurations":3584,"matched_shared_configurations":3584,"gateway_baseline_exact":true}
+== EXTENSION stage7_bpic2017_n256 -> stage7_bpic2017_n512 BPIC_2017_sobol_s100_with_gateway: Prepared 2048 verified recovery references.
+== EXTENSION stage7_bpic2017_n256 -> stage7_bpic2017_n512 BPIC_2017_sobol_s100_without_gateway: Prepared 1792 verified recovery references.
+== START stage7_bpic2017_n512 BPIC_2017_sobol_s100_with_gateway 19:51:02 UTC
+== END stage7_bpic2017_n512 BPIC_2017_sobol_s100_with_gateway wall=5095s peak_system_mb=8782 {'status': 'finished', 'scheduled': 4096, 'reused': 2048, 'newly_executed': 2048, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage7_bpic2017_n512 BPIC_2017_sobol_s100_without_gateway 21:15:57 UTC
+== END stage7_bpic2017_n512 BPIC_2017_sobol_s100_without_gateway wall=4694s peak_system_mb=8914 {'status': 'finished', 'scheduled': 3584, 'reused': 1792, 'newly_executed': 1792, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage7_bpic2017_n512 done: stage size 5.7G, peak system memory 8914 MB
+/dev/vda1       194G   60G  135G  31% /
+== LADDER BPIC_2017 STOPPED BEFORE N1024 — memory guard: predicted peak 22285 MB for N1024 > RAM 17994 MB - 1500 MB (last peak 8914 MB)
+== EXPORT 22:34:11 UTC
+== EXPORT OK 8e02fcbad86c5b1ad45e5d45aea199fda72268452b7610f17c6c26fe163505ef  ~/exp03-runs/exports/exp03_sobol_export_acr_bpic2017_20261213T223411Z.json
+No broken requirements found.
+== EXPORT stage7_bpic2017_n512 BPIC_2017_sobol_s100_without_gateway: ok
+== WROTE ~/exp03-runs/exports/exp03_sobol_export_acr_bpic2017_20261213T223411Z.json (20 jobs, 0 errors)
+== DISK
+7.2G	~/exp03-runs/stage6_acr_n128
+1.8G	~/exp03-runs/stage6_acr_n32
+3.6G	~/exp03-runs/stage6_acr_n64
+1.5G	~/exp03-runs/stage7_bpic2017_n128
+2.9G	~/exp03-runs/stage7_bpic2017_n256
+364M	~/exp03-runs/stage7_bpic2017_n32
+5.7G	~/exp03-runs/stage7_bpic2017_n512
+727M	~/exp03-runs/stage7_bpic2017_n64
+/dev/vda1       194G   60G  134G  31% /
+== WALLTIME
+stage,job,scheduled,reused,newly_executed,wall_seconds,peak_system_mb
+stage6_acr_n32,ACR_sobol_s100_with_gateway,256,128,128,394,2291
+stage6_acr_n32,ACR_sobol_s100_without_gateway,224,112,112,350,3068
+stage6_acr_n64,ACR_sobol_s100_with_gateway,512,256,256,752,5327
+stage6_acr_n64,ACR_sobol_s100_without_gateway,448,224,224,664,5688
+stage6_acr_n128,ACR_sobol_s100_with_gateway,1024,512,512,1485,10961
+stage6_acr_n128,ACR_sobol_s100_without_gateway,896,448,448,1321,9885
+stage7_bpic2017_n32,BPIC_2017_sobol_s100_with_gateway,256,128,128,347,1011
+stage7_bpic2017_n32,BPIC_2017_sobol_s100_without_gateway,224,112,112,298,995
+stage7_bpic2017_n64,BPIC_2017_sobol_s100_with_gateway,512,256,256,655,1076
+stage7_bpic2017_n64,BPIC_2017_sobol_s100_without_gateway,448,224,224,584,1255
+stage7_bpic2017_n128,BPIC_2017_sobol_s100_with_gateway,1024,512,512,1319,2213
+stage7_bpic2017_n128,BPIC_2017_sobol_s100_without_gateway,896,448,448,1159,1550
+stage7_bpic2017_n256,BPIC_2017_sobol_s100_with_gateway,2048,1024,1024,2647,4395
+stage7_bpic2017_n256,BPIC_2017_sobol_s100_without_gateway,1792,896,896,2273,4331
+stage7_bpic2017_n512,BPIC_2017_sobol_s100_with_gateway,4096,2048,2048,5095,8782
+stage7_bpic2017_n512,BPIC_2017_sobol_s100_without_gateway,3584,1792,1792,4694,8914
+A1_setup=ok
+A2_tests=passed (lock-layout test passes only in the repository checkout)
+A3_original_store_unchanged=yes
+A3_recovery=finished
+A3_zero_new_simulations=yes
+A4_import_with=ok
+A4_import_without=ok
+A5_all_pairs_accepted=yes
+A5_compare=ok
+A5_prepare=ok
+ladder_ACR=completed (N 32 64 128)
+ladder_BPIC_2017=STOPPED at N1024: memory guard: predicted peak 22285 MB for N1024 > RAM 17994 MB - 1500 MB (last peak 8914 MB)

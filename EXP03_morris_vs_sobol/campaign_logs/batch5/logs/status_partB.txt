@@ -1,0 +1,12 @@
+A1_setup=ok
+A2_tests=passed (lock-layout test passes only in the repository checkout)
+A3_original_store_unchanged=yes
+A3_recovery=finished
+A3_zero_new_simulations=yes
+A4_import_with=ok
+A4_import_without=ok
+A5_all_pairs_accepted=yes
+A5_compare=ok
+A5_prepare=ok
+ladder_ACR=completed (N 32 64 128)
+ladder_BPIC_2017=STOPPED at N1024: memory guard: predicted peak 22285 MB for N1024 > RAM 17994 MB - 1500 MB (last peak 8914 MB)

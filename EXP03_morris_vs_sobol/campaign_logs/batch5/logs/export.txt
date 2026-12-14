@@ -1,0 +1,41 @@
+No broken requirements found.
+== EXPORT stage3_pilots_acr_bpic2017_n16 ACR_sobol_s100_with_gateway: ok
+No broken requirements found.
+== EXPORT stage3_pilots_acr_bpic2017_n16 ACR_sobol_s100_without_gateway: ok
+No broken requirements found.
+== EXPORT stage3_pilots_acr_bpic2017_n16 BPIC_2017_sobol_s100_with_gateway: ok
+No broken requirements found.
+== EXPORT stage3_pilots_acr_bpic2017_n16 BPIC_2017_sobol_s100_without_gateway: ok
+No broken requirements found.
+== EXPORT stage6_acr_n32 ACR_sobol_s100_with_gateway: ok
+No broken requirements found.
+== EXPORT stage6_acr_n32 ACR_sobol_s100_without_gateway: ok
+No broken requirements found.
+== EXPORT stage6_acr_n64 ACR_sobol_s100_with_gateway: ok
+No broken requirements found.
+== EXPORT stage6_acr_n64 ACR_sobol_s100_without_gateway: ok
+No broken requirements found.
+== EXPORT stage6_acr_n128 ACR_sobol_s100_with_gateway: ok
+No broken requirements found.
+== EXPORT stage6_acr_n128 ACR_sobol_s100_without_gateway: ok
+No broken requirements found.
+== EXPORT stage7_bpic2017_n32 BPIC_2017_sobol_s100_with_gateway: ok
+No broken requirements found.
+== EXPORT stage7_bpic2017_n32 BPIC_2017_sobol_s100_without_gateway: ok
+No broken requirements found.
+== EXPORT stage7_bpic2017_n64 BPIC_2017_sobol_s100_with_gateway: ok
+No broken requirements found.
+== EXPORT stage7_bpic2017_n64 BPIC_2017_sobol_s100_without_gateway: ok
+No broken requirements found.
+== EXPORT stage7_bpic2017_n128 BPIC_2017_sobol_s100_with_gateway: ok
+No broken requirements found.
+== EXPORT stage7_bpic2017_n128 BPIC_2017_sobol_s100_without_gateway: ok
+No broken requirements found.
+== EXPORT stage7_bpic2017_n256 BPIC_2017_sobol_s100_with_gateway: ok
+No broken requirements found.
+== EXPORT stage7_bpic2017_n256 BPIC_2017_sobol_s100_without_gateway: ok
+No broken requirements found.
+== EXPORT stage7_bpic2017_n512 BPIC_2017_sobol_s100_with_gateway: ok
+No broken requirements found.
+== EXPORT stage7_bpic2017_n512 BPIC_2017_sobol_s100_without_gateway: ok
+== WROTE ~/exp03-runs/exports/exp03_sobol_export_acr_bpic2017_20261213T223411Z.json (20 jobs, 0 errors)

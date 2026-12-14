@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "3a97b0797c6e470a334ea068cc15c8775e9e3745351feab2b0a95338a812d98a",
+  "registry_sha256": "269d658326a450efd6fd63a783700754cff2b7a583ed605c1006b04efc842fea",
+  "jobs": [
+    {
+      "id": "BPIC_2017_sobol_s100_with_gateway",
+      "path": "BPIC_2017_sobol_s100_with_gateway.json",
+      "sha256": "d346a6a70465c74c45a5ec142695f732bb983849f4eca8037cb107924ba20be4"
+    },
+    {
+      "id": "BPIC_2017_sobol_s100_without_gateway",
+      "path": "BPIC_2017_sobol_s100_without_gateway.json",
+      "sha256": "f804e7a60786f55f8628210eccbc023a06af0c22a83bf02da2aa99301c5562fd"
+    }
+  ]
+}

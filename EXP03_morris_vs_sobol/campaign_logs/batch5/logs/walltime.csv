@@ -1,0 +1,17 @@
+stage,job,scheduled,reused,newly_executed,wall_seconds,peak_system_mb
+stage6_acr_n32,ACR_sobol_s100_with_gateway,256,128,128,394,2291
+stage6_acr_n32,ACR_sobol_s100_without_gateway,224,112,112,350,3068
+stage6_acr_n64,ACR_sobol_s100_with_gateway,512,256,256,752,5327
+stage6_acr_n64,ACR_sobol_s100_without_gateway,448,224,224,664,5688
+stage6_acr_n128,ACR_sobol_s100_with_gateway,1024,512,512,1485,10961
+stage6_acr_n128,ACR_sobol_s100_without_gateway,896,448,448,1321,9885
+stage7_bpic2017_n32,BPIC_2017_sobol_s100_with_gateway,256,128,128,347,1011
+stage7_bpic2017_n32,BPIC_2017_sobol_s100_without_gateway,224,112,112,298,995
+stage7_bpic2017_n64,BPIC_2017_sobol_s100_with_gateway,512,256,256,655,1076
+stage7_bpic2017_n64,BPIC_2017_sobol_s100_without_gateway,448,224,224,584,1255
+stage7_bpic2017_n128,BPIC_2017_sobol_s100_with_gateway,1024,512,512,1319,2213
+stage7_bpic2017_n128,BPIC_2017_sobol_s100_without_gateway,896,448,448,1159,1550
+stage7_bpic2017_n256,BPIC_2017_sobol_s100_with_gateway,2048,1024,1024,2647,4395
+stage7_bpic2017_n256,BPIC_2017_sobol_s100_without_gateway,1792,896,896,2273,4331
+stage7_bpic2017_n512,BPIC_2017_sobol_s100_with_gateway,4096,2048,2048,5095,8782
+stage7_bpic2017_n512,BPIC_2017_sobol_s100_without_gateway,3584,1792,1792,4694,8914

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "375751532e96daced5b09ce84dec106c088d786aa3a204c47593e4e0aad6b7a0",
+  "registry_sha256": "269d658326a450efd6fd63a783700754cff2b7a583ed605c1006b04efc842fea",
+  "jobs": [
+    {
+      "id": "ACR_sobol_s100_with_gateway",
+      "path": "ACR_sobol_s100_with_gateway.json",
+      "sha256": "36b233aa92de07fc5c9e094fe181b7de31ac9a7bc857111dd6b3830262e9f269"
+    },
+    {
+      "id": "ACR_sobol_s100_without_gateway",
+      "path": "ACR_sobol_s100_without_gateway.json",
+      "sha256": "6219cd3da66e7520d0fc4b77820ff4e7dc13b93391869002990b0c14a0105a7e"
+    }
+  ]
+}

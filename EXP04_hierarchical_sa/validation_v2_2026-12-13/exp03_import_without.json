@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "format": "exp03_recovery_job",
+  "source_package": "~/exp03-package",
+  "source_python": "~/exp03-package/.venv/bin/python",
+  "jobs_manifest": "~/exp03-runs/stage1_bpic2012_n4/jobs/jobs.json",
+  "job_id": "BPIC_2012_sobol_s100_without_gateway"
+}

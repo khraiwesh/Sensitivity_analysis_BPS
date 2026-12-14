@@ -1,0 +1,25 @@
+== STEP stage6_acr_n32 done: stage size 1.8G, peak system memory 3068 MB
+/dev/vda1       194G   31G  164G  16% /
+== STEP stage6_acr_n64 done: stage size 3.6G, peak system memory 5688 MB
+/dev/vda1       194G   34G  161G  18% /
+== STEP stage6_acr_n128 done: stage size 7.2G, peak system memory 10961 MB
+/dev/vda1       194G   41G  153G  22% /
+== STEP stage7_bpic2017_n32 done: stage size 364M, peak system memory 1011 MB
+/dev/vda1       194G   42G  153G  22% /
+== STEP stage7_bpic2017_n64 done: stage size 727M, peak system memory 1255 MB
+/dev/vda1       194G   42G  152G  22% /
+== STEP stage7_bpic2017_n128 done: stage size 1.5G, peak system memory 2213 MB
+/dev/vda1       194G   44G  151G  23% /
+== STEP stage7_bpic2017_n256 done: stage size 2.9G, peak system memory 4395 MB
+/dev/vda1       194G   50G  144G  26% /
+== STEP stage7_bpic2017_n512 done: stage size 5.7G, peak system memory 8914 MB
+/dev/vda1       194G   60G  135G  31% /
+7.2G	~/exp03-runs/stage6_acr_n128
+1.8G	~/exp03-runs/stage6_acr_n32
+3.6G	~/exp03-runs/stage6_acr_n64
+1.5G	~/exp03-runs/stage7_bpic2017_n128
+2.9G	~/exp03-runs/stage7_bpic2017_n256
+364M	~/exp03-runs/stage7_bpic2017_n32
+5.7G	~/exp03-runs/stage7_bpic2017_n512
+727M	~/exp03-runs/stage7_bpic2017_n64
+/dev/vda1       194G   60G  134G  31% /

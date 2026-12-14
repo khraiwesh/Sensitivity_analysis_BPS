@@ -1,0 +1,25 @@
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.061s
+
+OK
+[CHUNK 1/1] /tmp/tmpa__7kmkp/samples.json (1 samples) TOTAL_CASES=1 RUN=1
+[OK] Finished chunk 1/1 [run_1]
+ process_chunk_00001.csv: +1 rows
+ Totals so far -> process:1 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=1 RUN=1 finished in 0.00 min (0.0 s)
+
+All chunks written to: /tmp/tmpa__7kmkp/results/sim_results_1_cases/run_1
+
+[CHUNK 1/1] /tmp/tmpa__7kmkp/samples.json (1 samples) TOTAL_CASES=1 RUN=2
+[OK] Finished chunk 1/1 [run_2]
+ process_chunk_00001.csv: +1 rows
+ Totals so far -> process:1 tasks:0 resources:0 cases:0
+
+[TIME] TOTAL_CASES=1 RUN=2 finished in 0.00 min (0.0 s)
+
+All chunks written to: /tmp/tmpa__7kmkp/results/sim_results_1_cases/run_2
+
+All runs complete for TOTAL_CASES=1. Root: /tmp/tmpa__7kmkp/results/sim_results_1_cases
+

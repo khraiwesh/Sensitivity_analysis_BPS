@@ -1,7 +1,7 @@
 dataset,seed,variant,kpi,N_tested,C1a_stable_from,C1b_stable_from,C2_stable_from,C3_0.10_stable_from,C3_0.05_stable_from,N_star,top3_at_max_N
-ACR,100,with_gateway,ACT,16,,,,,,not yet,RC > AC > GW
-ACR,100,with_gateway,APT,16,,,,,,not yet,TRD > GW > RN
-ACR,100,with_gateway,AWT,16,,,,,,not yet,RC > AC > RN
-ACR,100,without_gateway,ACT,16,,,,,,not yet,RC > AC > RN
-ACR,100,without_gateway,APT,16,,,,,,not yet,TRD > RN > RC
-ACR,100,without_gateway,AWT,16,,,,,,not yet,RC > AC > RN
+ACR,100,with_gateway,ACT,"16,32,64,128",64,64,128,,,not yet,RC > AC > GW
+ACR,100,with_gateway,APT,"16,32,64,128",64,,,,,not yet,TRD > GW > RN
+ACR,100,with_gateway,AWT,"16,32,64,128",128,128,128,,,not yet,RC > AC > GW
+ACR,100,without_gateway,ACT,"16,32,64,128",128,128,,,,not yet,RC > AC > AD
+ACR,100,without_gateway,APT,"16,32,64,128",,,,,,not yet,TRD > RN > AD
+ACR,100,without_gateway,AWT,"16,32,64,128",128,128,,,,not yet,RC > AC > AD

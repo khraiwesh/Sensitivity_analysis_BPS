@@ -1,0 +1,7 @@
+TRD executed [0] reused [192]
+RC executed [0] reused [47]
+GW executed [0] reused [12]
+AD executed [0] reused [2]
+AC executed [0] reused [2]
+RN executed [0] reused [48]
+TOTAL_EXECUTED 0

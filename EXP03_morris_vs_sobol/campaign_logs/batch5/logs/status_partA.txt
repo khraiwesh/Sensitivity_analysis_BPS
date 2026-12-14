@@ -1,0 +1,10 @@
+A1_setup=ok
+A2_tests=passed (lock-layout test passes only in the repository checkout)
+A3_original_store_unchanged=yes
+A3_recovery=finished
+A3_zero_new_simulations=yes
+A4_import_with=ok
+A4_import_without=ok
+A5_all_pairs_accepted=yes
+A5_compare=ok
+A5_prepare=ok

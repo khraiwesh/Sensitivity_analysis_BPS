@@ -1,0 +1,28 @@
+
+[tasks_resources] Fixed/Unsupported distributions found BEFORE filtering:
+{
+  "analysis_id": "b8ed5c225ac9a6f454a4445e0b673de37ca2e47948e08a0d7463049f6eda8c04",
+  "analysis_view": "~/exp04-validation-v2/pilot_store_copy/analysis_views/b8ed5c225ac9a6f454a4445e0b673de37ca2e47948e08a0d7463049f6eda8c04",
+  "state": "complete",
+  "configuration_count": 12,
+  "replication_count": 1,
+  "expected_simulation_assignments": 12,
+  "completion_validation_errors": [],
+  "execution_summary": {
+    "configuration_rows_processed": 12,
+    "unique_configurations_scheduled": 12,
+    "executed_replications": 0,
+    "reused_replications": 12,
+    "failed_replications": 0,
+    "invalidated_records": 0,
+    "simulated_runtime_seconds": 0.0,
+    "reused_record_runtime_seconds": 10.708121062052669,
+    "new_recovery_record_bytes": 0,
+    "peak_traced_python_heap_bytes": 0,
+    "elapsed_wall_seconds": 1.6114068030146882,
+    "view_storage_bytes": 31019
+  },
+  "kpi_arrays": "~/exp04-validation-v2/pilot_store_copy/analysis_views/b8ed5c225ac9a6f454a4445e0b673de37ca2e47948e08a0d7463049f6eda8c04/kpi_arrays.npz",
+  "group": "GW",
+  "view_key": "b8ed5c225ac9a6f454a4445e0b673de37ca2e47948e08a0d7463049f6eda8c04"
+}

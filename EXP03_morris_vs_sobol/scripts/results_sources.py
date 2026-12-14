@@ -1,6 +1,6 @@
 """Write sources.json for build_results_tree.py (results branch exp03-exp04-results).
 
-Usage: python results_sources.py --day2 DIR --s12 DIR --docs DIR --scripts DIR [--batch4 DIR] --out sources.json
+Usage: python results_sources.py --day2 DIR --s12 DIR --docs DIR --scripts DIR [--batch4 DIR] [--batch5 DIR] [--measure DIR] --out sources.json
 Every source directory is an unpacked results tarball from the server (paths below as in the tarballs).
 """
 
@@ -27,7 +27,7 @@ EXP03_morris_vs_sobol/
   README.md                  stage overview and where to find what
   protocol/                  agreed convergence protocol (C1a, C1b, C2, C3; Nmax 1024)
   reports/                   status reports sent to Samira
-  issues/                    issue log (ISSUE-1..4) and the fix patch
+  issues/                    issue log (ISSUE-1..6) and the fix patch
   scripts/                   every script used on the server and for the evaluation
   exports/                   original export files (all datasets in one file)
   campaign_logs/             logs that cover several datasets (batch consoles, memory, wall time, disk)
@@ -36,7 +36,11 @@ EXP03_morris_vs_sobol/
     convergence/             convergence tables (per N, summary)
     runs/<stage>/            logs, job files and small job outputs of each stage
 EXP04_hierarchical_sa/
-  BPIC_2012/server_pilot_2026-12-12/   execution validation pilot (not for interpretation)
+  README.md                            what is where
+  reports/                             validation report, full-run resource estimate
+  BPIC_2012/server_pilot_2026-12-12/   execution validation pilot, code c936d30 (not for interpretation)
+  validation_v2_2026-12-13/            server validation of the corrected revision 7305bb7
+  measurements/                        local disk/memory measurements for the full-run estimate
 SHA256SUMS                   checksum of every file in this branch
 ```
 
@@ -48,7 +52,9 @@ SHA256SUMS                   checksum of every file in this branch
 - Sepsis and the regression check: branch `configuration-g-standalone-v1.1-fixes` (commit `a0d0259`,
   manifest `ebdb75b976f692888575e17311cabf4eb9b8564dfc4b30a9e495103203ea1e05`) = 9ec6516 plus the fixes for
   ISSUE-1..3. Stages run with it are named `fixes_*`.
-- EXP04 pilot: branch `configuration-g-exp04-standalone`, commit `c936d30`.
+- EXP04 pilot: branch `configuration-g-exp04-standalone`, commit `c936d30`; corrected revision (Morris
+  normalization, Linux importer, paired validation) commit `7305bb7`; standalone test fix: branch
+  `exp04-standalone-test-fix`, commit `66bb2a6` (test and test fixture only).
 - Fixed settings (EXP03): Prosimos, Configuration G, 3,000 cases, sampling seed 100, calendar seed 100,
   resource-allocation seed 7, simulation seed 100, K1, KPIs cycle time (ACT), processing time (APT),
   waiting time (AWT), with- and without-gateway variants, 2 workers.
@@ -84,17 +90,35 @@ the newest file in `reports/`. Convergence tables: `<DATASET>/convergence/`.
 | stage4_bpic2012_n32, n64, n128 | BPIC 2012 | 32, 64, 128 | 256/224, 512/448, 1,024/896 | nested extensions of the previous stage |
 | stage5_bpic2012_n256, n512, n1024 | BPIC 2012 | 256, 512, 1,024 | 2,048/1,792, 4,096/3,584, 8,192/7,168 | batch 4, nested extensions |
 | fixes_regression_bpic2012_n16 | BPIC 2012 | 16 | 128 / 112 | fixes branch; identical to stage2 (all 240 samples) |
-| fixes_sepsis_n16 | Sepsis | 16 | 128 / 112 | fixes branch; INVALID (0.2% of cases reach the end, see Sepsis/README.md) |
+| fixes_sepsis_n16 | Sepsis | 16 | 128 / 112 | fixes branch; INVALID (0.2% of cases reach the end); Sepsis excluded, see Sepsis/README.md |
+| stage6_acr_n32, n64, n128 | ACR | 32, 64, 128 | 256/224, 512/448, 1,024/896 | batch 5, nested extensions of stage3; N128 = memory limit of the VM |
+| stage7_bpic2017_n32 … n512 | BPIC 2017 | 32, 64, 128, 256, 512 | 256/224 … 4,096/3,584 | batch 5, nested extensions of stage3; N1024 not run (memory limit) |
 
 Each stage folder under `<DATASET>/runs/` has, where available: `logs/`, `jobs/` (job definitions and
 manifest) and `outputs/<job>/` (execution summary, preflight summary, design and simulation settings).
 Batch-level logs are in `campaign_logs/`.
 """
 
-EXP04_README = """# EXP04 — individual-parameter (hierarchical) SA: BPIC 2012 server pilot, 2026-12-12
+EXP04_README = """# EXP04 — individual-parameter (hierarchical) SA
 
-Execution validation only: T1, 100 cases, seeds 100, 2 workers, code `c936d30`.
-The Morris normalization of EXP04 is being revised, so these index values are not for interpretation.
+Reports: `reports/EXP04_validation_v2_2026-12-13.md` (server validation of the corrected revision 7305bb7:
+Linux tests, recovery on a copy of the pilot store, corrected reanalysis, importer, paired validation 7/7 accepted)
+and `reports/EXP04_resource_estimate_2026-12-14.md` (disk, memory and runtime of the full run).
+
+## validation_v2_2026-12-13/
+- `logs/`: A1 setup, A2 tests, A3 recovery and store hashes, A4 importer, A5 paired prepare/compare.
+- `corrected_reanalysis/`: reports (reporting v2) of the pilot store copy, and the recovery-rerun logs.
+- `reports_with_exp03_import_{with,without}/`: hierarchical reports with the imported EXP03 job (CSV).
+- `paired/`: paired-validation manifest and results (configurations stay on the server).
+
+## measurements/
+Local engineering measurements (cloud workspace, same commit, Python and pins) behind the resource estimate:
+`bench/` (3,000 cases, T1 AD/AC/GW, three datasets: record sizes, temp space, memory) and `analysis_memory/`
+(analysis peak memory vs report size). Memory rows marked contaminated in the estimate are not used.
+
+## BPIC_2012/server_pilot_2026-12-12/ (code c936d30)
+Execution validation only: T1, 100 cases, seeds 100, 2 workers. These reports use the old Morris normalization
+(effects 10/9 too large; rankings identical to the corrected reanalysis), so the index values are not for interpretation.
 
 Files in `BPIC_2012/server_pilot_2026-12-12/`:
 
@@ -109,7 +133,7 @@ Files in `BPIC_2012/server_pilot_2026-12-12/`:
 PENDING = {
     "Sepsis": "# Sepsis\n\nRuns with the fixes branch (`fixes_sepsis_n16`) after the regression check in batch 4.\n",
 }
-SEPSIS_INVALID = """# Sepsis — results NOT valid (experiments suspended)
+SEPSIS_INVALID = """# Sepsis — results NOT valid; Sepsis excluded from all experiments (decision 2026-12-13)
 
 `runs/fixes_sepsis_n16` (fixes branch a0d0259, N16, both variants) ran without errors, but only 761 of 384,000
 (with gateways) and 687 of 336,000 (without) simulated cases reach the process end event (0.2%). The unchanged
@@ -117,7 +141,8 @@ Sepsis model shows the same (about 1 of 500 cases), while ACR, BPIC 2012 and BPI
 Cause: the Sepsis model contains inclusive (OR) joins inside cycles, and Prosimos fires an OR-join only when no
 token remains anywhere structurally upstream of it, so cases deadlock; the activities "ER Triage" and "IV Liquid"
 never occur. The indices in `exports/` therefore describe a simulation artefact and must not be interpreted.
-All Sepsis experiments are suspended while the model is investigated
+The investigation found no valid rediscovered model; Sepsis is excluded from all experiments (decision of
+Samira Khraiwesh, 2026-12-13; see ISSUE-5 and ISSUE-6 in `../issues/EXP03_issue_log.md`)
 (evidence: `../reports/EXP03_batch4_part1_results_2026-12-12.md`; investigation and recommendation: `../reports/Sepsis_investigation_2026-12-13.md`). The fixes themselves do not change simulation results
 (`../BPIC_2012/runs/fixes_regression_bpic2012_n16`: identical to stage2).
 """
@@ -128,6 +153,9 @@ def main():
     for a in ("--day2", "--s12", "--docs", "--scripts", "--out"):
         p.add_argument(a, required=True)
     p.add_argument("--batch4")
+    p.add_argument("--batch5")
+    p.add_argument("--measure")
+    p.add_argument("--e4-reports", nargs="*", default=[])
     p.add_argument("--status-reports", nargs="*", default=[])
     p.add_argument("--status", default="")
     a = p.parse_args()
@@ -171,6 +199,8 @@ def main():
     ]
     for extra in a.status_reports:
         copies.append([extra, f"{E3}/reports"])
+    for extra in a.e4_reports:
+        copies.append([extra, f"{E4}/reports"])
     top = TOP_README.replace("## Layout", f"## Status\n\n{a.status}\n\n## Layout") if a.status else TOP_README
     texts = {"README.md": top, f"{E3}/README.md": E3_README, f"{E4}/README.md": EXP04_README}
     split_exports = [[str(d2 / "exp03-runs/exports/exp03_sobol_export_20261212T125041Z.json"), E3]]
@@ -201,7 +231,46 @@ def main():
         for csv in sorted((b4 / "conv").glob("*.csv")) if (b4 / "conv").exists() else []:
             split_csv.append([str(csv), E3, "convergence"])
         texts["EXP03_morris_vs_sobol/Sepsis/README.md"] = SEPSIS_INVALID
-    else:
+    if a.batch5:
+        b5 = Path(a.batch5)
+        runs = b5 / "exp03-runs"
+        copies.append([str(runs / "batch5/logs"), f"{E3}/campaign_logs/batch5/logs="])
+        copies.append([str(sc / "run_batch5.sh"), f"{E3}/scripts"])
+        for stage in sorted(runs.glob("stage6_acr_n*")) + sorted(runs.glob("stage7_bpic2017_n*")):
+            ds = "ACR" if stage.name.startswith("stage6") else "BPIC_2017"
+            copies.append([str(stage), f"{E3}/{ds}/runs"])
+        exp = runs / "exports/exp03_sobol_export_acr_bpic2017_20261213T223411Z.json"
+        copies.append([str(exp), f"{E3}/exports"])
+        split_exports.append([str(exp), E3])
+        for csv in sorted((b5 / "conv").glob("*.csv")):
+            split_csv.append([str(csv), E3, "convergence"])
+        v = b5 / "exp04-validation-v2"
+        e4v = f"{E4}/validation_v2_2026-12-13"
+        copies += [
+            [str(v / "logs"), f"{e4v}/logs="],
+            [str(v / "exp03_import_with.json"), f"{e4v}"],
+            [str(v / "exp03_import_without.json"), f"{e4v}"],
+            [str(v / "pilot_store_copy/logs/pilot.MGycLqVe/reports/*.csv"), f"{e4v}/corrected_reanalysis/reports"],
+            [str(v / "pilot_store_copy/logs/pilot.MGycLqVe/*.log"), f"{e4v}/corrected_reanalysis/recovery_rerun_logs"],
+            [str(v / "reports_with_exp03_import_with/*.csv"), f"{e4v}/reports_with_exp03_import_with"],
+            [str(v / "reports_with_exp03_import_without/*.csv"), f"{e4v}/reports_with_exp03_import_without"],
+            [str(v / "paired/prepared/paired_validation_manifest.json"), f"{e4v}/paired/prepared"],
+            [str(v / "paired/results/*.json"), f"{e4v}/paired/results"],
+            [str(v / "paired/results/*.log"), f"{e4v}/paired/results"],
+            [str(v / "paired/results/*_diagnostics"), f"{e4v}/paired/results"],
+        ]
+    if a.measure:
+        m = Path(a.measure)
+        copies += [
+            [str(m / "e04bench/bench.sh"), f"{E4}/measurements/bench"],
+            [str(m / "e04bench/summary.csv"), f"{E4}/measurements/bench"],
+            [str(m / "e04bench/logs"), f"{E4}/measurements/bench/logs="],
+            [str(m / "e04ana/run.sh"), f"{E4}/measurements/analysis_memory"],
+            [str(m / "e04ana/run.out"), f"{E4}/measurements/analysis_memory"],
+            [str(m / "e04ana/peak_*.txt"), f"{E4}/measurements/analysis_memory"],
+            [str(m / "e04ana/*.log"), f"{E4}/measurements/analysis_memory/logs"],
+        ]
+    if not a.batch4:
         texts["EXP03_morris_vs_sobol/Sepsis/README.md"] = PENDING["Sepsis"]
     Path(a.out).write_text(json.dumps({"copies": copies, "split_exports": split_exports, "split_csv": split_csv,
                                        "texts": texts}, indent=1), encoding="utf-8")

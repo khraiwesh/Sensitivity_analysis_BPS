@@ -57,6 +57,35 @@ No package file was modified on the server. ISSUE-1 and ISSUE-2 were handled wit
 
 **Impact:** only the later hierarchical evaluation (importing EXP03 screening results). The EXP04 pilot and EXP04 runs are unaffected. On the server the integration test was skipped, as the guide allows when no EXP03 source is set.
 
+## ISSUE-5 (SIMOD 5.1.6, model discovery): `replace_or_joins: false` has no effect
+
+**Package:** `simod==5.1.6` (pinned in `backend/requirements.txt`); used by `backend/src/simod/run_simod.py` with `backend/src/simod/config.yml`.
+**Found:** 13 December 2026 during the Sepsis investigation; confirmed by two independent audits.
+
+**Observed:** with `replace_or_joins: false`, SIMOD still passes `--replaceIORs` to Split Miner in every iteration. The SIMOD log of that run shows the flag in all 31 Split Miner calls, the same as the run with `true`.
+
+**Cause:**
+- When `replace_or_joins` is a single value, `simod/control_flow/optimizer.py` (around line 302) stores it as a string: `str(settings.replace_or_joins)`, i.e. `"False"`.
+- When it is a list, the hyperopt choice is also made over strings.
+- `simod/control_flow/discovery.py` (line 199) then tests `if settings.replace_or_joins:`. The non-empty string `"False"` is truthy, so OR-join replacement is always on.
+
+**Impact:**
+- The repo config's search space `replace_or_joins: [true, false]` is effectively always `true`. Models discovered with this pipeline never keep Split Miner's non-trivial OR-joins.
+- The bundled Sepsis model contains 7 OR-joins. It can therefore not have been produced by this exact pipeline call, and its provenance is not recorded in the repo.
+- This matters when the paper describes how the models were discovered.
+
+**Workaround (used only for the Sepsis diagnosis):** wrap `discover_process_model_with_split_miner_v1` and convert the string back to a boolean (`"False"` → `False`) before the call. With it, the log contains no `--replaceIORs`.
+
+**Suggested fix:** keep the value boolean in `optimizer.py`, or compare it explicitly (`settings.replace_or_joins in (True, "True")`) in `discovery.py`.
+
+## ISSUE-6 (Sepsis model): simulated cases deadlock; Sepsis excluded
+
+- In the bundled Sepsis model, only 0.2% of simulated cases reach the end.
+- Cause: inclusive joins inside loops, combined with the Prosimos OR-join rule.
+- Rediscovery with SIMOD did not produce a valid model, and the log lacks start timestamps and individual resources.
+- Samira decided (13 December 2026) to exclude Sepsis from all experiments.
+- Details: `reports/Sepsis_investigation_2026-12-13.md`.
+
 ## About the patch (`EXP03_suggested_fixes.patch`)
 
 - Fixes all three issues. Changes 4 files: the test, the launcher, `model_fingerprints.json`, and the three matching entries in `package_manifest.json` (all other manifest entries and the file formatting are unchanged).

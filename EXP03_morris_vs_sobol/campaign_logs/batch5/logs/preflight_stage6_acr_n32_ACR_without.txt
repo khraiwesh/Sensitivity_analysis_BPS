@@ -1,0 +1,6 @@
+No broken requirements found.
+{
+  "phase": "preflight",
+  "job": "ACR_sobol_s100_without_gateway",
+  "status": "passed"
+}
