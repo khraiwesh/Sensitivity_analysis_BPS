@@ -10,6 +10,9 @@ from unittest.mock import patch
 
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[2]
+EXP03_LOCK_FIXTURE = (
+    PACKAGE_ROOT / "backend/tests/fixtures/exp03_requirements-lock_9ec6516.txt"
+)
 sys.path.insert(0, str(PACKAGE_ROOT / "scripts"))
 import exp04_paired_validation as paired
 
@@ -233,7 +236,15 @@ class PairedValidationPreparationTests(unittest.TestCase):
         )["acceptance_criteria"]["per_case_ACT_APT_AWT_available_and_match"])
 
     def test_published_dependency_lock_differences_are_explicit(self):
-        policy = paired.verify_dependency_locks(PACKAGE_ROOT.parent, PACKAGE_ROOT)
+        # The standalone package must not depend on the original repository
+        # layout. Use the bundled byte copy of the published EXP03 lock
+        # (commit 9ec6516); verify_dependency_locks checks its SHA-256.
+        exp03_root = self.output / "exp03_lock_fixture"
+        (exp03_root / "backend").mkdir(parents=True)
+        shutil.copyfile(
+            EXP03_LOCK_FIXTURE, exp03_root / "backend/requirements-lock.txt"
+        )
+        policy = paired.verify_dependency_locks(exp03_root, PACKAGE_ROOT)
         self.assertEqual(
             set(policy["differences"]),
             {"docutils", "idna", "lazy-object-proxy", "sqlalchemy"},
