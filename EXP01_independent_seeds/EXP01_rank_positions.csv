@@ -1,0 +1,55 @@
+dataset,KPI,group,runs,place 1,place 2,place 3,place 4,place 5,place 6,range,description
+ACR,ACT,RC,9,9,,,,,,1,always place 1
+ACR,ACT,AC,9,,6,3,,,,2-3,place 2: 6 of 9; place 3: 3 of 9
+ACR,ACT,GW,9,,3,6,,,,2-3,place 2: 3 of 9; place 3: 6 of 9
+ACR,ACT,AD,9,,,,9,,,4,always place 4
+ACR,ACT,RN,9,,,,,6,3,5-6,place 5: 6 of 9; place 6: 3 of 9
+ACR,ACT,TRD,9,,,,,3,6,5-6,place 5: 3 of 9; place 6: 6 of 9
+ACR,APT,TRD,9,9,,,,,,1,always place 1
+ACR,APT,GW,9,,9,,,,,2,always place 2
+ACR,APT,RN,9,,,9,,,,3,always place 3
+ACR,APT,RC,9,,,,4,3,2,4-6,place 4: 4 of 9; place 5: 3 of 9; place 6: 2 of 9
+ACR,APT,AC,9,,,,4,3,2,4-6,place 4: 4 of 9; place 5: 3 of 9; place 6: 2 of 9
+ACR,APT,AD,9,,,,1,3,5,4-6,place 4: 1 of 9; place 5: 3 of 9; place 6: 5 of 9
+ACR,AWT,RC,9,9,,,,,,1,always place 1
+ACR,AWT,AC,9,,7,2,,,,2-3,place 2: 7 of 9; place 3: 2 of 9
+ACR,AWT,GW,9,,2,7,,,,2-3,place 2: 2 of 9; place 3: 7 of 9
+ACR,AWT,AD,9,,,,9,,,4,always place 4
+ACR,AWT,RN,9,,,,,8,1,5-6,place 5: 8 of 9; place 6: 1 of 9
+ACR,AWT,TRD,9,,,,,1,8,5-6,place 5: 1 of 9; place 6: 8 of 9
+BPIC_2012,ACT,AC,9,6,3,,,,,1-2,place 1: 6 of 9; place 2: 3 of 9
+BPIC_2012,ACT,RC,9,3,6,,,,,1-2,place 1: 3 of 9; place 2: 6 of 9
+BPIC_2012,ACT,AD,9,,,9,,,,3,always place 3
+BPIC_2012,ACT,TRD,9,,,,5,4,,4-5,place 4: 5 of 9; place 5: 4 of 9
+BPIC_2012,ACT,GW,9,,,,4,5,,4-5,place 4: 4 of 9; place 5: 5 of 9
+BPIC_2012,ACT,RN,9,,,,,,9,6,always place 6
+BPIC_2012,APT,TRD,9,6,3,,,,,1-2,place 1: 6 of 9; place 2: 3 of 9
+BPIC_2012,APT,GW,9,3,6,,,,,1-2,place 1: 3 of 9; place 2: 6 of 9
+BPIC_2012,APT,RN,9,,,9,,,,3,always place 3
+BPIC_2012,APT,AC,9,,,,4,3,2,4-6,place 4: 4 of 9; place 5: 3 of 9; place 6: 2 of 9
+BPIC_2012,APT,RC,9,,,,3,4,2,4-6,place 4: 3 of 9; place 5: 4 of 9; place 6: 2 of 9
+BPIC_2012,APT,AD,9,,,,2,2,5,4-6,place 4: 2 of 9; place 5: 2 of 9; place 6: 5 of 9
+BPIC_2012,AWT,AC,9,6,3,,,,,1-2,place 1: 6 of 9; place 2: 3 of 9
+BPIC_2012,AWT,RC,9,3,6,,,,,1-2,place 1: 3 of 9; place 2: 6 of 9
+BPIC_2012,AWT,AD,9,,,9,,,,3,always place 3
+BPIC_2012,AWT,GW,9,,,,6,2,1,4-6,place 4: 6 of 9; place 5: 2 of 9; place 6: 1 of 9
+BPIC_2012,AWT,TRD,9,,,,1,5,3,4-6,place 4: 1 of 9; place 5: 5 of 9; place 6: 3 of 9
+BPIC_2012,AWT,RN,9,,,,2,2,5,4-6,place 4: 2 of 9; place 5: 2 of 9; place 6: 5 of 9
+BPIC_2017,ACT,RC,9,5,4,,,,,1-2,place 1: 5 of 9; place 2: 4 of 9
+BPIC_2017,ACT,AC,9,4,5,,,,,1-2,place 1: 4 of 9; place 2: 5 of 9
+BPIC_2017,ACT,AD,9,,,9,,,,3,always place 3
+BPIC_2017,ACT,TRD,9,,,,9,,,4,always place 4
+BPIC_2017,ACT,GW,9,,,,,9,,5,always place 5
+BPIC_2017,ACT,RN,9,,,,,,9,6,always place 6
+BPIC_2017,APT,TRD,9,9,,,,,,1,always place 1
+BPIC_2017,APT,GW,9,,9,,,,,2,always place 2
+BPIC_2017,APT,RN,9,,,5,2,1,1,3-6,place 3: 5 of 9; place 4: 2 of 9; place 5: 1 of 9; place 6: 1 of 9
+BPIC_2017,APT,RC,9,,,3,3,1,2,3-6,place 3: 3 of 9; place 4: 3 of 9; place 5: 1 of 9; place 6: 2 of 9
+BPIC_2017,APT,AC,9,,,,3,3,3,4-6,place 4: 3 of 9; place 5: 3 of 9; place 6: 3 of 9
+BPIC_2017,APT,AD,9,,,1,1,4,3,3-6,place 3: 1 of 9; place 4: 1 of 9; place 5: 4 of 9; place 6: 3 of 9
+BPIC_2017,AWT,RC,9,5,4,,,,,1-2,place 1: 5 of 9; place 2: 4 of 9
+BPIC_2017,AWT,AC,9,4,5,,,,,1-2,place 1: 4 of 9; place 2: 5 of 9
+BPIC_2017,AWT,AD,9,,,9,,,,3,always place 3
+BPIC_2017,AWT,RN,9,,,,6,3,,4-5,place 4: 6 of 9; place 5: 3 of 9
+BPIC_2017,AWT,GW,9,,,,3,4,2,4-6,place 4: 3 of 9; place 5: 4 of 9; place 6: 2 of 9
+BPIC_2017,AWT,TRD,9,,,,,2,7,5-6,place 5: 2 of 9; place 6: 7 of 9

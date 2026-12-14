@@ -1,0 +1,325 @@
+dataset,KPI,comparison,run_a,run_b,group pairs checked,changes,changed group pairs,top1,top2,top3,top4,description
+ACR,ACT,calendar,m100_c100,m100_c200,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,APT,calendar,m100_c100,m100_c200,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,AWT,calendar,m100_c100,m100_c200,15,1,AC<->GW,True,False,True,True,1 change: AC<->GW
+ACR,ACT,calendar,m100_c100,m100_c300,15,1,TRD<->RN,True,True,True,True,1 change: TRD<->RN
+ACR,APT,calendar,m100_c100,m100_c300,15,1,RC<->AC,True,True,True,False,1 change: RC<->AC
+ACR,AWT,calendar,m100_c100,m100_c300,15,1,AC<->GW,True,False,True,True,1 change: AC<->GW
+ACR,ACT,morris,m100_c100,m200_c100,15,2,"GW<->AC, TRD<->RN",True,False,True,True,"2 changes: GW<->AC, TRD<->RN"
+ACR,APT,morris,m100_c100,m200_c100,15,1,AC<->AD,True,True,True,True,1 change: AC<->AD
+ACR,AWT,morris,m100_c100,m200_c100,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,ACT,both,m100_c100,m200_c200,15,2,"GW<->AC, TRD<->RN",True,False,True,True,"2 changes: GW<->AC, TRD<->RN"
+ACR,APT,both,m100_c100,m200_c200,15,3,"AC<->AD, RC<->AC, RC<->AD",True,True,True,False,"3 changes: AC<->AD, RC<->AC, RC<->AD"
+ACR,AWT,both,m100_c100,m200_c200,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,ACT,both,m100_c100,m200_c300,15,2,"GW<->AC, TRD<->RN",True,False,True,True,"2 changes: GW<->AC, TRD<->RN"
+ACR,APT,both,m100_c100,m200_c300,15,1,RC<->AC,True,True,True,False,1 change: RC<->AC
+ACR,AWT,both,m100_c100,m200_c300,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,ACT,morris,m100_c100,m300_c100,15,2,"GW<->AC, TRD<->RN",True,False,True,True,"2 changes: GW<->AC, TRD<->RN"
+ACR,APT,morris,m100_c100,m300_c100,15,1,RC<->AC,True,True,True,False,1 change: RC<->AC
+ACR,AWT,morris,m100_c100,m300_c100,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,ACT,both,m100_c100,m300_c200,15,2,"GW<->AC, TRD<->RN",True,False,True,True,"2 changes: GW<->AC, TRD<->RN"
+ACR,APT,both,m100_c100,m300_c200,15,1,AC<->AD,True,True,True,True,1 change: AC<->AD
+ACR,AWT,both,m100_c100,m300_c200,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,ACT,both,m100_c100,m300_c300,15,1,GW<->AC,True,False,True,True,1 change: GW<->AC
+ACR,APT,both,m100_c100,m300_c300,15,2,"RC<->AC, RC<->AD",True,True,True,False,"2 changes: RC<->AC, RC<->AD"
+ACR,AWT,both,m100_c100,m300_c300,15,1,RN<->TRD,True,True,True,True,1 change: RN<->TRD
+ACR,ACT,calendar,m100_c200,m100_c300,15,1,TRD<->RN,True,True,True,True,1 change: TRD<->RN
+ACR,APT,calendar,m100_c200,m100_c300,15,1,RC<->AC,True,True,True,False,1 change: RC<->AC
+ACR,AWT,calendar,m100_c200,m100_c300,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,ACT,both,m100_c200,m200_c100,15,2,"GW<->AC, TRD<->RN",True,False,True,True,"2 changes: GW<->AC, TRD<->RN"
+ACR,APT,both,m100_c200,m200_c100,15,1,AC<->AD,True,True,True,True,1 change: AC<->AD
+ACR,AWT,both,m100_c200,m200_c100,15,1,GW<->AC,True,False,True,True,1 change: GW<->AC
+ACR,ACT,morris,m100_c200,m200_c200,15,2,"GW<->AC, TRD<->RN",True,False,True,True,"2 changes: GW<->AC, TRD<->RN"
+ACR,APT,morris,m100_c200,m200_c200,15,3,"AC<->AD, RC<->AC, RC<->AD",True,True,True,False,"3 changes: AC<->AD, RC<->AC, RC<->AD"
+ACR,AWT,morris,m100_c200,m200_c200,15,1,GW<->AC,True,False,True,True,1 change: GW<->AC
+ACR,ACT,both,m100_c200,m200_c300,15,2,"GW<->AC, TRD<->RN",True,False,True,True,"2 changes: GW<->AC, TRD<->RN"
+ACR,APT,both,m100_c200,m200_c300,15,1,RC<->AC,True,True,True,False,1 change: RC<->AC
+ACR,AWT,both,m100_c200,m200_c300,15,1,GW<->AC,True,False,True,True,1 change: GW<->AC
+ACR,ACT,both,m100_c200,m300_c100,15,2,"GW<->AC, TRD<->RN",True,False,True,True,"2 changes: GW<->AC, TRD<->RN"
+ACR,APT,both,m100_c200,m300_c100,15,1,RC<->AC,True,True,True,False,1 change: RC<->AC
+ACR,AWT,both,m100_c200,m300_c100,15,1,GW<->AC,True,False,True,True,1 change: GW<->AC
+ACR,ACT,morris,m100_c200,m300_c200,15,2,"GW<->AC, TRD<->RN",True,False,True,True,"2 changes: GW<->AC, TRD<->RN"
+ACR,APT,morris,m100_c200,m300_c200,15,1,AC<->AD,True,True,True,True,1 change: AC<->AD
+ACR,AWT,morris,m100_c200,m300_c200,15,1,GW<->AC,True,False,True,True,1 change: GW<->AC
+ACR,ACT,both,m100_c200,m300_c300,15,1,GW<->AC,True,False,True,True,1 change: GW<->AC
+ACR,APT,both,m100_c200,m300_c300,15,2,"RC<->AC, RC<->AD",True,True,True,False,"2 changes: RC<->AC, RC<->AD"
+ACR,AWT,both,m100_c200,m300_c300,15,2,"GW<->AC, RN<->TRD",True,False,True,True,"2 changes: GW<->AC, RN<->TRD"
+ACR,ACT,both,m100_c300,m200_c100,15,1,GW<->AC,True,False,True,True,1 change: GW<->AC
+ACR,APT,both,m100_c300,m200_c100,15,2,"AC<->AD, AC<->RC",True,True,True,False,"2 changes: AC<->AD, AC<->RC"
+ACR,AWT,both,m100_c300,m200_c100,15,1,GW<->AC,True,False,True,True,1 change: GW<->AC
+ACR,ACT,both,m100_c300,m200_c200,15,1,GW<->AC,True,False,True,True,1 change: GW<->AC
+ACR,APT,both,m100_c300,m200_c200,15,2,"AC<->AD, RC<->AD",True,True,True,False,"2 changes: AC<->AD, RC<->AD"
+ACR,AWT,both,m100_c300,m200_c200,15,1,GW<->AC,True,False,True,True,1 change: GW<->AC
+ACR,ACT,morris,m100_c300,m200_c300,15,1,GW<->AC,True,False,True,True,1 change: GW<->AC
+ACR,APT,morris,m100_c300,m200_c300,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,AWT,morris,m100_c300,m200_c300,15,1,GW<->AC,True,False,True,True,1 change: GW<->AC
+ACR,ACT,both,m100_c300,m300_c100,15,1,GW<->AC,True,False,True,True,1 change: GW<->AC
+ACR,APT,both,m100_c300,m300_c100,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,AWT,both,m100_c300,m300_c100,15,1,GW<->AC,True,False,True,True,1 change: GW<->AC
+ACR,ACT,both,m100_c300,m300_c200,15,1,GW<->AC,True,False,True,True,1 change: GW<->AC
+ACR,APT,both,m100_c300,m300_c200,15,2,"AC<->AD, AC<->RC",True,True,True,False,"2 changes: AC<->AD, AC<->RC"
+ACR,AWT,both,m100_c300,m300_c200,15,1,GW<->AC,True,False,True,True,1 change: GW<->AC
+ACR,ACT,morris,m100_c300,m300_c300,15,2,"GW<->AC, RN<->TRD",True,False,True,True,"2 changes: GW<->AC, RN<->TRD"
+ACR,APT,morris,m100_c300,m300_c300,15,1,RC<->AD,True,True,True,True,1 change: RC<->AD
+ACR,AWT,morris,m100_c300,m300_c300,15,2,"GW<->AC, RN<->TRD",True,False,True,True,"2 changes: GW<->AC, RN<->TRD"
+ACR,ACT,calendar,m200_c100,m200_c200,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,APT,calendar,m200_c100,m200_c200,15,2,"RC<->AC, RC<->AD",True,True,True,False,"2 changes: RC<->AC, RC<->AD"
+ACR,AWT,calendar,m200_c100,m200_c200,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,ACT,calendar,m200_c100,m200_c300,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,APT,calendar,m200_c100,m200_c300,15,2,"AD<->AC, RC<->AC",True,True,True,False,"2 changes: AD<->AC, RC<->AC"
+ACR,AWT,calendar,m200_c100,m200_c300,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,ACT,morris,m200_c100,m300_c100,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,APT,morris,m200_c100,m300_c100,15,2,"AD<->AC, RC<->AC",True,True,True,False,"2 changes: AD<->AC, RC<->AC"
+ACR,AWT,morris,m200_c100,m300_c100,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,ACT,both,m200_c100,m300_c200,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,APT,both,m200_c100,m300_c200,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,AWT,both,m200_c100,m300_c200,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,ACT,both,m200_c100,m300_c300,15,1,RN<->TRD,True,True,True,True,1 change: RN<->TRD
+ACR,APT,both,m200_c100,m300_c300,15,3,"AD<->AC, RC<->AC, RC<->AD",True,True,True,False,"3 changes: AD<->AC, RC<->AC, RC<->AD"
+ACR,AWT,both,m200_c100,m300_c300,15,1,RN<->TRD,True,True,True,True,1 change: RN<->TRD
+ACR,ACT,calendar,m200_c200,m200_c300,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,APT,calendar,m200_c200,m200_c300,15,2,"AD<->AC, AD<->RC",True,True,True,False,"2 changes: AD<->AC, AD<->RC"
+ACR,AWT,calendar,m200_c200,m200_c300,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,ACT,both,m200_c200,m300_c100,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,APT,both,m200_c200,m300_c100,15,2,"AD<->AC, AD<->RC",True,True,True,False,"2 changes: AD<->AC, AD<->RC"
+ACR,AWT,both,m200_c200,m300_c100,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,ACT,morris,m200_c200,m300_c200,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,APT,morris,m200_c200,m300_c200,15,2,"AC<->RC, AD<->RC",True,True,True,False,"2 changes: AC<->RC, AD<->RC"
+ACR,AWT,morris,m200_c200,m300_c200,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,ACT,both,m200_c200,m300_c300,15,1,RN<->TRD,True,True,True,True,1 change: RN<->TRD
+ACR,APT,both,m200_c200,m300_c300,15,1,AD<->AC,True,True,True,False,1 change: AD<->AC
+ACR,AWT,both,m200_c200,m300_c300,15,1,RN<->TRD,True,True,True,True,1 change: RN<->TRD
+ACR,ACT,both,m200_c300,m300_c100,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,APT,both,m200_c300,m300_c100,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,AWT,both,m200_c300,m300_c100,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,ACT,both,m200_c300,m300_c200,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,APT,both,m200_c300,m300_c200,15,2,"AC<->AD, AC<->RC",True,True,True,False,"2 changes: AC<->AD, AC<->RC"
+ACR,AWT,both,m200_c300,m300_c200,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,ACT,morris,m200_c300,m300_c300,15,1,RN<->TRD,True,True,True,True,1 change: RN<->TRD
+ACR,APT,morris,m200_c300,m300_c300,15,1,RC<->AD,True,True,True,True,1 change: RC<->AD
+ACR,AWT,morris,m200_c300,m300_c300,15,1,RN<->TRD,True,True,True,True,1 change: RN<->TRD
+ACR,ACT,calendar,m300_c100,m300_c200,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,APT,calendar,m300_c100,m300_c200,15,2,"AC<->AD, AC<->RC",True,True,True,False,"2 changes: AC<->AD, AC<->RC"
+ACR,AWT,calendar,m300_c100,m300_c200,15,0,-,True,True,True,True,identical order (0 changes)
+ACR,ACT,calendar,m300_c100,m300_c300,15,1,RN<->TRD,True,True,True,True,1 change: RN<->TRD
+ACR,APT,calendar,m300_c100,m300_c300,15,1,RC<->AD,True,True,True,True,1 change: RC<->AD
+ACR,AWT,calendar,m300_c100,m300_c300,15,1,RN<->TRD,True,True,True,True,1 change: RN<->TRD
+ACR,ACT,calendar,m300_c200,m300_c300,15,1,RN<->TRD,True,True,True,True,1 change: RN<->TRD
+ACR,APT,calendar,m300_c200,m300_c300,15,3,"AD<->AC, RC<->AC, RC<->AD",True,True,True,False,"3 changes: AD<->AC, RC<->AC, RC<->AD"
+ACR,AWT,calendar,m300_c200,m300_c300,15,1,RN<->TRD,True,True,True,True,1 change: RN<->TRD
+BPIC_2012,ACT,calendar,m100_c100,m100_c200,15,1,GW<->TRD,True,True,True,False,1 change: GW<->TRD
+BPIC_2012,APT,calendar,m100_c100,m100_c200,15,2,"AC<->RC, AD<->RC",True,True,True,False,"2 changes: AC<->RC, AD<->RC"
+BPIC_2012,AWT,calendar,m100_c100,m100_c200,15,1,TRD<->GW,True,True,True,False,1 change: TRD<->GW
+BPIC_2012,ACT,calendar,m100_c100,m100_c300,15,1,GW<->TRD,True,True,True,False,1 change: GW<->TRD
+BPIC_2012,APT,calendar,m100_c100,m100_c300,15,2,"AC<->AD, AC<->RC",True,True,True,False,"2 changes: AC<->AD, AC<->RC"
+BPIC_2012,AWT,calendar,m100_c100,m100_c300,15,1,TRD<->GW,True,True,True,False,1 change: TRD<->GW
+BPIC_2012,ACT,morris,m100_c100,m200_c100,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2012,APT,morris,m100_c100,m200_c100,15,3,"AC<->RC, AD<->RC, TRD<->GW",False,True,True,False,"3 changes: AC<->RC, AD<->RC, TRD<->GW"
+BPIC_2012,AWT,morris,m100_c100,m200_c100,15,1,TRD<->GW,True,True,True,False,1 change: TRD<->GW
+BPIC_2012,ACT,both,m100_c100,m200_c200,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2012,APT,both,m100_c100,m200_c200,15,2,"AD<->RC, TRD<->GW",False,True,True,True,"2 changes: AD<->RC, TRD<->GW"
+BPIC_2012,AWT,both,m100_c100,m200_c200,15,2,"AC<->RC, TRD<->GW",False,True,True,False,"2 changes: AC<->RC, TRD<->GW"
+BPIC_2012,ACT,both,m100_c100,m200_c300,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2012,APT,both,m100_c100,m200_c300,15,2,"AD<->RC, TRD<->GW",False,True,True,True,"2 changes: AD<->RC, TRD<->GW"
+BPIC_2012,AWT,both,m100_c100,m200_c300,15,2,"TRD<->GW, TRD<->RN",True,True,True,False,"2 changes: TRD<->GW, TRD<->RN"
+BPIC_2012,ACT,morris,m100_c100,m300_c100,15,2,"AC<->RC, GW<->TRD",False,True,True,False,"2 changes: AC<->RC, GW<->TRD"
+BPIC_2012,APT,morris,m100_c100,m300_c100,15,2,"AC<->RC, AD<->RC",True,True,True,False,"2 changes: AC<->RC, AD<->RC"
+BPIC_2012,AWT,morris,m100_c100,m300_c100,15,4,"AC<->RC, GW<->RN, TRD<->GW, TRD<->RN",False,True,True,False,"4 changes: AC<->RC, GW<->RN, TRD<->GW, TRD<->RN"
+BPIC_2012,ACT,both,m100_c100,m300_c200,15,2,"AC<->RC, GW<->TRD",False,True,True,False,"2 changes: AC<->RC, GW<->TRD"
+BPIC_2012,APT,both,m100_c100,m300_c200,15,2,"AC<->AD, AC<->RC",True,True,True,False,"2 changes: AC<->AD, AC<->RC"
+BPIC_2012,AWT,both,m100_c100,m300_c200,15,3,"AC<->RC, GW<->RN, TRD<->RN",False,True,True,False,"3 changes: AC<->RC, GW<->RN, TRD<->RN"
+BPIC_2012,ACT,both,m100_c100,m300_c300,15,1,GW<->TRD,True,True,True,False,1 change: GW<->TRD
+BPIC_2012,APT,both,m100_c100,m300_c300,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2012,AWT,both,m100_c100,m300_c300,15,2,"TRD<->GW, TRD<->RN",True,True,True,False,"2 changes: TRD<->GW, TRD<->RN"
+BPIC_2012,ACT,calendar,m100_c200,m100_c300,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2012,APT,calendar,m100_c200,m100_c300,15,2,"AC<->AD, RC<->AD",True,True,True,False,"2 changes: AC<->AD, RC<->AD"
+BPIC_2012,AWT,calendar,m100_c200,m100_c300,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2012,ACT,both,m100_c200,m200_c100,15,1,TRD<->GW,True,True,True,False,1 change: TRD<->GW
+BPIC_2012,APT,both,m100_c200,m200_c100,15,1,TRD<->GW,False,True,True,True,1 change: TRD<->GW
+BPIC_2012,AWT,both,m100_c200,m200_c100,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2012,ACT,morris,m100_c200,m200_c200,15,2,"AC<->RC, TRD<->GW",False,True,True,False,"2 changes: AC<->RC, TRD<->GW"
+BPIC_2012,APT,morris,m100_c200,m200_c200,15,2,"RC<->AC, TRD<->GW",False,True,True,False,"2 changes: RC<->AC, TRD<->GW"
+BPIC_2012,AWT,morris,m100_c200,m200_c200,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2012,ACT,both,m100_c200,m200_c300,15,1,TRD<->GW,True,True,True,False,1 change: TRD<->GW
+BPIC_2012,APT,both,m100_c200,m200_c300,15,2,"RC<->AC, TRD<->GW",False,True,True,False,"2 changes: RC<->AC, TRD<->GW"
+BPIC_2012,AWT,both,m100_c200,m200_c300,15,1,TRD<->RN,True,True,True,True,1 change: TRD<->RN
+BPIC_2012,ACT,both,m100_c200,m300_c100,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2012,APT,both,m100_c200,m300_c100,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2012,AWT,both,m100_c200,m300_c100,15,3,"AC<->RC, GW<->RN, TRD<->RN",False,True,True,False,"3 changes: AC<->RC, GW<->RN, TRD<->RN"
+BPIC_2012,ACT,morris,m100_c200,m300_c200,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2012,APT,morris,m100_c200,m300_c200,15,2,"AC<->AD, RC<->AD",True,True,True,False,"2 changes: AC<->AD, RC<->AD"
+BPIC_2012,AWT,morris,m100_c200,m300_c200,15,4,"AC<->RC, GW<->RN, GW<->TRD, TRD<->RN",False,True,True,False,"4 changes: AC<->RC, GW<->RN, GW<->TRD, TRD<->RN"
+BPIC_2012,ACT,both,m100_c200,m300_c300,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2012,APT,both,m100_c200,m300_c300,15,2,"RC<->AC, RC<->AD",True,True,True,False,"2 changes: RC<->AC, RC<->AD"
+BPIC_2012,AWT,both,m100_c200,m300_c300,15,1,TRD<->RN,True,True,True,True,1 change: TRD<->RN
+BPIC_2012,ACT,both,m100_c300,m200_c100,15,1,TRD<->GW,True,True,True,False,1 change: TRD<->GW
+BPIC_2012,APT,both,m100_c300,m200_c100,15,3,"AD<->AC, AD<->RC, TRD<->GW",False,True,True,False,"3 changes: AD<->AC, AD<->RC, TRD<->GW"
+BPIC_2012,AWT,both,m100_c300,m200_c100,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2012,ACT,both,m100_c300,m200_c200,15,2,"AC<->RC, TRD<->GW",False,True,True,False,"2 changes: AC<->RC, TRD<->GW"
+BPIC_2012,APT,both,m100_c300,m200_c200,15,4,"AD<->AC, RC<->AC, AD<->RC, TRD<->GW",False,True,True,False,"4 changes: AD<->AC, RC<->AC, AD<->RC, TRD<->GW"
+BPIC_2012,AWT,both,m100_c300,m200_c200,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2012,ACT,morris,m100_c300,m200_c300,15,1,TRD<->GW,True,True,True,False,1 change: TRD<->GW
+BPIC_2012,APT,morris,m100_c300,m200_c300,15,4,"AD<->AC, RC<->AC, AD<->RC, TRD<->GW",False,True,True,False,"4 changes: AD<->AC, RC<->AC, AD<->RC, TRD<->GW"
+BPIC_2012,AWT,morris,m100_c300,m200_c300,15,1,TRD<->RN,True,True,True,True,1 change: TRD<->RN
+BPIC_2012,ACT,both,m100_c300,m300_c100,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2012,APT,both,m100_c300,m300_c100,15,2,"AD<->AC, AD<->RC",True,True,True,False,"2 changes: AD<->AC, AD<->RC"
+BPIC_2012,AWT,both,m100_c300,m300_c100,15,3,"AC<->RC, GW<->RN, TRD<->RN",False,True,True,False,"3 changes: AC<->RC, GW<->RN, TRD<->RN"
+BPIC_2012,ACT,both,m100_c300,m300_c200,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2012,APT,both,m100_c300,m300_c200,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2012,AWT,both,m100_c300,m300_c200,15,4,"AC<->RC, GW<->RN, GW<->TRD, TRD<->RN",False,True,True,False,"4 changes: AC<->RC, GW<->RN, GW<->TRD, TRD<->RN"
+BPIC_2012,ACT,morris,m100_c300,m300_c300,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2012,APT,morris,m100_c300,m300_c300,15,2,"AD<->AC, RC<->AC",True,True,True,False,"2 changes: AD<->AC, RC<->AC"
+BPIC_2012,AWT,morris,m100_c300,m300_c300,15,1,TRD<->RN,True,True,True,True,1 change: TRD<->RN
+BPIC_2012,ACT,calendar,m200_c100,m200_c200,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2012,APT,calendar,m200_c100,m200_c200,15,1,RC<->AC,True,True,True,False,1 change: RC<->AC
+BPIC_2012,AWT,calendar,m200_c100,m200_c200,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2012,ACT,calendar,m200_c100,m200_c300,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2012,APT,calendar,m200_c100,m200_c300,15,1,RC<->AC,True,True,True,False,1 change: RC<->AC
+BPIC_2012,AWT,calendar,m200_c100,m200_c300,15,1,TRD<->RN,True,True,True,True,1 change: TRD<->RN
+BPIC_2012,ACT,morris,m200_c100,m300_c100,15,2,"AC<->RC, GW<->TRD",False,True,True,False,"2 changes: AC<->RC, GW<->TRD"
+BPIC_2012,APT,morris,m200_c100,m300_c100,15,1,GW<->TRD,False,True,True,True,1 change: GW<->TRD
+BPIC_2012,AWT,morris,m200_c100,m300_c100,15,3,"AC<->RC, GW<->RN, TRD<->RN",False,True,True,False,"3 changes: AC<->RC, GW<->RN, TRD<->RN"
+BPIC_2012,ACT,both,m200_c100,m300_c200,15,2,"AC<->RC, GW<->TRD",False,True,True,False,"2 changes: AC<->RC, GW<->TRD"
+BPIC_2012,APT,both,m200_c100,m300_c200,15,3,"AC<->AD, RC<->AD, GW<->TRD",False,True,True,False,"3 changes: AC<->AD, RC<->AD, GW<->TRD"
+BPIC_2012,AWT,both,m200_c100,m300_c200,15,4,"AC<->RC, GW<->RN, GW<->TRD, TRD<->RN",False,True,True,False,"4 changes: AC<->RC, GW<->RN, GW<->TRD, TRD<->RN"
+BPIC_2012,ACT,both,m200_c100,m300_c300,15,1,GW<->TRD,True,True,True,False,1 change: GW<->TRD
+BPIC_2012,APT,both,m200_c100,m300_c300,15,3,"RC<->AC, RC<->AD, GW<->TRD",False,True,True,False,"3 changes: RC<->AC, RC<->AD, GW<->TRD"
+BPIC_2012,AWT,both,m200_c100,m300_c300,15,1,TRD<->RN,True,True,True,True,1 change: TRD<->RN
+BPIC_2012,ACT,calendar,m200_c200,m200_c300,15,1,RC<->AC,False,True,True,True,1 change: RC<->AC
+BPIC_2012,APT,calendar,m200_c200,m200_c300,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2012,AWT,calendar,m200_c200,m200_c300,15,2,"RC<->AC, TRD<->RN",False,True,True,True,"2 changes: RC<->AC, TRD<->RN"
+BPIC_2012,ACT,both,m200_c200,m300_c100,15,1,GW<->TRD,True,True,True,False,1 change: GW<->TRD
+BPIC_2012,APT,both,m200_c200,m300_c100,15,2,"AC<->RC, GW<->TRD",False,True,True,False,"2 changes: AC<->RC, GW<->TRD"
+BPIC_2012,AWT,both,m200_c200,m300_c100,15,2,"GW<->RN, TRD<->RN",True,True,True,False,"2 changes: GW<->RN, TRD<->RN"
+BPIC_2012,ACT,morris,m200_c200,m300_c200,15,1,GW<->TRD,True,True,True,False,1 change: GW<->TRD
+BPIC_2012,APT,morris,m200_c200,m300_c200,15,4,"AC<->AD, AC<->RC, RC<->AD, GW<->TRD",False,True,True,False,"4 changes: AC<->AD, AC<->RC, RC<->AD, GW<->TRD"
+BPIC_2012,AWT,morris,m200_c200,m300_c200,15,3,"GW<->RN, GW<->TRD, TRD<->RN",True,True,True,False,"3 changes: GW<->RN, GW<->TRD, TRD<->RN"
+BPIC_2012,ACT,both,m200_c200,m300_c300,15,2,"RC<->AC, GW<->TRD",False,True,True,False,"2 changes: RC<->AC, GW<->TRD"
+BPIC_2012,APT,both,m200_c200,m300_c300,15,2,"RC<->AD, GW<->TRD",False,True,True,True,"2 changes: RC<->AD, GW<->TRD"
+BPIC_2012,AWT,both,m200_c200,m300_c300,15,2,"RC<->AC, TRD<->RN",False,True,True,True,"2 changes: RC<->AC, TRD<->RN"
+BPIC_2012,ACT,both,m200_c300,m300_c100,15,2,"AC<->RC, GW<->TRD",False,True,True,False,"2 changes: AC<->RC, GW<->TRD"
+BPIC_2012,APT,both,m200_c300,m300_c100,15,2,"AC<->RC, GW<->TRD",False,True,True,False,"2 changes: AC<->RC, GW<->TRD"
+BPIC_2012,AWT,both,m200_c300,m300_c100,15,2,"AC<->RC, GW<->RN",False,True,True,False,"2 changes: AC<->RC, GW<->RN"
+BPIC_2012,ACT,both,m200_c300,m300_c200,15,2,"AC<->RC, GW<->TRD",False,True,True,False,"2 changes: AC<->RC, GW<->TRD"
+BPIC_2012,APT,both,m200_c300,m300_c200,15,4,"AC<->AD, AC<->RC, RC<->AD, GW<->TRD",False,True,True,False,"4 changes: AC<->AD, AC<->RC, RC<->AD, GW<->TRD"
+BPIC_2012,AWT,both,m200_c300,m300_c200,15,3,"AC<->RC, GW<->RN, GW<->TRD",False,True,True,False,"3 changes: AC<->RC, GW<->RN, GW<->TRD"
+BPIC_2012,ACT,morris,m200_c300,m300_c300,15,1,GW<->TRD,True,True,True,False,1 change: GW<->TRD
+BPIC_2012,APT,morris,m200_c300,m300_c300,15,2,"RC<->AD, GW<->TRD",False,True,True,True,"2 changes: RC<->AD, GW<->TRD"
+BPIC_2012,AWT,morris,m200_c300,m300_c300,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2012,ACT,calendar,m300_c100,m300_c200,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2012,APT,calendar,m300_c100,m300_c200,15,2,"AC<->AD, RC<->AD",True,True,True,False,"2 changes: AC<->AD, RC<->AD"
+BPIC_2012,AWT,calendar,m300_c100,m300_c200,15,1,GW<->TRD,True,True,True,True,1 change: GW<->TRD
+BPIC_2012,ACT,calendar,m300_c100,m300_c300,15,1,RC<->AC,False,True,True,True,1 change: RC<->AC
+BPIC_2012,APT,calendar,m300_c100,m300_c300,15,2,"RC<->AC, RC<->AD",True,True,True,False,"2 changes: RC<->AC, RC<->AD"
+BPIC_2012,AWT,calendar,m300_c100,m300_c300,15,2,"RC<->AC, RN<->GW",False,True,True,False,"2 changes: RC<->AC, RN<->GW"
+BPIC_2012,ACT,calendar,m300_c200,m300_c300,15,1,RC<->AC,False,True,True,True,1 change: RC<->AC
+BPIC_2012,APT,calendar,m300_c200,m300_c300,15,2,"AD<->AC, RC<->AC",True,True,True,False,"2 changes: AD<->AC, RC<->AC"
+BPIC_2012,AWT,calendar,m300_c200,m300_c300,15,3,"RC<->AC, RN<->GW, TRD<->GW",False,True,True,False,"3 changes: RC<->AC, RN<->GW, TRD<->GW"
+BPIC_2017,ACT,calendar,m100_c100,m100_c200,15,1,RC<->AC,False,True,True,True,1 change: RC<->AC
+BPIC_2017,APT,calendar,m100_c100,m100_c200,15,2,"AC<->RC, RN<->RC",True,True,False,False,"2 changes: AC<->RC, RN<->RC"
+BPIC_2017,AWT,calendar,m100_c100,m100_c200,15,1,RC<->AC,False,True,True,True,1 change: RC<->AC
+BPIC_2017,ACT,calendar,m100_c100,m100_c300,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,APT,calendar,m100_c100,m100_c300,15,5,"AC<->AD, AC<->RC, RC<->AD, RN<->AD, RN<->RC",True,True,False,False,"5 changes: AC<->AD, AC<->RC, RC<->AD, RN<->AD, RN<->RC"
+BPIC_2017,AWT,calendar,m100_c100,m100_c300,15,1,RN<->GW,True,True,True,False,1 change: RN<->GW
+BPIC_2017,ACT,morris,m100_c100,m200_c100,15,1,RC<->AC,False,True,True,True,1 change: RC<->AC
+BPIC_2017,APT,morris,m100_c100,m200_c100,15,2,"AC<->AD, AC<->RC",True,True,True,False,"2 changes: AC<->AD, AC<->RC"
+BPIC_2017,AWT,morris,m100_c100,m200_c100,15,1,RC<->AC,False,True,True,True,1 change: RC<->AC
+BPIC_2017,ACT,both,m100_c100,m200_c200,15,1,RC<->AC,False,True,True,True,1 change: RC<->AC
+BPIC_2017,APT,both,m100_c100,m200_c200,15,2,"AC<->AD, RC<->AD",True,True,True,False,"2 changes: AC<->AD, RC<->AD"
+BPIC_2017,AWT,both,m100_c100,m200_c200,15,2,"RC<->AC, GW<->TRD",False,True,True,True,"2 changes: RC<->AC, GW<->TRD"
+BPIC_2017,ACT,both,m100_c100,m200_c300,15,1,RC<->AC,False,True,True,True,1 change: RC<->AC
+BPIC_2017,APT,both,m100_c100,m200_c300,15,2,"AC<->AD, AC<->RC",True,True,True,False,"2 changes: AC<->AD, AC<->RC"
+BPIC_2017,AWT,both,m100_c100,m200_c300,15,2,"RC<->AC, GW<->TRD",False,True,True,True,"2 changes: RC<->AC, GW<->TRD"
+BPIC_2017,ACT,morris,m100_c100,m300_c100,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,APT,morris,m100_c100,m300_c100,15,1,RC<->AD,True,True,True,True,1 change: RC<->AD
+BPIC_2017,AWT,morris,m100_c100,m300_c100,15,1,RN<->GW,True,True,True,False,1 change: RN<->GW
+BPIC_2017,ACT,both,m100_c100,m300_c200,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,APT,both,m100_c100,m300_c200,15,2,"AC<->RC, RN<->RC",True,True,False,False,"2 changes: AC<->RC, RN<->RC"
+BPIC_2017,AWT,both,m100_c100,m300_c200,15,1,RN<->GW,True,True,True,False,1 change: RN<->GW
+BPIC_2017,ACT,both,m100_c100,m300_c300,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,APT,both,m100_c100,m300_c300,15,4,"AC<->RC, RN<->AC, RN<->AD, RN<->RC",True,True,False,False,"4 changes: AC<->RC, RN<->AC, RN<->AD, RN<->RC"
+BPIC_2017,AWT,both,m100_c100,m300_c300,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,ACT,calendar,m100_c200,m100_c300,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2017,APT,calendar,m100_c200,m100_c300,15,3,"AC<->AD, RC<->AD, RN<->AD",True,True,False,False,"3 changes: AC<->AD, RC<->AD, RN<->AD"
+BPIC_2017,AWT,calendar,m100_c200,m100_c300,15,2,"AC<->RC, RN<->GW",False,True,True,False,"2 changes: AC<->RC, RN<->GW"
+BPIC_2017,ACT,both,m100_c200,m200_c100,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,APT,both,m100_c200,m200_c100,15,2,"AC<->AD, RC<->RN",True,True,False,True,"2 changes: AC<->AD, RC<->RN"
+BPIC_2017,AWT,both,m100_c200,m200_c100,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,ACT,morris,m100_c200,m200_c200,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,APT,morris,m100_c200,m200_c200,15,4,"AC<->AD, RC<->AC, RC<->AD, RC<->RN",True,True,False,False,"4 changes: AC<->AD, RC<->AC, RC<->AD, RC<->RN"
+BPIC_2017,AWT,morris,m100_c200,m200_c200,15,1,GW<->TRD,True,True,True,True,1 change: GW<->TRD
+BPIC_2017,ACT,both,m100_c200,m200_c300,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,APT,both,m100_c200,m200_c300,15,2,"AC<->AD, RC<->RN",True,True,False,True,"2 changes: AC<->AD, RC<->RN"
+BPIC_2017,AWT,both,m100_c200,m200_c300,15,1,GW<->TRD,True,True,True,True,1 change: GW<->TRD
+BPIC_2017,ACT,both,m100_c200,m300_c100,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2017,APT,both,m100_c200,m300_c100,15,3,"RC<->AC, RC<->AD, RC<->RN",True,True,False,False,"3 changes: RC<->AC, RC<->AD, RC<->RN"
+BPIC_2017,AWT,both,m100_c200,m300_c100,15,2,"AC<->RC, RN<->GW",False,True,True,False,"2 changes: AC<->RC, RN<->GW"
+BPIC_2017,ACT,morris,m100_c200,m300_c200,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2017,APT,morris,m100_c200,m300_c200,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,AWT,morris,m100_c200,m300_c200,15,2,"AC<->RC, RN<->GW",False,True,True,False,"2 changes: AC<->RC, RN<->GW"
+BPIC_2017,ACT,both,m100_c200,m300_c300,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2017,APT,both,m100_c200,m300_c300,15,2,"RN<->AC, RN<->AD",True,True,True,False,"2 changes: RN<->AC, RN<->AD"
+BPIC_2017,AWT,both,m100_c200,m300_c300,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2017,ACT,both,m100_c300,m200_c100,15,1,RC<->AC,False,True,True,True,1 change: RC<->AC
+BPIC_2017,APT,both,m100_c300,m200_c100,15,3,"AD<->RC, AD<->RN, RC<->RN",True,True,False,False,"3 changes: AD<->RC, AD<->RN, RC<->RN"
+BPIC_2017,AWT,both,m100_c300,m200_c100,15,2,"RC<->AC, GW<->RN",False,True,True,False,"2 changes: RC<->AC, GW<->RN"
+BPIC_2017,ACT,both,m100_c300,m200_c200,15,1,RC<->AC,False,True,True,True,1 change: RC<->AC
+BPIC_2017,APT,both,m100_c300,m200_c200,15,3,"RC<->AC, AD<->RN, RC<->RN",True,True,False,False,"3 changes: RC<->AC, AD<->RN, RC<->RN"
+BPIC_2017,AWT,both,m100_c300,m200_c200,15,3,"RC<->AC, GW<->RN, GW<->TRD",False,True,True,False,"3 changes: RC<->AC, GW<->RN, GW<->TRD"
+BPIC_2017,ACT,morris,m100_c300,m200_c300,15,1,RC<->AC,False,True,True,True,1 change: RC<->AC
+BPIC_2017,APT,morris,m100_c300,m200_c300,15,3,"AD<->RC, AD<->RN, RC<->RN",True,True,False,False,"3 changes: AD<->RC, AD<->RN, RC<->RN"
+BPIC_2017,AWT,morris,m100_c300,m200_c300,15,3,"RC<->AC, GW<->RN, GW<->TRD",False,True,True,False,"3 changes: RC<->AC, GW<->RN, GW<->TRD"
+BPIC_2017,ACT,both,m100_c300,m300_c100,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,APT,both,m100_c300,m300_c100,15,4,"AD<->AC, RC<->AC, AD<->RN, RC<->RN",True,True,False,False,"4 changes: AD<->AC, RC<->AC, AD<->RN, RC<->RN"
+BPIC_2017,AWT,both,m100_c300,m300_c100,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,ACT,both,m100_c300,m300_c200,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,APT,both,m100_c300,m300_c200,15,3,"AD<->AC, AD<->RC, AD<->RN",True,True,False,False,"3 changes: AD<->AC, AD<->RC, AD<->RN"
+BPIC_2017,AWT,both,m100_c300,m300_c200,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,ACT,morris,m100_c300,m300_c300,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,APT,morris,m100_c300,m300_c300,15,3,"AD<->AC, RN<->AC, AD<->RC",True,True,False,False,"3 changes: AD<->AC, RN<->AC, AD<->RC"
+BPIC_2017,AWT,morris,m100_c300,m300_c300,15,1,GW<->RN,True,True,True,False,1 change: GW<->RN
+BPIC_2017,ACT,calendar,m200_c100,m200_c200,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,APT,calendar,m200_c100,m200_c200,15,2,"RC<->AC, RC<->AD",True,True,True,False,"2 changes: RC<->AC, RC<->AD"
+BPIC_2017,AWT,calendar,m200_c100,m200_c200,15,1,GW<->TRD,True,True,True,True,1 change: GW<->TRD
+BPIC_2017,ACT,calendar,m200_c100,m200_c300,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,APT,calendar,m200_c100,m200_c300,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,AWT,calendar,m200_c100,m200_c300,15,1,GW<->TRD,True,True,True,True,1 change: GW<->TRD
+BPIC_2017,ACT,morris,m200_c100,m300_c100,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2017,APT,morris,m200_c100,m300_c100,15,3,"AD<->AC, RC<->AC, RC<->AD",True,True,True,False,"3 changes: AD<->AC, RC<->AC, RC<->AD"
+BPIC_2017,AWT,morris,m200_c100,m300_c100,15,2,"AC<->RC, RN<->GW",False,True,True,False,"2 changes: AC<->RC, RN<->GW"
+BPIC_2017,ACT,both,m200_c100,m300_c200,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2017,APT,both,m200_c100,m300_c200,15,2,"AD<->AC, RN<->RC",True,True,False,True,"2 changes: AD<->AC, RN<->RC"
+BPIC_2017,AWT,both,m200_c100,m300_c200,15,2,"AC<->RC, RN<->GW",False,True,True,False,"2 changes: AC<->RC, RN<->GW"
+BPIC_2017,ACT,both,m200_c100,m300_c300,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2017,APT,both,m200_c100,m300_c300,15,4,"AD<->AC, RN<->AC, RN<->AD, RN<->RC",True,True,False,False,"4 changes: AD<->AC, RN<->AC, RN<->AD, RN<->RC"
+BPIC_2017,AWT,both,m200_c100,m300_c300,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2017,ACT,calendar,m200_c200,m200_c300,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,APT,calendar,m200_c200,m200_c300,15,2,"AC<->RC, AD<->RC",True,True,True,False,"2 changes: AC<->RC, AD<->RC"
+BPIC_2017,AWT,calendar,m200_c200,m200_c300,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,ACT,both,m200_c200,m300_c100,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2017,APT,both,m200_c200,m300_c100,15,1,AD<->AC,True,True,True,False,1 change: AD<->AC
+BPIC_2017,AWT,both,m200_c200,m300_c100,15,3,"AC<->RC, RN<->GW, TRD<->GW",False,True,True,False,"3 changes: AC<->RC, RN<->GW, TRD<->GW"
+BPIC_2017,ACT,morris,m200_c200,m300_c200,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2017,APT,morris,m200_c200,m300_c200,15,4,"AD<->AC, AC<->RC, AD<->RC, RN<->RC",True,True,False,False,"4 changes: AD<->AC, AC<->RC, AD<->RC, RN<->RC"
+BPIC_2017,AWT,morris,m200_c200,m300_c200,15,3,"AC<->RC, RN<->GW, TRD<->GW",False,True,True,False,"3 changes: AC<->RC, RN<->GW, TRD<->GW"
+BPIC_2017,ACT,both,m200_c200,m300_c300,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2017,APT,both,m200_c200,m300_c300,15,6,"AD<->AC, AC<->RC, RN<->AC, AD<->RC, RN<->AD, RN<->RC",True,True,False,False,"6 changes: AD<->AC, AC<->RC, RN<->AC, AD<->RC, RN<->AD, RN<->RC"
+BPIC_2017,AWT,both,m200_c200,m300_c300,15,2,"AC<->RC, TRD<->GW",False,True,True,True,"2 changes: AC<->RC, TRD<->GW"
+BPIC_2017,ACT,both,m200_c300,m300_c100,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2017,APT,both,m200_c300,m300_c100,15,3,"AD<->AC, RC<->AC, RC<->AD",True,True,True,False,"3 changes: AD<->AC, RC<->AC, RC<->AD"
+BPIC_2017,AWT,both,m200_c300,m300_c100,15,3,"AC<->RC, RN<->GW, TRD<->GW",False,True,True,False,"3 changes: AC<->RC, RN<->GW, TRD<->GW"
+BPIC_2017,ACT,both,m200_c300,m300_c200,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2017,APT,both,m200_c300,m300_c200,15,2,"AD<->AC, RN<->RC",True,True,False,True,"2 changes: AD<->AC, RN<->RC"
+BPIC_2017,AWT,both,m200_c300,m300_c200,15,3,"AC<->RC, RN<->GW, TRD<->GW",False,True,True,False,"3 changes: AC<->RC, RN<->GW, TRD<->GW"
+BPIC_2017,ACT,morris,m200_c300,m300_c300,15,1,AC<->RC,False,True,True,True,1 change: AC<->RC
+BPIC_2017,APT,morris,m200_c300,m300_c300,15,4,"AD<->AC, RN<->AC, RN<->AD, RN<->RC",True,True,False,False,"4 changes: AD<->AC, RN<->AC, RN<->AD, RN<->RC"
+BPIC_2017,AWT,morris,m200_c300,m300_c300,15,2,"AC<->RC, TRD<->GW",False,True,True,True,"2 changes: AC<->RC, TRD<->GW"
+BPIC_2017,ACT,calendar,m300_c100,m300_c200,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,APT,calendar,m300_c100,m300_c200,15,3,"AC<->RC, AD<->RC, RN<->RC",True,True,False,False,"3 changes: AC<->RC, AD<->RC, RN<->RC"
+BPIC_2017,AWT,calendar,m300_c100,m300_c200,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,ACT,calendar,m300_c100,m300_c300,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,APT,calendar,m300_c100,m300_c300,15,5,"AC<->RC, RN<->AC, AD<->RC, RN<->AD, RN<->RC",True,True,False,False,"5 changes: AC<->RC, RN<->AC, AD<->RC, RN<->AD, RN<->RC"
+BPIC_2017,AWT,calendar,m300_c100,m300_c300,15,1,GW<->RN,True,True,True,False,1 change: GW<->RN
+BPIC_2017,ACT,calendar,m300_c200,m300_c300,15,0,-,True,True,True,True,identical order (0 changes)
+BPIC_2017,APT,calendar,m300_c200,m300_c300,15,2,"RN<->AC, RN<->AD",True,True,True,False,"2 changes: RN<->AC, RN<->AD"
+BPIC_2017,AWT,calendar,m300_c200,m300_c300,15,1,GW<->RN,True,True,True,False,1 change: GW<->RN

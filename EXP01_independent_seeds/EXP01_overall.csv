@@ -1,0 +1,5 @@
+comparison,n_pairs,changes_mean,changes_median,changes_max,identical_%,max_1_change_%,max_2_changes_%,top1_agree_%,top2_agree_%,top3_agree_%,top4_agree_%
+morris,81,1.56,1.0,4,17.3,55.6,80.2,67.9,87.7,93.8,56.8
+calendar,81,1.09,1.0,5,32.1,71.6,92.6,85.2,97.5,93.8,59.3
+both,162,1.49,1.0,6,19.1,53.7,84.0,65.4,87.7,92.0,57.4
+all,324,1.41,1.0,6,21.9,58.6,85.2,71.0,90.1,92.9,57.7

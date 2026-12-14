@@ -1,0 +1,10 @@
+dataset,KPI,n_pairs,0 changes n,0 changes %,1 change n,1 change %,2 changes n,2 changes %,3 changes n,3 changes %,4+ changes n,4+ changes %,description
+ACR,ACT,3,2,66.7,1,33.3,0,0.0,0,0.0,0,0.0,"3 run pairs (matched pairs): 2 identical, 1 with 1 change, 0 with 2, 0 with 3 or more (max 1)."
+ACR,APT,3,2,66.7,1,33.3,0,0.0,0,0.0,0,0.0,"3 run pairs (matched pairs): 2 identical, 1 with 1 change, 0 with 2, 0 with 3 or more (max 1)."
+ACR,AWT,3,3,100.0,0,0.0,0,0.0,0,0.0,0,0.0,"3 run pairs (matched pairs): 3 identical, 0 with 1 change, 0 with 2, 0 with 3 or more (max 0)."
+BPIC_2012,ACT,3,3,100.0,0,0.0,0,0.0,0,0.0,0,0.0,"3 run pairs (matched pairs): 3 identical, 0 with 1 change, 0 with 2, 0 with 3 or more (max 0)."
+BPIC_2012,APT,3,0,0.0,1,33.3,0,0.0,2,66.7,0,0.0,"3 run pairs (matched pairs): 0 identical, 1 with 1 change, 0 with 2, 2 with 3 or more (max 3)."
+BPIC_2012,AWT,3,2,66.7,1,33.3,0,0.0,0,0.0,0,0.0,"3 run pairs (matched pairs): 2 identical, 1 with 1 change, 0 with 2, 0 with 3 or more (max 1)."
+BPIC_2017,ACT,3,3,100.0,0,0.0,0,0.0,0,0.0,0,0.0,"3 run pairs (matched pairs): 3 identical, 0 with 1 change, 0 with 2, 0 with 3 or more (max 0)."
+BPIC_2017,APT,3,0,0.0,1,33.3,1,33.3,1,33.3,0,0.0,"3 run pairs (matched pairs): 0 identical, 1 with 1 change, 1 with 2, 1 with 3 or more (max 3)."
+BPIC_2017,AWT,3,3,100.0,0,0.0,0,0.0,0,0.0,0,0.0,"3 run pairs (matched pairs): 3 identical, 0 with 1 change, 0 with 2, 0 with 3 or more (max 0)."
