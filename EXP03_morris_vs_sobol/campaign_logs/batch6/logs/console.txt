@@ -1,0 +1,373 @@
+== BATCH6 START 2026-12-14 12:46:13 UTC — seeds: 200 300; datasets: ACR BPIC_2012 BPIC_2017; N: 16 32 64 128
+/dev/vda1       194G   60G  134G  31% /
+               total        used        free      shared  buff/cache   available
+Mem:           17994         293        2169           4       15531       17340
+== LADDER ACR seed 200: N 16 32 64 128 12:46:13 UTC
+== PREPARE stage8_s200_acr_n16: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s200_acr_n16 with passed
+== PREFLIGHT stage8_s200_acr_n16 without passed
+== PAIR stage8_s200_acr_n16: {"six_group_configurations":128,"five_group_configurations":112,"matched_shared_configurations":112,"gateway_baseline_exact":true}
+== START stage8_s200_acr_n16 ACR_sobol_s200_with_gateway 12:48:30 UTC
+== END stage8_s200_acr_n16 ACR_sobol_s200_with_gateway wall=368s peak_system_mb=1174 {'status': 'finished', 'scheduled': 128, 'reused': 0, 'newly_executed': 128, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s200_acr_n16 ACR_sobol_s200_without_gateway 12:54:38 UTC
+== END stage8_s200_acr_n16 ACR_sobol_s200_without_gateway wall=322s peak_system_mb=1415 {'status': 'finished', 'scheduled': 112, 'reused': 0, 'newly_executed': 112, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s200_acr_n16 done: stage size 920M, peak system memory 1716 MB
+/dev/vda1       194G   61G  133G  32% /
+== PREPARE stage8_s200_acr_n32: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s200_acr_n32 with passed
+== PREFLIGHT stage8_s200_acr_n32 without passed
+== PAIR stage8_s200_acr_n32: {"six_group_configurations":256,"five_group_configurations":224,"matched_shared_configurations":224,"gateway_baseline_exact":true}
+== EXTENSION stage8_s200_acr_n16 -> stage8_s200_acr_n32 ACR_sobol_s200_with_gateway: Prepared 128 verified recovery references.
+== EXTENSION stage8_s200_acr_n16 -> stage8_s200_acr_n32 ACR_sobol_s200_without_gateway: Prepared 112 verified recovery references.
+== START stage8_s200_acr_n32 ACR_sobol_s200_with_gateway 13:05:13 UTC
+== END stage8_s200_acr_n32 ACR_sobol_s200_with_gateway wall=446s peak_system_mb=2510 {'status': 'finished', 'scheduled': 256, 'reused': 128, 'newly_executed': 128, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s200_acr_n32 ACR_sobol_s200_without_gateway 13:12:39 UTC
+== END stage8_s200_acr_n32 ACR_sobol_s200_without_gateway wall=399s peak_system_mb=2789 {'status': 'finished', 'scheduled': 224, 'reused': 112, 'newly_executed': 112, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s200_acr_n32 done: stage size 1.8G, peak system memory 2995 MB
+/dev/vda1       194G   63G  131G  33% /
+== PREPARE stage8_s200_acr_n64: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s200_acr_n64 with passed
+== PREFLIGHT stage8_s200_acr_n64 without passed
+== PAIR stage8_s200_acr_n64: {"six_group_configurations":512,"five_group_configurations":448,"matched_shared_configurations":448,"gateway_baseline_exact":true}
+== EXTENSION stage8_s200_acr_n32 -> stage8_s200_acr_n64 ACR_sobol_s200_with_gateway: Prepared 256 verified recovery references.
+== EXTENSION stage8_s200_acr_n32 -> stage8_s200_acr_n64 ACR_sobol_s200_without_gateway: Prepared 224 verified recovery references.
+== START stage8_s200_acr_n64 ACR_sobol_s200_with_gateway 13:28:31 UTC
+== END stage8_s200_acr_n64 ACR_sobol_s200_with_gateway wall=852s peak_system_mb=5335 {'status': 'finished', 'scheduled': 512, 'reused': 256, 'newly_executed': 256, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s200_acr_n64 ACR_sobol_s200_without_gateway 13:42:43 UTC
+== END stage8_s200_acr_n64 ACR_sobol_s200_without_gateway wall=762s peak_system_mb=5675 {'status': 'finished', 'scheduled': 448, 'reused': 224, 'newly_executed': 224, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s200_acr_n64 done: stage size 3.6G, peak system memory 5675 MB
+/dev/vda1       194G   67G  128G  35% /
+== PREPARE stage8_s200_acr_n128: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s200_acr_n128 with passed
+== PREFLIGHT stage8_s200_acr_n128 without passed
+== PAIR stage8_s200_acr_n128: {"six_group_configurations":1024,"five_group_configurations":896,"matched_shared_configurations":896,"gateway_baseline_exact":true}
+== EXTENSION stage8_s200_acr_n64 -> stage8_s200_acr_n128 ACR_sobol_s200_with_gateway: Prepared 512 verified recovery references.
+== EXTENSION stage8_s200_acr_n64 -> stage8_s200_acr_n128 ACR_sobol_s200_without_gateway: Prepared 448 verified recovery references.
+== START stage8_s200_acr_n128 ACR_sobol_s200_with_gateway 14:13:46 UTC
+== END stage8_s200_acr_n128 ACR_sobol_s200_with_gateway wall=1673s peak_system_mb=10931 {'status': 'finished', 'scheduled': 1024, 'reused': 512, 'newly_executed': 512, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s200_acr_n128 ACR_sobol_s200_without_gateway 14:41:39 UTC
+== END stage8_s200_acr_n128 ACR_sobol_s200_without_gateway wall=1475s peak_system_mb=10928 {'status': 'finished', 'scheduled': 896, 'reused': 448, 'newly_executed': 448, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s200_acr_n128 done: stage size 7.2G, peak system memory 10931 MB
+/dev/vda1       194G   74G  121G  38% /
+== LADDER BPIC_2012 seed 200: N 16 32 64 128 15:06:14 UTC
+== PREPARE stage8_s200_bpic_2012_n16: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s200_bpic_2012_n16 with passed
+== PREFLIGHT stage8_s200_bpic_2012_n16 without passed
+== PAIR stage8_s200_bpic_2012_n16: {"six_group_configurations":128,"five_group_configurations":112,"matched_shared_configurations":112,"gateway_baseline_exact":true}
+== START stage8_s200_bpic_2012_n16 BPIC_2012_sobol_s200_with_gateway 15:06:43 UTC
+== END stage8_s200_bpic_2012_n16 BPIC_2012_sobol_s200_with_gateway wall=378s peak_system_mb=884 {'status': 'finished', 'scheduled': 128, 'reused': 0, 'newly_executed': 128, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s200_bpic_2012_n16 BPIC_2012_sobol_s200_without_gateway 15:13:01 UTC
+== END stage8_s200_bpic_2012_n16 BPIC_2012_sobol_s200_without_gateway wall=332s peak_system_mb=889 {'status': 'finished', 'scheduled': 112, 'reused': 0, 'newly_executed': 112, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s200_bpic_2012_n16 done: stage size 88M, peak system memory 889 MB
+/dev/vda1       194G   74G  121G  38% /
+== PREPARE stage8_s200_bpic_2012_n32: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s200_bpic_2012_n32 with passed
+== PREFLIGHT stage8_s200_bpic_2012_n32 without passed
+== PAIR stage8_s200_bpic_2012_n32: {"six_group_configurations":256,"five_group_configurations":224,"matched_shared_configurations":224,"gateway_baseline_exact":true}
+== EXTENSION stage8_s200_bpic_2012_n16 -> stage8_s200_bpic_2012_n32 BPIC_2012_sobol_s200_with_gateway: Prepared 128 verified recovery references.
+== EXTENSION stage8_s200_bpic_2012_n16 -> stage8_s200_bpic_2012_n32 BPIC_2012_sobol_s200_without_gateway: Prepared 112 verified recovery references.
+== START stage8_s200_bpic_2012_n32 BPIC_2012_sobol_s200_with_gateway 15:19:35 UTC
+== END stage8_s200_bpic_2012_n32 BPIC_2012_sobol_s200_with_gateway wall=393s peak_system_mb=920 {'status': 'finished', 'scheduled': 256, 'reused': 128, 'newly_executed': 128, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s200_bpic_2012_n32 BPIC_2012_sobol_s200_without_gateway 15:26:08 UTC
+== END stage8_s200_bpic_2012_n32 BPIC_2012_sobol_s200_without_gateway wall=339s peak_system_mb=912 {'status': 'finished', 'scheduled': 224, 'reused': 112, 'newly_executed': 112, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s200_bpic_2012_n32 done: stage size 170M, peak system memory 920 MB
+/dev/vda1       194G   74G  120G  39% /
+== PREPARE stage8_s200_bpic_2012_n64: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s200_bpic_2012_n64 with passed
+== PREFLIGHT stage8_s200_bpic_2012_n64 without passed
+== PAIR stage8_s200_bpic_2012_n64: {"six_group_configurations":512,"five_group_configurations":448,"matched_shared_configurations":448,"gateway_baseline_exact":true}
+== EXTENSION stage8_s200_bpic_2012_n32 -> stage8_s200_bpic_2012_n64 BPIC_2012_sobol_s200_with_gateway: Prepared 256 verified recovery references.
+== EXTENSION stage8_s200_bpic_2012_n32 -> stage8_s200_bpic_2012_n64 BPIC_2012_sobol_s200_without_gateway: Prepared 224 verified recovery references.
+== START stage8_s200_bpic_2012_n64 BPIC_2012_sobol_s200_with_gateway 15:33:25 UTC
+== END stage8_s200_bpic_2012_n64 BPIC_2012_sobol_s200_with_gateway wall=751s peak_system_mb=988 {'status': 'finished', 'scheduled': 512, 'reused': 256, 'newly_executed': 256, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s200_bpic_2012_n64 BPIC_2012_sobol_s200_without_gateway 15:45:55 UTC
+== END stage8_s200_bpic_2012_n64 BPIC_2012_sobol_s200_without_gateway wall=655s peak_system_mb=975 {'status': 'finished', 'scheduled': 448, 'reused': 224, 'newly_executed': 224, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s200_bpic_2012_n64 done: stage size 338M, peak system memory 988 MB
+/dev/vda1       194G   74G  120G  39% /
+== PREPARE stage8_s200_bpic_2012_n128: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s200_bpic_2012_n128 with passed
+== PREFLIGHT stage8_s200_bpic_2012_n128 without passed
+== PAIR stage8_s200_bpic_2012_n128: {"six_group_configurations":1024,"five_group_configurations":896,"matched_shared_configurations":896,"gateway_baseline_exact":true}
+== EXTENSION stage8_s200_bpic_2012_n64 -> stage8_s200_bpic_2012_n128 BPIC_2012_sobol_s200_with_gateway: Prepared 512 verified recovery references.
+== EXTENSION stage8_s200_bpic_2012_n64 -> stage8_s200_bpic_2012_n128 BPIC_2012_sobol_s200_without_gateway: Prepared 448 verified recovery references.
+== START stage8_s200_bpic_2012_n128 BPIC_2012_sobol_s200_with_gateway 15:59:42 UTC
+== END stage8_s200_bpic_2012_n128 BPIC_2012_sobol_s200_with_gateway wall=1485s peak_system_mb=1103 {'status': 'finished', 'scheduled': 1024, 'reused': 512, 'newly_executed': 512, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s200_bpic_2012_n128 BPIC_2012_sobol_s200_without_gateway 16:24:27 UTC
+== END stage8_s200_bpic_2012_n128 BPIC_2012_sobol_s200_without_gateway wall=1314s peak_system_mb=1093 {'status': 'finished', 'scheduled': 896, 'reused': 448, 'newly_executed': 448, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s200_bpic_2012_n128 done: stage size 674M, peak system memory 1116 MB
+/dev/vda1       194G   75G  119G  39% /
+== LADDER BPIC_2017 seed 200: N 16 32 64 128 16:46:21 UTC
+== PREPARE stage8_s200_bpic_2017_n16: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s200_bpic_2017_n16 with passed
+== PREFLIGHT stage8_s200_bpic_2017_n16 without passed
+== PAIR stage8_s200_bpic_2017_n16: {"six_group_configurations":128,"five_group_configurations":112,"matched_shared_configurations":112,"gateway_baseline_exact":true}
+== START stage8_s200_bpic_2017_n16 BPIC_2017_sobol_s200_with_gateway 16:47:05 UTC
+== END stage8_s200_bpic_2017_n16 BPIC_2017_sobol_s200_with_gateway wall=364s peak_system_mb=917 {'status': 'finished', 'scheduled': 128, 'reused': 0, 'newly_executed': 128, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s200_bpic_2017_n16 BPIC_2017_sobol_s200_without_gateway 16:53:09 UTC
+== END stage8_s200_bpic_2017_n16 BPIC_2017_sobol_s200_without_gateway wall=325s peak_system_mb=905 {'status': 'finished', 'scheduled': 112, 'reused': 0, 'newly_executed': 112, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s200_bpic_2017_n16 done: stage size 185M, peak system memory 917 MB
+/dev/vda1       194G   75G  119G  39% /
+== PREPARE stage8_s200_bpic_2017_n32: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s200_bpic_2017_n32 with passed
+== PREFLIGHT stage8_s200_bpic_2017_n32 without passed
+== PAIR stage8_s200_bpic_2017_n32: {"six_group_configurations":256,"five_group_configurations":224,"matched_shared_configurations":224,"gateway_baseline_exact":true}
+== EXTENSION stage8_s200_bpic_2017_n16 -> stage8_s200_bpic_2017_n32 BPIC_2017_sobol_s200_with_gateway: Prepared 128 verified recovery references.
+== EXTENSION stage8_s200_bpic_2017_n16 -> stage8_s200_bpic_2017_n32 BPIC_2017_sobol_s200_without_gateway: Prepared 112 verified recovery references.
+== START stage8_s200_bpic_2017_n32 BPIC_2017_sobol_s200_with_gateway 17:00:14 UTC
+== END stage8_s200_bpic_2017_n32 BPIC_2017_sobol_s200_with_gateway wall=384s peak_system_mb=971 {'status': 'finished', 'scheduled': 256, 'reused': 128, 'newly_executed': 128, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s200_bpic_2017_n32 BPIC_2017_sobol_s200_without_gateway 17:06:38 UTC
+== END stage8_s200_bpic_2017_n32 BPIC_2017_sobol_s200_without_gateway wall=335s peak_system_mb=976 {'status': 'finished', 'scheduled': 224, 'reused': 112, 'newly_executed': 112, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s200_bpic_2017_n32 done: stage size 365M, peak system memory 976 MB
+/dev/vda1       194G   76G  119G  39% /
+== PREPARE stage8_s200_bpic_2017_n64: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s200_bpic_2017_n64 with passed
+== PREFLIGHT stage8_s200_bpic_2017_n64 without passed
+== PAIR stage8_s200_bpic_2017_n64: {"six_group_configurations":512,"five_group_configurations":448,"matched_shared_configurations":448,"gateway_baseline_exact":true}
+== EXTENSION stage8_s200_bpic_2017_n32 -> stage8_s200_bpic_2017_n64 BPIC_2017_sobol_s200_with_gateway: Prepared 256 verified recovery references.
+== EXTENSION stage8_s200_bpic_2017_n32 -> stage8_s200_bpic_2017_n64 BPIC_2017_sobol_s200_without_gateway: Prepared 224 verified recovery references.
+== START stage8_s200_bpic_2017_n64 BPIC_2017_sobol_s200_with_gateway 17:15:02 UTC
+== END stage8_s200_bpic_2017_n64 BPIC_2017_sobol_s200_with_gateway wall=757s peak_system_mb=1069 {'status': 'finished', 'scheduled': 512, 'reused': 256, 'newly_executed': 256, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s200_bpic_2017_n64 BPIC_2017_sobol_s200_without_gateway 17:27:39 UTC
+== END stage8_s200_bpic_2017_n64 BPIC_2017_sobol_s200_without_gateway wall=657s peak_system_mb=1127 {'status': 'finished', 'scheduled': 448, 'reused': 224, 'newly_executed': 224, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s200_bpic_2017_n64 done: stage size 728M, peak system memory 1202 MB
+/dev/vda1       194G   76G  118G  40% /
+== PREPARE stage8_s200_bpic_2017_n128: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s200_bpic_2017_n128 with passed
+== PREFLIGHT stage8_s200_bpic_2017_n128 without passed
+== PAIR stage8_s200_bpic_2017_n128: {"six_group_configurations":1024,"five_group_configurations":896,"matched_shared_configurations":896,"gateway_baseline_exact":true}
+== EXTENSION stage8_s200_bpic_2017_n64 -> stage8_s200_bpic_2017_n128 BPIC_2017_sobol_s200_with_gateway: Prepared 512 verified recovery references.
+== EXTENSION stage8_s200_bpic_2017_n64 -> stage8_s200_bpic_2017_n128 BPIC_2017_sobol_s200_without_gateway: Prepared 448 verified recovery references.
+== START stage8_s200_bpic_2017_n128 BPIC_2017_sobol_s200_with_gateway 17:43:34 UTC
+== END stage8_s200_bpic_2017_n128 BPIC_2017_sobol_s200_with_gateway wall=1496s peak_system_mb=1685 {'status': 'finished', 'scheduled': 1024, 'reused': 512, 'newly_executed': 512, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s200_bpic_2017_n128 BPIC_2017_sobol_s200_without_gateway 18:08:30 UTC
+== END stage8_s200_bpic_2017_n128 BPIC_2017_sobol_s200_without_gateway wall=1320s peak_system_mb=1863 {'status': 'finished', 'scheduled': 896, 'reused': 448, 'newly_executed': 448, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s200_bpic_2017_n128 done: stage size 1.5G, peak system memory 2294 MB
+/dev/vda1       194G   78G  117G  40% /
+== LADDER ACR seed 300: N 16 32 64 128 18:30:30 UTC
+== PREPARE stage8_s300_acr_n16: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s300_acr_n16 with passed
+== PREFLIGHT stage8_s300_acr_n16 without passed
+== PAIR stage8_s300_acr_n16: {"six_group_configurations":128,"five_group_configurations":112,"matched_shared_configurations":112,"gateway_baseline_exact":true}
+== START stage8_s300_acr_n16 ACR_sobol_s300_with_gateway 18:32:39 UTC
+== END stage8_s300_acr_n16 ACR_sobol_s300_with_gateway wall=357s peak_system_mb=1205 {'status': 'finished', 'scheduled': 128, 'reused': 0, 'newly_executed': 128, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s300_acr_n16 ACR_sobol_s300_without_gateway 18:38:36 UTC
+== END stage8_s300_acr_n16 ACR_sobol_s300_without_gateway wall=326s peak_system_mb=1497 {'status': 'finished', 'scheduled': 112, 'reused': 0, 'newly_executed': 112, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s300_acr_n16 done: stage size 918M, peak system memory 1497 MB
+/dev/vda1       194G   79G  116G  41% /
+== PREPARE stage8_s300_acr_n32: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s300_acr_n32 with passed
+== PREFLIGHT stage8_s300_acr_n32 without passed
+== PAIR stage8_s300_acr_n32: {"six_group_configurations":256,"five_group_configurations":224,"matched_shared_configurations":224,"gateway_baseline_exact":true}
+== EXTENSION stage8_s300_acr_n16 -> stage8_s300_acr_n32 ACR_sobol_s300_with_gateway: Prepared 128 verified recovery references.
+== EXTENSION stage8_s300_acr_n16 -> stage8_s300_acr_n32 ACR_sobol_s300_without_gateway: Prepared 112 verified recovery references.
+== START stage8_s300_acr_n32 ACR_sobol_s300_with_gateway 18:49:07 UTC
+== END stage8_s300_acr_n32 ACR_sobol_s300_with_gateway wall=440s peak_system_mb=2097 {'status': 'finished', 'scheduled': 256, 'reused': 128, 'newly_executed': 128, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s300_acr_n32 ACR_sobol_s300_without_gateway 18:56:27 UTC
+== END stage8_s300_acr_n32 ACR_sobol_s300_without_gateway wall=390s peak_system_mb=2963 {'status': 'finished', 'scheduled': 224, 'reused': 112, 'newly_executed': 112, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s300_acr_n32 done: stage size 1.8G, peak system memory 2978 MB
+/dev/vda1       194G   80G  114G  42% /
+== PREPARE stage8_s300_acr_n64: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s300_acr_n64 with passed
+== PREFLIGHT stage8_s300_acr_n64 without passed
+== PAIR stage8_s300_acr_n64: {"six_group_configurations":512,"five_group_configurations":448,"matched_shared_configurations":448,"gateway_baseline_exact":true}
+== EXTENSION stage8_s300_acr_n32 -> stage8_s300_acr_n64 ACR_sobol_s300_with_gateway: Prepared 256 verified recovery references.
+== EXTENSION stage8_s300_acr_n32 -> stage8_s300_acr_n64 ACR_sobol_s300_without_gateway: Prepared 224 verified recovery references.
+== START stage8_s300_acr_n64 ACR_sobol_s300_with_gateway 19:12:14 UTC
+== END stage8_s300_acr_n64 ACR_sobol_s300_with_gateway wall=858s peak_system_mb=4988 {'status': 'finished', 'scheduled': 512, 'reused': 256, 'newly_executed': 256, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s300_acr_n64 ACR_sobol_s300_without_gateway 19:26:32 UTC
+== END stage8_s300_acr_n64 ACR_sobol_s300_without_gateway wall=745s peak_system_mb=5255 {'status': 'finished', 'scheduled': 448, 'reused': 224, 'newly_executed': 224, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s300_acr_n64 done: stage size 3.6G, peak system memory 5744 MB
+/dev/vda1       194G   84G  111G  44% /
+== PREPARE stage8_s300_acr_n128: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s300_acr_n128 with passed
+== PREFLIGHT stage8_s300_acr_n128 without passed
+== PAIR stage8_s300_acr_n128: {"six_group_configurations":1024,"five_group_configurations":896,"matched_shared_configurations":896,"gateway_baseline_exact":true}
+== EXTENSION stage8_s300_acr_n64 -> stage8_s300_acr_n128 ACR_sobol_s300_with_gateway: Prepared 512 verified recovery references.
+== EXTENSION stage8_s300_acr_n64 -> stage8_s300_acr_n128 ACR_sobol_s300_without_gateway: Prepared 448 verified recovery references.
+== START stage8_s300_acr_n128 ACR_sobol_s300_with_gateway 19:57:00 UTC
+== END stage8_s300_acr_n128 ACR_sobol_s300_with_gateway wall=1527s peak_system_mb=10130 {'status': 'finished', 'scheduled': 1024, 'reused': 512, 'newly_executed': 512, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s300_acr_n128 ACR_sobol_s300_without_gateway 20:22:27 UTC
+== END stage8_s300_acr_n128 ACR_sobol_s300_without_gateway wall=1338s peak_system_mb=10383 {'status': 'finished', 'scheduled': 896, 'reused': 448, 'newly_executed': 448, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s300_acr_n128 done: stage size 7.2G, peak system memory 10383 MB
+/dev/vda1       194G   91G  103G  47% /
+== LADDER BPIC_2012 seed 300: N 16 32 64 128 20:44:46 UTC
+== PREPARE stage8_s300_bpic_2012_n16: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s300_bpic_2012_n16 with passed
+== PREFLIGHT stage8_s300_bpic_2012_n16 without passed
+== PAIR stage8_s300_bpic_2012_n16: {"six_group_configurations":128,"five_group_configurations":112,"matched_shared_configurations":112,"gateway_baseline_exact":true}
+== START stage8_s300_bpic_2012_n16 BPIC_2012_sobol_s300_with_gateway 20:45:16 UTC
+== END stage8_s300_bpic_2012_n16 BPIC_2012_sobol_s300_with_gateway wall=348s peak_system_mb=886 {'status': 'finished', 'scheduled': 128, 'reused': 0, 'newly_executed': 128, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s300_bpic_2012_n16 BPIC_2012_sobol_s300_without_gateway 20:51:04 UTC
+== END stage8_s300_bpic_2012_n16 BPIC_2012_sobol_s300_without_gateway wall=315s peak_system_mb=874 {'status': 'finished', 'scheduled': 112, 'reused': 0, 'newly_executed': 112, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s300_bpic_2012_n16 done: stage size 88M, peak system memory 886 MB
+/dev/vda1       194G   91G  103G  47% /
+== PREPARE stage8_s300_bpic_2012_n32: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s300_bpic_2012_n32 with passed
+== PREFLIGHT stage8_s300_bpic_2012_n32 without passed
+== PAIR stage8_s300_bpic_2012_n32: {"six_group_configurations":256,"five_group_configurations":224,"matched_shared_configurations":224,"gateway_baseline_exact":true}
+== EXTENSION stage8_s300_bpic_2012_n16 -> stage8_s300_bpic_2012_n32 BPIC_2012_sobol_s300_with_gateway: Prepared 128 verified recovery references.
+== EXTENSION stage8_s300_bpic_2012_n16 -> stage8_s300_bpic_2012_n32 BPIC_2012_sobol_s300_without_gateway: Prepared 112 verified recovery references.
+== START stage8_s300_bpic_2012_n32 BPIC_2012_sobol_s300_with_gateway 20:57:26 UTC
+== END stage8_s300_bpic_2012_n32 BPIC_2012_sobol_s300_with_gateway wall=346s peak_system_mb=901 {'status': 'finished', 'scheduled': 256, 'reused': 128, 'newly_executed': 128, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s300_bpic_2012_n32 BPIC_2012_sobol_s300_without_gateway 21:03:12 UTC
+== END stage8_s300_bpic_2012_n32 BPIC_2012_sobol_s300_without_gateway wall=295s peak_system_mb=905 {'status': 'finished', 'scheduled': 224, 'reused': 112, 'newly_executed': 112, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s300_bpic_2012_n32 done: stage size 170M, peak system memory 905 MB
+/dev/vda1       194G   91G  103G  47% /
+== PREPARE stage8_s300_bpic_2012_n64: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s300_bpic_2012_n64 with passed
+== PREFLIGHT stage8_s300_bpic_2012_n64 without passed
+== PAIR stage8_s300_bpic_2012_n64: {"six_group_configurations":512,"five_group_configurations":448,"matched_shared_configurations":448,"gateway_baseline_exact":true}
+== EXTENSION stage8_s300_bpic_2012_n32 -> stage8_s300_bpic_2012_n64 BPIC_2012_sobol_s300_with_gateway: Prepared 256 verified recovery references.
+== EXTENSION stage8_s300_bpic_2012_n32 -> stage8_s300_bpic_2012_n64 BPIC_2012_sobol_s300_without_gateway: Prepared 224 verified recovery references.
+== START stage8_s300_bpic_2012_n64 BPIC_2012_sobol_s300_with_gateway 21:09:49 UTC
+== END stage8_s300_bpic_2012_n64 BPIC_2012_sobol_s300_with_gateway wall=666s peak_system_mb=981 {'status': 'finished', 'scheduled': 512, 'reused': 256, 'newly_executed': 256, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s300_bpic_2012_n64 BPIC_2012_sobol_s300_without_gateway 21:20:55 UTC
+== END stage8_s300_bpic_2012_n64 BPIC_2012_sobol_s300_without_gateway wall=589s peak_system_mb=977 {'status': 'finished', 'scheduled': 448, 'reused': 224, 'newly_executed': 224, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s300_bpic_2012_n64 done: stage size 338M, peak system memory 981 MB
+/dev/vda1       194G   92G  103G  48% /
+== PREPARE stage8_s300_bpic_2012_n128: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s300_bpic_2012_n128 with passed
+== PREFLIGHT stage8_s300_bpic_2012_n128 without passed
+== PAIR stage8_s300_bpic_2012_n128: {"six_group_configurations":1024,"five_group_configurations":896,"matched_shared_configurations":896,"gateway_baseline_exact":true}
+== EXTENSION stage8_s300_bpic_2012_n64 -> stage8_s300_bpic_2012_n128 BPIC_2012_sobol_s300_with_gateway: Prepared 512 verified recovery references.
+== EXTENSION stage8_s300_bpic_2012_n64 -> stage8_s300_bpic_2012_n128 BPIC_2012_sobol_s300_without_gateway: Prepared 448 verified recovery references.
+== START stage8_s300_bpic_2012_n128 BPIC_2012_sobol_s300_with_gateway 21:33:35 UTC
+== END stage8_s300_bpic_2012_n128 BPIC_2012_sobol_s300_with_gateway wall=1341s peak_system_mb=1085 {'status': 'finished', 'scheduled': 1024, 'reused': 512, 'newly_executed': 512, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s300_bpic_2012_n128 BPIC_2012_sobol_s300_without_gateway 21:55:56 UTC
+== END stage8_s300_bpic_2012_n128 BPIC_2012_sobol_s300_without_gateway wall=1184s peak_system_mb=1275 {'status': 'finished', 'scheduled': 896, 'reused': 448, 'newly_executed': 448, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s300_bpic_2012_n128 done: stage size 674M, peak system memory 1275 MB
+/dev/vda1       194G   92G  102G  48% /
+== LADDER BPIC_2017 seed 300: N 16 32 64 128 22:15:41 UTC
+== PREPARE stage8_s300_bpic_2017_n16: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s300_bpic_2017_n16 with passed
+== PREFLIGHT stage8_s300_bpic_2017_n16 without passed
+== PAIR stage8_s300_bpic_2017_n16: {"six_group_configurations":128,"five_group_configurations":112,"matched_shared_configurations":112,"gateway_baseline_exact":true}
+== START stage8_s300_bpic_2017_n16 BPIC_2017_sobol_s300_with_gateway 22:16:28 UTC
+== END stage8_s300_bpic_2017_n16 BPIC_2017_sobol_s300_with_gateway wall=335s peak_system_mb=925 {'status': 'finished', 'scheduled': 128, 'reused': 0, 'newly_executed': 128, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s300_bpic_2017_n16 BPIC_2017_sobol_s300_without_gateway 22:22:03 UTC
+== END stage8_s300_bpic_2017_n16 BPIC_2017_sobol_s300_without_gateway wall=283s peak_system_mb=897 {'status': 'finished', 'scheduled': 112, 'reused': 0, 'newly_executed': 112, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s300_bpic_2017_n16 done: stage size 185M, peak system memory 925 MB
+/dev/vda1       194G   93G  102G  48% /
+== PREPARE stage8_s300_bpic_2017_n32: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s300_bpic_2017_n32 with passed
+== PREFLIGHT stage8_s300_bpic_2017_n32 without passed
+== PAIR stage8_s300_bpic_2017_n32: {"six_group_configurations":256,"five_group_configurations":224,"matched_shared_configurations":224,"gateway_baseline_exact":true}
+== EXTENSION stage8_s300_bpic_2017_n16 -> stage8_s300_bpic_2017_n32 BPIC_2017_sobol_s300_with_gateway: Prepared 128 verified recovery references.
+== EXTENSION stage8_s300_bpic_2017_n16 -> stage8_s300_bpic_2017_n32 BPIC_2017_sobol_s300_without_gateway: Prepared 112 verified recovery references.
+== START stage8_s300_bpic_2017_n32 BPIC_2017_sobol_s300_with_gateway 22:28:23 UTC
+== END stage8_s300_bpic_2017_n32 BPIC_2017_sobol_s300_with_gateway wall=347s peak_system_mb=953 {'status': 'finished', 'scheduled': 256, 'reused': 128, 'newly_executed': 128, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s300_bpic_2017_n32 BPIC_2017_sobol_s300_without_gateway 22:34:10 UTC
+== END stage8_s300_bpic_2017_n32 BPIC_2017_sobol_s300_without_gateway wall=310s peak_system_mb=964 {'status': 'finished', 'scheduled': 224, 'reused': 112, 'newly_executed': 112, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s300_bpic_2017_n32 done: stage size 365M, peak system memory 964 MB
+/dev/vda1       194G   93G  102G  48% /
+== PREPARE stage8_s300_bpic_2017_n64: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s300_bpic_2017_n64 with passed
+== PREFLIGHT stage8_s300_bpic_2017_n64 without passed
+== PAIR stage8_s300_bpic_2017_n64: {"six_group_configurations":512,"five_group_configurations":448,"matched_shared_configurations":448,"gateway_baseline_exact":true}
+== EXTENSION stage8_s300_bpic_2017_n32 -> stage8_s300_bpic_2017_n64 BPIC_2017_sobol_s300_with_gateway: Prepared 256 verified recovery references.
+== EXTENSION stage8_s300_bpic_2017_n32 -> stage8_s300_bpic_2017_n64 BPIC_2017_sobol_s300_without_gateway: Prepared 224 verified recovery references.
+== START stage8_s300_bpic_2017_n64 BPIC_2017_sobol_s300_with_gateway 22:42:04 UTC
+== END stage8_s300_bpic_2017_n64 BPIC_2017_sobol_s300_with_gateway wall=656s peak_system_mb=1093 {'status': 'finished', 'scheduled': 512, 'reused': 256, 'newly_executed': 256, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s300_bpic_2017_n64 BPIC_2017_sobol_s300_without_gateway 22:53:00 UTC
+== END stage8_s300_bpic_2017_n64 BPIC_2017_sobol_s300_without_gateway wall=584s peak_system_mb=1106 {'status': 'finished', 'scheduled': 448, 'reused': 224, 'newly_executed': 224, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s300_bpic_2017_n64 done: stage size 728M, peak system memory 1216 MB
+/dev/vda1       194G   94G  101G  49% /
+== PREPARE stage8_s300_bpic_2017_n128: Prepared 2 independent jobs.
+== PREFLIGHT stage8_s300_bpic_2017_n128 with passed
+== PREFLIGHT stage8_s300_bpic_2017_n128 without passed
+== PAIR stage8_s300_bpic_2017_n128: {"six_group_configurations":1024,"five_group_configurations":896,"matched_shared_configurations":896,"gateway_baseline_exact":true}
+== EXTENSION stage8_s300_bpic_2017_n64 -> stage8_s300_bpic_2017_n128 BPIC_2017_sobol_s300_with_gateway: Prepared 512 verified recovery references.
+== EXTENSION stage8_s300_bpic_2017_n64 -> stage8_s300_bpic_2017_n128 BPIC_2017_sobol_s300_without_gateway: Prepared 448 verified recovery references.
+== START stage8_s300_bpic_2017_n128 BPIC_2017_sobol_s300_with_gateway 23:07:31 UTC
+== END stage8_s300_bpic_2017_n128 BPIC_2017_sobol_s300_with_gateway wall=1328s peak_system_mb=2159 {'status': 'finished', 'scheduled': 1024, 'reused': 512, 'newly_executed': 512, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== START stage8_s300_bpic_2017_n128 BPIC_2017_sobol_s300_without_gateway 23:29:39 UTC
+== END stage8_s300_bpic_2017_n128 BPIC_2017_sobol_s300_without_gateway wall=1159s peak_system_mb=2000 {'status': 'finished', 'scheduled': 896, 'reused': 448, 'newly_executed': 448, 'failed': 0, 'invalidated': 0, 'pending': 0}
+== STEP stage8_s300_bpic_2017_n128 done: stage size 1.5G, peak system memory 2237 MB
+/dev/vda1       194G   95G  100G  49% /
+== EXPORT 23:48:58 UTC
+== EXPORT OK ed060175773cc0f6ce758fb3bd596bfed3848185ca38b780c60203885fabe171  ~/exp03-runs/exports/exp03_sobol_export_seeds200_300_20261214T234858Z.json
+No broken requirements found.
+== EXPORT stage8_s300_bpic_2017_n128 BPIC_2017_sobol_s300_without_gateway: ok
+== WROTE ~/exp03-runs/exports/exp03_sobol_export_seeds200_300_20261214T234858Z.json (48 jobs, 0 errors)
+== DISK
+920M	~/exp03-runs/stage8_s200_acr_n16
+1.8G	~/exp03-runs/stage8_s200_acr_n32
+3.6G	~/exp03-runs/stage8_s200_acr_n64
+7.2G	~/exp03-runs/stage8_s200_acr_n128
+88M	~/exp03-runs/stage8_s200_bpic_2012_n16
+170M	~/exp03-runs/stage8_s200_bpic_2012_n32
+338M	~/exp03-runs/stage8_s200_bpic_2012_n64
+674M	~/exp03-runs/stage8_s200_bpic_2012_n128
+185M	~/exp03-runs/stage8_s200_bpic_2017_n16
+365M	~/exp03-runs/stage8_s200_bpic_2017_n32
+728M	~/exp03-runs/stage8_s200_bpic_2017_n64
+1.5G	~/exp03-runs/stage8_s200_bpic_2017_n128
+918M	~/exp03-runs/stage8_s300_acr_n16
+1.8G	~/exp03-runs/stage8_s300_acr_n32
+3.6G	~/exp03-runs/stage8_s300_acr_n64
+7.2G	~/exp03-runs/stage8_s300_acr_n128
+88M	~/exp03-runs/stage8_s300_bpic_2012_n16
+170M	~/exp03-runs/stage8_s300_bpic_2012_n32
+338M	~/exp03-runs/stage8_s300_bpic_2012_n64
+674M	~/exp03-runs/stage8_s300_bpic_2012_n128
+185M	~/exp03-runs/stage8_s300_bpic_2017_n16
+365M	~/exp03-runs/stage8_s300_bpic_2017_n32
+728M	~/exp03-runs/stage8_s300_bpic_2017_n64
+1.5G	~/exp03-runs/stage8_s300_bpic_2017_n128
+/dev/vda1       194G   95G  100G  49% /
+== WALLTIME
+stage,job,scheduled,reused,newly_executed,wall_seconds,peak_system_mb
+stage8_s200_acr_n16,ACR_sobol_s200_with_gateway,128,0,128,368,1174
+stage8_s200_acr_n16,ACR_sobol_s200_without_gateway,112,0,112,322,1415
+stage8_s200_acr_n32,ACR_sobol_s200_with_gateway,256,128,128,446,2510
+stage8_s200_acr_n32,ACR_sobol_s200_without_gateway,224,112,112,399,2789
+stage8_s200_acr_n64,ACR_sobol_s200_with_gateway,512,256,256,852,5335
+stage8_s200_acr_n64,ACR_sobol_s200_without_gateway,448,224,224,762,5675
+stage8_s200_acr_n128,ACR_sobol_s200_with_gateway,1024,512,512,1673,10931
+stage8_s200_acr_n128,ACR_sobol_s200_without_gateway,896,448,448,1475,10928
+stage8_s200_bpic_2012_n16,BPIC_2012_sobol_s200_with_gateway,128,0,128,378,884
+stage8_s200_bpic_2012_n16,BPIC_2012_sobol_s200_without_gateway,112,0,112,332,889
+stage8_s200_bpic_2012_n32,BPIC_2012_sobol_s200_with_gateway,256,128,128,393,920
+stage8_s200_bpic_2012_n32,BPIC_2012_sobol_s200_without_gateway,224,112,112,339,912
+stage8_s200_bpic_2012_n64,BPIC_2012_sobol_s200_with_gateway,512,256,256,751,988
+stage8_s200_bpic_2012_n64,BPIC_2012_sobol_s200_without_gateway,448,224,224,655,975
+stage8_s200_bpic_2012_n128,BPIC_2012_sobol_s200_with_gateway,1024,512,512,1485,1103
+stage8_s200_bpic_2012_n128,BPIC_2012_sobol_s200_without_gateway,896,448,448,1314,1093
+stage8_s200_bpic_2017_n16,BPIC_2017_sobol_s200_with_gateway,128,0,128,364,917
+stage8_s200_bpic_2017_n16,BPIC_2017_sobol_s200_without_gateway,112,0,112,325,905
+stage8_s200_bpic_2017_n32,BPIC_2017_sobol_s200_with_gateway,256,128,128,384,971
+stage8_s200_bpic_2017_n32,BPIC_2017_sobol_s200_without_gateway,224,112,112,335,976
+stage8_s200_bpic_2017_n64,BPIC_2017_sobol_s200_with_gateway,512,256,256,757,1069
+stage8_s200_bpic_2017_n64,BPIC_2017_sobol_s200_without_gateway,448,224,224,657,1127
+stage8_s200_bpic_2017_n128,BPIC_2017_sobol_s200_with_gateway,1024,512,512,1496,1685
+stage8_s200_bpic_2017_n128,BPIC_2017_sobol_s200_without_gateway,896,448,448,1320,1863
+stage8_s300_acr_n16,ACR_sobol_s300_with_gateway,128,0,128,357,1205
+stage8_s300_acr_n16,ACR_sobol_s300_without_gateway,112,0,112,326,1497
+stage8_s300_acr_n32,ACR_sobol_s300_with_gateway,256,128,128,440,2097
+stage8_s300_acr_n32,ACR_sobol_s300_without_gateway,224,112,112,390,2963
+stage8_s300_acr_n64,ACR_sobol_s300_with_gateway,512,256,256,858,4988
+stage8_s300_acr_n64,ACR_sobol_s300_without_gateway,448,224,224,745,5255
+stage8_s300_acr_n128,ACR_sobol_s300_with_gateway,1024,512,512,1527,10130
+stage8_s300_acr_n128,ACR_sobol_s300_without_gateway,896,448,448,1338,10383
+stage8_s300_bpic_2012_n16,BPIC_2012_sobol_s300_with_gateway,128,0,128,348,886
+stage8_s300_bpic_2012_n16,BPIC_2012_sobol_s300_without_gateway,112,0,112,315,874
+stage8_s300_bpic_2012_n32,BPIC_2012_sobol_s300_with_gateway,256,128,128,346,901
+stage8_s300_bpic_2012_n32,BPIC_2012_sobol_s300_without_gateway,224,112,112,295,905
+stage8_s300_bpic_2012_n64,BPIC_2012_sobol_s300_with_gateway,512,256,256,666,981
+stage8_s300_bpic_2012_n64,BPIC_2012_sobol_s300_without_gateway,448,224,224,589,977
+stage8_s300_bpic_2012_n128,BPIC_2012_sobol_s300_with_gateway,1024,512,512,1341,1085
+stage8_s300_bpic_2012_n128,BPIC_2012_sobol_s300_without_gateway,896,448,448,1184,1275
+stage8_s300_bpic_2017_n16,BPIC_2017_sobol_s300_with_gateway,128,0,128,335,925
+stage8_s300_bpic_2017_n16,BPIC_2017_sobol_s300_without_gateway,112,0,112,283,897
+stage8_s300_bpic_2017_n32,BPIC_2017_sobol_s300_with_gateway,256,128,128,347,953
+stage8_s300_bpic_2017_n32,BPIC_2017_sobol_s300_without_gateway,224,112,112,310,964
+stage8_s300_bpic_2017_n64,BPIC_2017_sobol_s300_with_gateway,512,256,256,656,1093
+stage8_s300_bpic_2017_n64,BPIC_2017_sobol_s300_without_gateway,448,224,224,584,1106
+stage8_s300_bpic_2017_n128,BPIC_2017_sobol_s300_with_gateway,1024,512,512,1328,2159
+stage8_s300_bpic_2017_n128,BPIC_2017_sobol_s300_without_gateway,896,448,448,1159,2000
+ladder_ACR_s200=completed (N 16 32 64 128)
+ladder_ACR_s300=completed (N 16 32 64 128)
+ladder_BPIC_2012_s200=completed (N 16 32 64 128)
+ladder_BPIC_2012_s300=completed (N 16 32 64 128)
+ladder_BPIC_2017_s200=completed (N 16 32 64 128)
+ladder_BPIC_2017_s300=completed (N 16 32 64 128)

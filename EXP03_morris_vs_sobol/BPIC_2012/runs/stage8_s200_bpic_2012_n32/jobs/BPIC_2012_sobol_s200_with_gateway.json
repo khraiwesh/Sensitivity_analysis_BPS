@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "BPIC_2012_sobol_s200_with_gateway",
+  "dataset": "BPIC_2012",
+  "method": "sobol",
+  "variant": "with_gateway",
+  "parameter_groups": [
+    "TRD",
+    "AD",
+    "RC",
+    "AC",
+    "RN",
+    "GW"
+  ],
+  "sampling_seed": 200,
+  "calendar_seed": 100,
+  "resource_allocation_seed": 7,
+  "simulation_seed": 100,
+  "cases": 3000,
+  "replications": 1,
+  "max_workers": 2,
+  "completion_diagnostics": true,
+  "kpis": [
+    "cycle_time",
+    "processing_time",
+    "waiting_time"
+  ],
+  "configuration_g": {
+    "trd_f": 0.2,
+    "ad_f": 0.2,
+    "rc_f": 0.2,
+    "ac_f": 0.2,
+    "gateway_aitchison_step": 0.23,
+    "resource_quantity_f": 0.2
+  },
+  "sample_size": 32,
+  "morris_levels": null,
+  "gateway_reference_morris_delta": 0.6,
+  "expected_configurations": 256,
+  "expected_simulations": 256,
+  "model": {
+    "identifier": "BPIC_2012 paper-matching model",
+    "bpmn": "~/exp03-package/models/BPIC_2012/BPIC_2012_train.bpmn",
+    "bpmn_sha256": "1af19d118f3b175abc4c4329b6df318bc5bc2ce8c7ca6701b1b1550c43b008b0",
+    "json": "~/exp03-package/models/BPIC_2012/BPIC_2012_train.json",
+    "json_sha256": "53600ee6f88b1eb7965920ac65eb013d65beb8afefa8f672e6a1c3582e9dcc5b"
+  },
+  "output_dir": "~/exp03-runs/stage8_s200_bpic_2012_n32/outputs/BPIC_2012_sobol_s200_with_gateway"
+}

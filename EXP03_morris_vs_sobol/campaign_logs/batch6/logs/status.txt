@@ -1,0 +1,6 @@
+ladder_ACR_s200=completed (N 16 32 64 128)
+ladder_ACR_s300=completed (N 16 32 64 128)
+ladder_BPIC_2012_s200=completed (N 16 32 64 128)
+ladder_BPIC_2012_s300=completed (N 16 32 64 128)
+ladder_BPIC_2017_s200=completed (N 16 32 64 128)
+ladder_BPIC_2017_s300=completed (N 16 32 64 128)

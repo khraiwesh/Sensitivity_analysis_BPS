@@ -1,0 +1,92 @@
+~/exp03-package/backend/run_configuration_g.py:232: RuntimeWarning: Configuration G calendar perturbations have fewer than two distinct reduced integer levels for: ['Resource Calendar 3']. See ~/exp03-runs/stage8_s200_bpic_2012_n32/outputs/BPIC_2012_sobol_s200_without_gateway/preflight/allocation_seed_7/configuration_g_diagnostics.json for details.
+  pipeline_summary = run_simulation_pipeline(
+Saved all configuration input to ~/exp03-runs/stage8_s200_bpic_2012_n32/outputs/BPIC_2012_sobol_s200_without_gateway/preflight/allocation_seed_7\user_config.json
+
+[tasks_resources] Fixed/Unsupported distributions found BEFORE filtering:
+[extract_tasks_resources] Warning written to ~/exp03-runs/stage8_s200_bpic_2012_n32/outputs/BPIC_2012_sobol_s200_without_gateway/preflight/allocation_seed_7/extract_tasks_resources_warning.txt
+
+Chunks:   0%|          | 0/7 [00:00<?, ?it/s]
+Chunk 1/7 [0-31]:   0%|          | 0/32 [00:00<?, ?it/s][A
+Chunk 1/7 [0-31]:   6%|▋         | 2/32 [00:00<00:08,  3.59it/s][A
+Chunk 1/7 [0-31]:  16%|█▌        | 5/32 [00:00<00:03,  8.41it/s][A
+Chunk 1/7 [0-31]:  28%|██▊       | 9/32 [00:00<00:01, 14.71it/s][A
+Chunk 1/7 [0-31]:  41%|████      | 13/32 [00:00<00:01, 18.71it/s][A
+Chunk 1/7 [0-31]:  53%|█████▎    | 17/32 [00:01<00:00, 22.73it/s][A
+Chunk 1/7 [0-31]:  66%|██████▌   | 21/32 [00:01<00:00, 25.77it/s][A
+Chunk 1/7 [0-31]:  78%|███████▊  | 25/32 [00:01<00:00, 27.90it/s][A
+Chunk 1/7 [0-31]:  91%|█████████ | 29/32 [00:01<00:00, 28.61it/s][A
+                                                                 [AChunks:  14%|█▍        | 1/7 [00:02<00:12,  2.06s/it]
+Chunk 2/7 [32-63]:   0%|          | 0/32 [00:00<?, ?it/s][A
+Chunk 2/7 [32-63]:   6%|▋         | 2/32 [00:00<00:01, 19.15it/s][A
+Chunk 2/7 [32-63]:  19%|█▉        | 6/32 [00:00<00:00, 29.92it/s][A
+Chunk 2/7 [32-63]:  31%|███▏      | 10/32 [00:00<00:00, 29.50it/s][A
+Chunk 2/7 [32-63]:  44%|████▍     | 14/32 [00:00<00:00, 31.63it/s][A
+Chunk 2/7 [32-63]:  56%|█████▋    | 18/32 [00:00<00:00, 32.98it/s][A
+Chunk 2/7 [32-63]:  69%|██████▉   | 22/32 [00:00<00:00, 33.42it/s][A
+Chunk 2/7 [32-63]:  81%|████████▏ | 26/32 [00:00<00:00, 32.23it/s][A
+Chunk 2/7 [32-63]:  94%|█████████▍| 30/32 [00:00<00:00, 32.84it/s][A
+                                                                  [AChunks:  29%|██▊       | 2/7 [00:03<00:08,  1.75s/it]
+Chunk 3/7 [64-95]:   0%|          | 0/32 [00:00<?, ?it/s][A
+Chunk 3/7 [64-95]:   6%|▋         | 2/32 [00:00<00:01, 17.94it/s][A
+Chunk 3/7 [64-95]:  22%|██▏       | 7/32 [00:00<00:00, 31.34it/s][A
+Chunk 3/7 [64-95]:  34%|███▍      | 11/32 [00:00<00:00, 32.08it/s][A
+Chunk 3/7 [64-95]:  47%|████▋     | 15/32 [00:00<00:00, 32.24it/s][A
+Chunk 3/7 [64-95]:  59%|█████▉    | 19/32 [00:00<00:00, 32.80it/s][A
+Chunk 3/7 [64-95]:  72%|███████▏  | 23/32 [00:00<00:00, 31.85it/s][A
+Chunk 3/7 [64-95]:  84%|████████▍ | 27/32 [00:00<00:00, 32.44it/s][A
+Chunk 3/7 [64-95]:  97%|█████████▋| 31/32 [00:00<00:00, 32.72it/s][A
+                                                                  [AChunks:  43%|████▎     | 3/7 [00:05<00:06,  1.65s/it]
+Chunk 4/7 [96-127]:   0%|          | 0/32 [00:00<?, ?it/s][A
+Chunk 4/7 [96-127]:   6%|▋         | 2/32 [00:00<00:01, 18.26it/s][A
+Chunk 4/7 [96-127]:  22%|██▏       | 7/32 [00:00<00:00, 31.65it/s][A
+Chunk 4/7 [96-127]:  34%|███▍      | 11/32 [00:00<00:00, 32.69it/s][A
+Chunk 4/7 [96-127]:  47%|████▋     | 15/32 [00:00<00:00, 33.66it/s][A
+Chunk 4/7 [96-127]:  59%|█████▉    | 19/32 [00:00<00:00, 32.80it/s][A
+Chunk 4/7 [96-127]:  72%|███████▏  | 23/32 [00:00<00:00, 33.25it/s][A
+Chunk 4/7 [96-127]:  84%|████████▍ | 27/32 [00:00<00:00, 33.28it/s][A
+Chunk 4/7 [96-127]:  97%|█████████▋| 31/32 [00:00<00:00, 32.65it/s][A
+                                                                   [AChunks:  57%|█████▋    | 4/7 [00:06<00:04,  1.60s/it]
+Chunk 5/7 [128-159]:   0%|          | 0/32 [00:00<?, ?it/s][A
+Chunk 5/7 [128-159]:   6%|▋         | 2/32 [00:00<00:01, 18.39it/s][A
+Chunk 5/7 [128-159]:  22%|██▏       | 7/32 [00:00<00:00, 32.68it/s][A
+Chunk 5/7 [128-159]:  34%|███▍      | 11/32 [00:00<00:00, 32.95it/s][A
+Chunk 5/7 [128-159]:  47%|████▋     | 15/32 [00:00<00:00, 33.61it/s][A
+Chunk 5/7 [128-159]:  59%|█████▉    | 19/32 [00:00<00:00, 32.00it/s][A
+Chunk 5/7 [128-159]:  72%|███████▏  | 23/32 [00:00<00:00, 31.02it/s][A
+Chunk 5/7 [128-159]:  84%|████████▍ | 27/32 [00:00<00:00, 31.55it/s][A
+Chunk 5/7 [128-159]:  97%|█████████▋| 31/32 [00:00<00:00, 31.16it/s][A
+                                                                    [AChunks:  71%|███████▏  | 5/7 [00:08<00:03,  1.59s/it]
+Chunk 6/7 [160-191]:   0%|          | 0/32 [00:00<?, ?it/s][A
+Chunk 6/7 [160-191]:   6%|▋         | 2/32 [00:00<00:01, 18.43it/s][A
+Chunk 6/7 [160-191]:  22%|██▏       | 7/32 [00:00<00:00, 30.41it/s][A
+Chunk 6/7 [160-191]:  34%|███▍      | 11/32 [00:00<00:00, 30.66it/s][A
+Chunk 6/7 [160-191]:  47%|████▋     | 15/32 [00:00<00:00, 32.31it/s][A
+Chunk 6/7 [160-191]:  59%|█████▉    | 19/32 [00:00<00:00, 32.86it/s][A
+Chunk 6/7 [160-191]:  72%|███████▏  | 23/32 [00:00<00:00, 32.31it/s][A
+Chunk 6/7 [160-191]:  84%|████████▍ | 27/32 [00:00<00:00, 32.10it/s][A
+Chunk 6/7 [160-191]:  97%|█████████▋| 31/32 [00:00<00:00, 33.55it/s][A
+                                                                    [AChunks:  86%|████████▌ | 6/7 [00:09<00:01,  1.56s/it]
+Chunk 7/7 [192-223]:   0%|          | 0/32 [00:00<?, ?it/s][A
+Chunk 7/7 [192-223]:   6%|▋         | 2/32 [00:00<00:01, 17.50it/s][A
+Chunk 7/7 [192-223]:  22%|██▏       | 7/32 [00:00<00:00, 30.61it/s][A
+Chunk 7/7 [192-223]:  34%|███▍      | 11/32 [00:00<00:00, 32.94it/s][A
+Chunk 7/7 [192-223]:  47%|████▋     | 15/32 [00:00<00:00, 32.88it/s][A
+Chunk 7/7 [192-223]:  59%|█████▉    | 19/32 [00:00<00:00, 33.58it/s][A
+Chunk 7/7 [192-223]:  72%|███████▏  | 23/32 [00:00<00:00, 33.83it/s][A
+Chunk 7/7 [192-223]:  84%|████████▍ | 27/32 [00:00<00:00, 33.81it/s][A
+Chunk 7/7 [192-223]:  97%|█████████▋| 31/32 [00:00<00:00, 32.14it/s][A
+                                                                    [AChunks: 100%|██████████| 7/7 [00:11<00:00,  1.55s/it]Chunks: 100%|██████████| 7/7 [00:11<00:00,  1.61s/it]
+[OK] Wrote 7 JSON files.
+First/last files: ~/exp03-runs/stage8_s200_bpic_2012_n32/outputs/BPIC_2012_sobol_s200_without_gateway/preflight/allocation_seed_7/samples/samples_sobol_00000_00031.json ... ~/exp03-runs/stage8_s200_bpic_2012_n32/outputs/BPIC_2012_sobol_s200_without_gateway/preflight/allocation_seed_7/samples/samples_sobol_00192_00223.json
+{
+  "dataset": "BPIC_2012",
+  "method": "sobol",
+  "generate_only": true,
+  "allocation_runs": [
+    {
+      "allocation_seed": 7,
+      "run_dir": "~/exp03-runs/stage8_s200_bpic_2012_n32/outputs/BPIC_2012_sobol_s200_without_gateway/preflight/allocation_seed_7",
+      "pipeline": "Configuration generation completed without running simulations. Sampled JSON files and sampling design were written to '~/exp03-runs/stage8_s200_bpic_2012_n32/outputs/BPIC_2012_sobol_s200_without_gateway/preflight/allocation_seed_7'."
+    }
+  ]
+}

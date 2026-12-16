@@ -1,6 +1,6 @@
 """Write sources.json for build_results_tree.py (results branch exp03-exp04-results).
 
-Usage: python results_sources.py --day2 DIR --s12 DIR --docs DIR --scripts DIR [--batch4 DIR] [--batch5 DIR] [--measure DIR] --out sources.json
+Usage: python results_sources.py --day2 DIR --s12 DIR --docs DIR --scripts DIR [--batch4 DIR] [--batch5 DIR] [--batch6 DIR] [--measure DIR] [--exp05 DIR] --out sources.json
 Every source directory is an unpacked results tarball from the server (paths below as in the tarballs).
 """
 
@@ -10,8 +10,9 @@ from pathlib import Path
 
 E3 = "EXP03_morris_vs_sobol"
 E4 = "EXP04_hierarchical_sa"
+E5 = "EXP05_coupled_uncoupled"
 
-TOP_README = """# EXP03 / EXP04 results — Sobol side, LRZ runs
+TOP_README = """# EXP03 / EXP04 / EXP05 results — LRZ runs
 
 Results branch for the journal paper on sensitivity analysis for data-driven business process
 simulation (lead author: Samira Khraiwesh, TUM). Runs by Loran Pllana on the LRZ VM.
@@ -29,11 +30,13 @@ EXP03_morris_vs_sobol/
   reports/                   status reports sent to Samira
   issues/                    issue log (ISSUE-1..6) and the fix patch
   scripts/                   every script used on the server and for the evaluation
+  seed_comparison/           seeds 100/200/300: ranking agreement, rank gaps and CI overlaps
   exports/                   original export files (all datasets in one file)
   campaign_logs/             logs that cover several datasets (batch consoles, memory, wall time, disk)
   <DATASET>/                 ACR, BPIC_2012, BPIC_2017, Sepsis
     exports/                 per-dataset view of the export (indices, CIs, per-sample KPI means)
-    convergence/             convergence tables (per N, summary)
+    convergence/             convergence tables, sampling seed 100 (per N, summary)
+    convergence_seeds200_300/  convergence tables, sampling seeds 200 and 300 (N16-N128)
     runs/<stage>/            logs, job files and small job outputs of each stage
 EXP04_hierarchical_sa/
   README.md                            what is where
@@ -41,6 +44,9 @@ EXP04_hierarchical_sa/
   BPIC_2012/server_pilot_2026-12-12/   execution validation pilot, code c936d30 (not for interpretation)
   validation_v2_2026-12-13/            server validation of the corrected revision 7305bb7
   measurements/                        local disk/memory measurements for the full-run estimate
+EXP05_coupled_uncoupled/
+  README.md                            what is where
+  validation_2026-12-15/               offline Linux validation of the EXP05 package (no simulation)
 SHA256SUMS                   checksum of every file in this branch
 ```
 
@@ -55,7 +61,7 @@ SHA256SUMS                   checksum of every file in this branch
 - EXP04 pilot: branch `configuration-g-exp04-standalone`, commit `c936d30`; corrected revision (Morris
   normalization, Linux importer, paired validation) commit `7305bb7`; standalone test fix: branch
   `exp04-standalone-test-fix`, commit `66bb2a6` (test and test fixture only).
-- Fixed settings (EXP03): Prosimos, Configuration G, 3,000 cases, sampling seed 100, calendar seed 100,
+- Fixed settings (EXP03): Prosimos, Configuration G, 3,000 cases, sampling seed 100 (batch 6: sampling seeds 200 and 300), calendar seed 100,
   resource-allocation seed 7, simulation seed 100, K1, KPIs cycle time (ACT), processing time (APT),
   waiting time (AWT), with- and without-gateway variants, 2 workers.
 
@@ -71,16 +77,18 @@ SHA256SUMS                   checksum of every file in this branch
 
 Server details were removed from all text files: the server address and host name, the SSH host key,
 the user name and the home directory (`/home/<user>` is written as `~`). Nothing else was changed.
-Files are otherwise as produced on the server; per-dataset export files are filtered views of the
+Files are otherwise as produced on the server or in the evaluation workspace; per-dataset export files are filtered views of the
 original export and record its SHA-256 (`filtered_from_sha256`).
 """
 
 E3_README = """# EXP03 — Morris vs Sobol (Sobol side)
 
 Agreed criteria: `protocol/EXP03_Sobol_convergence_protocol.md`. Latest results and numbers:
-the newest file in `reports/`. Convergence tables: `<DATASET>/convergence/`.
+the newest file in `reports/`. Convergence tables: `<DATASET>/convergence/` (sampling seed 100) and
+`<DATASET>/convergence_seeds200_300/` (sampling seeds 200 and 300). Comparison of the three sampling seeds
+(ranking agreement, rank gaps, CI overlaps): `seed_comparison/` and `reports/EXP03_seeds200_300_report_2026-12-15.md`.
 
-## Stages (seed 100, 3,000 cases, both gateway variants, code 9ec6516 unless noted)
+## Stages (3,000 cases, both gateway variants; sampling seed 100 and code 9ec6516 unless noted)
 
 | Stage | Dataset | N | Configurations (with / without gateways) | Notes |
 |---|---|---|---|---|
@@ -93,6 +101,8 @@ the newest file in `reports/`. Convergence tables: `<DATASET>/convergence/`.
 | fixes_sepsis_n16 | Sepsis | 16 | 128 / 112 | fixes branch; INVALID (0.2% of cases reach the end); Sepsis excluded, see Sepsis/README.md |
 | stage6_acr_n32, n64, n128 | ACR | 32, 64, 128 | 256/224, 512/448, 1,024/896 | batch 5, nested extensions of stage3; N128 = memory limit of the VM |
 | stage7_bpic2017_n32 … n512 | BPIC 2017 | 32, 64, 128, 256, 512 | 256/224 … 4,096/3,584 | batch 5, nested extensions of stage3; N1024 not run (memory limit) |
+| stage8_s200_<dataset>_n16 … n128 | ACR, BPIC 2012, BPIC 2017 | 16, 32, 64, 128 | 128/112 … 1,024/896 | batch 6, **sampling seed 200**; N16 fresh, then nested extensions |
+| stage8_s300_<dataset>_n16 … n128 | ACR, BPIC 2012, BPIC 2017 | 16, 32, 64, 128 | 128/112 … 1,024/896 | batch 6, **sampling seed 300**; N16 fresh, then nested extensions |
 
 Each stage folder under `<DATASET>/runs/` has, where available: `logs/`, `jobs/` (job definitions and
 manifest) and `outputs/<job>/` (execution summary, preflight summary, design and simulation settings).
@@ -133,6 +143,26 @@ Files in `BPIC_2012/server_pilot_2026-12-12/`:
 PENDING = {
     "Sepsis": "# Sepsis\n\nRuns with the fixes branch (`fixes_sepsis_n16`) after the regression check in batch 4.\n",
 }
+EXP05_README = """# EXP05 — coupled vs. uncoupled parameter perturbation (Loran Pllana)
+
+Status 2026-12-16: offline Linux validation of the validation package passed; **no EXP05 simulation has been run**
+(pilot not yet approved; the validation package has execution disabled).
+
+## validation_2026-12-15/
+- `EXP05_validation_report_2026-12-15.md`: completed validation report (template from the package).
+- `evidence/exp-validation.ZV3b0DtX/`: evidence directory written by the package's `run_offline_validation.sh`
+  (checksums, install log, dependency inventory, pip check, platform, filesystem, preflight, test log);
+  the 905 MB virtual environment is not included.
+- `logs/`: console and GNU time output of the run on the LRZ VM.
+- `scripts/run_exp05_validation.sh`: wrapper used on the VM (archive hash check, extraction, CRLF workaround,
+  timing at nice 19).
+
+Package: `EXP05_Linux_Validation.zip`, branch `exp07-coma-validation` (commit 6dc7527), SHA-256
+67aed3d9cae62c9592364d5a281c5a308af86d8ea189d7cb73a2ca39ec6d72bf (confirmed by Samira Khraiwesh, 2026-12-16).
+The shipped `run_offline_validation.sh` had Windows (CRLF) line endings; a copy with Linux line endings (only that
+script and its SHA256SUMS line changed) is on branch `exp05-linux-validation-lf`.
+"""
+
 SEPSIS_INVALID = """# Sepsis — results NOT valid; Sepsis excluded from all experiments (decision 2026-12-13)
 
 `runs/fixes_sepsis_n16` (fixes branch a0d0259, N16, both variants) ran without errors, but only 761 of 384,000
@@ -154,6 +184,9 @@ def main():
         p.add_argument(a, required=True)
     p.add_argument("--batch4")
     p.add_argument("--batch5")
+    p.add_argument("--batch6")
+    p.add_argument("--exp05")
+    p.add_argument("--exp05-report")
     p.add_argument("--measure")
     p.add_argument("--e4-reports", nargs="*", default=[])
     p.add_argument("--status-reports", nargs="*", default=[])
@@ -259,6 +292,32 @@ def main():
             [str(v / "paired/results/*.log"), f"{e4v}/paired/results"],
             [str(v / "paired/results/*_diagnostics"), f"{e4v}/paired/results"],
         ]
+    if a.batch6:
+        b6 = Path(a.batch6)
+        runs = b6 / "exp03-runs"
+        copies.append([str(runs / "batch6/logs"), f"{E3}/campaign_logs/batch6/logs="])
+        copies.append([str(sc / "run_batch6.sh"), f"{E3}/scripts"])
+        for stage in sorted(runs.glob("stage8_s*")):
+            ds = {"acr": "ACR", "bpic_2012": "BPIC_2012", "bpic_2017": "BPIC_2017"}[stage.name.split("_", 2)[2].rsplit("_n", 1)[0]]
+            copies.append([str(stage), f"{E3}/{ds}/runs"])
+        exp = runs / "exports/exp03_sobol_export_seeds200_300_20261214T234858Z.json"
+        copies.append([str(exp), f"{E3}/exports"])
+        split_exports.append([str(exp), E3])
+        for csv in sorted((b6 / "conv").glob("*.csv")):
+            split_csv.append([str(csv), E3, "convergence_seeds200_300"])
+        for f in ("seed_compare.py", "close_values.py", "seed_compare.json", "rank_gaps_all_seeds.csv"):
+            copies.append([str(b6 / "seedcmp" / f), f"{E3}/seed_comparison"])
+    if a.exp05:
+        e5 = Path(a.exp05)
+        v = f"{E5}/validation_2026-12-15"
+        copies += [
+            [str(e5 / "exp-validation.ZV3b0DtX"), f"{v}/evidence/exp-validation.ZV3b0DtX="],
+            [str(e5 / "exp05-validation/console.txt"), f"{v}/logs"],
+            [str(e5 / "exp05-validation/time_validation.txt"), f"{v}/logs"],
+            [str(sc / "run_exp05_validation.sh"), f"{v}/scripts"],
+            [str(Path(a.exp05_report)), f"{v}"],
+        ]
+        texts[f"{E5}/README.md"] = EXP05_README
     if a.measure:
         m = Path(a.measure)
         copies += [

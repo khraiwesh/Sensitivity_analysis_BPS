@@ -1,0 +1,52 @@
+	Command being timed: "bash -c #!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd -- "$(dirname -- "$0")" && pwd)"
+cd "$ROOT"
+test -n "${SCRATCH:-}" || { echo "Set SCRATCH to the target filesystem." >&2; exit 1; }
+RUN="$(mktemp -d "$SCRATCH/exp-validation.XXXXXXXX")"
+echo "Validation evidence directory: $RUN"
+mkdir "$RUN/tmp"
+sha256sum -c SHA256SUMS > "$RUN/checksums.log" 2>&1
+uname -a > "$RUN/platform.txt"
+df -T "$SCRATCH" > "$RUN/filesystem.txt"
+python3.11 -m venv "$RUN/venv"
+PY="$RUN/venv/bin/python"
+"$PY" --version > "$RUN/python-version.txt" 2>&1
+"$PY" -m pip install -r requirements.txt > "$RUN/install.log" 2>&1
+"$PY" -m pip check > "$RUN/pip-check.log" 2>&1
+"$PY" -m pip freeze > "$RUN/dependencies.txt"
+export TMPDIR="$RUN/tmp" PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg
+export SIMULATION_GUARD_MARKER="$RUN/simulation-attempted.txt"
+export PYTHONPATH="$ROOT/tools/no_simulation_guard"
+"$PY" -B -c 'import prosimos.simulation_engine as e; assert e.run_simulation.__module__ == "sitecustomize"'
+if test -d exp05; then
+    "$PY" -B -m exp05 preflight --prosimos > "$RUN/preflight.json" 2> "$RUN/preflight.stderr"
+else
+    "$PY" -B exp06.py preflight --prosimos > "$RUN/preflight.json" 2> "$RUN/preflight.stderr"
+fi
+"$PY" -B -m unittest discover -s tests -v > "$RUN/tests.log" 2>&1
+test ! -e "$SIMULATION_GUARD_MARKER" || { echo "STOP: simulation attempted." >&2; exit 1; }
+echo "Offline checks passed. Preserve $RUN and complete VALIDATION_REPORT_TEMPLATE.md.""
+	User time (seconds): 71.58
+	System time (seconds): 8.68
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:22.50
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 415316
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 54
+	Minor (reclaiming a frame) page faults: 790538
+	Voluntary context switches: 5314
+	Involuntary context switches: 2584824
+	Swaps: 0
+	File system inputs: 425288
+	File system outputs: 2329832
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

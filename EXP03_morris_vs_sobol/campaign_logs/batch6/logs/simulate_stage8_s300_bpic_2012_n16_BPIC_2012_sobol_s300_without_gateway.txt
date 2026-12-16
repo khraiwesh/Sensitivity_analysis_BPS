@@ -1,0 +1,9 @@
+No broken requirements found.
+No broken requirements found.
+No broken requirements found.
+No broken requirements found.
+{
+  "phase": "simulate",
+  "job": "BPIC_2012_sobol_s300_without_gateway",
+  "status": "passed"
+}

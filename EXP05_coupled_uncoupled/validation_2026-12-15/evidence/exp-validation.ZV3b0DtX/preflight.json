@@ -1,0 +1,1098 @@
+{
+  "status": "OFFLINE_ONLY_NOT_CAMPAIGN_READY",
+  "datasets": [
+    "ACR",
+    "BPIC_2012",
+    "BPIC_2017"
+  ],
+  "starting_at": "2023-01-01T00:00:00+02:00",
+  "cases": 3000,
+  "sampling_seeds": [
+    100,
+    200,
+    300
+  ],
+  "calendar_seed": 100,
+  "allocation_seed": 7,
+  "simulation_seeds": [
+    100
+  ],
+  "initial_replications": 1,
+  "inventories": {
+    "ACR": {
+      "raw_trd": 1422,
+      "eligible_trd": 452,
+      "source_calendar_ids": 17
+    },
+    "BPIC_2012": {
+      "raw_trd": 191,
+      "eligible_trd": 191,
+      "source_calendar_ids": 3
+    },
+    "BPIC_2017": {
+      "raw_trd": 433,
+      "eligible_trd": 432,
+      "source_calendar_ids": 6
+    }
+  },
+  "versions": {
+    "SALib": "1.4.7",
+    "numpy": "1.26.4",
+    "scipy": "1.16.3",
+    "pandas": "2.3.3",
+    "joblib": "1.4.2",
+    "tqdm": "4.66.4"
+  },
+  "vendor_manifest_sha256": "73c8e8729fca94ce86fc6c575675a82eb1d0f3cf673f535d5184689fd597e390",
+  "model_manifest_sha256": "9184c61817385ad80e10ee14f7f63b5060330cd1147f857f7870335cbf89e2cd",
+  "simulation": "TECHNICAL_PILOT_REQUIRES_APPROVAL",
+  "prosimos_models": {
+    "ACR": {
+      "prosimos_version": "2.0.6",
+      "configuration_sha256": "60645a6cfa440ad5f77ae88907af2fa2e70ab2e58bc135e6d0c67b58a96241c0",
+      "bpmn_sha256": "c0916a00cf8c7cb5c48180907152d6d9aeef9403f02fa58f974e0f477894b7f3",
+      "probability_only_gateway_ids": [
+        "node_193d527f-0545-45ef-9e24-678b8712c96e",
+        "node_2d754c90-29fd-4133-abb3-382968ed58be",
+        "node_4e41986a-6f2f-4ef8-8c60-1dcb623ad7ca",
+        "node_554175af-74f7-440b-a16a-bf4285f66809",
+        "node_6151cd08-1426-4a3f-9e78-b6dd4ea457cd",
+        "node_671f5bbb-44a4-44d6-8504-be33c1bcbf8f",
+        "node_6f3f5a17-9a78-4275-a509-7072653a67cf",
+        "node_8cf76206-90dc-49d6-9e82-e2311fa18f78",
+        "node_8ee370dd-f995-4c02-bc0f-7f1771caf6c7",
+        "node_95381b43-4aad-4f03-895e-211e407aa9fc",
+        "node_ab4cee0c-a002-4efc-b0f6-59356ae7a8a6",
+        "node_abc962e3-d53c-4cf6-a4a8-008cab686145",
+        "node_bb973ef4-3c77-48d2-b987-d3b6df22490f",
+        "node_c1a4e87e-e79b-48c9-b4bc-9397512a2369",
+        "node_cde13ca2-8b14-4f6a-b657-e53f0425361d",
+        "node_deaf29e4-f812-4709-a16f-490ba5d7eb95",
+        "node_e7d70f9c-a244-4fcb-b7f9-91320a1fec74"
+      ],
+      "expected_parser_warnings": [
+        "Gateway node_8ee370dd-f995-4c02-bc0f-7f1771caf6c7 is using conditions, but some are missing. Flows without conditions: node_c7a2f331-b26f-4dbc-a4f1-826a6ed5bdc5, node_f7d57ae5-591a-47e0-aefb-cfe0d4e834ea",
+        "Gateway node_ab4cee0c-a002-4efc-b0f6-59356ae7a8a6 is using conditions, but some are missing. Flows without conditions: node_bb2cc1e7-4ffe-4485-999c-62c3bf9950c7, node_a7e1d0aa-f636-47e6-9131-3b2d115f80e0",
+        "Gateway node_6151cd08-1426-4a3f-9e78-b6dd4ea457cd is using conditions, but some are missing. Flows without conditions: node_c8fe334c-0f49-4252-b9b9-c0cbe393b106, node_6dcf8634-d25f-4770-a1e7-85044437c4b7",
+        "Gateway node_8cf76206-90dc-49d6-9e82-e2311fa18f78 is using conditions, but some are missing. Flows without conditions: node_363172f9-948a-47b5-beab-3c5dbf8f70d2, node_6dd84b9f-2c44-460c-bbd0-5fda8261ccf7, node_a90ab78f-e703-48ef-82ff-6ab913499768",
+        "Gateway node_2d754c90-29fd-4133-abb3-382968ed58be is using conditions, but some are missing. Flows without conditions: node_94e5da2d-903f-4488-b06d-c7e2833fc758, node_56bfb5f3-fc20-4112-a9f6-432223b2be78",
+        "Gateway node_4e41986a-6f2f-4ef8-8c60-1dcb623ad7ca is using conditions, but some are missing. Flows without conditions: node_c931f8b9-3120-4900-beae-42f19ef8bea0, node_b2b656af-c627-4fa5-9554-35ff959e59a1",
+        "Gateway node_6f3f5a17-9a78-4275-a509-7072653a67cf is using conditions, but some are missing. Flows without conditions: node_e85a3797-7b52-43b2-a1ef-b5d7b5f1b295, node_11f3f1eb-1836-4ed4-bea6-35a8ef1fca2d",
+        "Gateway node_abc962e3-d53c-4cf6-a4a8-008cab686145 is using conditions, but some are missing. Flows without conditions: node_b9791e64-f407-42ba-89f4-0cf51c0c2d5a, node_1318f44f-50a2-4937-8dd9-924ba56418a7",
+        "Gateway node_554175af-74f7-440b-a16a-bf4285f66809 is using conditions, but some are missing. Flows without conditions: node_8f920649-4c43-4c3e-a4de-5895dfdde40a, node_3bf8cadd-4004-4a9b-af41-9615b4a04adc",
+        "Gateway node_bb973ef4-3c77-48d2-b987-d3b6df22490f is using conditions, but some are missing. Flows without conditions: node_38e4f97f-3965-4d6f-a11e-bad405a54992, node_4b35bee8-2583-4b84-8c23-c8504ecd8ae3",
+        "Gateway node_cde13ca2-8b14-4f6a-b657-e53f0425361d is using conditions, but some are missing. Flows without conditions: node_cdb1dee6-33ce-4801-8e37-3cfaed467463, node_48ed3e7a-e8b1-42d9-a285-47ba421c919b",
+        "Gateway node_193d527f-0545-45ef-9e24-678b8712c96e is using conditions, but some are missing. Flows without conditions: node_3a33f92f-a6d2-497c-9264-07e7c4084219, node_5b27a684-dba9-4ab6-b6df-a1cbb2710f78",
+        "Gateway node_671f5bbb-44a4-44d6-8504-be33c1bcbf8f is using conditions, but some are missing. Flows without conditions: node_cd077a2b-efec-47ff-85e4-bb62601f0767, node_cd8af2e3-8a7d-4ae7-8b01-c511b9a8cdc9",
+        "Gateway node_c1a4e87e-e79b-48c9-b4bc-9397512a2369 is using conditions, but some are missing. Flows without conditions: node_f2e8ca9e-f778-48f0-ba24-219bcc2a69e8, node_c69f5bb7-3d45-496b-86f3-e7a252005e32",
+        "Gateway node_95381b43-4aad-4f03-895e-211e407aa9fc is using conditions, but some are missing. Flows without conditions: node_33158a5e-48fd-4146-a46c-4eb68c3a63fe, node_ddee96aa-4128-487e-b39d-82b7a1775eb2",
+        "Gateway node_e7d70f9c-a244-4fcb-b7f9-91320a1fec74 is using conditions, but some are missing. Flows without conditions: node_fca03827-4f01-42c5-abea-b03fdfe398f5, node_a398564f-d00b-487a-a3bd-9e9b9d097f46",
+        "Gateway node_deaf29e4-f812-4709-a16f-490ba5d7eb95 is using conditions, but some are missing. Flows without conditions: node_7c2426d6-ff69-47fd-ad3d-85fd61653f36, node_a1f8a2cd-71a9-46b6-bd3e-0e7a5855feeb"
+      ],
+      "resource_count": 561,
+      "task_count": 18,
+      "loop_evidence": {
+        "loops": [
+          {
+            "node_ids": [
+              "node_0d31136e-0e01-4852-b56a-50a7e35a19e1",
+              "node_193d527f-0545-45ef-9e24-678b8712c96e",
+              "node_b629e5ad-0e47-4b0c-b218-96e7cd926778"
+            ],
+            "flow_ids": [
+              "node_2773480d-9df9-4c66-8431-26fb140e44e8",
+              "node_5b27a684-dba9-4ab6-b6df-a1cbb2710f78",
+              "node_d8739114-ec8c-4960-8e44-1fa5d98754db"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_193d527f-0545-45ef-9e24-678b8712c96e",
+                "loop_flow_ids": [
+                  "node_5b27a684-dba9-4ab6-b6df-a1cbb2710f78"
+                ],
+                "exit_flow_ids": [
+                  "node_3a33f92f-a6d2-497c-9264-07e7c4084219"
+                ],
+                "loop_probability": 0.02702702702702703,
+                "exit_probability": 0.972972972972973
+              }
+            ]
+          },
+          {
+            "node_ids": [
+              "node_1cffc5eb-c275-41b9-86d5-23de2e389527",
+              "node_567f9e6b-8514-46e0-bd1c-fdab1b86b5f8",
+              "node_cde13ca2-8b14-4f6a-b657-e53f0425361d"
+            ],
+            "flow_ids": [
+              "node_48ed3e7a-e8b1-42d9-a285-47ba421c919b",
+              "node_9d7b9887-9112-4a3c-99ba-4ea8f9422a8e",
+              "node_e952988d-dc4f-469a-afcd-5fe0a926ba5b"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_cde13ca2-8b14-4f6a-b657-e53f0425361d",
+                "loop_flow_ids": [
+                  "node_48ed3e7a-e8b1-42d9-a285-47ba421c919b"
+                ],
+                "exit_flow_ids": [
+                  "node_cdb1dee6-33ce-4801-8e37-3cfaed467463"
+                ],
+                "loop_probability": 0.011818181818181818,
+                "exit_probability": 0.9881818181818182
+              }
+            ]
+          },
+          {
+            "node_ids": [
+              "node_1f2c91cf-95cd-44f3-89fe-ff3b99012ed6",
+              "node_554175af-74f7-440b-a16a-bf4285f66809",
+              "node_a3ecf300-a83c-404d-ada7-55caabda29ef"
+            ],
+            "flow_ids": [
+              "node_1b264958-3d50-4208-b1eb-ea95caddaffe",
+              "node_3bf8cadd-4004-4a9b-af41-9615b4a04adc",
+              "node_b19e8356-cb3e-4264-9720-b277287c618e"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_554175af-74f7-440b-a16a-bf4285f66809",
+                "loop_flow_ids": [
+                  "node_3bf8cadd-4004-4a9b-af41-9615b4a04adc"
+                ],
+                "exit_flow_ids": [
+                  "node_8f920649-4c43-4c3e-a4de-5895dfdde40a"
+                ],
+                "loop_probability": 0.09523809523809523,
+                "exit_probability": 0.9047619047619048
+              }
+            ]
+          },
+          {
+            "node_ids": [
+              "node_3d6ba11f-2847-460d-9448-2deaf662083f",
+              "node_4c7cc74a-8bc8-40f9-b911-0d516a5b68d5",
+              "node_e7d70f9c-a244-4fcb-b7f9-91320a1fec74"
+            ],
+            "flow_ids": [
+              "node_1c477721-f979-4521-98c8-ad5566b38c71",
+              "node_a398564f-d00b-487a-a3bd-9e9b9d097f46",
+              "node_c4c72a37-6a5e-4ae9-ad74-792c436133fd"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_e7d70f9c-a244-4fcb-b7f9-91320a1fec74",
+                "loop_flow_ids": [
+                  "node_a398564f-d00b-487a-a3bd-9e9b9d097f46"
+                ],
+                "exit_flow_ids": [
+                  "node_fca03827-4f01-42c5-abea-b03fdfe398f5"
+                ],
+                "loop_probability": 0.012578616352201259,
+                "exit_probability": 0.9874213836477987
+              }
+            ]
+          },
+          {
+            "node_ids": [
+              "node_49bf0f49-81d4-4052-87dc-6d531961c96a",
+              "node_710ca3f8-4251-4000-850b-67b588c3ce97",
+              "node_95381b43-4aad-4f03-895e-211e407aa9fc"
+            ],
+            "flow_ids": [
+              "node_015ee997-449c-4dbf-a344-a16e8701cd99",
+              "node_aa329021-3b77-45cb-aa55-a7860f730cf7",
+              "node_ddee96aa-4128-487e-b39d-82b7a1775eb2"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_95381b43-4aad-4f03-895e-211e407aa9fc",
+                "loop_flow_ids": [
+                  "node_ddee96aa-4128-487e-b39d-82b7a1775eb2"
+                ],
+                "exit_flow_ids": [
+                  "node_33158a5e-48fd-4146-a46c-4eb68c3a63fe"
+                ],
+                "loop_probability": 0.056179775280898875,
+                "exit_probability": 0.9438202247191011
+              }
+            ]
+          },
+          {
+            "node_ids": [
+              "node_5957044e-2284-44d0-bcc7-353794fdfef5",
+              "node_deaf29e4-f812-4709-a16f-490ba5d7eb95",
+              "node_e91f2a5a-6f9a-448d-93d6-2c46a4ed0360"
+            ],
+            "flow_ids": [
+              "node_82864a3b-9059-4894-b85c-c8b42adc4b2c",
+              "node_9d795118-ff69-4154-9720-7e96fd80029d",
+              "node_a1f8a2cd-71a9-46b6-bd3e-0e7a5855feeb"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_deaf29e4-f812-4709-a16f-490ba5d7eb95",
+                "loop_flow_ids": [
+                  "node_a1f8a2cd-71a9-46b6-bd3e-0e7a5855feeb"
+                ],
+                "exit_flow_ids": [
+                  "node_7c2426d6-ff69-47fd-ad3d-85fd61653f36"
+                ],
+                "loop_probability": 0.0625,
+                "exit_probability": 0.9375
+              }
+            ]
+          },
+          {
+            "node_ids": [
+              "node_59ddccda-786b-40e9-8463-d01749dbda09",
+              "node_671f5bbb-44a4-44d6-8504-be33c1bcbf8f",
+              "node_f5695299-b365-43b0-bc24-3bffc3b5f099"
+            ],
+            "flow_ids": [
+              "node_58e745de-1480-44f9-a884-8a75e47225f1",
+              "node_cd8af2e3-8a7d-4ae7-8b01-c511b9a8cdc9",
+              "node_f71a57d5-d51f-454b-8a0c-a8b1b660f5ac"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_671f5bbb-44a4-44d6-8504-be33c1bcbf8f",
+                "loop_flow_ids": [
+                  "node_cd8af2e3-8a7d-4ae7-8b01-c511b9a8cdc9"
+                ],
+                "exit_flow_ids": [
+                  "node_cd077a2b-efec-47ff-85e4-bb62601f0767"
+                ],
+                "loop_probability": 0.475,
+                "exit_probability": 0.525
+              }
+            ]
+          },
+          {
+            "node_ids": [
+              "node_5dbd4c3c-092b-4527-b084-b30776ccd7a3",
+              "node_5ed20357-2b18-4062-a688-cff374d36aa1",
+              "node_c1a4e87e-e79b-48c9-b4bc-9397512a2369"
+            ],
+            "flow_ids": [
+              "node_76a00667-5f51-438a-af81-70d9b895dae7",
+              "node_c69f5bb7-3d45-496b-86f3-e7a252005e32",
+              "node_fae7d7d1-ee3d-4fe1-a855-c90510a5aec1"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_c1a4e87e-e79b-48c9-b4bc-9397512a2369",
+                "loop_flow_ids": [
+                  "node_c69f5bb7-3d45-496b-86f3-e7a252005e32"
+                ],
+                "exit_flow_ids": [
+                  "node_f2e8ca9e-f778-48f0-ba24-219bcc2a69e8"
+                ],
+                "loop_probability": 0.021739130434782608,
+                "exit_probability": 0.9782608695652174
+              }
+            ]
+          },
+          {
+            "node_ids": [
+              "node_78b5ccdd-9cc6-42cc-9033-7b35fa1d846b",
+              "node_af53d4f1-3181-4d69-a93e-781315a73b65",
+              "node_bb973ef4-3c77-48d2-b987-d3b6df22490f"
+            ],
+            "flow_ids": [
+              "node_3463878e-bbb7-4d56-a5e9-45c067ac8caf",
+              "node_4b35bee8-2583-4b84-8c23-c8504ecd8ae3",
+              "node_72759e15-e552-47e5-adbe-b8cdd88e7752"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_bb973ef4-3c77-48d2-b987-d3b6df22490f",
+                "loop_flow_ids": [
+                  "node_4b35bee8-2583-4b84-8c23-c8504ecd8ae3"
+                ],
+                "exit_flow_ids": [
+                  "node_38e4f97f-3965-4d6f-a11e-bad405a54992"
+                ],
+                "loop_probability": 0.01,
+                "exit_probability": 0.99
+              }
+            ]
+          },
+          {
+            "node_ids": [
+              "node_9b5b7d21-2952-4b62-b213-b06b50bd2b88",
+              "node_9f8fd78a-31bb-42df-bab7-7c8e73e9e7bd",
+              "node_abc962e3-d53c-4cf6-a4a8-008cab686145"
+            ],
+            "flow_ids": [
+              "node_1318f44f-50a2-4937-8dd9-924ba56418a7",
+              "node_ce5b3ad4-30b9-4d36-9b6c-38e13a01c5ba",
+              "node_d03cf7c3-c629-4a3f-b5f0-d93f4382e824"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_abc962e3-d53c-4cf6-a4a8-008cab686145",
+                "loop_flow_ids": [
+                  "node_1318f44f-50a2-4937-8dd9-924ba56418a7"
+                ],
+                "exit_flow_ids": [
+                  "node_b9791e64-f407-42ba-89f4-0cf51c0c2d5a"
+                ],
+                "loop_probability": 0.006578947368421052,
+                "exit_probability": 0.993421052631579
+              }
+            ]
+          }
+        ],
+        "cyclic_node_ids": [
+          "node_0d31136e-0e01-4852-b56a-50a7e35a19e1",
+          "node_193d527f-0545-45ef-9e24-678b8712c96e",
+          "node_1cffc5eb-c275-41b9-86d5-23de2e389527",
+          "node_1f2c91cf-95cd-44f3-89fe-ff3b99012ed6",
+          "node_3d6ba11f-2847-460d-9448-2deaf662083f",
+          "node_49bf0f49-81d4-4052-87dc-6d531961c96a",
+          "node_4c7cc74a-8bc8-40f9-b911-0d516a5b68d5",
+          "node_554175af-74f7-440b-a16a-bf4285f66809",
+          "node_567f9e6b-8514-46e0-bd1c-fdab1b86b5f8",
+          "node_5957044e-2284-44d0-bcc7-353794fdfef5",
+          "node_59ddccda-786b-40e9-8463-d01749dbda09",
+          "node_5dbd4c3c-092b-4527-b084-b30776ccd7a3",
+          "node_5ed20357-2b18-4062-a688-cff374d36aa1",
+          "node_671f5bbb-44a4-44d6-8504-be33c1bcbf8f",
+          "node_710ca3f8-4251-4000-850b-67b588c3ce97",
+          "node_78b5ccdd-9cc6-42cc-9033-7b35fa1d846b",
+          "node_95381b43-4aad-4f03-895e-211e407aa9fc",
+          "node_9b5b7d21-2952-4b62-b213-b06b50bd2b88",
+          "node_9f8fd78a-31bb-42df-bab7-7c8e73e9e7bd",
+          "node_a3ecf300-a83c-404d-ada7-55caabda29ef",
+          "node_abc962e3-d53c-4cf6-a4a8-008cab686145",
+          "node_af53d4f1-3181-4d69-a93e-781315a73b65",
+          "node_b629e5ad-0e47-4b0c-b218-96e7cd926778",
+          "node_bb973ef4-3c77-48d2-b987-d3b6df22490f",
+          "node_c1a4e87e-e79b-48c9-b4bc-9397512a2369",
+          "node_cde13ca2-8b14-4f6a-b657-e53f0425361d",
+          "node_deaf29e4-f812-4709-a16f-490ba5d7eb95",
+          "node_e7d70f9c-a244-4fcb-b7f9-91320a1fec74",
+          "node_e91f2a5a-6f9a-448d-93d6-2c46a4ed0360",
+          "node_f5695299-b365-43b0-bc24-3bffc3b5f099"
+        ],
+        "cyclic_flow_ids": [
+          "node_015ee997-449c-4dbf-a344-a16e8701cd99",
+          "node_1318f44f-50a2-4937-8dd9-924ba56418a7",
+          "node_1b264958-3d50-4208-b1eb-ea95caddaffe",
+          "node_1c477721-f979-4521-98c8-ad5566b38c71",
+          "node_2773480d-9df9-4c66-8431-26fb140e44e8",
+          "node_3463878e-bbb7-4d56-a5e9-45c067ac8caf",
+          "node_3bf8cadd-4004-4a9b-af41-9615b4a04adc",
+          "node_48ed3e7a-e8b1-42d9-a285-47ba421c919b",
+          "node_4b35bee8-2583-4b84-8c23-c8504ecd8ae3",
+          "node_58e745de-1480-44f9-a884-8a75e47225f1",
+          "node_5b27a684-dba9-4ab6-b6df-a1cbb2710f78",
+          "node_72759e15-e552-47e5-adbe-b8cdd88e7752",
+          "node_76a00667-5f51-438a-af81-70d9b895dae7",
+          "node_82864a3b-9059-4894-b85c-c8b42adc4b2c",
+          "node_9d795118-ff69-4154-9720-7e96fd80029d",
+          "node_9d7b9887-9112-4a3c-99ba-4ea8f9422a8e",
+          "node_a1f8a2cd-71a9-46b6-bd3e-0e7a5855feeb",
+          "node_a398564f-d00b-487a-a3bd-9e9b9d097f46",
+          "node_aa329021-3b77-45cb-aa55-a7860f730cf7",
+          "node_b19e8356-cb3e-4264-9720-b277287c618e",
+          "node_c4c72a37-6a5e-4ae9-ad74-792c436133fd",
+          "node_c69f5bb7-3d45-496b-86f3-e7a252005e32",
+          "node_cd8af2e3-8a7d-4ae7-8b01-c511b9a8cdc9",
+          "node_ce5b3ad4-30b9-4d36-9b6c-38e13a01c5ba",
+          "node_d03cf7c3-c629-4a3f-b5f0-d93f4382e824",
+          "node_d8739114-ec8c-4960-8e44-1fa5d98754db",
+          "node_ddee96aa-4128-487e-b39d-82b7a1775eb2",
+          "node_e952988d-dc4f-469a-afcd-5fe0a926ba5b",
+          "node_f71a57d5-d51f-454b-8a0c-a8b1b660f5ac",
+          "node_fae7d7d1-ee3d-4fe1-a855-c90510a5aec1"
+        ],
+        "diagnostic_flow_ids": [
+          "node_015ee997-449c-4dbf-a344-a16e8701cd99",
+          "node_1318f44f-50a2-4937-8dd9-924ba56418a7",
+          "node_1b264958-3d50-4208-b1eb-ea95caddaffe",
+          "node_1c477721-f979-4521-98c8-ad5566b38c71",
+          "node_2773480d-9df9-4c66-8431-26fb140e44e8",
+          "node_33158a5e-48fd-4146-a46c-4eb68c3a63fe",
+          "node_3463878e-bbb7-4d56-a5e9-45c067ac8caf",
+          "node_38e4f97f-3965-4d6f-a11e-bad405a54992",
+          "node_3a33f92f-a6d2-497c-9264-07e7c4084219",
+          "node_3bf8cadd-4004-4a9b-af41-9615b4a04adc",
+          "node_48ed3e7a-e8b1-42d9-a285-47ba421c919b",
+          "node_4b35bee8-2583-4b84-8c23-c8504ecd8ae3",
+          "node_58e745de-1480-44f9-a884-8a75e47225f1",
+          "node_5b27a684-dba9-4ab6-b6df-a1cbb2710f78",
+          "node_72759e15-e552-47e5-adbe-b8cdd88e7752",
+          "node_76a00667-5f51-438a-af81-70d9b895dae7",
+          "node_7c2426d6-ff69-47fd-ad3d-85fd61653f36",
+          "node_82864a3b-9059-4894-b85c-c8b42adc4b2c",
+          "node_8f920649-4c43-4c3e-a4de-5895dfdde40a",
+          "node_9d795118-ff69-4154-9720-7e96fd80029d",
+          "node_9d7b9887-9112-4a3c-99ba-4ea8f9422a8e",
+          "node_a1f8a2cd-71a9-46b6-bd3e-0e7a5855feeb",
+          "node_a398564f-d00b-487a-a3bd-9e9b9d097f46",
+          "node_aa329021-3b77-45cb-aa55-a7860f730cf7",
+          "node_b19e8356-cb3e-4264-9720-b277287c618e",
+          "node_b9791e64-f407-42ba-89f4-0cf51c0c2d5a",
+          "node_c4c72a37-6a5e-4ae9-ad74-792c436133fd",
+          "node_c69f5bb7-3d45-496b-86f3-e7a252005e32",
+          "node_cd077a2b-efec-47ff-85e4-bb62601f0767",
+          "node_cd8af2e3-8a7d-4ae7-8b01-c511b9a8cdc9",
+          "node_cdb1dee6-33ce-4801-8e37-3cfaed467463",
+          "node_ce5b3ad4-30b9-4d36-9b6c-38e13a01c5ba",
+          "node_d03cf7c3-c629-4a3f-b5f0-d93f4382e824",
+          "node_d8739114-ec8c-4960-8e44-1fa5d98754db",
+          "node_ddee96aa-4128-487e-b39d-82b7a1775eb2",
+          "node_e952988d-dc4f-469a-afcd-5fe0a926ba5b",
+          "node_f2e8ca9e-f778-48f0-ba24-219bcc2a69e8",
+          "node_f71a57d5-d51f-454b-8a0c-a8b1b660f5ac",
+          "node_fae7d7d1-ee3d-4fe1-a855-c90510a5aec1",
+          "node_fca03827-4f01-42c5-abea-b03fdfe398f5"
+        ],
+        "flow_owners": {
+          "node_015ee997-449c-4dbf-a344-a16e8701cd99": "node_710ca3f8-4251-4000-850b-67b588c3ce97",
+          "node_1318f44f-50a2-4937-8dd9-924ba56418a7": "node_abc962e3-d53c-4cf6-a4a8-008cab686145",
+          "node_1b264958-3d50-4208-b1eb-ea95caddaffe": "node_1f2c91cf-95cd-44f3-89fe-ff3b99012ed6",
+          "node_1c477721-f979-4521-98c8-ad5566b38c71": "node_4c7cc74a-8bc8-40f9-b911-0d516a5b68d5",
+          "node_2773480d-9df9-4c66-8431-26fb140e44e8": "node_0d31136e-0e01-4852-b56a-50a7e35a19e1",
+          "node_33158a5e-48fd-4146-a46c-4eb68c3a63fe": "node_95381b43-4aad-4f03-895e-211e407aa9fc",
+          "node_3463878e-bbb7-4d56-a5e9-45c067ac8caf": "node_78b5ccdd-9cc6-42cc-9033-7b35fa1d846b",
+          "node_38e4f97f-3965-4d6f-a11e-bad405a54992": "node_bb973ef4-3c77-48d2-b987-d3b6df22490f",
+          "node_3a33f92f-a6d2-497c-9264-07e7c4084219": "node_193d527f-0545-45ef-9e24-678b8712c96e",
+          "node_3bf8cadd-4004-4a9b-af41-9615b4a04adc": "node_554175af-74f7-440b-a16a-bf4285f66809",
+          "node_48ed3e7a-e8b1-42d9-a285-47ba421c919b": "node_cde13ca2-8b14-4f6a-b657-e53f0425361d",
+          "node_4b35bee8-2583-4b84-8c23-c8504ecd8ae3": "node_bb973ef4-3c77-48d2-b987-d3b6df22490f",
+          "node_58e745de-1480-44f9-a884-8a75e47225f1": "node_f5695299-b365-43b0-bc24-3bffc3b5f099",
+          "node_5b27a684-dba9-4ab6-b6df-a1cbb2710f78": "node_193d527f-0545-45ef-9e24-678b8712c96e",
+          "node_72759e15-e552-47e5-adbe-b8cdd88e7752": "node_af53d4f1-3181-4d69-a93e-781315a73b65",
+          "node_76a00667-5f51-438a-af81-70d9b895dae7": "node_5dbd4c3c-092b-4527-b084-b30776ccd7a3",
+          "node_7c2426d6-ff69-47fd-ad3d-85fd61653f36": "node_deaf29e4-f812-4709-a16f-490ba5d7eb95",
+          "node_82864a3b-9059-4894-b85c-c8b42adc4b2c": "node_e91f2a5a-6f9a-448d-93d6-2c46a4ed0360",
+          "node_8f920649-4c43-4c3e-a4de-5895dfdde40a": "node_554175af-74f7-440b-a16a-bf4285f66809",
+          "node_9d795118-ff69-4154-9720-7e96fd80029d": "node_5957044e-2284-44d0-bcc7-353794fdfef5",
+          "node_9d7b9887-9112-4a3c-99ba-4ea8f9422a8e": "node_567f9e6b-8514-46e0-bd1c-fdab1b86b5f8",
+          "node_a1f8a2cd-71a9-46b6-bd3e-0e7a5855feeb": "node_deaf29e4-f812-4709-a16f-490ba5d7eb95",
+          "node_a398564f-d00b-487a-a3bd-9e9b9d097f46": "node_e7d70f9c-a244-4fcb-b7f9-91320a1fec74",
+          "node_aa329021-3b77-45cb-aa55-a7860f730cf7": "node_49bf0f49-81d4-4052-87dc-6d531961c96a",
+          "node_b19e8356-cb3e-4264-9720-b277287c618e": "node_a3ecf300-a83c-404d-ada7-55caabda29ef",
+          "node_b9791e64-f407-42ba-89f4-0cf51c0c2d5a": "node_abc962e3-d53c-4cf6-a4a8-008cab686145",
+          "node_c4c72a37-6a5e-4ae9-ad74-792c436133fd": "node_3d6ba11f-2847-460d-9448-2deaf662083f",
+          "node_c69f5bb7-3d45-496b-86f3-e7a252005e32": "node_c1a4e87e-e79b-48c9-b4bc-9397512a2369",
+          "node_cd077a2b-efec-47ff-85e4-bb62601f0767": "node_671f5bbb-44a4-44d6-8504-be33c1bcbf8f",
+          "node_cd8af2e3-8a7d-4ae7-8b01-c511b9a8cdc9": "node_671f5bbb-44a4-44d6-8504-be33c1bcbf8f",
+          "node_cdb1dee6-33ce-4801-8e37-3cfaed467463": "node_cde13ca2-8b14-4f6a-b657-e53f0425361d",
+          "node_ce5b3ad4-30b9-4d36-9b6c-38e13a01c5ba": "node_9b5b7d21-2952-4b62-b213-b06b50bd2b88",
+          "node_d03cf7c3-c629-4a3f-b5f0-d93f4382e824": "node_9f8fd78a-31bb-42df-bab7-7c8e73e9e7bd",
+          "node_d8739114-ec8c-4960-8e44-1fa5d98754db": "node_b629e5ad-0e47-4b0c-b218-96e7cd926778",
+          "node_ddee96aa-4128-487e-b39d-82b7a1775eb2": "node_95381b43-4aad-4f03-895e-211e407aa9fc",
+          "node_e952988d-dc4f-469a-afcd-5fe0a926ba5b": "node_1cffc5eb-c275-41b9-86d5-23de2e389527",
+          "node_f2e8ca9e-f778-48f0-ba24-219bcc2a69e8": "node_c1a4e87e-e79b-48c9-b4bc-9397512a2369",
+          "node_f71a57d5-d51f-454b-8a0c-a8b1b660f5ac": "node_59ddccda-786b-40e9-8463-d01749dbda09",
+          "node_fae7d7d1-ee3d-4fe1-a855-c90510a5aec1": "node_5ed20357-2b18-4062-a688-cff374d36aa1",
+          "node_fca03827-4f01-42c5-abea-b03fdfe398f5": "node_e7d70f9c-a244-4fcb-b7f9-91320a1fec74"
+        }
+      },
+      "loop_source_sha256": "f72dad7bc23e1f8b16a747a6777a8f5cf2576151efb62fbedc7e7174de1db781"
+    },
+    "BPIC_2012": {
+      "prosimos_version": "2.0.6",
+      "configuration_sha256": "72492683bf738c56f182e68da7622d0637bc9d28c2259ba0cc5f00855f8725bb",
+      "bpmn_sha256": "1af19d118f3b175abc4c4329b6df318bc5bc2ce8c7ca6701b1b1550c43b008b0",
+      "probability_only_gateway_ids": [
+        "node_0dd10dd1-8621-4916-97e5-07a780539a50",
+        "node_14da7cbf-3735-43f4-a561-000f4138da16",
+        "node_1b13166f-f4de-4671-85b0-1277d683d9fb",
+        "node_2f330ce0-6990-42f1-b30e-f96b9a29e270",
+        "node_57353449-1b9e-48c5-8b31-8cb11ae69819",
+        "node_5a553e1d-75e0-4546-9979-61c794c969b0",
+        "node_82b08884-789a-4591-b45f-a54cea23f8c7",
+        "node_9185e692-a09b-4d0e-8d11-e7b69e2eed76",
+        "node_ca6ec09d-7de3-4b35-b616-c4dbc63baf1a",
+        "node_cb4b11ff-5691-45c3-9def-17f63ecb2894",
+        "node_fefc545f-1368-4a35-89ce-4354bbc75f9c"
+      ],
+      "expected_parser_warnings": [
+        "Gateway node_9185e692-a09b-4d0e-8d11-e7b69e2eed76 is using conditions, but some are missing. Flows without conditions: node_7511a1b4-1f90-4e21-b073-28bcb9b34a6f, node_2edd8353-e2b7-48b1-9a94-e2e40bebc241",
+        "Gateway node_2f330ce0-6990-42f1-b30e-f96b9a29e270 is using conditions, but some are missing. Flows without conditions: node_31bf856e-484d-4a69-a3aa-82c2aa72e447, node_3555c9dd-ff69-4e9b-b04a-0c4d8c336155",
+        "Gateway node_cb4b11ff-5691-45c3-9def-17f63ecb2894 is using conditions, but some are missing. Flows without conditions: node_9a44bceb-bea1-45eb-be8b-2cea27b12a0f, node_ec2a23b9-08b3-4636-8add-8fd542980768",
+        "Gateway node_0dd10dd1-8621-4916-97e5-07a780539a50 is using conditions, but some are missing. Flows without conditions: node_0656cb14-2d2e-47be-bce7-b719d0b3aa68, node_64f7fa09-7ca0-4503-b63f-76474125473d",
+        "Gateway node_5a553e1d-75e0-4546-9979-61c794c969b0 is using conditions, but some are missing. Flows without conditions: node_878299a9-6386-4bc2-9f51-181b86db542d, node_dfd7a3e4-8c14-42b2-ba04-d6296e62f06f",
+        "Gateway node_14da7cbf-3735-43f4-a561-000f4138da16 is using conditions, but some are missing. Flows without conditions: node_544bb913-81f5-4ab0-8167-627f2b62ce89, node_6ccc2ae7-ca3e-48f2-9ea7-53b9472e8966",
+        "Gateway node_fefc545f-1368-4a35-89ce-4354bbc75f9c is using conditions, but some are missing. Flows without conditions: node_2e3993d8-42de-4042-870b-6d8bb3296ef0, node_c4ea9ff6-7abe-4ec8-8212-e20ae1c05e86",
+        "Gateway node_1b13166f-f4de-4671-85b0-1277d683d9fb is using conditions, but some are missing. Flows without conditions: node_bf9c5e82-6912-428a-aeca-4e82a8d14fce, node_230cc206-466a-4aa9-8cae-50d2cecb3abd",
+        "Gateway node_57353449-1b9e-48c5-8b31-8cb11ae69819 is using conditions, but some are missing. Flows without conditions: node_6a3725ed-4246-4d36-afe9-94da933d112e, node_d8ac9b5f-0e2e-4573-89b4-30e1aa758344",
+        "Gateway node_82b08884-789a-4591-b45f-a54cea23f8c7 is using conditions, but some are missing. Flows without conditions: node_c5b86567-8210-4344-b45d-b0e10eaed082, node_87e41705-c900-4beb-899f-8d17f11bf438",
+        "Gateway node_ca6ec09d-7de3-4b35-b616-c4dbc63baf1a is using conditions, but some are missing. Flows without conditions: node_737a9e0f-e183-43d0-bdee-a5d50b24dd57, node_87635db5-f56f-48cd-a336-1be98806389d"
+      ],
+      "resource_count": 47,
+      "task_count": 6,
+      "loop_evidence": {
+        "loops": [
+          {
+            "node_ids": [
+              "node_14da7cbf-3735-43f4-a561-000f4138da16",
+              "node_249150ca-af0b-4f42-9d12-8c1c6a4fa3ef",
+              "node_347ce5f3-ca89-4436-b31f-bf11e223e9e2"
+            ],
+            "flow_ids": [
+              "node_40e1ce9c-487c-49a2-bfec-10288f34d954",
+              "node_6ccc2ae7-ca3e-48f2-9ea7-53b9472e8966",
+              "node_bc4c0753-e2e3-4b7a-baae-c49b200530f0"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_14da7cbf-3735-43f4-a561-000f4138da16",
+                "loop_flow_ids": [
+                  "node_6ccc2ae7-ca3e-48f2-9ea7-53b9472e8966"
+                ],
+                "exit_flow_ids": [
+                  "node_544bb913-81f5-4ab0-8167-627f2b62ce89"
+                ],
+                "loop_probability": 0.6064796523113394,
+                "exit_probability": 0.3935203476886606
+              }
+            ]
+          },
+          {
+            "node_ids": [
+              "node_194e4a28-59d0-4bf4-b34b-8dea91634817",
+              "node_a0457cb6-a014-4c0b-993a-4aa7006f19b8",
+              "node_fefc545f-1368-4a35-89ce-4354bbc75f9c"
+            ],
+            "flow_ids": [
+              "node_89f3a803-75e4-4374-8d99-4deda0cf6fc6",
+              "node_c4ea9ff6-7abe-4ec8-8212-e20ae1c05e86",
+              "node_dab49cd6-7921-4fac-84cd-266633640957"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_fefc545f-1368-4a35-89ce-4354bbc75f9c",
+                "loop_flow_ids": [
+                  "node_c4ea9ff6-7abe-4ec8-8212-e20ae1c05e86"
+                ],
+                "exit_flow_ids": [
+                  "node_2e3993d8-42de-4042-870b-6d8bb3296ef0"
+                ],
+                "loop_probability": 0.6574942672503649,
+                "exit_probability": 0.3425057327496352
+              }
+            ]
+          },
+          {
+            "node_ids": [
+              "node_1b13166f-f4de-4671-85b0-1277d683d9fb",
+              "node_265a48ad-6188-49a0-9799-bdcc279e2204",
+              "node_d9684d46-0ff9-4bd8-b8dd-5979537efdbd"
+            ],
+            "flow_ids": [
+              "node_230cc206-466a-4aa9-8cae-50d2cecb3abd",
+              "node_9657d1fb-7aba-4dff-b112-f812ec312c0f",
+              "node_daaffe58-7399-438e-89e9-40681648442b"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_1b13166f-f4de-4671-85b0-1277d683d9fb",
+                "loop_flow_ids": [
+                  "node_230cc206-466a-4aa9-8cae-50d2cecb3abd"
+                ],
+                "exit_flow_ids": [
+                  "node_bf9c5e82-6912-428a-aeca-4e82a8d14fce"
+                ],
+                "loop_probability": 0.827321565617805,
+                "exit_probability": 0.17267843438219493
+              }
+            ]
+          },
+          {
+            "node_ids": [
+              "node_57353449-1b9e-48c5-8b31-8cb11ae69819",
+              "node_7be0e4dd-85f9-4527-94d3-0f953dc43f39",
+              "node_cc450863-8930-4319-8641-267e83c8a4cd"
+            ],
+            "flow_ids": [
+              "node_0e9552cc-e79f-4588-a9c5-d32d98ddb7e3",
+              "node_cafc4642-0aee-4e3e-94dc-2a4fcc68e22e",
+              "node_d8ac9b5f-0e2e-4573-89b4-30e1aa758344"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_57353449-1b9e-48c5-8b31-8cb11ae69819",
+                "loop_flow_ids": [
+                  "node_d8ac9b5f-0e2e-4573-89b4-30e1aa758344"
+                ],
+                "exit_flow_ids": [
+                  "node_6a3725ed-4246-4d36-afe9-94da933d112e"
+                ],
+                "loop_probability": 0.1793504604944256,
+                "exit_probability": 0.8206495395055744
+              }
+            ]
+          },
+          {
+            "node_ids": [
+              "node_667876f6-e64f-4d5d-9897-23336cd90f0e",
+              "node_82b08884-789a-4591-b45f-a54cea23f8c7",
+              "node_855bb6c2-72e4-44f0-aa92-3bde707bd1aa"
+            ],
+            "flow_ids": [
+              "node_06619a6f-1489-4bdb-afe2-1cf1b8039525",
+              "node_87e41705-c900-4beb-899f-8d17f11bf438",
+              "node_e3413d8e-a80a-42c5-89f8-d1f61813689a"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_82b08884-789a-4591-b45f-a54cea23f8c7",
+                "loop_flow_ids": [
+                  "node_87e41705-c900-4beb-899f-8d17f11bf438"
+                ],
+                "exit_flow_ids": [
+                  "node_c5b86567-8210-4344-b45d-b0e10eaed082"
+                ],
+                "loop_probability": 0.6274509803921569,
+                "exit_probability": 0.37254901960784315
+              }
+            ]
+          },
+          {
+            "node_ids": [
+              "node_9cb7cea7-8c08-40a7-8964-7d94316d9746",
+              "node_a7e0a1e4-58f7-4c9d-83dd-faa6b22a293e",
+              "node_ca6ec09d-7de3-4b35-b616-c4dbc63baf1a"
+            ],
+            "flow_ids": [
+              "node_293658aa-b634-49f7-9d8b-7e0f280ba729",
+              "node_560e17e9-69db-4332-ab15-3180810f43bb",
+              "node_87635db5-f56f-48cd-a336-1be98806389d"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_ca6ec09d-7de3-4b35-b616-c4dbc63baf1a",
+                "loop_flow_ids": [
+                  "node_87635db5-f56f-48cd-a336-1be98806389d"
+                ],
+                "exit_flow_ids": [
+                  "node_737a9e0f-e183-43d0-bdee-a5d50b24dd57"
+                ],
+                "loop_probability": 0.44789227166276346,
+                "exit_probability": 0.5521077283372365
+              }
+            ]
+          }
+        ],
+        "cyclic_node_ids": [
+          "node_14da7cbf-3735-43f4-a561-000f4138da16",
+          "node_194e4a28-59d0-4bf4-b34b-8dea91634817",
+          "node_1b13166f-f4de-4671-85b0-1277d683d9fb",
+          "node_249150ca-af0b-4f42-9d12-8c1c6a4fa3ef",
+          "node_265a48ad-6188-49a0-9799-bdcc279e2204",
+          "node_347ce5f3-ca89-4436-b31f-bf11e223e9e2",
+          "node_57353449-1b9e-48c5-8b31-8cb11ae69819",
+          "node_667876f6-e64f-4d5d-9897-23336cd90f0e",
+          "node_7be0e4dd-85f9-4527-94d3-0f953dc43f39",
+          "node_82b08884-789a-4591-b45f-a54cea23f8c7",
+          "node_855bb6c2-72e4-44f0-aa92-3bde707bd1aa",
+          "node_9cb7cea7-8c08-40a7-8964-7d94316d9746",
+          "node_a0457cb6-a014-4c0b-993a-4aa7006f19b8",
+          "node_a7e0a1e4-58f7-4c9d-83dd-faa6b22a293e",
+          "node_ca6ec09d-7de3-4b35-b616-c4dbc63baf1a",
+          "node_cc450863-8930-4319-8641-267e83c8a4cd",
+          "node_d9684d46-0ff9-4bd8-b8dd-5979537efdbd",
+          "node_fefc545f-1368-4a35-89ce-4354bbc75f9c"
+        ],
+        "cyclic_flow_ids": [
+          "node_06619a6f-1489-4bdb-afe2-1cf1b8039525",
+          "node_0e9552cc-e79f-4588-a9c5-d32d98ddb7e3",
+          "node_230cc206-466a-4aa9-8cae-50d2cecb3abd",
+          "node_293658aa-b634-49f7-9d8b-7e0f280ba729",
+          "node_40e1ce9c-487c-49a2-bfec-10288f34d954",
+          "node_560e17e9-69db-4332-ab15-3180810f43bb",
+          "node_6ccc2ae7-ca3e-48f2-9ea7-53b9472e8966",
+          "node_87635db5-f56f-48cd-a336-1be98806389d",
+          "node_87e41705-c900-4beb-899f-8d17f11bf438",
+          "node_89f3a803-75e4-4374-8d99-4deda0cf6fc6",
+          "node_9657d1fb-7aba-4dff-b112-f812ec312c0f",
+          "node_bc4c0753-e2e3-4b7a-baae-c49b200530f0",
+          "node_c4ea9ff6-7abe-4ec8-8212-e20ae1c05e86",
+          "node_cafc4642-0aee-4e3e-94dc-2a4fcc68e22e",
+          "node_d8ac9b5f-0e2e-4573-89b4-30e1aa758344",
+          "node_daaffe58-7399-438e-89e9-40681648442b",
+          "node_dab49cd6-7921-4fac-84cd-266633640957",
+          "node_e3413d8e-a80a-42c5-89f8-d1f61813689a"
+        ],
+        "diagnostic_flow_ids": [
+          "node_06619a6f-1489-4bdb-afe2-1cf1b8039525",
+          "node_0e9552cc-e79f-4588-a9c5-d32d98ddb7e3",
+          "node_230cc206-466a-4aa9-8cae-50d2cecb3abd",
+          "node_293658aa-b634-49f7-9d8b-7e0f280ba729",
+          "node_2e3993d8-42de-4042-870b-6d8bb3296ef0",
+          "node_40e1ce9c-487c-49a2-bfec-10288f34d954",
+          "node_544bb913-81f5-4ab0-8167-627f2b62ce89",
+          "node_560e17e9-69db-4332-ab15-3180810f43bb",
+          "node_6a3725ed-4246-4d36-afe9-94da933d112e",
+          "node_6ccc2ae7-ca3e-48f2-9ea7-53b9472e8966",
+          "node_737a9e0f-e183-43d0-bdee-a5d50b24dd57",
+          "node_87635db5-f56f-48cd-a336-1be98806389d",
+          "node_87e41705-c900-4beb-899f-8d17f11bf438",
+          "node_89f3a803-75e4-4374-8d99-4deda0cf6fc6",
+          "node_9657d1fb-7aba-4dff-b112-f812ec312c0f",
+          "node_bc4c0753-e2e3-4b7a-baae-c49b200530f0",
+          "node_bf9c5e82-6912-428a-aeca-4e82a8d14fce",
+          "node_c4ea9ff6-7abe-4ec8-8212-e20ae1c05e86",
+          "node_c5b86567-8210-4344-b45d-b0e10eaed082",
+          "node_cafc4642-0aee-4e3e-94dc-2a4fcc68e22e",
+          "node_d8ac9b5f-0e2e-4573-89b4-30e1aa758344",
+          "node_daaffe58-7399-438e-89e9-40681648442b",
+          "node_dab49cd6-7921-4fac-84cd-266633640957",
+          "node_e3413d8e-a80a-42c5-89f8-d1f61813689a"
+        ],
+        "flow_owners": {
+          "node_06619a6f-1489-4bdb-afe2-1cf1b8039525": "node_855bb6c2-72e4-44f0-aa92-3bde707bd1aa",
+          "node_0e9552cc-e79f-4588-a9c5-d32d98ddb7e3": "node_cc450863-8930-4319-8641-267e83c8a4cd",
+          "node_230cc206-466a-4aa9-8cae-50d2cecb3abd": "node_1b13166f-f4de-4671-85b0-1277d683d9fb",
+          "node_293658aa-b634-49f7-9d8b-7e0f280ba729": "node_9cb7cea7-8c08-40a7-8964-7d94316d9746",
+          "node_2e3993d8-42de-4042-870b-6d8bb3296ef0": "node_fefc545f-1368-4a35-89ce-4354bbc75f9c",
+          "node_40e1ce9c-487c-49a2-bfec-10288f34d954": "node_347ce5f3-ca89-4436-b31f-bf11e223e9e2",
+          "node_544bb913-81f5-4ab0-8167-627f2b62ce89": "node_14da7cbf-3735-43f4-a561-000f4138da16",
+          "node_560e17e9-69db-4332-ab15-3180810f43bb": "node_a7e0a1e4-58f7-4c9d-83dd-faa6b22a293e",
+          "node_6a3725ed-4246-4d36-afe9-94da933d112e": "node_57353449-1b9e-48c5-8b31-8cb11ae69819",
+          "node_6ccc2ae7-ca3e-48f2-9ea7-53b9472e8966": "node_14da7cbf-3735-43f4-a561-000f4138da16",
+          "node_737a9e0f-e183-43d0-bdee-a5d50b24dd57": "node_ca6ec09d-7de3-4b35-b616-c4dbc63baf1a",
+          "node_87635db5-f56f-48cd-a336-1be98806389d": "node_ca6ec09d-7de3-4b35-b616-c4dbc63baf1a",
+          "node_87e41705-c900-4beb-899f-8d17f11bf438": "node_82b08884-789a-4591-b45f-a54cea23f8c7",
+          "node_89f3a803-75e4-4374-8d99-4deda0cf6fc6": "node_a0457cb6-a014-4c0b-993a-4aa7006f19b8",
+          "node_9657d1fb-7aba-4dff-b112-f812ec312c0f": "node_d9684d46-0ff9-4bd8-b8dd-5979537efdbd",
+          "node_bc4c0753-e2e3-4b7a-baae-c49b200530f0": "node_249150ca-af0b-4f42-9d12-8c1c6a4fa3ef",
+          "node_bf9c5e82-6912-428a-aeca-4e82a8d14fce": "node_1b13166f-f4de-4671-85b0-1277d683d9fb",
+          "node_c4ea9ff6-7abe-4ec8-8212-e20ae1c05e86": "node_fefc545f-1368-4a35-89ce-4354bbc75f9c",
+          "node_c5b86567-8210-4344-b45d-b0e10eaed082": "node_82b08884-789a-4591-b45f-a54cea23f8c7",
+          "node_cafc4642-0aee-4e3e-94dc-2a4fcc68e22e": "node_7be0e4dd-85f9-4527-94d3-0f953dc43f39",
+          "node_d8ac9b5f-0e2e-4573-89b4-30e1aa758344": "node_57353449-1b9e-48c5-8b31-8cb11ae69819",
+          "node_daaffe58-7399-438e-89e9-40681648442b": "node_265a48ad-6188-49a0-9799-bdcc279e2204",
+          "node_dab49cd6-7921-4fac-84cd-266633640957": "node_194e4a28-59d0-4bf4-b34b-8dea91634817",
+          "node_e3413d8e-a80a-42c5-89f8-d1f61813689a": "node_667876f6-e64f-4d5d-9897-23336cd90f0e"
+        }
+      },
+      "loop_source_sha256": "f72dad7bc23e1f8b16a747a6777a8f5cf2576151efb62fbedc7e7174de1db781"
+    },
+    "BPIC_2017": {
+      "prosimos_version": "2.0.6",
+      "configuration_sha256": "72d9acb3502efa20b23420db98ab84b73122f3066b93af2d016a49639fa244cb",
+      "bpmn_sha256": "603623db4d5c45c7c5decd8781d1c2c5fefd168c5962880c3974a7ce4f185b60",
+      "probability_only_gateway_ids": [
+        "node_0f874200-5d1f-467c-9892-e662277d7ed4",
+        "node_197e9d2f-52c0-472f-9e1a-1caf37f3a30a",
+        "node_34b4d599-3e40-4311-9ab3-7851a88f0688",
+        "node_37f858d7-8d32-4c95-abf5-8b663067ca6e",
+        "node_3b027674-16a9-4cbd-a944-73d0f4d7841a",
+        "node_a034ae86-5006-4cdf-b543-320b34344779",
+        "node_b462f2a6-393e-4325-9bec-5dd13e90c591",
+        "node_c3491f79-706f-44a9-ac8d-c1bda56e948e",
+        "node_e3cb7ef1-5530-4941-9258-e7d0d0942d55",
+        "node_e815fe01-3404-4762-81b9-c5b067093604",
+        "node_ffa052de-caf4-4879-96a1-2b4dd95b52c4"
+      ],
+      "expected_parser_warnings": [
+        "Gateway node_e3cb7ef1-5530-4941-9258-e7d0d0942d55 is using conditions, but some are missing. Flows without conditions: node_832b322a-c390-47b7-821b-9e460d47ec4b, node_1b884ccb-7474-432a-89a0-858fb57fd16b",
+        "Gateway node_0f874200-5d1f-467c-9892-e662277d7ed4 is using conditions, but some are missing. Flows without conditions: node_b3d5d174-8e2c-439b-a0c9-f7a7d6471b14, node_2301cca2-adcf-48e5-8ddb-f7b50f6973c3",
+        "Gateway node_c3491f79-706f-44a9-ac8d-c1bda56e948e is using conditions, but some are missing. Flows without conditions: node_b3484d3a-2956-47e1-bdd4-2b64e0ad749e, node_5cacd75f-d8c7-4951-9cb3-7fe41eebb000, node_07c3b604-b907-419f-ac1a-5c91f3c5a665",
+        "Gateway node_e815fe01-3404-4762-81b9-c5b067093604 is using conditions, but some are missing. Flows without conditions: node_fbd8ceaa-36fe-4f1f-b2ef-5f91ca4b1073, node_742e6507-fab8-4577-8634-6c799020f9d3",
+        "Gateway node_197e9d2f-52c0-472f-9e1a-1caf37f3a30a is using conditions, but some are missing. Flows without conditions: node_40023f3b-8cb5-41ca-bb32-74e570013000, node_decf2afa-0952-4785-ab6d-f7e374091423",
+        "Gateway node_37f858d7-8d32-4c95-abf5-8b663067ca6e is using conditions, but some are missing. Flows without conditions: node_14cca72f-3b49-45d3-8f01-a674c8274745, node_8c507500-8617-4271-a76c-5167506d117e",
+        "Gateway node_a034ae86-5006-4cdf-b543-320b34344779 is using conditions, but some are missing. Flows without conditions: node_3fadfe8e-e80e-40eb-ab6e-88f9b8f2aed7, node_b9be95ae-23e9-4be7-9c17-3882aa61a851",
+        "Gateway node_3b027674-16a9-4cbd-a944-73d0f4d7841a is using conditions, but some are missing. Flows without conditions: node_ced55b35-3d77-4606-bcc1-af53584a422a, node_9bfbeba8-7ea5-48e0-bf01-817d8909eff7",
+        "Gateway node_ffa052de-caf4-4879-96a1-2b4dd95b52c4 is using conditions, but some are missing. Flows without conditions: node_04c232f4-6b94-4ef7-ad5d-3e0e324616f7, node_757af4de-5c4c-4f0d-b107-7252d7c3fb7a",
+        "Gateway node_34b4d599-3e40-4311-9ab3-7851a88f0688 is using conditions, but some are missing. Flows without conditions: node_d7d8201c-1fb5-4e88-9eb6-2617f6a0ab65, node_00033cc8-8bec-46ca-88e0-3457ce9ca696",
+        "Gateway node_b462f2a6-393e-4325-9bec-5dd13e90c591 is using conditions, but some are missing. Flows without conditions: node_f33ad11c-4a5a-49b8-a803-117c64ae9c10, node_5de4d019-b7b0-4490-a9b4-950c822a9ce3"
+      ],
+      "resource_count": 105,
+      "task_count": 7,
+      "loop_evidence": {
+        "loops": [
+          {
+            "node_ids": [
+              "node_197e9d2f-52c0-472f-9e1a-1caf37f3a30a",
+              "node_47889c5b-89d6-4a57-8958-dea3974c2e1a",
+              "node_654fe20f-682a-4b9f-a399-ea953bad145a"
+            ],
+            "flow_ids": [
+              "node_764f56a9-4fd2-44ce-b3ea-ad69b76cfaa7",
+              "node_b73aea06-4290-4891-ae9f-020632dbb4e0",
+              "node_decf2afa-0952-4785-ab6d-f7e374091423"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_197e9d2f-52c0-472f-9e1a-1caf37f3a30a",
+                "loop_flow_ids": [
+                  "node_decf2afa-0952-4785-ab6d-f7e374091423"
+                ],
+                "exit_flow_ids": [
+                  "node_40023f3b-8cb5-41ca-bb32-74e570013000"
+                ],
+                "loop_probability": 0.7309668748517669,
+                "exit_probability": 0.2690331251482331
+              }
+            ]
+          },
+          {
+            "node_ids": [
+              "node_1d0a19f0-ac16-48cf-a0af-b38cabf72d1b",
+              "node_3b027674-16a9-4cbd-a944-73d0f4d7841a",
+              "node_d1f63916-828b-4110-8944-2b67d828ad7b"
+            ],
+            "flow_ids": [
+              "node_9bfbeba8-7ea5-48e0-bf01-817d8909eff7",
+              "node_a54680bf-e7e5-4ee6-b08c-f43691aaeaed",
+              "node_b56d6d37-4a80-41d7-9380-e7efe4930392"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_3b027674-16a9-4cbd-a944-73d0f4d7841a",
+                "loop_flow_ids": [
+                  "node_9bfbeba8-7ea5-48e0-bf01-817d8909eff7"
+                ],
+                "exit_flow_ids": [
+                  "node_ced55b35-3d77-4606-bcc1-af53584a422a"
+                ],
+                "loop_probability": 0.8776978417266187,
+                "exit_probability": 0.1223021582733813
+              }
+            ]
+          },
+          {
+            "node_ids": [
+              "node_2609936f-9a09-41a3-a77c-9a46f505f073",
+              "node_b462f2a6-393e-4325-9bec-5dd13e90c591",
+              "node_be65229b-1219-4787-8155-728a6a164db1"
+            ],
+            "flow_ids": [
+              "node_0cb9c785-7cb1-417c-9d5a-48aca1a0db0f",
+              "node_5de4d019-b7b0-4490-a9b4-950c822a9ce3",
+              "node_9ca00c13-ce97-448a-9b92-5681fd18f4ae"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_b462f2a6-393e-4325-9bec-5dd13e90c591",
+                "loop_flow_ids": [
+                  "node_5de4d019-b7b0-4490-a9b4-950c822a9ce3"
+                ],
+                "exit_flow_ids": [
+                  "node_f33ad11c-4a5a-49b8-a803-117c64ae9c10"
+                ],
+                "loop_probability": 0.4363207547169811,
+                "exit_probability": 0.5636792452830188
+              }
+            ]
+          },
+          {
+            "node_ids": [
+              "node_34b4d599-3e40-4311-9ab3-7851a88f0688",
+              "node_78442958-8e24-4f85-b99c-a8bd878c90de",
+              "node_e48bf257-f75c-4908-88c8-2920ef5d07ca"
+            ],
+            "flow_ids": [
+              "node_00033cc8-8bec-46ca-88e0-3457ce9ca696",
+              "node_0d742332-7f36-495e-b362-79009164c89d",
+              "node_1bedcdc5-6abf-4b7d-a294-81af7bb01547"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_34b4d599-3e40-4311-9ab3-7851a88f0688",
+                "loop_flow_ids": [
+                  "node_00033cc8-8bec-46ca-88e0-3457ce9ca696"
+                ],
+                "exit_flow_ids": [
+                  "node_d7d8201c-1fb5-4e88-9eb6-2617f6a0ab65"
+                ],
+                "loop_probability": 0.01,
+                "exit_probability": 0.99
+              }
+            ]
+          },
+          {
+            "node_ids": [
+              "node_37f858d7-8d32-4c95-abf5-8b663067ca6e",
+              "node_bf46d65e-d9ff-46c9-8e83-094f4a78a234",
+              "node_de71824a-cfa8-412e-8072-3852a30e2362"
+            ],
+            "flow_ids": [
+              "node_2e1d3d46-d714-4528-8a6f-5fc58091ef15",
+              "node_8c507500-8617-4271-a76c-5167506d117e",
+              "node_944f8748-5210-45a7-b259-b050fc86a966"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_37f858d7-8d32-4c95-abf5-8b663067ca6e",
+                "loop_flow_ids": [
+                  "node_8c507500-8617-4271-a76c-5167506d117e"
+                ],
+                "exit_flow_ids": [
+                  "node_14cca72f-3b49-45d3-8f01-a674c8274745"
+                ],
+                "loop_probability": 0.5403489131448829,
+                "exit_probability": 0.4596510868551171
+              }
+            ]
+          },
+          {
+            "node_ids": [
+              "node_5a99d314-8785-46e2-93fa-318eeea3b83d",
+              "node_a034ae86-5006-4cdf-b543-320b34344779",
+              "node_e6fbe6d2-c6d9-4a3d-8ab5-3dcf3543793c"
+            ],
+            "flow_ids": [
+              "node_13cb8ed3-4e62-4025-97b9-829e47d4ad70",
+              "node_b9be95ae-23e9-4be7-9c17-3882aa61a851",
+              "node_d21cf80c-56cb-488c-a5dd-b1c0a2ab0d90"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_a034ae86-5006-4cdf-b543-320b34344779",
+                "loop_flow_ids": [
+                  "node_b9be95ae-23e9-4be7-9c17-3882aa61a851"
+                ],
+                "exit_flow_ids": [
+                  "node_3fadfe8e-e80e-40eb-ab6e-88f9b8f2aed7"
+                ],
+                "loop_probability": 0.3566154113456694,
+                "exit_probability": 0.6433845886543307
+              }
+            ]
+          },
+          {
+            "node_ids": [
+              "node_65fe5a37-0a4c-4d87-b096-f36e18965549",
+              "node_d125b7ac-f965-4a57-8053-1b9234868dd0",
+              "node_ffa052de-caf4-4879-96a1-2b4dd95b52c4"
+            ],
+            "flow_ids": [
+              "node_757af4de-5c4c-4f0d-b107-7252d7c3fb7a",
+              "node_9d3d8fed-87d8-481a-a1bd-cf6cb0deb004",
+              "node_fa871e28-f532-4544-8b5e-a8a743d20333"
+            ],
+            "gateways": [
+              {
+                "gateway_id": "node_ffa052de-caf4-4879-96a1-2b4dd95b52c4",
+                "loop_flow_ids": [
+                  "node_757af4de-5c4c-4f0d-b107-7252d7c3fb7a"
+                ],
+                "exit_flow_ids": [
+                  "node_04c232f4-6b94-4ef7-ad5d-3e0e324616f7"
+                ],
+                "loop_probability": 0.2827586206896552,
+                "exit_probability": 0.7172413793103448
+              }
+            ]
+          }
+        ],
+        "cyclic_node_ids": [
+          "node_197e9d2f-52c0-472f-9e1a-1caf37f3a30a",
+          "node_1d0a19f0-ac16-48cf-a0af-b38cabf72d1b",
+          "node_2609936f-9a09-41a3-a77c-9a46f505f073",
+          "node_34b4d599-3e40-4311-9ab3-7851a88f0688",
+          "node_37f858d7-8d32-4c95-abf5-8b663067ca6e",
+          "node_3b027674-16a9-4cbd-a944-73d0f4d7841a",
+          "node_47889c5b-89d6-4a57-8958-dea3974c2e1a",
+          "node_5a99d314-8785-46e2-93fa-318eeea3b83d",
+          "node_654fe20f-682a-4b9f-a399-ea953bad145a",
+          "node_65fe5a37-0a4c-4d87-b096-f36e18965549",
+          "node_78442958-8e24-4f85-b99c-a8bd878c90de",
+          "node_a034ae86-5006-4cdf-b543-320b34344779",
+          "node_b462f2a6-393e-4325-9bec-5dd13e90c591",
+          "node_be65229b-1219-4787-8155-728a6a164db1",
+          "node_bf46d65e-d9ff-46c9-8e83-094f4a78a234",
+          "node_d125b7ac-f965-4a57-8053-1b9234868dd0",
+          "node_d1f63916-828b-4110-8944-2b67d828ad7b",
+          "node_de71824a-cfa8-412e-8072-3852a30e2362",
+          "node_e48bf257-f75c-4908-88c8-2920ef5d07ca",
+          "node_e6fbe6d2-c6d9-4a3d-8ab5-3dcf3543793c",
+          "node_ffa052de-caf4-4879-96a1-2b4dd95b52c4"
+        ],
+        "cyclic_flow_ids": [
+          "node_00033cc8-8bec-46ca-88e0-3457ce9ca696",
+          "node_0cb9c785-7cb1-417c-9d5a-48aca1a0db0f",
+          "node_0d742332-7f36-495e-b362-79009164c89d",
+          "node_13cb8ed3-4e62-4025-97b9-829e47d4ad70",
+          "node_1bedcdc5-6abf-4b7d-a294-81af7bb01547",
+          "node_2e1d3d46-d714-4528-8a6f-5fc58091ef15",
+          "node_5de4d019-b7b0-4490-a9b4-950c822a9ce3",
+          "node_757af4de-5c4c-4f0d-b107-7252d7c3fb7a",
+          "node_764f56a9-4fd2-44ce-b3ea-ad69b76cfaa7",
+          "node_8c507500-8617-4271-a76c-5167506d117e",
+          "node_944f8748-5210-45a7-b259-b050fc86a966",
+          "node_9bfbeba8-7ea5-48e0-bf01-817d8909eff7",
+          "node_9ca00c13-ce97-448a-9b92-5681fd18f4ae",
+          "node_9d3d8fed-87d8-481a-a1bd-cf6cb0deb004",
+          "node_a54680bf-e7e5-4ee6-b08c-f43691aaeaed",
+          "node_b56d6d37-4a80-41d7-9380-e7efe4930392",
+          "node_b73aea06-4290-4891-ae9f-020632dbb4e0",
+          "node_b9be95ae-23e9-4be7-9c17-3882aa61a851",
+          "node_d21cf80c-56cb-488c-a5dd-b1c0a2ab0d90",
+          "node_decf2afa-0952-4785-ab6d-f7e374091423",
+          "node_fa871e28-f532-4544-8b5e-a8a743d20333"
+        ],
+        "diagnostic_flow_ids": [
+          "node_00033cc8-8bec-46ca-88e0-3457ce9ca696",
+          "node_04c232f4-6b94-4ef7-ad5d-3e0e324616f7",
+          "node_0cb9c785-7cb1-417c-9d5a-48aca1a0db0f",
+          "node_0d742332-7f36-495e-b362-79009164c89d",
+          "node_13cb8ed3-4e62-4025-97b9-829e47d4ad70",
+          "node_14cca72f-3b49-45d3-8f01-a674c8274745",
+          "node_1bedcdc5-6abf-4b7d-a294-81af7bb01547",
+          "node_2e1d3d46-d714-4528-8a6f-5fc58091ef15",
+          "node_3fadfe8e-e80e-40eb-ab6e-88f9b8f2aed7",
+          "node_40023f3b-8cb5-41ca-bb32-74e570013000",
+          "node_5de4d019-b7b0-4490-a9b4-950c822a9ce3",
+          "node_757af4de-5c4c-4f0d-b107-7252d7c3fb7a",
+          "node_764f56a9-4fd2-44ce-b3ea-ad69b76cfaa7",
+          "node_8c507500-8617-4271-a76c-5167506d117e",
+          "node_944f8748-5210-45a7-b259-b050fc86a966",
+          "node_9bfbeba8-7ea5-48e0-bf01-817d8909eff7",
+          "node_9ca00c13-ce97-448a-9b92-5681fd18f4ae",
+          "node_9d3d8fed-87d8-481a-a1bd-cf6cb0deb004",
+          "node_a54680bf-e7e5-4ee6-b08c-f43691aaeaed",
+          "node_b56d6d37-4a80-41d7-9380-e7efe4930392",
+          "node_b73aea06-4290-4891-ae9f-020632dbb4e0",
+          "node_b9be95ae-23e9-4be7-9c17-3882aa61a851",
+          "node_ced55b35-3d77-4606-bcc1-af53584a422a",
+          "node_d21cf80c-56cb-488c-a5dd-b1c0a2ab0d90",
+          "node_d7d8201c-1fb5-4e88-9eb6-2617f6a0ab65",
+          "node_decf2afa-0952-4785-ab6d-f7e374091423",
+          "node_f33ad11c-4a5a-49b8-a803-117c64ae9c10",
+          "node_fa871e28-f532-4544-8b5e-a8a743d20333"
+        ],
+        "flow_owners": {
+          "node_00033cc8-8bec-46ca-88e0-3457ce9ca696": "node_34b4d599-3e40-4311-9ab3-7851a88f0688",
+          "node_04c232f4-6b94-4ef7-ad5d-3e0e324616f7": "node_ffa052de-caf4-4879-96a1-2b4dd95b52c4",
+          "node_0cb9c785-7cb1-417c-9d5a-48aca1a0db0f": "node_2609936f-9a09-41a3-a77c-9a46f505f073",
+          "node_0d742332-7f36-495e-b362-79009164c89d": "node_e48bf257-f75c-4908-88c8-2920ef5d07ca",
+          "node_13cb8ed3-4e62-4025-97b9-829e47d4ad70": "node_e6fbe6d2-c6d9-4a3d-8ab5-3dcf3543793c",
+          "node_14cca72f-3b49-45d3-8f01-a674c8274745": "node_37f858d7-8d32-4c95-abf5-8b663067ca6e",
+          "node_1bedcdc5-6abf-4b7d-a294-81af7bb01547": "node_78442958-8e24-4f85-b99c-a8bd878c90de",
+          "node_2e1d3d46-d714-4528-8a6f-5fc58091ef15": "node_de71824a-cfa8-412e-8072-3852a30e2362",
+          "node_3fadfe8e-e80e-40eb-ab6e-88f9b8f2aed7": "node_a034ae86-5006-4cdf-b543-320b34344779",
+          "node_40023f3b-8cb5-41ca-bb32-74e570013000": "node_197e9d2f-52c0-472f-9e1a-1caf37f3a30a",
+          "node_5de4d019-b7b0-4490-a9b4-950c822a9ce3": "node_b462f2a6-393e-4325-9bec-5dd13e90c591",
+          "node_757af4de-5c4c-4f0d-b107-7252d7c3fb7a": "node_ffa052de-caf4-4879-96a1-2b4dd95b52c4",
+          "node_764f56a9-4fd2-44ce-b3ea-ad69b76cfaa7": "node_654fe20f-682a-4b9f-a399-ea953bad145a",
+          "node_8c507500-8617-4271-a76c-5167506d117e": "node_37f858d7-8d32-4c95-abf5-8b663067ca6e",
+          "node_944f8748-5210-45a7-b259-b050fc86a966": "node_bf46d65e-d9ff-46c9-8e83-094f4a78a234",
+          "node_9bfbeba8-7ea5-48e0-bf01-817d8909eff7": "node_3b027674-16a9-4cbd-a944-73d0f4d7841a",
+          "node_9ca00c13-ce97-448a-9b92-5681fd18f4ae": "node_be65229b-1219-4787-8155-728a6a164db1",
+          "node_9d3d8fed-87d8-481a-a1bd-cf6cb0deb004": "node_65fe5a37-0a4c-4d87-b096-f36e18965549",
+          "node_a54680bf-e7e5-4ee6-b08c-f43691aaeaed": "node_1d0a19f0-ac16-48cf-a0af-b38cabf72d1b",
+          "node_b56d6d37-4a80-41d7-9380-e7efe4930392": "node_d1f63916-828b-4110-8944-2b67d828ad7b",
+          "node_b73aea06-4290-4891-ae9f-020632dbb4e0": "node_47889c5b-89d6-4a57-8958-dea3974c2e1a",
+          "node_b9be95ae-23e9-4be7-9c17-3882aa61a851": "node_a034ae86-5006-4cdf-b543-320b34344779",
+          "node_ced55b35-3d77-4606-bcc1-af53584a422a": "node_3b027674-16a9-4cbd-a944-73d0f4d7841a",
+          "node_d21cf80c-56cb-488c-a5dd-b1c0a2ab0d90": "node_5a99d314-8785-46e2-93fa-318eeea3b83d",
+          "node_d7d8201c-1fb5-4e88-9eb6-2617f6a0ab65": "node_34b4d599-3e40-4311-9ab3-7851a88f0688",
+          "node_decf2afa-0952-4785-ab6d-f7e374091423": "node_197e9d2f-52c0-472f-9e1a-1caf37f3a30a",
+          "node_f33ad11c-4a5a-49b8-a803-117c64ae9c10": "node_b462f2a6-393e-4325-9bec-5dd13e90c591",
+          "node_fa871e28-f532-4544-8b5e-a8a743d20333": "node_d125b7ac-f965-4a57-8053-1b9234868dd0"
+        }
+      },
+      "loop_source_sha256": "f72dad7bc23e1f8b16a747a6777a8f5cf2576151efb62fbedc7e7174de1db781"
+    }
+  }
+}

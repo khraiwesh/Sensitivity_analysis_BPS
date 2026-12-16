@@ -1,0 +1,6 @@
+No broken requirements found.
+{
+  "phase": "preflight",
+  "job": "BPIC_2017_sobol_s300_without_gateway",
+  "status": "passed"
+}

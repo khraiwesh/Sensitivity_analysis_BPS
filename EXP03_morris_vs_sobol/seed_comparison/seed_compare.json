@@ -1,0 +1,457 @@
+{
+ "top2_equal_seed100_maxN": {
+  "s100_N16": 18,
+  "s100_N32": 15,
+  "s100_N64": 18,
+  "s100_N128": 17,
+  "s200_N16": 16,
+  "s200_N32": 18,
+  "s200_N64": 18,
+  "s200_N128": 18,
+  "s300_N16": 15,
+  "s300_N32": 17,
+  "s300_N64": 17,
+  "s300_N128": 18
+ },
+ "N64_mismatches": [
+  {
+   "combo": "BPIC_2017/without_gateway/APT",
+   "seed": 300,
+   "top2_N64": [
+    "TRD",
+    "RC"
+   ],
+   "top2_ref": [
+    "TRD",
+    "RN"
+   ],
+   "refN": 512
+  }
+ ],
+ "all_three_seeds_agree": {
+  "N16_top1": 17,
+  "N16_top2_ordered": 15,
+  "N16_top2_set": 16,
+  "N16_top3_set": 9,
+  "N16_top3_ordered": 8,
+  "N32_top1": 16,
+  "N32_top2_ordered": 15,
+  "N32_top2_set": 17,
+  "N32_top3_set": 11,
+  "N32_top3_ordered": 9,
+  "N64_top1": 18,
+  "N64_top2_ordered": 17,
+  "N64_top2_set": 17,
+  "N64_top3_set": 12,
+  "N64_top3_ordered": 12,
+  "N128_top1": 18,
+  "N128_top2_ordered": 17,
+  "N128_top2_set": 17,
+  "N128_top3_set": 12,
+  "N128_top3_ordered": 12
+ },
+ "top2_stable_from_within_N16_128": {
+  "s100": {
+   "N16": 15,
+   "N32": 0,
+   "N64": 2,
+   "N128": 1
+  },
+  "s200": {
+   "N16": 16,
+   "N32": 2,
+   "N64": 0,
+   "N128": 0
+  },
+  "s300": {
+   "N16": 13,
+   "N32": 3,
+   "N64": 1,
+   "N128": 1
+  }
+ },
+ "criteria_met_at_N128": {
+  "s100": {
+   "C1a": 16,
+   "C1b": 14,
+   "C2": 2,
+   "C3_0.10": 0
+  },
+  "s200": {
+   "C1a": 16,
+   "C1b": 16,
+   "C2": 0,
+   "C3_0.10": 0
+  },
+  "s300": {
+   "C1a": 16,
+   "C1b": 15,
+   "C2": 10,
+   "C3_0.10": 0
+  }
+ },
+ "max_top3_CI_width_N128": {
+  "ACR/with_gateway/ACT": {
+   "s100": 0.281,
+   "s200": 0.361,
+   "s300": 0.274
+  },
+  "ACR/with_gateway/APT": {
+   "s100": 0.258,
+   "s200": 0.261,
+   "s300": 0.301
+  },
+  "ACR/with_gateway/AWT": {
+   "s100": 0.289,
+   "s200": 0.365,
+   "s300": 0.281
+  },
+  "ACR/without_gateway/ACT": {
+   "s100": 0.345,
+   "s200": 0.367,
+   "s300": 0.272
+  },
+  "ACR/without_gateway/APT": {
+   "s100": 0.364,
+   "s200": 0.349,
+   "s300": 0.389
+  },
+  "ACR/without_gateway/AWT": {
+   "s100": 0.346,
+   "s200": 0.368,
+   "s300": 0.275
+  },
+  "BPIC_2012/with_gateway/ACT": {
+   "s100": 0.549,
+   "s200": 0.496,
+   "s300": 0.451
+  },
+  "BPIC_2012/with_gateway/APT": {
+   "s100": 0.264,
+   "s200": 0.276,
+   "s300": 0.261
+  },
+  "BPIC_2012/with_gateway/AWT": {
+   "s100": 0.538,
+   "s200": 0.531,
+   "s300": 0.457
+  },
+  "BPIC_2012/without_gateway/ACT": {
+   "s100": 0.537,
+   "s200": 0.547,
+   "s300": 0.497
+  },
+  "BPIC_2012/without_gateway/APT": {
+   "s100": 0.364,
+   "s200": 0.346,
+   "s300": 0.373
+  },
+  "BPIC_2012/without_gateway/AWT": {
+   "s100": 0.523,
+   "s200": 0.533,
+   "s300": 0.493
+  },
+  "BPIC_2017/with_gateway/ACT": {
+   "s100": 0.497,
+   "s200": 0.452,
+   "s300": 0.343
+  },
+  "BPIC_2017/with_gateway/APT": {
+   "s100": 0.322,
+   "s200": 0.253,
+   "s300": 0.281
+  },
+  "BPIC_2017/with_gateway/AWT": {
+   "s100": 0.523,
+   "s200": 0.476,
+   "s300": 0.343
+  },
+  "BPIC_2017/without_gateway/ACT": {
+   "s100": 0.494,
+   "s200": 0.449,
+   "s300": 0.343
+  },
+  "BPIC_2017/without_gateway/APT": {
+   "s100": 0.364,
+   "s200": 0.299,
+   "s300": 0.337
+  },
+  "BPIC_2017/without_gateway/AWT": {
+   "s100": 0.523,
+   "s200": 0.464,
+   "s300": 0.346
+  }
+ },
+ "top2_table": {
+  "ACR/with_gateway/ACT": {
+   "s100": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "s200": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "s300": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "ref": "RC>AC (N128)"
+  },
+  "ACR/with_gateway/APT": {
+   "s100": {
+    "N64": "TRD>GW",
+    "N128": "TRD>GW"
+   },
+   "s200": {
+    "N64": "TRD>GW",
+    "N128": "TRD>GW"
+   },
+   "s300": {
+    "N64": "TRD>GW",
+    "N128": "TRD>GW"
+   },
+   "ref": "TRD>GW (N128)"
+  },
+  "ACR/with_gateway/AWT": {
+   "s100": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "s200": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "s300": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "ref": "RC>AC (N128)"
+  },
+  "ACR/without_gateway/ACT": {
+   "s100": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "s200": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "s300": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "ref": "RC>AC (N128)"
+  },
+  "ACR/without_gateway/APT": {
+   "s100": {
+    "N64": "TRD>RN",
+    "N128": "TRD>RN"
+   },
+   "s200": {
+    "N64": "TRD>RN",
+    "N128": "TRD>RN"
+   },
+   "s300": {
+    "N64": "TRD>RN",
+    "N128": "TRD>RN"
+   },
+   "ref": "TRD>RN (N128)"
+  },
+  "ACR/without_gateway/AWT": {
+   "s100": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "s200": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "s300": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "ref": "RC>AC (N128)"
+  },
+  "BPIC_2012/with_gateway/ACT": {
+   "s100": {
+    "N64": "AC>RC",
+    "N128": "AC>RC"
+   },
+   "s200": {
+    "N64": "AC>RC",
+    "N128": "AC>RC"
+   },
+   "s300": {
+    "N64": "AC>RC",
+    "N128": "AC>RC"
+   },
+   "ref": "AC>RC (N1024)"
+  },
+  "BPIC_2012/with_gateway/APT": {
+   "s100": {
+    "N64": "GW>TRD",
+    "N128": "GW>TRD"
+   },
+   "s200": {
+    "N64": "GW>TRD",
+    "N128": "GW>TRD"
+   },
+   "s300": {
+    "N64": "GW>TRD",
+    "N128": "GW>TRD"
+   },
+   "ref": "GW>TRD (N1024)"
+  },
+  "BPIC_2012/with_gateway/AWT": {
+   "s100": {
+    "N64": "AC>RC",
+    "N128": "AC>RC"
+   },
+   "s200": {
+    "N64": "AC>RC",
+    "N128": "AC>RC"
+   },
+   "s300": {
+    "N64": "AC>RC",
+    "N128": "AC>RC"
+   },
+   "ref": "AC>RC (N1024)"
+  },
+  "BPIC_2012/without_gateway/ACT": {
+   "s100": {
+    "N64": "AC>RC",
+    "N128": "AC>RC"
+   },
+   "s200": {
+    "N64": "AC>RC",
+    "N128": "AC>RC"
+   },
+   "s300": {
+    "N64": "AC>RC",
+    "N128": "AC>RC"
+   },
+   "ref": "AC>RC (N1024)"
+  },
+  "BPIC_2012/without_gateway/APT": {
+   "s100": {
+    "N64": "TRD>RN",
+    "N128": "TRD>AD"
+   },
+   "s200": {
+    "N64": "TRD>RN",
+    "N128": "TRD>RN"
+   },
+   "s300": {
+    "N64": "TRD>RN",
+    "N128": "TRD>RN"
+   },
+   "ref": "TRD>RN (N1024)"
+  },
+  "BPIC_2012/without_gateway/AWT": {
+   "s100": {
+    "N64": "AC>RC",
+    "N128": "AC>RC"
+   },
+   "s200": {
+    "N64": "AC>RC",
+    "N128": "AC>RC"
+   },
+   "s300": {
+    "N64": "AC>RC",
+    "N128": "AC>RC"
+   },
+   "ref": "AC>RC (N1024)"
+  },
+  "BPIC_2017/with_gateway/ACT": {
+   "s100": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "s200": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "s300": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "ref": "RC>AC (N512)"
+  },
+  "BPIC_2017/with_gateway/APT": {
+   "s100": {
+    "N64": "TRD>GW",
+    "N128": "TRD>GW"
+   },
+   "s200": {
+    "N64": "TRD>GW",
+    "N128": "TRD>GW"
+   },
+   "s300": {
+    "N64": "TRD>GW",
+    "N128": "TRD>GW"
+   },
+   "ref": "TRD>GW (N512)"
+  },
+  "BPIC_2017/with_gateway/AWT": {
+   "s100": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "s200": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "s300": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "ref": "RC>AC (N512)"
+  },
+  "BPIC_2017/without_gateway/ACT": {
+   "s100": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "s200": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "s300": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "ref": "RC>AC (N512)"
+  },
+  "BPIC_2017/without_gateway/APT": {
+   "s100": {
+    "N64": "TRD>RN",
+    "N128": "TRD>RN"
+   },
+   "s200": {
+    "N64": "TRD>RN",
+    "N128": "TRD>RN"
+   },
+   "s300": {
+    "N64": "TRD>RC",
+    "N128": "TRD>RN"
+   },
+   "ref": "TRD>RN (N512)"
+  },
+  "BPIC_2017/without_gateway/AWT": {
+   "s100": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "s200": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "s300": {
+    "N64": "RC>AC",
+    "N128": "RC>AC"
+   },
+   "ref": "RC>AC (N512)"
+  }
+ }
+}

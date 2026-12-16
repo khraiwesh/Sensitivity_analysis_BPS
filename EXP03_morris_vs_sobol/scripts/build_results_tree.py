@@ -30,6 +30,8 @@ def load_private(path):
         # host name only where it names the machine (in backticks, after @, or as a shell prompt "host:")
         (re.compile(r"(?<=`)" + re.escape(p["host"]) + r"(?=`)|(?<=@)" + re.escape(p["host"]) + r"\b|"
                     + re.escape(p["host"]) + r"(?=:[~/ ])"), "<host>"),
+        # host name in `uname -a` output ("Linux <host> <kernel>")
+        (re.compile(r"(?<=Linux )" + re.escape(p["host"]) + r"\b"), "<host>"),
         (re.compile(re.escape(f"/home/{p['user']}") + r"\b"), "~"),
         (re.compile(r"\b" + re.escape(p["id"]) + r"\b"), "<id>"),
         (re.compile(r"(?<![A-Za-z0-9])" + re.escape(p["user"]) + r"(?![A-Za-z0-9])"), "<user>"),
@@ -37,7 +39,7 @@ def load_private(path):
         (re.compile(r"(?<![\d.])(?:10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])|192\.168)\.\d{1,3}\.\d{1,3}(?![\d.])"), "<private-ip>"),
     ]
     probe = re.compile("|".join(re.escape(x) for x in (f"/home/{p['user']}", p["server"], p["host_key"], p["id"]))
-                       + "|`" + re.escape(p["host"]) + "`|@" + re.escape(p["host"]) + r"\b"
+                       + "|`" + re.escape(p["host"]) + "`|@" + re.escape(p["host"]) + r"\b" + "|Linux " + re.escape(p["host"]) + r"\b"
                        + r"|(?<![A-Za-z0-9])" + re.escape(p["user"]) + r"(?![A-Za-z0-9])"
                        + r"|(?<![\d.])(?:10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])|192\.168)\.\d{1,3}\.\d{1,3}(?![\d.])")
     return rules, probe

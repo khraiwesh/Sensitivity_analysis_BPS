@@ -1,0 +1,30 @@
+== EXP05 VALIDATION START 2026-12-15 22:05:44 UTC
+~/exp05-validation/EXP05_Linux_Validation.zip: OK
+~/run_exp05_validation.sh: line 21: unzip: command not found
+== STOP: unzip failed
+== EXP05 VALIDATION START 2026-12-15 22:14:36 UTC
+~/exp05-validation/EXP05_Linux_Validation.zip: OK
+python3.11 = ~/.local/bin/python3.11 -> ~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11; Python 3.11.18
+== HOST
+Linux <host> 5.15.0-25-generic #25-Ubuntu SMP Wed Mar 30 15:54:22 UTC 2022 x86_64 x86_64 x86_64 GNU/Linux
+CPU(s):                          4
+Model name:                      Intel(R) Xeon(R) Silver 4316 CPU @ 2.30GHz
+               total        used        free      shared  buff/cache   available
+Mem:           17994         931         288           4       16774       16706
+/dev/vda1      ext4 203070420 99367940 103686096  49% /
+== OTHER LOAD: EXP04 python processes: 2; load average: 1.95 1.96 2.00
+CRLF lines in run_offline_validation.sh: 30
+Validation evidence directory: ~/exp05-validation/scratch/exp-validation.ZV3b0DtX
+Offline checks passed. Preserve ~/exp05-validation/scratch/exp-validation.ZV3b0DtX and complete VALIDATION_REPORT_TEMPLATE.md.
+== VALIDATION SCRIPT exit=0
+evidence directory: ~/exp05-validation/scratch/exp-validation.ZV3b0DtX
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:22.50
+	Maximum resident set size (kbytes): 415316
+== checksums: 93 OK, 0 not OK
+== pip check: No broken requirements found.
+== python: Python 3.11.18
+== preflight status:   "status": "OFFLINE_ONLY_NOT_CAMPAIGN_READY",
+== tests: Ran 65 tests in 36.086s OK (skipped=1) 
+   skip: test_exp06_morris_uses_replication_means (test_replications.ReplicationAnalysisTests.test_exp06_morris_uses_replication_means) ... skipped 'Morris is an EXP06 method'
+== guard marker present: no
+== evidence size: 905M (venv 905M)

@@ -1,0 +1,6 @@
+No broken requirements found.
+{
+  "phase": "preflight",
+  "job": "BPIC_2012_sobol_s200_without_gateway",
+  "status": "passed"
+}

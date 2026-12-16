@@ -1,0 +1,13 @@
+dataset,seed,variant,kpi,N_tested,C1a_stable_from,C1b_stable_from,C2_stable_from,C3_0.10_stable_from,C3_0.05_stable_from,N_star,top3_at_max_N
+BPIC_2012,200,with_gateway,ACT,"16,32,64,128",64,64,,,,not yet,AC > RC > AD
+BPIC_2012,200,with_gateway,APT,"16,32,64,128",64,64,,,,not yet,GW > TRD > RN
+BPIC_2012,200,with_gateway,AWT,"16,32,64,128",64,64,,,,not yet,AC > RC > AD
+BPIC_2012,200,without_gateway,ACT,"16,32,64,128",64,64,,,,not yet,AC > RC > AD
+BPIC_2012,200,without_gateway,APT,"16,32,64,128",64,128,,,,not yet,TRD > RN > AD
+BPIC_2012,200,without_gateway,AWT,"16,32,64,128",64,64,,,,not yet,AC > RC > AD
+BPIC_2012,300,with_gateway,ACT,"16,32,64,128",64,64,,,,not yet,AC > RC > AD
+BPIC_2012,300,with_gateway,APT,"16,32,64,128",128,,,,,not yet,GW > TRD > RN
+BPIC_2012,300,with_gateway,AWT,"16,32,64,128",64,64,,,,not yet,AC > RC > AD
+BPIC_2012,300,without_gateway,ACT,"16,32,64,128",64,64,,,,not yet,AC > RC > AD
+BPIC_2012,300,without_gateway,APT,"16,32,64,128",64,128,128,,,not yet,TRD > RN > RC
+BPIC_2012,300,without_gateway,AWT,"16,32,64,128",64,64,,,,not yet,AC > RC > AD

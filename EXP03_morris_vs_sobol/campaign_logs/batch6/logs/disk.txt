@@ -1,0 +1,73 @@
+== STEP stage8_s200_acr_n16 done: stage size 920M, peak system memory 1716 MB
+/dev/vda1       194G   61G  133G  32% /
+== STEP stage8_s200_acr_n32 done: stage size 1.8G, peak system memory 2995 MB
+/dev/vda1       194G   63G  131G  33% /
+== STEP stage8_s200_acr_n64 done: stage size 3.6G, peak system memory 5675 MB
+/dev/vda1       194G   67G  128G  35% /
+== STEP stage8_s200_acr_n128 done: stage size 7.2G, peak system memory 10931 MB
+/dev/vda1       194G   74G  121G  38% /
+== STEP stage8_s200_bpic_2012_n16 done: stage size 88M, peak system memory 889 MB
+/dev/vda1       194G   74G  121G  38% /
+== STEP stage8_s200_bpic_2012_n32 done: stage size 170M, peak system memory 920 MB
+/dev/vda1       194G   74G  120G  39% /
+== STEP stage8_s200_bpic_2012_n64 done: stage size 338M, peak system memory 988 MB
+/dev/vda1       194G   74G  120G  39% /
+== STEP stage8_s200_bpic_2012_n128 done: stage size 674M, peak system memory 1116 MB
+/dev/vda1       194G   75G  119G  39% /
+== STEP stage8_s200_bpic_2017_n16 done: stage size 185M, peak system memory 917 MB
+/dev/vda1       194G   75G  119G  39% /
+== STEP stage8_s200_bpic_2017_n32 done: stage size 365M, peak system memory 976 MB
+/dev/vda1       194G   76G  119G  39% /
+== STEP stage8_s200_bpic_2017_n64 done: stage size 728M, peak system memory 1202 MB
+/dev/vda1       194G   76G  118G  40% /
+== STEP stage8_s200_bpic_2017_n128 done: stage size 1.5G, peak system memory 2294 MB
+/dev/vda1       194G   78G  117G  40% /
+== STEP stage8_s300_acr_n16 done: stage size 918M, peak system memory 1497 MB
+/dev/vda1       194G   79G  116G  41% /
+== STEP stage8_s300_acr_n32 done: stage size 1.8G, peak system memory 2978 MB
+/dev/vda1       194G   80G  114G  42% /
+== STEP stage8_s300_acr_n64 done: stage size 3.6G, peak system memory 5744 MB
+/dev/vda1       194G   84G  111G  44% /
+== STEP stage8_s300_acr_n128 done: stage size 7.2G, peak system memory 10383 MB
+/dev/vda1       194G   91G  103G  47% /
+== STEP stage8_s300_bpic_2012_n16 done: stage size 88M, peak system memory 886 MB
+/dev/vda1       194G   91G  103G  47% /
+== STEP stage8_s300_bpic_2012_n32 done: stage size 170M, peak system memory 905 MB
+/dev/vda1       194G   91G  103G  47% /
+== STEP stage8_s300_bpic_2012_n64 done: stage size 338M, peak system memory 981 MB
+/dev/vda1       194G   92G  103G  48% /
+== STEP stage8_s300_bpic_2012_n128 done: stage size 674M, peak system memory 1275 MB
+/dev/vda1       194G   92G  102G  48% /
+== STEP stage8_s300_bpic_2017_n16 done: stage size 185M, peak system memory 925 MB
+/dev/vda1       194G   93G  102G  48% /
+== STEP stage8_s300_bpic_2017_n32 done: stage size 365M, peak system memory 964 MB
+/dev/vda1       194G   93G  102G  48% /
+== STEP stage8_s300_bpic_2017_n64 done: stage size 728M, peak system memory 1216 MB
+/dev/vda1       194G   94G  101G  49% /
+== STEP stage8_s300_bpic_2017_n128 done: stage size 1.5G, peak system memory 2237 MB
+/dev/vda1       194G   95G  100G  49% /
+920M	~/exp03-runs/stage8_s200_acr_n16
+1.8G	~/exp03-runs/stage8_s200_acr_n32
+3.6G	~/exp03-runs/stage8_s200_acr_n64
+7.2G	~/exp03-runs/stage8_s200_acr_n128
+88M	~/exp03-runs/stage8_s200_bpic_2012_n16
+170M	~/exp03-runs/stage8_s200_bpic_2012_n32
+338M	~/exp03-runs/stage8_s200_bpic_2012_n64
+674M	~/exp03-runs/stage8_s200_bpic_2012_n128
+185M	~/exp03-runs/stage8_s200_bpic_2017_n16
+365M	~/exp03-runs/stage8_s200_bpic_2017_n32
+728M	~/exp03-runs/stage8_s200_bpic_2017_n64
+1.5G	~/exp03-runs/stage8_s200_bpic_2017_n128
+918M	~/exp03-runs/stage8_s300_acr_n16
+1.8G	~/exp03-runs/stage8_s300_acr_n32
+3.6G	~/exp03-runs/stage8_s300_acr_n64
+7.2G	~/exp03-runs/stage8_s300_acr_n128
+88M	~/exp03-runs/stage8_s300_bpic_2012_n16
+170M	~/exp03-runs/stage8_s300_bpic_2012_n32
+338M	~/exp03-runs/stage8_s300_bpic_2012_n64
+674M	~/exp03-runs/stage8_s300_bpic_2012_n128
+185M	~/exp03-runs/stage8_s300_bpic_2017_n16
+365M	~/exp03-runs/stage8_s300_bpic_2017_n32
+728M	~/exp03-runs/stage8_s300_bpic_2017_n64
+1.5G	~/exp03-runs/stage8_s300_bpic_2017_n128
+/dev/vda1       194G   95G  100G  49% /

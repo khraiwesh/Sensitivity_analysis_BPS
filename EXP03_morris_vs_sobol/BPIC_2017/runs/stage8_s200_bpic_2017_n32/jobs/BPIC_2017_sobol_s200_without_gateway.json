@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "BPIC_2017_sobol_s200_without_gateway",
+  "dataset": "BPIC_2017",
+  "method": "sobol",
+  "variant": "without_gateway",
+  "parameter_groups": [
+    "TRD",
+    "AD",
+    "RC",
+    "AC",
+    "RN"
+  ],
+  "sampling_seed": 200,
+  "calendar_seed": 100,
+  "resource_allocation_seed": 7,
+  "simulation_seed": 100,
+  "cases": 3000,
+  "replications": 1,
+  "max_workers": 2,
+  "completion_diagnostics": true,
+  "kpis": [
+    "cycle_time",
+    "processing_time",
+    "waiting_time"
+  ],
+  "configuration_g": {
+    "trd_f": 0.2,
+    "ad_f": 0.2,
+    "rc_f": 0.2,
+    "ac_f": 0.2,
+    "gateway_aitchison_step": 0.23,
+    "resource_quantity_f": 0.2
+  },
+  "sample_size": 32,
+  "morris_levels": null,
+  "gateway_reference_morris_delta": 0.6,
+  "expected_configurations": 224,
+  "expected_simulations": 224,
+  "model": {
+    "identifier": "BPIC_2017",
+    "bpmn": "~/exp03-package/models/BPIC_2017/BPIC_2017_train.bpmn",
+    "bpmn_sha256": "603623db4d5c45c7c5decd8781d1c2c5fefd168c5962880c3974a7ce4f185b60",
+    "json": "~/exp03-package/models/BPIC_2017/BPIC_2017_train.json",
+    "json_sha256": "95c246bd5d8ee908f211a0716bd9f6a51d6c35bc2c1286857017aa4f703f946f"
+  },
+  "output_dir": "~/exp03-runs/stage8_s200_bpic_2017_n32/outputs/BPIC_2017_sobol_s200_without_gateway"
+}

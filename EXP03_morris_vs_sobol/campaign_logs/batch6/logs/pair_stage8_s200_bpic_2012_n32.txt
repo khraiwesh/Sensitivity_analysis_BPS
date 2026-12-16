@@ -1,0 +1,8 @@
+No broken requirements found.
+No broken requirements found.
+{
+  "six_group_configurations": 256,
+  "five_group_configurations": 224,
+  "matched_shared_configurations": 224,
+  "gateway_baseline_exact": true
+}
